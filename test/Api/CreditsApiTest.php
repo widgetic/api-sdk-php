@@ -72,24 +72,24 @@ class CreditsApiTest extends TestCase
     }
 
     /**
-     * Test case for getUserCreditBalance_0
+     * Test case for getUserCreditBalance
      *
      * Get an account's credit balance.
      *
      */
-    public function testGetUserCreditBalance0()
+    public function testGetUserCreditBalance()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getUserCreditTransactions_0
+     * Test case for getUserCreditTransactions
      *
      * List an account's credit ledger.
      *
      */
-    public function testGetUserCreditTransactions0()
+    public function testGetUserCreditTransactions()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

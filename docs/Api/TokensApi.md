@@ -4,16 +4,18 @@ All URIs are relative to https://api.widgetic.com/v1, except if the operation de
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**validateToken_0()**](TokensApi.md#validateToken_0) | **GET** /tokens/validate | Validate current authentication token |
+| [**validateToken()**](TokensApi.md#validateToken) | **GET** /tokens/validate | Validate current authentication token |
 
 
-## `validateToken_0()`
+## `validateToken()`
 
 ```php
-validateToken_0(): \WidgeticApi\Model\ValidateToken200Response
+validateToken(): \WidgeticApi\Model\ValidateToken200Response
 ```
 
 Validate current authentication token
+
+Describes the credential the request was made with: how it signs in (`tokenType`), what it may do (`scopes`), the account it belongs to (`userId`) and the workspace it works in (`workspace`). An API key works in the one workspace it was made for, whichever workspace its owner is looking at on widgetic.com; a signed-in session names none (`workspace` is null), and follows the workspace the person has chosen. A credential that belongs to the platform itself, and not to a customer's account, is held to no scope: it is answered with `tokenType` `service_key`, `scopes` `[\"*:*\"]`, no `userId` and no `workspace`.
 
 ### Example
 
@@ -39,10 +41,10 @@ $apiInstance = new WidgeticApi\Api\TokensApi(
 );
 
 try {
-    $result = $apiInstance->validateToken_0();
+    $result = $apiInstance->validateToken();
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling TokensApi->validateToken_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling TokensApi->validateToken: ', $e->getMessage(), PHP_EOL;
 }
 ```
 

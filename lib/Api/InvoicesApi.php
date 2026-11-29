@@ -71,7 +71,7 @@ class InvoicesApi
 
     /** @var string[] $contentTypes **/
     public const contentTypes = [
-        'getInvoicesByPartnerId_0' => [
+        'getInvoicesByPartnerId' => [
             'application/json',
         ],
     ];
@@ -123,7 +123,7 @@ class InvoicesApi
     }
 
     /**
-     * Operation getInvoicesByPartnerId_0
+     * Operation getInvoicesByPartnerId
      *
      * List a partner&#39;s invoices
      *
@@ -131,20 +131,20 @@ class InvoicesApi
      * @param  string $status Only invoices with this status (optional)
      * @param  int $limit Maximum number of invoices to return (optional, default to 50)
      * @param  int $offset Number of invoices to skip (optional, default to 0)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getInvoicesByPartnerId_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getInvoicesByPartnerId'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\GetInvoicesByPartnerId200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function getInvoicesByPartnerId_0($partner_id, $status = null, $limit = 50, $offset = 0, string $contentType = self::contentTypes['getInvoicesByPartnerId_0'][0])
+    public function getInvoicesByPartnerId($partner_id, $status = null, $limit = 50, $offset = 0, string $contentType = self::contentTypes['getInvoicesByPartnerId'][0])
     {
-        list($response) = $this->getInvoicesByPartnerId_0WithHttpInfo($partner_id, $status, $limit, $offset, $contentType);
+        list($response) = $this->getInvoicesByPartnerIdWithHttpInfo($partner_id, $status, $limit, $offset, $contentType);
         return $response;
     }
 
     /**
-     * Operation getInvoicesByPartnerId_0WithHttpInfo
+     * Operation getInvoicesByPartnerIdWithHttpInfo
      *
      * List a partner&#39;s invoices
      *
@@ -152,15 +152,15 @@ class InvoicesApi
      * @param  string $status Only invoices with this status (optional)
      * @param  int $limit Maximum number of invoices to return (optional, default to 50)
      * @param  int $offset Number of invoices to skip (optional, default to 0)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getInvoicesByPartnerId_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getInvoicesByPartnerId'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\GetInvoicesByPartnerId200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getInvoicesByPartnerId_0WithHttpInfo($partner_id, $status = null, $limit = 50, $offset = 0, string $contentType = self::contentTypes['getInvoicesByPartnerId_0'][0])
+    public function getInvoicesByPartnerIdWithHttpInfo($partner_id, $status = null, $limit = 50, $offset = 0, string $contentType = self::contentTypes['getInvoicesByPartnerId'][0])
     {
-        $request = $this->getInvoicesByPartnerId_0Request($partner_id, $status, $limit, $offset, $contentType);
+        $request = $this->getInvoicesByPartnerIdRequest($partner_id, $status, $limit, $offset, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -342,7 +342,7 @@ class InvoicesApi
     }
 
     /**
-     * Operation getInvoicesByPartnerId_0Async
+     * Operation getInvoicesByPartnerIdAsync
      *
      * List a partner&#39;s invoices
      *
@@ -350,14 +350,14 @@ class InvoicesApi
      * @param  string $status Only invoices with this status (optional)
      * @param  int $limit Maximum number of invoices to return (optional, default to 50)
      * @param  int $offset Number of invoices to skip (optional, default to 0)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getInvoicesByPartnerId_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getInvoicesByPartnerId'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getInvoicesByPartnerId_0Async($partner_id, $status = null, $limit = 50, $offset = 0, string $contentType = self::contentTypes['getInvoicesByPartnerId_0'][0])
+    public function getInvoicesByPartnerIdAsync($partner_id, $status = null, $limit = 50, $offset = 0, string $contentType = self::contentTypes['getInvoicesByPartnerId'][0])
     {
-        return $this->getInvoicesByPartnerId_0AsyncWithHttpInfo($partner_id, $status, $limit, $offset, $contentType)
+        return $this->getInvoicesByPartnerIdAsyncWithHttpInfo($partner_id, $status, $limit, $offset, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -366,7 +366,7 @@ class InvoicesApi
     }
 
     /**
-     * Operation getInvoicesByPartnerId_0AsyncWithHttpInfo
+     * Operation getInvoicesByPartnerIdAsyncWithHttpInfo
      *
      * List a partner&#39;s invoices
      *
@@ -374,15 +374,15 @@ class InvoicesApi
      * @param  string $status Only invoices with this status (optional)
      * @param  int $limit Maximum number of invoices to return (optional, default to 50)
      * @param  int $offset Number of invoices to skip (optional, default to 0)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getInvoicesByPartnerId_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getInvoicesByPartnerId'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getInvoicesByPartnerId_0AsyncWithHttpInfo($partner_id, $status = null, $limit = 50, $offset = 0, string $contentType = self::contentTypes['getInvoicesByPartnerId_0'][0])
+    public function getInvoicesByPartnerIdAsyncWithHttpInfo($partner_id, $status = null, $limit = 50, $offset = 0, string $contentType = self::contentTypes['getInvoicesByPartnerId'][0])
     {
         $returnType = '\WidgeticApi\Model\GetInvoicesByPartnerId200Response';
-        $request = $this->getInvoicesByPartnerId_0Request($partner_id, $status, $limit, $offset, $contentType);
+        $request = $this->getInvoicesByPartnerIdRequest($partner_id, $status, $limit, $offset, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -421,37 +421,37 @@ class InvoicesApi
     }
 
     /**
-     * Create request for operation 'getInvoicesByPartnerId_0'
+     * Create request for operation 'getInvoicesByPartnerId'
      *
      * @param  string $partner_id The partner whose invoices to list (required)
      * @param  string $status Only invoices with this status (optional)
      * @param  int $limit Maximum number of invoices to return (optional, default to 50)
      * @param  int $offset Number of invoices to skip (optional, default to 0)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getInvoicesByPartnerId_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getInvoicesByPartnerId'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getInvoicesByPartnerId_0Request($partner_id, $status = null, $limit = 50, $offset = 0, string $contentType = self::contentTypes['getInvoicesByPartnerId_0'][0])
+    public function getInvoicesByPartnerIdRequest($partner_id, $status = null, $limit = 50, $offset = 0, string $contentType = self::contentTypes['getInvoicesByPartnerId'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling getInvoicesByPartnerId_0'
+                'Missing the required parameter $partner_id when calling getInvoicesByPartnerId'
             );
         }
 
 
         if ($limit !== null && $limit > 100) {
-            throw new \InvalidArgumentException('invalid value for "$limit" when calling InvoicesApi.getInvoicesByPartnerId_0, must be smaller than or equal to 100.');
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling InvoicesApi.getInvoicesByPartnerId, must be smaller than or equal to 100.');
         }
         if ($limit !== null && $limit < 1) {
-            throw new \InvalidArgumentException('invalid value for "$limit" when calling InvoicesApi.getInvoicesByPartnerId_0, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling InvoicesApi.getInvoicesByPartnerId, must be bigger than or equal to 1.');
         }
         
         if ($offset !== null && $offset < 0) {
-            throw new \InvalidArgumentException('invalid value for "$offset" when calling InvoicesApi.getInvoicesByPartnerId_0, must be bigger than or equal to 0.');
+            throw new \InvalidArgumentException('invalid value for "$offset" when calling InvoicesApi.getInvoicesByPartnerId, must be bigger than or equal to 0.');
         }
         
 

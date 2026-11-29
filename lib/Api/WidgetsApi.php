@@ -71,16 +71,16 @@ class WidgetsApi
 
     /** @var string[] $contentTypes **/
     public const contentTypes = [
-        'createCompositionFromWidget_0' => [
+        'createCompositionFromWidget' => [
             'application/json',
         ],
-        'createWidget_0' => [
+        'createWidget' => [
             'application/json',
         ],
-        'getWidgetsBatch_0' => [
+        'getWidgets' => [
             'application/json',
         ],
-        'getWidgets_0' => [
+        'getWidgetsBatch' => [
             'application/json',
         ],
     ];
@@ -132,42 +132,42 @@ class WidgetsApi
     }
 
     /**
-     * Operation createCompositionFromWidget_0
+     * Operation createCompositionFromWidget
      *
      * Create a composition for a widget in one call
      *
      * @param  string $id The widget id (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\CreateCompositionFromWidgetRequest $create_composition_from_widget_request create_composition_from_widget_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createCompositionFromWidget_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createCompositionFromWidget'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\CreateCompositionFromWidget201Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     * @return \WidgeticApi\Model\CompositionResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function createCompositionFromWidget_0($id, $idempotency_key, $create_composition_from_widget_request, string $contentType = self::contentTypes['createCompositionFromWidget_0'][0])
+    public function createCompositionFromWidget($id, $idempotency_key, $create_composition_from_widget_request, string $contentType = self::contentTypes['createCompositionFromWidget'][0])
     {
-        list($response) = $this->createCompositionFromWidget_0WithHttpInfo($id, $idempotency_key, $create_composition_from_widget_request, $contentType);
+        list($response) = $this->createCompositionFromWidgetWithHttpInfo($id, $idempotency_key, $create_composition_from_widget_request, $contentType);
         return $response;
     }
 
     /**
-     * Operation createCompositionFromWidget_0WithHttpInfo
+     * Operation createCompositionFromWidgetWithHttpInfo
      *
      * Create a composition for a widget in one call
      *
      * @param  string $id The widget id (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\CreateCompositionFromWidgetRequest $create_composition_from_widget_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createCompositionFromWidget_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createCompositionFromWidget'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\CreateCompositionFromWidget201Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \WidgeticApi\Model\CompositionResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCompositionFromWidget_0WithHttpInfo($id, $idempotency_key, $create_composition_from_widget_request, string $contentType = self::contentTypes['createCompositionFromWidget_0'][0])
+    public function createCompositionFromWidgetWithHttpInfo($id, $idempotency_key, $create_composition_from_widget_request, string $contentType = self::contentTypes['createCompositionFromWidget'][0])
     {
-        $request = $this->createCompositionFromWidget_0Request($id, $idempotency_key, $create_composition_from_widget_request, $contentType);
+        $request = $this->createCompositionFromWidgetRequest($id, $idempotency_key, $create_composition_from_widget_request, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -194,11 +194,11 @@ class WidgetsApi
 
             switch($statusCode) {
                 case 201:
-                    if ('\WidgeticApi\Model\CreateCompositionFromWidget201Response' === '\SplFileObject') {
+                    if ('\WidgeticApi\Model\CompositionResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\CreateCompositionFromWidget201Response' !== 'string') {
+                        if ('\WidgeticApi\Model\CompositionResponse' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -216,7 +216,7 @@ class WidgetsApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\CreateCompositionFromWidget201Response', []),
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\CompositionResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -397,7 +397,7 @@ class WidgetsApi
                 );
             }
 
-            $returnType = '\WidgeticApi\Model\CreateCompositionFromWidget201Response';
+            $returnType = '\WidgeticApi\Model\CompositionResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -430,7 +430,7 @@ class WidgetsApi
                 case 201:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\WidgeticApi\Model\CreateCompositionFromWidget201Response',
+                        '\WidgeticApi\Model\CompositionResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -489,21 +489,21 @@ class WidgetsApi
     }
 
     /**
-     * Operation createCompositionFromWidget_0Async
+     * Operation createCompositionFromWidgetAsync
      *
      * Create a composition for a widget in one call
      *
      * @param  string $id The widget id (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\CreateCompositionFromWidgetRequest $create_composition_from_widget_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createCompositionFromWidget_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createCompositionFromWidget'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCompositionFromWidget_0Async($id, $idempotency_key, $create_composition_from_widget_request, string $contentType = self::contentTypes['createCompositionFromWidget_0'][0])
+    public function createCompositionFromWidgetAsync($id, $idempotency_key, $create_composition_from_widget_request, string $contentType = self::contentTypes['createCompositionFromWidget'][0])
     {
-        return $this->createCompositionFromWidget_0AsyncWithHttpInfo($id, $idempotency_key, $create_composition_from_widget_request, $contentType)
+        return $this->createCompositionFromWidgetAsyncWithHttpInfo($id, $idempotency_key, $create_composition_from_widget_request, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -512,22 +512,22 @@ class WidgetsApi
     }
 
     /**
-     * Operation createCompositionFromWidget_0AsyncWithHttpInfo
+     * Operation createCompositionFromWidgetAsyncWithHttpInfo
      *
      * Create a composition for a widget in one call
      *
      * @param  string $id The widget id (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\CreateCompositionFromWidgetRequest $create_composition_from_widget_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createCompositionFromWidget_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createCompositionFromWidget'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCompositionFromWidget_0AsyncWithHttpInfo($id, $idempotency_key, $create_composition_from_widget_request, string $contentType = self::contentTypes['createCompositionFromWidget_0'][0])
+    public function createCompositionFromWidgetAsyncWithHttpInfo($id, $idempotency_key, $create_composition_from_widget_request, string $contentType = self::contentTypes['createCompositionFromWidget'][0])
     {
-        $returnType = '\WidgeticApi\Model\CreateCompositionFromWidget201Response';
-        $request = $this->createCompositionFromWidget_0Request($id, $idempotency_key, $create_composition_from_widget_request, $contentType);
+        $returnType = '\WidgeticApi\Model\CompositionResponse';
+        $request = $this->createCompositionFromWidgetRequest($id, $idempotency_key, $create_composition_from_widget_request, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -566,46 +566,46 @@ class WidgetsApi
     }
 
     /**
-     * Create request for operation 'createCompositionFromWidget_0'
+     * Create request for operation 'createCompositionFromWidget'
      *
      * @param  string $id The widget id (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\CreateCompositionFromWidgetRequest $create_composition_from_widget_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createCompositionFromWidget_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createCompositionFromWidget'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCompositionFromWidget_0Request($id, $idempotency_key, $create_composition_from_widget_request, string $contentType = self::contentTypes['createCompositionFromWidget_0'][0])
+    public function createCompositionFromWidgetRequest($id, $idempotency_key, $create_composition_from_widget_request, string $contentType = self::contentTypes['createCompositionFromWidget'][0])
     {
 
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $id when calling createCompositionFromWidget_0'
+                'Missing the required parameter $id when calling createCompositionFromWidget'
             );
         }
 
         // verify the required parameter 'idempotency_key' is set
         if ($idempotency_key === null || (is_array($idempotency_key) && count($idempotency_key) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $idempotency_key when calling createCompositionFromWidget_0'
+                'Missing the required parameter $idempotency_key when calling createCompositionFromWidget'
             );
         }
         if (strlen($idempotency_key) > 50) {
-            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling WidgetsApi.createCompositionFromWidget_0, must be smaller than or equal to 50.');
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling WidgetsApi.createCompositionFromWidget, must be smaller than or equal to 50.');
         }
         if (strlen($idempotency_key) < 8) {
-            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling WidgetsApi.createCompositionFromWidget_0, must be bigger than or equal to 8.');
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling WidgetsApi.createCompositionFromWidget, must be bigger than or equal to 8.');
         }
         if (!preg_match("/^[a-zA-Z0-9_-]{8,50}$/", $idempotency_key)) {
-            throw new \InvalidArgumentException("invalid value for \"idempotency_key\" when calling WidgetsApi.createCompositionFromWidget_0, must conform to the pattern /^[a-zA-Z0-9_-]{8,50}$/.");
+            throw new \InvalidArgumentException("invalid value for \"idempotency_key\" when calling WidgetsApi.createCompositionFromWidget, must conform to the pattern /^[a-zA-Z0-9_-]{8,50}$/.");
         }
         
         // verify the required parameter 'create_composition_from_widget_request' is set
         if ($create_composition_from_widget_request === null || (is_array($create_composition_from_widget_request) && count($create_composition_from_widget_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $create_composition_from_widget_request when calling createCompositionFromWidget_0'
+                'Missing the required parameter $create_composition_from_widget_request when calling createCompositionFromWidget'
             );
         }
 
@@ -698,40 +698,40 @@ class WidgetsApi
     }
 
     /**
-     * Operation createWidget_0
+     * Operation createWidget
      *
      * Create Widget
      *
      * @param  string $idempotency_key A unique value (a UUID is fine) that makes a retry of this request safe. (required)
      * @param  \WidgeticApi\Model\NewWidget $new_widget new_widget (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWidget_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWidget'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\CreateWidget201Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function createWidget_0($idempotency_key, $new_widget, string $contentType = self::contentTypes['createWidget_0'][0])
+    public function createWidget($idempotency_key, $new_widget, string $contentType = self::contentTypes['createWidget'][0])
     {
-        list($response) = $this->createWidget_0WithHttpInfo($idempotency_key, $new_widget, $contentType);
+        list($response) = $this->createWidgetWithHttpInfo($idempotency_key, $new_widget, $contentType);
         return $response;
     }
 
     /**
-     * Operation createWidget_0WithHttpInfo
+     * Operation createWidgetWithHttpInfo
      *
      * Create Widget
      *
      * @param  string $idempotency_key A unique value (a UUID is fine) that makes a retry of this request safe. (required)
      * @param  \WidgeticApi\Model\NewWidget $new_widget (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWidget_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWidget'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\CreateWidget201Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWidget_0WithHttpInfo($idempotency_key, $new_widget, string $contentType = self::contentTypes['createWidget_0'][0])
+    public function createWidgetWithHttpInfo($idempotency_key, $new_widget, string $contentType = self::contentTypes['createWidget'][0])
     {
-        $request = $this->createWidget_0Request($idempotency_key, $new_widget, $contentType);
+        $request = $this->createWidgetRequest($idempotency_key, $new_widget, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1053,20 +1053,20 @@ class WidgetsApi
     }
 
     /**
-     * Operation createWidget_0Async
+     * Operation createWidgetAsync
      *
      * Create Widget
      *
      * @param  string $idempotency_key A unique value (a UUID is fine) that makes a retry of this request safe. (required)
      * @param  \WidgeticApi\Model\NewWidget $new_widget (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWidget_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWidget'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWidget_0Async($idempotency_key, $new_widget, string $contentType = self::contentTypes['createWidget_0'][0])
+    public function createWidgetAsync($idempotency_key, $new_widget, string $contentType = self::contentTypes['createWidget'][0])
     {
-        return $this->createWidget_0AsyncWithHttpInfo($idempotency_key, $new_widget, $contentType)
+        return $this->createWidgetAsyncWithHttpInfo($idempotency_key, $new_widget, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1075,21 +1075,21 @@ class WidgetsApi
     }
 
     /**
-     * Operation createWidget_0AsyncWithHttpInfo
+     * Operation createWidgetAsyncWithHttpInfo
      *
      * Create Widget
      *
      * @param  string $idempotency_key A unique value (a UUID is fine) that makes a retry of this request safe. (required)
      * @param  \WidgeticApi\Model\NewWidget $new_widget (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWidget_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWidget'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWidget_0AsyncWithHttpInfo($idempotency_key, $new_widget, string $contentType = self::contentTypes['createWidget_0'][0])
+    public function createWidgetAsyncWithHttpInfo($idempotency_key, $new_widget, string $contentType = self::contentTypes['createWidget'][0])
     {
         $returnType = '\WidgeticApi\Model\CreateWidget201Response';
-        $request = $this->createWidget_0Request($idempotency_key, $new_widget, $contentType);
+        $request = $this->createWidgetRequest($idempotency_key, $new_widget, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1128,29 +1128,29 @@ class WidgetsApi
     }
 
     /**
-     * Create request for operation 'createWidget_0'
+     * Create request for operation 'createWidget'
      *
      * @param  string $idempotency_key A unique value (a UUID is fine) that makes a retry of this request safe. (required)
      * @param  \WidgeticApi\Model\NewWidget $new_widget (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWidget_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWidget'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWidget_0Request($idempotency_key, $new_widget, string $contentType = self::contentTypes['createWidget_0'][0])
+    public function createWidgetRequest($idempotency_key, $new_widget, string $contentType = self::contentTypes['createWidget'][0])
     {
 
         // verify the required parameter 'idempotency_key' is set
         if ($idempotency_key === null || (is_array($idempotency_key) && count($idempotency_key) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $idempotency_key when calling createWidget_0'
+                'Missing the required parameter $idempotency_key when calling createWidget'
             );
         }
 
         // verify the required parameter 'new_widget' is set
         if ($new_widget === null || (is_array($new_widget) && count($new_widget) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $new_widget when calling createWidget_0'
+                'Missing the required parameter $new_widget when calling createWidget'
             );
         }
 
@@ -1235,388 +1235,7 @@ class WidgetsApi
     }
 
     /**
-     * Operation getWidgetsBatch_0
-     *
-     * Get Widgets Batch
-     *
-     * @param  \WidgeticApi\Model\GetWidgetsBatchRequest $get_widgets_batch_request get_widgets_batch_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWidgetsBatch_0'] to see the possible values for this operation
-     *
-     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\GetWidgetsBatchResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
-     */
-    public function getWidgetsBatch_0($get_widgets_batch_request, string $contentType = self::contentTypes['getWidgetsBatch_0'][0])
-    {
-        list($response) = $this->getWidgetsBatch_0WithHttpInfo($get_widgets_batch_request, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation getWidgetsBatch_0WithHttpInfo
-     *
-     * Get Widgets Batch
-     *
-     * @param  \WidgeticApi\Model\GetWidgetsBatchRequest $get_widgets_batch_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWidgetsBatch_0'] to see the possible values for this operation
-     *
-     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\GetWidgetsBatchResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
-     */
-    public function getWidgetsBatch_0WithHttpInfo($get_widgets_batch_request, string $contentType = self::contentTypes['getWidgetsBatch_0'][0])
-    {
-        $request = $this->getWidgetsBatch_0Request($get_widgets_batch_request, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 200:
-                    if ('\WidgeticApi\Model\GetWidgetsBatchResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\GetWidgetsBatchResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\GetWidgetsBatchResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 400:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 401:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-            }
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            $returnType = '\WidgeticApi\Model\GetWidgetsBatchResponse';
-            if ($returnType === '\SplFileObject') {
-                $content = $response->getBody(); //stream goes to serializer
-            } else {
-                $content = (string) $response->getBody();
-                if ($returnType !== 'string') {
-                    try {
-                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                    } catch (\JsonException $exception) {
-                        throw new ApiException(
-                            sprintf(
-                                'Error JSON decoding server response (%s)',
-                                $request->getUri()
-                            ),
-                            $statusCode,
-                            $response->getHeaders(),
-                            $content
-                        );
-                    }
-                }
-            }
-
-            return [
-                ObjectSerializer::deserialize($content, $returnType, []),
-                $response->getStatusCode(),
-                $response->getHeaders()
-            ];
-
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\GetWidgetsBatchResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 400:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 401:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-            }
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation getWidgetsBatch_0Async
-     *
-     * Get Widgets Batch
-     *
-     * @param  \WidgeticApi\Model\GetWidgetsBatchRequest $get_widgets_batch_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWidgetsBatch_0'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function getWidgetsBatch_0Async($get_widgets_batch_request, string $contentType = self::contentTypes['getWidgetsBatch_0'][0])
-    {
-        return $this->getWidgetsBatch_0AsyncWithHttpInfo($get_widgets_batch_request, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation getWidgetsBatch_0AsyncWithHttpInfo
-     *
-     * Get Widgets Batch
-     *
-     * @param  \WidgeticApi\Model\GetWidgetsBatchRequest $get_widgets_batch_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWidgetsBatch_0'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function getWidgetsBatch_0AsyncWithHttpInfo($get_widgets_batch_request, string $contentType = self::contentTypes['getWidgetsBatch_0'][0])
-    {
-        $returnType = '\WidgeticApi\Model\GetWidgetsBatchResponse';
-        $request = $this->getWidgetsBatch_0Request($get_widgets_batch_request, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'getWidgetsBatch_0'
-     *
-     * @param  \WidgeticApi\Model\GetWidgetsBatchRequest $get_widgets_batch_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWidgetsBatch_0'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function getWidgetsBatch_0Request($get_widgets_batch_request, string $contentType = self::contentTypes['getWidgetsBatch_0'][0])
-    {
-
-        // verify the required parameter 'get_widgets_batch_request' is set
-        if ($get_widgets_batch_request === null || (is_array($get_widgets_batch_request) && count($get_widgets_batch_request) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $get_widgets_batch_request when calling getWidgetsBatch_0'
-            );
-        }
-
-
-        $resourcePath = '/widgets/batch';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (isset($get_widgets_batch_request)) {
-            if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($get_widgets_batch_request));
-            } else {
-                $httpBody = $get_widgets_batch_request;
-            }
-        } elseif (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-        // this endpoint requires Bearer (JWT) authentication (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation getWidgets_0
+     * Operation getWidgets
      *
      * List Widgets
      *
@@ -1625,20 +1244,20 @@ class WidgetsApi
      * @param  string $canvas_id List only the widgets on this canvas. The list is returned whole. (optional)
      * @param  string $managed_user_id List only the widgets made for this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
      * @param  string $managed_user_external_id List only the widgets made for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Send this or &#x60;managedUserId&#x60;, not both. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWidgets_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWidgets'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\GetWidgets200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function getWidgets_0($page = null, $size = null, $canvas_id = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getWidgets_0'][0])
+    public function getWidgets($page = null, $size = null, $canvas_id = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getWidgets'][0])
     {
-        list($response) = $this->getWidgets_0WithHttpInfo($page, $size, $canvas_id, $managed_user_id, $managed_user_external_id, $contentType);
+        list($response) = $this->getWidgetsWithHttpInfo($page, $size, $canvas_id, $managed_user_id, $managed_user_external_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation getWidgets_0WithHttpInfo
+     * Operation getWidgetsWithHttpInfo
      *
      * List Widgets
      *
@@ -1647,15 +1266,15 @@ class WidgetsApi
      * @param  string $canvas_id List only the widgets on this canvas. The list is returned whole. (optional)
      * @param  string $managed_user_id List only the widgets made for this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
      * @param  string $managed_user_external_id List only the widgets made for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Send this or &#x60;managedUserId&#x60;, not both. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWidgets_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWidgets'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\GetWidgets200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getWidgets_0WithHttpInfo($page = null, $size = null, $canvas_id = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getWidgets_0'][0])
+    public function getWidgetsWithHttpInfo($page = null, $size = null, $canvas_id = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getWidgets'][0])
     {
-        $request = $this->getWidgets_0Request($page, $size, $canvas_id, $managed_user_id, $managed_user_external_id, $contentType);
+        $request = $this->getWidgetsRequest($page, $size, $canvas_id, $managed_user_id, $managed_user_external_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1942,7 +1561,7 @@ class WidgetsApi
     }
 
     /**
-     * Operation getWidgets_0Async
+     * Operation getWidgetsAsync
      *
      * List Widgets
      *
@@ -1951,14 +1570,14 @@ class WidgetsApi
      * @param  string $canvas_id List only the widgets on this canvas. The list is returned whole. (optional)
      * @param  string $managed_user_id List only the widgets made for this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
      * @param  string $managed_user_external_id List only the widgets made for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Send this or &#x60;managedUserId&#x60;, not both. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWidgets_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWidgets'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getWidgets_0Async($page = null, $size = null, $canvas_id = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getWidgets_0'][0])
+    public function getWidgetsAsync($page = null, $size = null, $canvas_id = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getWidgets'][0])
     {
-        return $this->getWidgets_0AsyncWithHttpInfo($page, $size, $canvas_id, $managed_user_id, $managed_user_external_id, $contentType)
+        return $this->getWidgetsAsyncWithHttpInfo($page, $size, $canvas_id, $managed_user_id, $managed_user_external_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1967,7 +1586,7 @@ class WidgetsApi
     }
 
     /**
-     * Operation getWidgets_0AsyncWithHttpInfo
+     * Operation getWidgetsAsyncWithHttpInfo
      *
      * List Widgets
      *
@@ -1976,15 +1595,15 @@ class WidgetsApi
      * @param  string $canvas_id List only the widgets on this canvas. The list is returned whole. (optional)
      * @param  string $managed_user_id List only the widgets made for this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
      * @param  string $managed_user_external_id List only the widgets made for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Send this or &#x60;managedUserId&#x60;, not both. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWidgets_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWidgets'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getWidgets_0AsyncWithHttpInfo($page = null, $size = null, $canvas_id = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getWidgets_0'][0])
+    public function getWidgetsAsyncWithHttpInfo($page = null, $size = null, $canvas_id = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getWidgets'][0])
     {
         $returnType = '\WidgeticApi\Model\GetWidgets200Response';
-        $request = $this->getWidgets_0Request($page, $size, $canvas_id, $managed_user_id, $managed_user_external_id, $contentType);
+        $request = $this->getWidgetsRequest($page, $size, $canvas_id, $managed_user_id, $managed_user_external_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2023,36 +1642,36 @@ class WidgetsApi
     }
 
     /**
-     * Create request for operation 'getWidgets_0'
+     * Create request for operation 'getWidgets'
      *
      * @param  int $page Page to return, counting from 1. Giving &#x60;page&#x60; or &#x60;size&#x60; turns paging on. (optional)
      * @param  int $size How many widgets a page holds (20 when &#x60;page&#x60; is given without it). Giving &#x60;page&#x60; or &#x60;size&#x60; turns paging on. (optional)
      * @param  string $canvas_id List only the widgets on this canvas. The list is returned whole. (optional)
      * @param  string $managed_user_id List only the widgets made for this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
      * @param  string $managed_user_external_id List only the widgets made for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Send this or &#x60;managedUserId&#x60;, not both. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWidgets_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWidgets'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getWidgets_0Request($page = null, $size = null, $canvas_id = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getWidgets_0'][0])
+    public function getWidgetsRequest($page = null, $size = null, $canvas_id = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getWidgets'][0])
     {
 
         if ($page !== null && $page < 1) {
-            throw new \InvalidArgumentException('invalid value for "$page" when calling WidgetsApi.getWidgets_0, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException('invalid value for "$page" when calling WidgetsApi.getWidgets, must be bigger than or equal to 1.');
         }
         
         if ($size !== null && $size > 100) {
-            throw new \InvalidArgumentException('invalid value for "$size" when calling WidgetsApi.getWidgets_0, must be smaller than or equal to 100.');
+            throw new \InvalidArgumentException('invalid value for "$size" when calling WidgetsApi.getWidgets, must be smaller than or equal to 100.');
         }
         if ($size !== null && $size < 1) {
-            throw new \InvalidArgumentException('invalid value for "$size" when calling WidgetsApi.getWidgets_0, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException('invalid value for "$size" when calling WidgetsApi.getWidgets, must be bigger than or equal to 1.');
         }
         
 
 
         if ($managed_user_external_id !== null && strlen($managed_user_external_id) > 255) {
-            throw new \InvalidArgumentException('invalid length for "$managed_user_external_id" when calling WidgetsApi.getWidgets_0, must be smaller than or equal to 255.');
+            throw new \InvalidArgumentException('invalid length for "$managed_user_external_id" when calling WidgetsApi.getWidgets, must be smaller than or equal to 255.');
         }
         
 
@@ -2163,6 +1782,387 @@ class WidgetsApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getWidgetsBatch
+     *
+     * Get Widgets Batch
+     *
+     * @param  \WidgeticApi\Model\GetWidgetsBatchRequest $get_widgets_batch_request get_widgets_batch_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWidgetsBatch'] to see the possible values for this operation
+     *
+     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \WidgeticApi\Model\GetWidgetsBatchResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     */
+    public function getWidgetsBatch($get_widgets_batch_request, string $contentType = self::contentTypes['getWidgetsBatch'][0])
+    {
+        list($response) = $this->getWidgetsBatchWithHttpInfo($get_widgets_batch_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getWidgetsBatchWithHttpInfo
+     *
+     * Get Widgets Batch
+     *
+     * @param  \WidgeticApi\Model\GetWidgetsBatchRequest $get_widgets_batch_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWidgetsBatch'] to see the possible values for this operation
+     *
+     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \WidgeticApi\Model\GetWidgetsBatchResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getWidgetsBatchWithHttpInfo($get_widgets_batch_request, string $contentType = self::contentTypes['getWidgetsBatch'][0])
+    {
+        $request = $this->getWidgetsBatchRequest($get_widgets_batch_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    if ('\WidgeticApi\Model\GetWidgetsBatchResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\GetWidgetsBatchResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\GetWidgetsBatchResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            $returnType = '\WidgeticApi\Model\GetWidgetsBatchResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\GetWidgetsBatchResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getWidgetsBatchAsync
+     *
+     * Get Widgets Batch
+     *
+     * @param  \WidgeticApi\Model\GetWidgetsBatchRequest $get_widgets_batch_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWidgetsBatch'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getWidgetsBatchAsync($get_widgets_batch_request, string $contentType = self::contentTypes['getWidgetsBatch'][0])
+    {
+        return $this->getWidgetsBatchAsyncWithHttpInfo($get_widgets_batch_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getWidgetsBatchAsyncWithHttpInfo
+     *
+     * Get Widgets Batch
+     *
+     * @param  \WidgeticApi\Model\GetWidgetsBatchRequest $get_widgets_batch_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWidgetsBatch'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getWidgetsBatchAsyncWithHttpInfo($get_widgets_batch_request, string $contentType = self::contentTypes['getWidgetsBatch'][0])
+    {
+        $returnType = '\WidgeticApi\Model\GetWidgetsBatchResponse';
+        $request = $this->getWidgetsBatchRequest($get_widgets_batch_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getWidgetsBatch'
+     *
+     * @param  \WidgeticApi\Model\GetWidgetsBatchRequest $get_widgets_batch_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWidgetsBatch'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getWidgetsBatchRequest($get_widgets_batch_request, string $contentType = self::contentTypes['getWidgetsBatch'][0])
+    {
+
+        // verify the required parameter 'get_widgets_batch_request' is set
+        if ($get_widgets_batch_request === null || (is_array($get_widgets_batch_request) && count($get_widgets_batch_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $get_widgets_batch_request when calling getWidgetsBatch'
+            );
+        }
+
+
+        $resourcePath = '/widgets/batch';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($get_widgets_batch_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($get_widgets_batch_request));
+            } else {
+                $httpBody = $get_widgets_batch_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody

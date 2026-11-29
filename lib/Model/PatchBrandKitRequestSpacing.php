@@ -364,24 +364,24 @@ class PatchBrandKitRequestSpacing implements ModelInterface, ArrayAccess, \JsonS
             $invalidProperties[] = "invalid value for 'xl', must be bigger than or equal to 0.";
         }
 
-        if (!is_null($this->container['radius_s']) && ($this->container['radius_s'] > 64)) {
-            $invalidProperties[] = "invalid value for 'radius_s', must be smaller than or equal to 64.";
+        if (!is_null($this->container['radius_s']) && ($this->container['radius_s'] > 40)) {
+            $invalidProperties[] = "invalid value for 'radius_s', must be smaller than or equal to 40.";
         }
 
         if (!is_null($this->container['radius_s']) && ($this->container['radius_s'] < 0)) {
             $invalidProperties[] = "invalid value for 'radius_s', must be bigger than or equal to 0.";
         }
 
-        if (!is_null($this->container['radius_m']) && ($this->container['radius_m'] > 64)) {
-            $invalidProperties[] = "invalid value for 'radius_m', must be smaller than or equal to 64.";
+        if (!is_null($this->container['radius_m']) && ($this->container['radius_m'] > 40)) {
+            $invalidProperties[] = "invalid value for 'radius_m', must be smaller than or equal to 40.";
         }
 
         if (!is_null($this->container['radius_m']) && ($this->container['radius_m'] < 0)) {
             $invalidProperties[] = "invalid value for 'radius_m', must be bigger than or equal to 0.";
         }
 
-        if (!is_null($this->container['radius_l']) && ($this->container['radius_l'] > 64)) {
-            $invalidProperties[] = "invalid value for 'radius_l', must be smaller than or equal to 64.";
+        if (!is_null($this->container['radius_l']) && ($this->container['radius_l'] > 40)) {
+            $invalidProperties[] = "invalid value for 'radius_l', must be smaller than or equal to 40.";
         }
 
         if (!is_null($this->container['radius_l']) && ($this->container['radius_l'] < 0)) {
@@ -601,8 +601,8 @@ class PatchBrandKitRequestSpacing implements ModelInterface, ArrayAccess, \JsonS
             throw new \InvalidArgumentException('non-nullable radius_s cannot be null');
         }
 
-        if (($radius_s > 64)) {
-            throw new \InvalidArgumentException('invalid value for $radius_s when calling PatchBrandKitRequestSpacing., must be smaller than or equal to 64.');
+        if (($radius_s > 40)) {
+            throw new \InvalidArgumentException('invalid value for $radius_s when calling PatchBrandKitRequestSpacing., must be smaller than or equal to 40.');
         }
         if (($radius_s < 0)) {
             throw new \InvalidArgumentException('invalid value for $radius_s when calling PatchBrandKitRequestSpacing., must be bigger than or equal to 0.');
@@ -636,8 +636,8 @@ class PatchBrandKitRequestSpacing implements ModelInterface, ArrayAccess, \JsonS
             throw new \InvalidArgumentException('non-nullable radius_m cannot be null');
         }
 
-        if (($radius_m > 64)) {
-            throw new \InvalidArgumentException('invalid value for $radius_m when calling PatchBrandKitRequestSpacing., must be smaller than or equal to 64.');
+        if (($radius_m > 40)) {
+            throw new \InvalidArgumentException('invalid value for $radius_m when calling PatchBrandKitRequestSpacing., must be smaller than or equal to 40.');
         }
         if (($radius_m < 0)) {
             throw new \InvalidArgumentException('invalid value for $radius_m when calling PatchBrandKitRequestSpacing., must be bigger than or equal to 0.');
@@ -671,8 +671,8 @@ class PatchBrandKitRequestSpacing implements ModelInterface, ArrayAccess, \JsonS
             throw new \InvalidArgumentException('non-nullable radius_l cannot be null');
         }
 
-        if (($radius_l > 64)) {
-            throw new \InvalidArgumentException('invalid value for $radius_l when calling PatchBrandKitRequestSpacing., must be smaller than or equal to 64.');
+        if (($radius_l > 40)) {
+            throw new \InvalidArgumentException('invalid value for $radius_l when calling PatchBrandKitRequestSpacing., must be smaller than or equal to 40.');
         }
         if (($radius_l < 0)) {
             throw new \InvalidArgumentException('invalid value for $radius_l when calling PatchBrandKitRequestSpacing., must be bigger than or equal to 0.');

@@ -72,120 +72,132 @@ class PublicEmbedApiTest extends TestCase
     }
 
     /**
-     * Test case for callPublicCompositionAdapter_0
+     * Test case for callPublicCompositionAdapter
      *
      * Call a gateway operation of an adapter a published widget uses.
      *
      */
-    public function testCallPublicCompositionAdapter0()
+    public function testCallPublicCompositionAdapter()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for createPublicCompositionEntry_0
+     * Test case for clearPublicCompositionEntries
+     *
+     * Reset one table of a composition.
+     *
+     */
+    public function testClearPublicCompositionEntries()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for createPublicCompositionEntry
      *
      * Append a visitor entry through the gateway.
      *
      */
-    public function testCreatePublicCompositionEntry0()
+    public function testCreatePublicCompositionEntry()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getPublicCompositionEmbed_0
+     * Test case for getPublicCompositionEmbed
      *
      * Resolve a composition UUID to a published widget URL.
      *
      */
-    public function testGetPublicCompositionEmbed0()
+    public function testGetPublicCompositionEmbed()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getPublicCompositionIframe_0
+     * Test case for getPublicCompositionIframe
      *
      * Embed a published composition with its saved values.
      *
      */
-    public function testGetPublicCompositionIframe0()
+    public function testGetPublicCompositionIframe()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getPublicWorkflowFrame_0
-     *
-     * Show a published Workflow in a page of its own.
-     *
-     */
-    public function testGetPublicWorkflowFrame0()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for getPublicWorkflowVersion_0
-     *
-     * Read one published version of a Workflow.
-     *
-     */
-    public function testGetPublicWorkflowVersion0()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for getPublicWorkflow_0
+     * Test case for getPublicWorkflow
      *
      * Read the published Workflow of an embed.
      *
      */
-    public function testGetPublicWorkflow0()
+    public function testGetPublicWorkflow()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for postPublicCompositionEmbedStatus_0
+     * Test case for getPublicWorkflowFrame
+     *
+     * Show a published Workflow in a page of its own.
+     *
+     */
+    public function testGetPublicWorkflowFrame()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for getPublicWorkflowVersion
+     *
+     * Read one published version of a Workflow.
+     *
+     */
+    public function testGetPublicWorkflowVersion()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for postPublicCompositionEmbedStatus
      *
      * Batch-check whether compositions are currently served for embed.
      *
      */
-    public function testPostPublicCompositionEmbedStatus0()
+    public function testPostPublicCompositionEmbedStatus()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for reportPublicWorkflowEvents_0
+     * Test case for reportPublicWorkflowEvents
      *
      * Report what visitors did in a Workflow, as counts.
      *
      */
-    public function testReportPublicWorkflowEvents0()
+    public function testReportPublicWorkflowEvents()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for uploadPublicCompositionAdapterFile_0
+     * Test case for uploadPublicCompositionAdapterFile
      *
      * Send the file a visitor chose through the upload adapter of a published widget.
      *
      */
-    public function testUploadPublicCompositionAdapterFile0()
+    public function testUploadPublicCompositionAdapterFile()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

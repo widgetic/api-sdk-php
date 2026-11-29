@@ -35,7 +35,7 @@ use \WidgeticApi\ObjectSerializer;
  * AccountCreditBalance Class Doc Comment
  *
  * @category Class
- * @description The credits an account holds. Credits are held per user, so the same balance applies in a personal workspace and in an organization the user belongs to.
+ * @description The credits an account holds in one workspace. A workspace&#39;s credits are its own and can be spent in that workspace only, so the same person reads a different balance in each workspace they belong to, and a workspace nobody subscribed holds none.
  * @package  WidgeticApi
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -385,7 +385,7 @@ class AccountCreditBalance implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets balance
      *
-     * @param float|null $balance Credits the account holds
+     * @param float|null $balance Credits the account holds in the workspace the request acts in
      *
      * @return self
      */

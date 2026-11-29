@@ -72,60 +72,60 @@ class UploadsApiTest extends TestCase
     }
 
     /**
-     * Test case for uploadsGet_0
-     *
-     * List the account's uploads.
-     *
-     */
-    public function testUploadsGet0()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for uploadsIdDelete_0
+     * Test case for deleteUpload
      *
      * Delete an upload.
      *
      */
-    public function testUploadsIdDelete0()
+    public function testDeleteUpload()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for uploadsIdGet_0
+     * Test case for getUpload
      *
      * Get an upload by id.
      *
      */
-    public function testUploadsIdGet0()
+    public function testGetUpload()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for uploadsLimitsGet_0
+     * Test case for getUploadLimits
      *
      * Upload size limits and accepted file types.
      *
      */
-    public function testUploadsLimitsGet0()
+    public function testGetUploadLimits()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for uploadsPost_0
+     * Test case for listUploads
+     *
+     * List the account's uploads.
+     *
+     */
+    public function testListUploads()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for uploadFile
      *
      * Upload a file.
      *
      */
-    public function testUploadsPost0()
+    public function testUploadFile()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

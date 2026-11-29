@@ -4,53 +4,53 @@ All URIs are relative to https://api.widgetic.com/v1, except if the operation de
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**confirmPartnerAdapterConnection_0()**](PartnersApi.md#confirmPartnerAdapterConnection_0) | **POST** /partners/{partnerId}/adapter-connections/{adapterId}/{credentialKey}/confirm | Confirm a partner&#39;s adapter address with the code that was emailed to it |
-| [**createPartnerExtraCreditsInvoice_0()**](PartnersApi.md#createPartnerExtraCreditsInvoice_0) | **POST** /partners/{partnerId}/credits/extra-invoice | Buy extra credits for a partner |
-| [**getMyPartners_0()**](PartnersApi.md#getMyPartners_0) | **GET** /partners/mine | Find the partner you administer |
-| [**getPartnerAdapterConnections_0()**](PartnersApi.md#getPartnerAdapterConnections_0) | **GET** /partners/{partnerId}/adapter-connections | See which adapter keys a partner has connected |
-| [**getPartnerAnalyticsByManagedUser_0()**](PartnersApi.md#getPartnerAnalyticsByManagedUser_0) | **GET** /partners/{partnerId}/analytics/managed-users | What each managed user&#39;s widgets did |
-| [**getPartnerAnalyticsSummary_0()**](PartnersApi.md#getPartnerAnalyticsSummary_0) | **GET** /partners/{partnerId}/analytics/summary | What was done with a partner&#39;s published widgets |
-| [**getPartnerAnalyticsTimeline_0()**](PartnersApi.md#getPartnerAnalyticsTimeline_0) | **GET** /partners/{partnerId}/analytics/timeline | What was done with a partner&#39;s widgets, day by day |
-| [**getPartnerAnalyticsTopWidgets_0()**](PartnersApi.md#getPartnerAnalyticsTopWidgets_0) | **GET** /partners/{partnerId}/analytics/top-widgets | Which widgets were viewed the most |
-| [**getPartnerBillingOverview_0()**](PartnersApi.md#getPartnerBillingOverview_0) | **GET** /partners/{partnerId}/billing-overview | Get comprehensive partner billing overview |
-| [**getPartnerContract_0()**](PartnersApi.md#getPartnerContract_0) | **GET** /partners/{partnerId}/contract | Get a partner&#39;s contract |
-| [**getPartnerCreditBalance_0()**](PartnersApi.md#getPartnerCreditBalance_0) | **GET** /partners/{partnerId}/credits/balance | Get partner credit balance |
-| [**getPartnerCreditTransactions_0()**](PartnersApi.md#getPartnerCreditTransactions_0) | **GET** /partners/{partnerId}/credits/transactions | Get partner credit transaction history |
-| [**getPartnerDataDatabase_0()**](PartnersApi.md#getPartnerDataDatabase_0) | **GET** /partners/{partnerId}/data-database | See the Neon database a partner keeps the data of its compositions in |
-| [**getPartnerDesignDefaults_0()**](PartnersApi.md#getPartnerDesignDefaults_0) | **GET** /partners/{partnerId}/design-defaults | Read partner-wide design defaults |
-| [**getPartnerEntryContextSigning_0()**](PartnersApi.md#getPartnerEntryContextSigning_0) | **GET** /partners/{partnerId}/entry-context-signing | See how the context of your embeds is signed |
-| [**getPartnerNotificationSettings_0()**](PartnersApi.md#getPartnerNotificationSettings_0) | **GET** /partners/{partnerId}/notifications/settings | Where your notifications go |
-| [**getPartnerStorageDestination_0()**](PartnersApi.md#getPartnerStorageDestination_0) | **GET** /partners/{partnerId}/storage | Get where a partner&#39;s uploaded files are stored |
-| [**getPartnerStorageUsage_0()**](PartnersApi.md#getPartnerStorageUsage_0) | **GET** /partners/{partnerId}/storage/usage | What a partner&#39;s customers store |
-| [**listPartnerNotificationDeliveries_0()**](PartnersApi.md#listPartnerNotificationDeliveries_0) | **GET** /partners/{partnerId}/notifications/deliveries | How your notifications reached you |
-| [**listPartnerNotifications_0()**](PartnersApi.md#listPartnerNotifications_0) | **GET** /partners/{partnerId}/notifications | What your partner account was told |
-| [**listPartnerPresets_0()**](PartnersApi.md#listPartnerPresets_0) | **GET** /partners/{partnerId}/presets | List the widgets a partner offers as presets |
-| [**listPartnerWorkflowPresets_0()**](PartnersApi.md#listPartnerWorkflowPresets_0) | **GET** /partners/{partnerId}/workflow-presets | List the workflows a partner offers as places to start |
-| [**removePartnerAdapterConnection_0()**](PartnersApi.md#removePartnerAdapterConnection_0) | **DELETE** /partners/{partnerId}/adapter-connections/{adapterId}/{credentialKey} | Remove an adapter key from a partner |
-| [**removePartnerDataDatabase_0()**](PartnersApi.md#removePartnerDataDatabase_0) | **DELETE** /partners/{partnerId}/data-database | Stop keeping the data of a partner&#39;s compositions in its own database |
-| [**removePartnerPreset_0()**](PartnersApi.md#removePartnerPreset_0) | **DELETE** /partners/{partnerId}/presets/{key} | Take a widget off the partner&#39;s presets |
-| [**removePartnerStorageDestination_0()**](PartnersApi.md#removePartnerStorageDestination_0) | **DELETE** /partners/{partnerId}/storage | Stop storing a partner&#39;s uploaded files in its own bucket |
-| [**removePartnerWorkflowPreset_0()**](PartnersApi.md#removePartnerWorkflowPreset_0) | **DELETE** /partners/{partnerId}/workflow-presets/{key} | Stop offering a workflow as a place to start |
-| [**replayPartnerNotificationDelivery_0()**](PartnersApi.md#replayPartnerNotificationDelivery_0) | **POST** /partners/{partnerId}/notifications/deliveries/{deliveryId}/replay | Send a webhook delivery again |
-| [**rotatePartnerEntryContextSecret_0()**](PartnersApi.md#rotatePartnerEntryContextSecret_0) | **POST** /partners/{partnerId}/entry-context-signing/secret | Make a secret to sign the context of your embeds |
-| [**rotatePartnerWebhookSecret_0()**](PartnersApi.md#rotatePartnerWebhookSecret_0) | **POST** /partners/{partnerId}/notifications/webhook-secret | Make a new secret for your webhook |
-| [**sendPartnerNotificationTestEvent_0()**](PartnersApi.md#sendPartnerNotificationTestEvent_0) | **POST** /partners/{partnerId}/notifications/test-event | Send a test event to your webhook |
-| [**setPartnerAdapterConnection_0()**](PartnersApi.md#setPartnerAdapterConnection_0) | **PUT** /partners/{partnerId}/adapter-connections/{adapterId}/{credentialKey} | Connect an adapter key to a partner |
-| [**setPartnerDataDatabase_0()**](PartnersApi.md#setPartnerDataDatabase_0) | **PUT** /partners/{partnerId}/data-database | Keep the data of a partner&#39;s compositions in a Neon database of its own |
-| [**setPartnerDesignDefaults_0()**](PartnersApi.md#setPartnerDesignDefaults_0) | **PUT** /partners/{partnerId}/design-defaults | Set or clear partner-wide design defaults |
-| [**setPartnerPreset_0()**](PartnersApi.md#setPartnerPreset_0) | **PUT** /partners/{partnerId}/presets/{key} | Make a widget a preset, or replace a preset |
-| [**setPartnerStorageDestination_0()**](PartnersApi.md#setPartnerStorageDestination_0) | **PUT** /partners/{partnerId}/storage | Set where a partner&#39;s uploaded files are stored |
-| [**setPartnerWorkflowPreset_0()**](PartnersApi.md#setPartnerWorkflowPreset_0) | **PUT** /partners/{partnerId}/workflow-presets/{key} | Offer a workflow as a place to start, or replace what a key offers |
-| [**updatePartnerEntryContextSigning_0()**](PartnersApi.md#updatePartnerEntryContextSigning_0) | **PUT** /partners/{partnerId}/entry-context-signing | Require a signed context, or stop requiring it |
-| [**updatePartnerNotificationSettings_0()**](PartnersApi.md#updatePartnerNotificationSettings_0) | **PUT** /partners/{partnerId}/notifications/settings | Choose where your notifications go |
-| [**verifyPartnerDataDatabase_0()**](PartnersApi.md#verifyPartnerDataDatabase_0) | **POST** /partners/{partnerId}/data-database/verify | Check that a partner&#39;s own database still works |
-| [**verifyPartnerStorageDestination_0()**](PartnersApi.md#verifyPartnerStorageDestination_0) | **POST** /partners/{partnerId}/storage/verify | Check that a partner&#39;s storage destination still works |
+| [**confirmPartnerAdapterConnection()**](PartnersApi.md#confirmPartnerAdapterConnection) | **POST** /partners/{partnerId}/adapter-connections/{adapterId}/{credentialKey}/confirm | Confirm a partner&#39;s adapter address with the code that was emailed to it |
+| [**createPartnerExtraCreditsInvoice()**](PartnersApi.md#createPartnerExtraCreditsInvoice) | **POST** /partners/{partnerId}/credits/extra-invoice | Buy extra credits for a partner |
+| [**getMyPartners()**](PartnersApi.md#getMyPartners) | **GET** /partners/mine | Find the partner you administer |
+| [**getPartnerAdapterConnections()**](PartnersApi.md#getPartnerAdapterConnections) | **GET** /partners/{partnerId}/adapter-connections | See which adapter keys a partner has connected |
+| [**getPartnerAnalyticsByManagedUser()**](PartnersApi.md#getPartnerAnalyticsByManagedUser) | **GET** /partners/{partnerId}/analytics/managed-users | What each managed user&#39;s widgets did |
+| [**getPartnerAnalyticsSummary()**](PartnersApi.md#getPartnerAnalyticsSummary) | **GET** /partners/{partnerId}/analytics/summary | What was done with a partner&#39;s published widgets |
+| [**getPartnerAnalyticsTimeline()**](PartnersApi.md#getPartnerAnalyticsTimeline) | **GET** /partners/{partnerId}/analytics/timeline | What was done with a partner&#39;s widgets, day by day |
+| [**getPartnerAnalyticsTopWidgets()**](PartnersApi.md#getPartnerAnalyticsTopWidgets) | **GET** /partners/{partnerId}/analytics/top-widgets | Which widgets were viewed the most |
+| [**getPartnerBillingOverview()**](PartnersApi.md#getPartnerBillingOverview) | **GET** /partners/{partnerId}/billing-overview | Get comprehensive partner billing overview |
+| [**getPartnerContract()**](PartnersApi.md#getPartnerContract) | **GET** /partners/{partnerId}/contract | Get a partner&#39;s contract |
+| [**getPartnerCreditBalance()**](PartnersApi.md#getPartnerCreditBalance) | **GET** /partners/{partnerId}/credits/balance | Get partner credit balance |
+| [**getPartnerCreditTransactions()**](PartnersApi.md#getPartnerCreditTransactions) | **GET** /partners/{partnerId}/credits/transactions | Get partner credit transaction history |
+| [**getPartnerDataDatabase()**](PartnersApi.md#getPartnerDataDatabase) | **GET** /partners/{partnerId}/data-database | See the Neon database a partner keeps the data of its compositions in |
+| [**getPartnerDesignDefaults()**](PartnersApi.md#getPartnerDesignDefaults) | **GET** /partners/{partnerId}/design-defaults | Read partner-wide design defaults |
+| [**getPartnerEntryContextSigning()**](PartnersApi.md#getPartnerEntryContextSigning) | **GET** /partners/{partnerId}/entry-context-signing | See how the context of your embeds is signed |
+| [**getPartnerNotificationSettings()**](PartnersApi.md#getPartnerNotificationSettings) | **GET** /partners/{partnerId}/notifications/settings | Where your notifications go |
+| [**getPartnerStorageDestination()**](PartnersApi.md#getPartnerStorageDestination) | **GET** /partners/{partnerId}/storage | Get where a partner&#39;s uploaded files are stored |
+| [**getPartnerStorageUsage()**](PartnersApi.md#getPartnerStorageUsage) | **GET** /partners/{partnerId}/storage/usage | What a partner&#39;s customers store |
+| [**listPartnerNotificationDeliveries()**](PartnersApi.md#listPartnerNotificationDeliveries) | **GET** /partners/{partnerId}/notifications/deliveries | How your notifications reached you |
+| [**listPartnerNotifications()**](PartnersApi.md#listPartnerNotifications) | **GET** /partners/{partnerId}/notifications | What your partner account was told |
+| [**listPartnerPresets()**](PartnersApi.md#listPartnerPresets) | **GET** /partners/{partnerId}/presets | List the widgets a partner offers as presets |
+| [**listPartnerWorkflowPresets()**](PartnersApi.md#listPartnerWorkflowPresets) | **GET** /partners/{partnerId}/workflow-presets | List the workflows a partner offers as places to start |
+| [**removePartnerAdapterConnection()**](PartnersApi.md#removePartnerAdapterConnection) | **DELETE** /partners/{partnerId}/adapter-connections/{adapterId}/{credentialKey} | Remove an adapter key from a partner |
+| [**removePartnerDataDatabase()**](PartnersApi.md#removePartnerDataDatabase) | **DELETE** /partners/{partnerId}/data-database | Stop keeping the data of a partner&#39;s compositions in its own database |
+| [**removePartnerPreset()**](PartnersApi.md#removePartnerPreset) | **DELETE** /partners/{partnerId}/presets/{key} | Take a widget off the partner&#39;s presets |
+| [**removePartnerStorageDestination()**](PartnersApi.md#removePartnerStorageDestination) | **DELETE** /partners/{partnerId}/storage | Stop storing a partner&#39;s uploaded files in its own bucket |
+| [**removePartnerWorkflowPreset()**](PartnersApi.md#removePartnerWorkflowPreset) | **DELETE** /partners/{partnerId}/workflow-presets/{key} | Stop offering a workflow as a place to start |
+| [**replayPartnerNotificationDelivery()**](PartnersApi.md#replayPartnerNotificationDelivery) | **POST** /partners/{partnerId}/notifications/deliveries/{deliveryId}/replay | Send a webhook delivery again |
+| [**rotatePartnerEntryContextSecret()**](PartnersApi.md#rotatePartnerEntryContextSecret) | **POST** /partners/{partnerId}/entry-context-signing/secret | Make a secret to sign the context of your embeds |
+| [**rotatePartnerWebhookSecret()**](PartnersApi.md#rotatePartnerWebhookSecret) | **POST** /partners/{partnerId}/notifications/webhook-secret | Make a new secret for your webhook |
+| [**sendPartnerNotificationTestEvent()**](PartnersApi.md#sendPartnerNotificationTestEvent) | **POST** /partners/{partnerId}/notifications/test-event | Send a test event to your webhook |
+| [**setPartnerAdapterConnection()**](PartnersApi.md#setPartnerAdapterConnection) | **PUT** /partners/{partnerId}/adapter-connections/{adapterId}/{credentialKey} | Connect an adapter key to a partner |
+| [**setPartnerDataDatabase()**](PartnersApi.md#setPartnerDataDatabase) | **PUT** /partners/{partnerId}/data-database | Keep the data of a partner&#39;s compositions in a Neon database of its own |
+| [**setPartnerDesignDefaults()**](PartnersApi.md#setPartnerDesignDefaults) | **PUT** /partners/{partnerId}/design-defaults | Set or clear partner-wide design defaults |
+| [**setPartnerPreset()**](PartnersApi.md#setPartnerPreset) | **PUT** /partners/{partnerId}/presets/{key} | Make a widget a preset, or replace a preset |
+| [**setPartnerStorageDestination()**](PartnersApi.md#setPartnerStorageDestination) | **PUT** /partners/{partnerId}/storage | Set where a partner&#39;s uploaded files are stored |
+| [**setPartnerWorkflowPreset()**](PartnersApi.md#setPartnerWorkflowPreset) | **PUT** /partners/{partnerId}/workflow-presets/{key} | Offer a workflow as a place to start, or replace what a key offers |
+| [**updatePartnerEntryContextSigning()**](PartnersApi.md#updatePartnerEntryContextSigning) | **PUT** /partners/{partnerId}/entry-context-signing | Require a signed context, or stop requiring it |
+| [**updatePartnerNotificationSettings()**](PartnersApi.md#updatePartnerNotificationSettings) | **PUT** /partners/{partnerId}/notifications/settings | Choose where your notifications go |
+| [**verifyPartnerDataDatabase()**](PartnersApi.md#verifyPartnerDataDatabase) | **POST** /partners/{partnerId}/data-database/verify | Check that a partner&#39;s own database still works |
+| [**verifyPartnerStorageDestination()**](PartnersApi.md#verifyPartnerStorageDestination) | **POST** /partners/{partnerId}/storage/verify | Check that a partner&#39;s storage destination still works |
 
 
-## `confirmPartnerAdapterConnection_0()`
+## `confirmPartnerAdapterConnection()`
 
 ```php
-confirmPartnerAdapterConnection_0($partner_id, $adapter_id, $credential_key, $confirm_adapter_connection_request): \WidgeticApi\Model\SetUserAdapterConnection200Response
+confirmPartnerAdapterConnection($partner_id, $adapter_id, $credential_key, $confirm_adapter_connection_request): \WidgeticApi\Model\AdapterConnectionResponse
 ```
 
 Confirm a partner's adapter address with the code that was emailed to it
@@ -80,10 +80,10 @@ $credential_key = 'credential_key_example'; // string | The credential's name wi
 $confirm_adapter_connection_request = new \WidgeticApi\Model\ConfirmAdapterConnectionRequest(); // \WidgeticApi\Model\ConfirmAdapterConnectionRequest
 
 try {
-    $result = $apiInstance->confirmPartnerAdapterConnection_0($partner_id, $adapter_id, $credential_key, $confirm_adapter_connection_request);
+    $result = $apiInstance->confirmPartnerAdapterConnection($partner_id, $adapter_id, $credential_key, $confirm_adapter_connection_request);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->confirmPartnerAdapterConnection_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->confirmPartnerAdapterConnection: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -98,7 +98,7 @@ try {
 
 ### Return type
 
-[**\WidgeticApi\Model\SetUserAdapterConnection200Response**](../Model/SetUserAdapterConnection200Response.md)
+[**\WidgeticApi\Model\AdapterConnectionResponse**](../Model/AdapterConnectionResponse.md)
 
 ### Authorization
 
@@ -113,10 +113,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `createPartnerExtraCreditsInvoice_0()`
+## `createPartnerExtraCreditsInvoice()`
 
 ```php
-createPartnerExtraCreditsInvoice_0($partner_id, $idempotency_key, $request_extra_credits): \WidgeticApi\Model\PartnerExtraCreditsInvoiceResponse
+createPartnerExtraCreditsInvoice($partner_id, $idempotency_key, $request_extra_credits): \WidgeticApi\Model\PartnerExtraCreditsInvoiceResponse
 ```
 
 Buy extra credits for a partner
@@ -145,10 +145,10 @@ $idempotency_key = 'idempotency_key_example'; // string | A key of your own for 
 $request_extra_credits = new \WidgeticApi\Model\RequestExtraCredits(); // \WidgeticApi\Model\RequestExtraCredits
 
 try {
-    $result = $apiInstance->createPartnerExtraCreditsInvoice_0($partner_id, $idempotency_key, $request_extra_credits);
+    $result = $apiInstance->createPartnerExtraCreditsInvoice($partner_id, $idempotency_key, $request_extra_credits);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->createPartnerExtraCreditsInvoice_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->createPartnerExtraCreditsInvoice: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -177,15 +177,15 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getMyPartners_0()`
+## `getMyPartners()`
 
 ```php
-getMyPartners_0(): \WidgeticApi\Model\MyPartnersResponse
+getMyPartners(): \WidgeticApi\Model\MyPartnersResponse
 ```
 
 Find the partner you administer
 
-Returns the partner (nearly always one) that the signed-in account administers, with the id every other partner route asks for and the standing it is in: `active`, `inactive` (not activated yet), `suspended` (paused, with the reason Widgetic gave) or `payment_arrears` (a contract invoice is past its due date and unpaid, since `overdueSince`; the partner is stopped until it is paid). A partner API key is that account's key, so it reads its own partner here.  An account that administers no partner is not refused: it gets `standing: not_a_partner` and an empty list, so a dashboard can tell \"this is not a partner account\" from \"something failed\".  The call stays open while the partner is paused, not yet active or in payment arrears: that is when its dashboard has to say why.
+Returns the partner (nearly always one) that the signed-in account administers, with the id every other partner route asks for and the standing it is in: `active`, `inactive` (not activated yet), `suspended` (paused, with the reason Widgetic gave) or `payment_arrears` (a contract invoice is past its due date and unpaid, since `overdueSince`; the partner is stopped until it is paid). A partner API key (`wgt_prt_`) is that account's key, and so is a workspace key (`wdg_org_`) of the partner's home workspace, so either reads its own partner here.  An account that administers no partner is not refused: it gets `standing: not_a_partner` and an empty list, so a dashboard can tell \"this is not a partner account\" from \"something failed\".  The call stays open while the partner is paused, not yet active or in payment arrears: that is when its dashboard has to say why.
 
 ### Example
 
@@ -206,10 +206,10 @@ $apiInstance = new WidgeticApi\Api\PartnersApi(
 );
 
 try {
-    $result = $apiInstance->getMyPartners_0();
+    $result = $apiInstance->getMyPartners();
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->getMyPartners_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->getMyPartners: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -234,10 +234,10 @@ This endpoint does not need any parameter.
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getPartnerAdapterConnections_0()`
+## `getPartnerAdapterConnections()`
 
 ```php
-getPartnerAdapterConnections_0($partner_id): \WidgeticApi\Model\GetUserAdapterConnections200Response
+getPartnerAdapterConnections($partner_id): \WidgeticApi\Model\AdapterConnectionListResponse
 ```
 
 See which adapter keys a partner has connected
@@ -264,10 +264,10 @@ $apiInstance = new WidgeticApi\Api\PartnersApi(
 $partner_id = 'partner_id_example'; // string | The partner whose adapter keys to list
 
 try {
-    $result = $apiInstance->getPartnerAdapterConnections_0($partner_id);
+    $result = $apiInstance->getPartnerAdapterConnections($partner_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->getPartnerAdapterConnections_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->getPartnerAdapterConnections: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -279,7 +279,7 @@ try {
 
 ### Return type
 
-[**\WidgeticApi\Model\GetUserAdapterConnections200Response**](../Model/GetUserAdapterConnections200Response.md)
+[**\WidgeticApi\Model\AdapterConnectionListResponse**](../Model/AdapterConnectionListResponse.md)
 
 ### Authorization
 
@@ -294,10 +294,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getPartnerAnalyticsByManagedUser_0()`
+## `getPartnerAnalyticsByManagedUser()`
 
 ```php
-getPartnerAnalyticsByManagedUser_0($partner_id, $start_date, $end_date, $limit, $offset): \WidgeticApi\Model\PartnerAnalyticsByManagedUserResponse
+getPartnerAnalyticsByManagedUser($partner_id, $start_date, $end_date, $limit, $offset): \WidgeticApi\Model\PartnerAnalyticsByManagedUserResponse
 ```
 
 What each managed user's widgets did
@@ -328,10 +328,10 @@ $limit = 50; // int | How many managed users to list at most
 $offset = 0; // int | How many managed users to skip
 
 try {
-    $result = $apiInstance->getPartnerAnalyticsByManagedUser_0($partner_id, $start_date, $end_date, $limit, $offset);
+    $result = $apiInstance->getPartnerAnalyticsByManagedUser($partner_id, $start_date, $end_date, $limit, $offset);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->getPartnerAnalyticsByManagedUser_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->getPartnerAnalyticsByManagedUser: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -362,10 +362,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getPartnerAnalyticsSummary_0()`
+## `getPartnerAnalyticsSummary()`
 
 ```php
-getPartnerAnalyticsSummary_0($partner_id, $start_date, $end_date, $managed_user_id, $managed_user_external_id): \WidgeticApi\Model\PartnerAnalyticsSummaryResponse
+getPartnerAnalyticsSummary($partner_id, $start_date, $end_date, $managed_user_id, $managed_user_external_id): \WidgeticApi\Model\PartnerAnalyticsSummaryResponse
 ```
 
 What was done with a partner's published widgets
@@ -396,10 +396,10 @@ $managed_user_id = 'managed_user_id_example'; // string | Report only on this ma
 $managed_user_external_id = 'managed_user_external_id_example'; // string | Report only on the managed user you registered with this `externalId` (your own identifier for the user). Send this or `managedUserId`, not both.
 
 try {
-    $result = $apiInstance->getPartnerAnalyticsSummary_0($partner_id, $start_date, $end_date, $managed_user_id, $managed_user_external_id);
+    $result = $apiInstance->getPartnerAnalyticsSummary($partner_id, $start_date, $end_date, $managed_user_id, $managed_user_external_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->getPartnerAnalyticsSummary_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->getPartnerAnalyticsSummary: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -430,10 +430,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getPartnerAnalyticsTimeline_0()`
+## `getPartnerAnalyticsTimeline()`
 
 ```php
-getPartnerAnalyticsTimeline_0($partner_id, $start_date, $end_date, $managed_user_id, $managed_user_external_id): \WidgeticApi\Model\PartnerAnalyticsTimelineResponse
+getPartnerAnalyticsTimeline($partner_id, $start_date, $end_date, $managed_user_id, $managed_user_external_id): \WidgeticApi\Model\PartnerAnalyticsTimelineResponse
 ```
 
 What was done with a partner's widgets, day by day
@@ -464,10 +464,10 @@ $managed_user_id = 'managed_user_id_example'; // string | Report only on this ma
 $managed_user_external_id = 'managed_user_external_id_example'; // string | Report only on the managed user you registered with this `externalId`. Send this or `managedUserId`, not both.
 
 try {
-    $result = $apiInstance->getPartnerAnalyticsTimeline_0($partner_id, $start_date, $end_date, $managed_user_id, $managed_user_external_id);
+    $result = $apiInstance->getPartnerAnalyticsTimeline($partner_id, $start_date, $end_date, $managed_user_id, $managed_user_external_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->getPartnerAnalyticsTimeline_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->getPartnerAnalyticsTimeline: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -498,10 +498,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getPartnerAnalyticsTopWidgets_0()`
+## `getPartnerAnalyticsTopWidgets()`
 
 ```php
-getPartnerAnalyticsTopWidgets_0($partner_id, $start_date, $end_date, $managed_user_id, $managed_user_external_id, $limit): \WidgeticApi\Model\PartnerAnalyticsTopWidgetsResponse
+getPartnerAnalyticsTopWidgets($partner_id, $start_date, $end_date, $managed_user_id, $managed_user_external_id, $limit): \WidgeticApi\Model\PartnerAnalyticsTopWidgetsResponse
 ```
 
 Which widgets were viewed the most
@@ -533,10 +533,10 @@ $managed_user_external_id = 'managed_user_external_id_example'; // string | Repo
 $limit = 10; // int | How many widgets to list at most
 
 try {
-    $result = $apiInstance->getPartnerAnalyticsTopWidgets_0($partner_id, $start_date, $end_date, $managed_user_id, $managed_user_external_id, $limit);
+    $result = $apiInstance->getPartnerAnalyticsTopWidgets($partner_id, $start_date, $end_date, $managed_user_id, $managed_user_external_id, $limit);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->getPartnerAnalyticsTopWidgets_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->getPartnerAnalyticsTopWidgets: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -568,15 +568,15 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getPartnerBillingOverview_0()`
+## `getPartnerBillingOverview()`
 
 ```php
-getPartnerBillingOverview_0($partner_id): \WidgeticApi\Model\GetPartnerBillingOverview200Response
+getPartnerBillingOverview($partner_id): \WidgeticApi\Model\GetPartnerBillingOverview200Response
 ```
 
 Get comprehensive partner billing overview
 
-Retrieves the partner's credits (`operationalCredits`), the partner's contract terms (`partnerCustomization`, the same fields as `getPartnerContract`) and billing integration status. Internal negotiation notes are not part of it. `operationalCredits` is the one account a partner has for its credits: the account of the person who administers it. It holds `balance` (the same balance `getPartnerCreditBalance` reads), `reservedBalance`, `availableBalance` (what a new operation can use) and `recentTransactions` (the ten newest entries of the ledger `getPartnerCreditTransactions` lists). A partner with no administrator has no account, and reads 0 and an empty list.
+Retrieves the partner's credits (`operationalCredits`), the partner's contract terms (`partnerCustomization`, the same fields as `getPartnerContract`) and billing integration status. Internal negotiation notes are not part of it. `operationalCredits` is the credits of the partner's workspace, held in the one account a partner has for its credits: the account of the person who administers it. It holds `balance` (the same balance `getPartnerCreditBalance` reads), `reservedBalance`, `availableBalance` (what a new operation can use) and `recentTransactions` (the ten newest entries of the ledger `getPartnerCreditTransactions` lists). A partner with no administrator has no account, and reads 0 and an empty list.
 
 ### Example
 
@@ -598,10 +598,10 @@ $apiInstance = new WidgeticApi\Api\PartnersApi(
 $partner_id = 'partner_id_example'; // string | Partner ID
 
 try {
-    $result = $apiInstance->getPartnerBillingOverview_0($partner_id);
+    $result = $apiInstance->getPartnerBillingOverview($partner_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->getPartnerBillingOverview_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->getPartnerBillingOverview: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -628,10 +628,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getPartnerContract_0()`
+## `getPartnerContract()`
 
 ```php
-getPartnerContract_0($partner_id): \WidgeticApi\Model\PartnerContractResponse
+getPartnerContract($partner_id): \WidgeticApi\Model\PartnerContractResponse
 ```
 
 Get a partner's contract
@@ -658,10 +658,10 @@ $apiInstance = new WidgeticApi\Api\PartnersApi(
 $partner_id = 'partner_id_example'; // string | The partner whose contract to read
 
 try {
-    $result = $apiInstance->getPartnerContract_0($partner_id);
+    $result = $apiInstance->getPartnerContract($partner_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->getPartnerContract_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->getPartnerContract: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -688,15 +688,15 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getPartnerCreditBalance_0()`
+## `getPartnerCreditBalance()`
 
 ```php
-getPartnerCreditBalance_0($partner_id): \WidgeticApi\Model\AccountCreditBalanceResponse
+getPartnerCreditBalance($partner_id): \WidgeticApi\Model\AccountCreditBalanceResponse
 ```
 
 Get partner credit balance
 
-Returns the credits the partner has, and how much of that is reserved by operations that are still running. A partner has ONE account for its credits: the account of the person who administers it, the same account its API key acts as. There is nothing else to create or to fund. What its customers' editor sessions and its own API calls spend comes out of that account, and the credits a paid invoice carries are added to it, so this is the same balance `getUserCreditBalance` reads for that person.  A partner with no administrator has no account to hold credits, and reads a balance of 0.  Access: the person who administers the partner, or a Widgetic administrator.
+Returns the credits the partner has, and how much of that is reserved by operations that are still running. A partner's credits belong to its own workspace, the one that is made with the partner, and are all held in ONE account: the account of the person who administers it, the same account its API key acts as. There is nothing else to create or to fund. What its customers' editor sessions and its own API calls spend comes out of that workspace, and the credits a paid invoice carries are added to it, so this is the balance of the partner's workspace, where `getUserCreditBalance` reads the workspace the request acts in. The other workspaces its administrator may own hold credits of their own, which are not the partner's and are not in this balance.  A partner with no administrator has no account to hold credits, and reads a balance of 0.  Access: the person who administers the partner, or a Widgetic administrator.
 
 ### Example
 
@@ -718,10 +718,10 @@ $apiInstance = new WidgeticApi\Api\PartnersApi(
 $partner_id = 'partner_id_example'; // string | Partner ID
 
 try {
-    $result = $apiInstance->getPartnerCreditBalance_0($partner_id);
+    $result = $apiInstance->getPartnerCreditBalance($partner_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->getPartnerCreditBalance_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->getPartnerCreditBalance: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -748,15 +748,15 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getPartnerCreditTransactions_0()`
+## `getPartnerCreditTransactions()`
 
 ```php
-getPartnerCreditTransactions_0($partner_id, $limit, $offset, $type): \WidgeticApi\Model\GetPartnerCreditTransactions200Response
+getPartnerCreditTransactions($partner_id, $limit, $offset, $type): \WidgeticApi\Model\AccountCreditTransactionListResponse
 ```
 
 Get partner credit transaction history
 
-Lists what happened to the partner's credits, newest first: the entries of the credit ledger of the account of the person who administers it, the one account a partner has for its credits. Every operation that spends credits is a `debit` entry, and the credits an invoice carried arrive as `credit` entries when the invoice is paid, so this is also how the partner's usage is read. It is the same ledger `getUserCreditTransactions` reads for that person.  A partner with no administrator has no account, and an empty ledger.  The page is always bounded: `limit` defaults to 20 and is capped at 100, `offset` defaults to 0.  Access: the person who administers the partner, or a Widgetic administrator.
+Lists what happened to the partner's credits, newest first: the entries of the credit ledger of the partner's workspace, held in the account of the person who administers it, the one account a partner has for its credits. Every operation that spends credits is a `debit` entry, the credits an invoice carried arrive as `credit` entries when the invoice is paid, and the credits of a contract period that end are an `expiration` entry, so this is also how the partner's usage is read. It is the statement of the partner's workspace, where `getUserCreditTransactions` reads the workspace the request acts in; the entries of the other workspaces its administrator may own are not in it.  A partner with no administrator has no account, and an empty ledger.  The page is always bounded: `limit` defaults to 20 and is capped at 100, `offset` defaults to 0.  Access: the person who administers the partner, or a Widgetic administrator.
 
 ### Example
 
@@ -781,10 +781,10 @@ $offset = 0; // int | Number of transactions to skip
 $type = 'type_example'; // string | Only entries of this type, for instance `debit` for the credits spent. The types are listed on `AccountCreditTransaction`.
 
 try {
-    $result = $apiInstance->getPartnerCreditTransactions_0($partner_id, $limit, $offset, $type);
+    $result = $apiInstance->getPartnerCreditTransactions($partner_id, $limit, $offset, $type);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->getPartnerCreditTransactions_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->getPartnerCreditTransactions: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -799,7 +799,7 @@ try {
 
 ### Return type
 
-[**\WidgeticApi\Model\GetPartnerCreditTransactions200Response**](../Model/GetPartnerCreditTransactions200Response.md)
+[**\WidgeticApi\Model\AccountCreditTransactionListResponse**](../Model/AccountCreditTransactionListResponse.md)
 
 ### Authorization
 
@@ -814,10 +814,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getPartnerDataDatabase_0()`
+## `getPartnerDataDatabase()`
 
 ```php
-getPartnerDataDatabase_0($partner_id): \WidgeticApi\Model\PartnerDataDatabaseResponse
+getPartnerDataDatabase($partner_id): \WidgeticApi\Model\PartnerDataDatabaseResponse
 ```
 
 See the Neon database a partner keeps the data of its compositions in
@@ -844,10 +844,10 @@ $apiInstance = new WidgeticApi\Api\PartnersApi(
 $partner_id = 'partner_id_example'; // string | The partner whose database to read
 
 try {
-    $result = $apiInstance->getPartnerDataDatabase_0($partner_id);
+    $result = $apiInstance->getPartnerDataDatabase($partner_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->getPartnerDataDatabase_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->getPartnerDataDatabase: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -874,10 +874,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getPartnerDesignDefaults_0()`
+## `getPartnerDesignDefaults()`
 
 ```php
-getPartnerDesignDefaults_0($partner_id): \WidgeticApi\Model\GetPartnerDesignDefaults200Response
+getPartnerDesignDefaults($partner_id): \WidgeticApi\Model\DesignDefaultsResponse
 ```
 
 Read partner-wide design defaults
@@ -902,10 +902,10 @@ $apiInstance = new WidgeticApi\Api\PartnersApi(
 $partner_id = 'partner_id_example'; // string
 
 try {
-    $result = $apiInstance->getPartnerDesignDefaults_0($partner_id);
+    $result = $apiInstance->getPartnerDesignDefaults($partner_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->getPartnerDesignDefaults_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->getPartnerDesignDefaults: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -917,7 +917,7 @@ try {
 
 ### Return type
 
-[**\WidgeticApi\Model\GetPartnerDesignDefaults200Response**](../Model/GetPartnerDesignDefaults200Response.md)
+[**\WidgeticApi\Model\DesignDefaultsResponse**](../Model/DesignDefaultsResponse.md)
 
 ### Authorization
 
@@ -932,10 +932,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getPartnerEntryContextSigning_0()`
+## `getPartnerEntryContextSigning()`
 
 ```php
-getPartnerEntryContextSigning_0($partner_id): \WidgeticApi\Model\PartnerEntryContextSigningResponse
+getPartnerEntryContextSigning($partner_id): \WidgeticApi\Model\PartnerEntryContextSigningResponse
 ```
 
 See how the context of your embeds is signed
@@ -962,10 +962,10 @@ $apiInstance = new WidgeticApi\Api\PartnersApi(
 $partner_id = 'partner_id_example'; // string | The partner whose context signing to read
 
 try {
-    $result = $apiInstance->getPartnerEntryContextSigning_0($partner_id);
+    $result = $apiInstance->getPartnerEntryContextSigning($partner_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->getPartnerEntryContextSigning_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->getPartnerEntryContextSigning: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -992,10 +992,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getPartnerNotificationSettings_0()`
+## `getPartnerNotificationSettings()`
 
 ```php
-getPartnerNotificationSettings_0($partner_id): \WidgeticApi\Model\PartnerNotificationSettingsResponse
+getPartnerNotificationSettings($partner_id): \WidgeticApi\Model\PartnerNotificationSettingsResponse
 ```
 
 Where your notifications go
@@ -1022,10 +1022,10 @@ $apiInstance = new WidgeticApi\Api\PartnersApi(
 $partner_id = 'partner_id_example'; // string | The partner whose notification settings to read
 
 try {
-    $result = $apiInstance->getPartnerNotificationSettings_0($partner_id);
+    $result = $apiInstance->getPartnerNotificationSettings($partner_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->getPartnerNotificationSettings_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->getPartnerNotificationSettings: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -1052,10 +1052,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getPartnerStorageDestination_0()`
+## `getPartnerStorageDestination()`
 
 ```php
-getPartnerStorageDestination_0($partner_id): \WidgeticApi\Model\PartnerStorageDestinationResponse
+getPartnerStorageDestination($partner_id): \WidgeticApi\Model\PartnerStorageDestinationResponse
 ```
 
 Get where a partner's uploaded files are stored
@@ -1082,10 +1082,10 @@ $apiInstance = new WidgeticApi\Api\PartnersApi(
 $partner_id = 'partner_id_example'; // string | The partner whose storage destination to read
 
 try {
-    $result = $apiInstance->getPartnerStorageDestination_0($partner_id);
+    $result = $apiInstance->getPartnerStorageDestination($partner_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->getPartnerStorageDestination_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->getPartnerStorageDestination: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -1112,15 +1112,15 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getPartnerStorageUsage_0()`
+## `getPartnerStorageUsage()`
 
 ```php
-getPartnerStorageUsage_0($partner_id, $limit, $offset): \WidgeticApi\Model\PartnerStorageUsageResponse
+getPartnerStorageUsage($partner_id, $limit, $offset): \WidgeticApi\Model\PartnerStorageUsageResponse
 ```
 
 What a partner's customers store
 
-Says how many files, and how many bytes, your account keeps, in total and for each of your managed users, and how much of it is in Widgetic's storage and how much in your own storage destination (`setPartnerStorageDestination`). Use it to see which customers store the most, or to charge them for it.  A file is counted for a managed user when it was filed under that user: by naming `managed_user_id` or `managed_user_external_id` when you upload it (`uploadsPost`, or the metadata of a resumable upload), or because it was uploaded through that user's editor session, which files everything under its user. The files that are not filed under anyone (your own, and the ones uploaded without naming a managed user) are the row whose `managedUserId` is null. Deleted files are not counted. To list the files of one managed user, use the `managed_user_id` filter of `uploadsGet`.  The answer is counted when you ask, so it is always current. The groups are ordered by size, the heaviest first, and `page.hasMore` says whether more follow.  The caller must be the person who administers the partner (an API key of that account works, with the `partner:read` scope), or a Widgetic administrator.
+Says how many files, and how many bytes, your account keeps, in total and for each of your managed users, and how much of it is in Widgetic's storage and how much in your own storage destination (`setPartnerStorageDestination`). Use it to see which customers store the most, or to charge them for it.  A file is counted for a managed user when it was filed under that user: by naming `managed_user_id` or `managed_user_external_id` when you upload it (`uploadFile`, or the metadata of a resumable upload), or because it was uploaded through that user's editor session, which files everything under its user. The files that are not filed under anyone (your own, and the ones uploaded without naming a managed user) are the row whose `managedUserId` is null. Deleted files are not counted. To list the files of one managed user, use the `managed_user_id` filter of `listUploads`.  The answer is counted when you ask, so it is always current. The groups are ordered by size, the heaviest first, and `page.hasMore` says whether more follow.  The caller must be the person who administers the partner (an API key of that account works, with the `partner:read` scope), or a Widgetic administrator.
 
 ### Example
 
@@ -1144,10 +1144,10 @@ $limit = 50; // int | How many managed users to list at most
 $offset = 0; // int | How many managed users to skip
 
 try {
-    $result = $apiInstance->getPartnerStorageUsage_0($partner_id, $limit, $offset);
+    $result = $apiInstance->getPartnerStorageUsage($partner_id, $limit, $offset);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->getPartnerStorageUsage_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->getPartnerStorageUsage: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -1176,10 +1176,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `listPartnerNotificationDeliveries_0()`
+## `listPartnerNotificationDeliveries()`
 
 ```php
-listPartnerNotificationDeliveries_0($partner_id, $limit): \WidgeticApi\Model\PartnerNotificationDeliveryLogResponse
+listPartnerNotificationDeliveries($partner_id, $limit): \WidgeticApi\Model\PartnerNotificationDeliveryLogResponse
 ```
 
 How your notifications reached you
@@ -1207,10 +1207,10 @@ $partner_id = 'partner_id_example'; // string | The partner whose deliveries to 
 $limit = 100; // int | How many deliveries to list at most
 
 try {
-    $result = $apiInstance->listPartnerNotificationDeliveries_0($partner_id, $limit);
+    $result = $apiInstance->listPartnerNotificationDeliveries($partner_id, $limit);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->listPartnerNotificationDeliveries_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->listPartnerNotificationDeliveries: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -1238,10 +1238,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `listPartnerNotifications_0()`
+## `listPartnerNotifications()`
 
 ```php
-listPartnerNotifications_0($partner_id, $limit, $before): \WidgeticApi\Model\PartnerNotificationPageResponse
+listPartnerNotifications($partner_id, $limit, $before): \WidgeticApi\Model\PartnerNotificationPageResponse
 ```
 
 What your partner account was told
@@ -1270,10 +1270,10 @@ $limit = 20; // int | How many notifications to list at most
 $before = new \DateTime("2013-10-20T19:20:30+01:00"); // \DateTime | Only the notifications made before this moment. Give the `nextBefore` of the previous page.
 
 try {
-    $result = $apiInstance->listPartnerNotifications_0($partner_id, $limit, $before);
+    $result = $apiInstance->listPartnerNotifications($partner_id, $limit, $before);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->listPartnerNotifications_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->listPartnerNotifications: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -1302,10 +1302,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `listPartnerPresets_0()`
+## `listPartnerPresets()`
 
 ```php
-listPartnerPresets_0($partner_id): \WidgeticApi\Model\ListPartnerPresets200Response
+listPartnerPresets($partner_id): \WidgeticApi\Model\ListPartnerPresets200Response
 ```
 
 List the widgets a partner offers as presets
@@ -1332,10 +1332,10 @@ $apiInstance = new WidgeticApi\Api\PartnersApi(
 $partner_id = 'partner_id_example'; // string | The partner whose presets to list
 
 try {
-    $result = $apiInstance->listPartnerPresets_0($partner_id);
+    $result = $apiInstance->listPartnerPresets($partner_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->listPartnerPresets_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->listPartnerPresets: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -1362,10 +1362,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `listPartnerWorkflowPresets_0()`
+## `listPartnerWorkflowPresets()`
 
 ```php
-listPartnerWorkflowPresets_0($partner_id): \WidgeticApi\Model\ListPartnerWorkflowPresets200Response
+listPartnerWorkflowPresets($partner_id): \WidgeticApi\Model\ListPartnerWorkflowPresets200Response
 ```
 
 List the workflows a partner offers as places to start
@@ -1392,10 +1392,10 @@ $apiInstance = new WidgeticApi\Api\PartnersApi(
 $partner_id = 'partner_id_example'; // string | The partner whose starting points to list
 
 try {
-    $result = $apiInstance->listPartnerWorkflowPresets_0($partner_id);
+    $result = $apiInstance->listPartnerWorkflowPresets($partner_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->listPartnerWorkflowPresets_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->listPartnerWorkflowPresets: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -1422,10 +1422,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `removePartnerAdapterConnection_0()`
+## `removePartnerAdapterConnection()`
 
 ```php
-removePartnerAdapterConnection_0($partner_id, $adapter_id, $credential_key): \WidgeticApi\Model\RemoveUserAdapterConnection200Response
+removePartnerAdapterConnection($partner_id, $adapter_id, $credential_key): \WidgeticApi\Model\AdapterConnectionRemovalResponse
 ```
 
 Remove an adapter key from a partner
@@ -1454,10 +1454,10 @@ $adapter_id = 'adapter_id_example'; // string | The adapter the key is for
 $credential_key = 'credential_key_example'; // string | The key's name within the adapter
 
 try {
-    $result = $apiInstance->removePartnerAdapterConnection_0($partner_id, $adapter_id, $credential_key);
+    $result = $apiInstance->removePartnerAdapterConnection($partner_id, $adapter_id, $credential_key);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->removePartnerAdapterConnection_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->removePartnerAdapterConnection: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -1471,7 +1471,7 @@ try {
 
 ### Return type
 
-[**\WidgeticApi\Model\RemoveUserAdapterConnection200Response**](../Model/RemoveUserAdapterConnection200Response.md)
+[**\WidgeticApi\Model\AdapterConnectionRemovalResponse**](../Model/AdapterConnectionRemovalResponse.md)
 
 ### Authorization
 
@@ -1486,10 +1486,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `removePartnerDataDatabase_0()`
+## `removePartnerDataDatabase()`
 
 ```php
-removePartnerDataDatabase_0($partner_id): \WidgeticApi\Model\PartnerDataDatabaseRemovalResponse
+removePartnerDataDatabase($partner_id): \WidgeticApi\Model\PartnerDataDatabaseRemovalResponse
 ```
 
 Stop keeping the data of a partner's compositions in its own database
@@ -1516,10 +1516,10 @@ $apiInstance = new WidgeticApi\Api\PartnersApi(
 $partner_id = 'partner_id_example'; // string | The partner whose database to remove
 
 try {
-    $result = $apiInstance->removePartnerDataDatabase_0($partner_id);
+    $result = $apiInstance->removePartnerDataDatabase($partner_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->removePartnerDataDatabase_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->removePartnerDataDatabase: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -1546,10 +1546,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `removePartnerPreset_0()`
+## `removePartnerPreset()`
 
 ```php
-removePartnerPreset_0($partner_id, $key): \WidgeticApi\Model\PartnerPresetRemovalResponse
+removePartnerPreset($partner_id, $key): \WidgeticApi\Model\PartnerPresetRemovalResponse
 ```
 
 Take a widget off the partner's presets
@@ -1577,10 +1577,10 @@ $partner_id = 'partner_id_example'; // string | The partner whose preset to remo
 $key = 'key_example'; // string | The key of the preset to remove
 
 try {
-    $result = $apiInstance->removePartnerPreset_0($partner_id, $key);
+    $result = $apiInstance->removePartnerPreset($partner_id, $key);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->removePartnerPreset_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->removePartnerPreset: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -1608,10 +1608,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `removePartnerStorageDestination_0()`
+## `removePartnerStorageDestination()`
 
 ```php
-removePartnerStorageDestination_0($partner_id): \WidgeticApi\Model\PartnerStorageRemovalResponse
+removePartnerStorageDestination($partner_id): \WidgeticApi\Model\PartnerStorageRemovalResponse
 ```
 
 Stop storing a partner's uploaded files in its own bucket
@@ -1638,10 +1638,10 @@ $apiInstance = new WidgeticApi\Api\PartnersApi(
 $partner_id = 'partner_id_example'; // string | The partner whose storage destination to remove
 
 try {
-    $result = $apiInstance->removePartnerStorageDestination_0($partner_id);
+    $result = $apiInstance->removePartnerStorageDestination($partner_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->removePartnerStorageDestination_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->removePartnerStorageDestination: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -1668,10 +1668,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `removePartnerWorkflowPreset_0()`
+## `removePartnerWorkflowPreset()`
 
 ```php
-removePartnerWorkflowPreset_0($partner_id, $key): \WidgeticApi\Model\RemovePartnerWorkflowPreset200Response
+removePartnerWorkflowPreset($partner_id, $key): \WidgeticApi\Model\RemovePartnerWorkflowPreset200Response
 ```
 
 Stop offering a workflow as a place to start
@@ -1699,10 +1699,10 @@ $partner_id = 'partner_id_example'; // string | The partner whose starting point
 $key = 'key_example'; // string | The key of the starting point to remove
 
 try {
-    $result = $apiInstance->removePartnerWorkflowPreset_0($partner_id, $key);
+    $result = $apiInstance->removePartnerWorkflowPreset($partner_id, $key);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->removePartnerWorkflowPreset_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->removePartnerWorkflowPreset: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -1730,10 +1730,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `replayPartnerNotificationDelivery_0()`
+## `replayPartnerNotificationDelivery()`
 
 ```php
-replayPartnerNotificationDelivery_0($partner_id, $delivery_id, $idempotency_key): \WidgeticApi\Model\PartnerNotificationDeliveryResponse
+replayPartnerNotificationDelivery($partner_id, $delivery_id, $idempotency_key): \WidgeticApi\Model\PartnerNotificationDeliveryResponse
 ```
 
 Send a webhook delivery again
@@ -1762,10 +1762,10 @@ $delivery_id = 'delivery_id_example'; // string | The delivery to send again (mu
 $idempotency_key = 9b2d6f0a-3c41-4e5a-8d77-1f2e3a4b5c6d; // string | Required: a call without it is refused with `400`. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, `-` and `_`. Send the same key again when you retry (after a timeout, a dropped connection or a `5xx`) and the call is carried out once: the retry gets the first answer back, marked `X-Idempotency-Cached: true`. The same key with a different body is refused with `422`, and a retry that arrives while the first call is still running with `409` (see `Retry-After`).
 
 try {
-    $result = $apiInstance->replayPartnerNotificationDelivery_0($partner_id, $delivery_id, $idempotency_key);
+    $result = $apiInstance->replayPartnerNotificationDelivery($partner_id, $delivery_id, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->replayPartnerNotificationDelivery_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->replayPartnerNotificationDelivery: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -1794,10 +1794,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `rotatePartnerEntryContextSecret_0()`
+## `rotatePartnerEntryContextSecret()`
 
 ```php
-rotatePartnerEntryContextSecret_0($partner_id, $idempotency_key): \WidgeticApi\Model\PartnerEntryContextSecretResponse
+rotatePartnerEntryContextSecret($partner_id, $idempotency_key): \WidgeticApi\Model\PartnerEntryContextSecretResponse
 ```
 
 Make a secret to sign the context of your embeds
@@ -1825,10 +1825,10 @@ $partner_id = 'partner_id_example'; // string | The partner whose secret to make
 $idempotency_key = 9b2d6f0a-3c41-4e5a-8d77-1f2e3a4b5c6d; // string | Required: a call without it is refused with `400`. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, `-` and `_`. Send the same key again when you retry (after a timeout, a dropped connection or a `5xx`) and the call is carried out once: the retry gets the first answer back, marked `X-Idempotency-Cached: true`. The same key with a different body is refused with `422`, and a retry that arrives while the first call is still running with `409` (see `Retry-After`).
 
 try {
-    $result = $apiInstance->rotatePartnerEntryContextSecret_0($partner_id, $idempotency_key);
+    $result = $apiInstance->rotatePartnerEntryContextSecret($partner_id, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->rotatePartnerEntryContextSecret_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->rotatePartnerEntryContextSecret: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -1856,10 +1856,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `rotatePartnerWebhookSecret_0()`
+## `rotatePartnerWebhookSecret()`
 
 ```php
-rotatePartnerWebhookSecret_0($partner_id, $idempotency_key): \WidgeticApi\Model\PartnerNotificationSettingsChangeResponse
+rotatePartnerWebhookSecret($partner_id, $idempotency_key): \WidgeticApi\Model\PartnerNotificationSettingsChangeResponse
 ```
 
 Make a new secret for your webhook
@@ -1887,10 +1887,10 @@ $partner_id = 'partner_id_example'; // string | The partner whose webhook secret
 $idempotency_key = 9b2d6f0a-3c41-4e5a-8d77-1f2e3a4b5c6d; // string | Required: a call without it is refused with `400`. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, `-` and `_`. Send the same key again when you retry (after a timeout, a dropped connection or a `5xx`) and the call is carried out once: the retry gets the first answer back, marked `X-Idempotency-Cached: true`. The same key with a different body is refused with `422`, and a retry that arrives while the first call is still running with `409` (see `Retry-After`).
 
 try {
-    $result = $apiInstance->rotatePartnerWebhookSecret_0($partner_id, $idempotency_key);
+    $result = $apiInstance->rotatePartnerWebhookSecret($partner_id, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->rotatePartnerWebhookSecret_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->rotatePartnerWebhookSecret: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -1918,10 +1918,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `sendPartnerNotificationTestEvent_0()`
+## `sendPartnerNotificationTestEvent()`
 
 ```php
-sendPartnerNotificationTestEvent_0($partner_id, $idempotency_key, $partner_notification_test_event_request): \WidgeticApi\Model\PartnerNotificationTestEventResultResponse
+sendPartnerNotificationTestEvent($partner_id, $idempotency_key, $partner_notification_test_event_request): \WidgeticApi\Model\PartnerNotificationTestEventResultResponse
 ```
 
 Send a test event to your webhook
@@ -1950,10 +1950,10 @@ $idempotency_key = 9b2d6f0a-3c41-4e5a-8d77-1f2e3a4b5c6d; // string | Required: a
 $partner_notification_test_event_request = {"eventType":"invoice.paid"}; // \WidgeticApi\Model\PartnerNotificationTestEventRequest
 
 try {
-    $result = $apiInstance->sendPartnerNotificationTestEvent_0($partner_id, $idempotency_key, $partner_notification_test_event_request);
+    $result = $apiInstance->sendPartnerNotificationTestEvent($partner_id, $idempotency_key, $partner_notification_test_event_request);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->sendPartnerNotificationTestEvent_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->sendPartnerNotificationTestEvent: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -1982,10 +1982,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `setPartnerAdapterConnection_0()`
+## `setPartnerAdapterConnection()`
 
 ```php
-setPartnerAdapterConnection_0($partner_id, $adapter_id, $credential_key, $set_adapter_connection_request): \WidgeticApi\Model\SetUserAdapterConnection200Response
+setPartnerAdapterConnection($partner_id, $adapter_id, $credential_key, $set_adapter_connection_request): \WidgeticApi\Model\AdapterConnectionResponse
 ```
 
 Connect an adapter key to a partner
@@ -2015,10 +2015,10 @@ $credential_key = 'credential_key_example'; // string | The key's name within th
 $set_adapter_connection_request = new \WidgeticApi\Model\SetAdapterConnectionRequest(); // \WidgeticApi\Model\SetAdapterConnectionRequest
 
 try {
-    $result = $apiInstance->setPartnerAdapterConnection_0($partner_id, $adapter_id, $credential_key, $set_adapter_connection_request);
+    $result = $apiInstance->setPartnerAdapterConnection($partner_id, $adapter_id, $credential_key, $set_adapter_connection_request);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->setPartnerAdapterConnection_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->setPartnerAdapterConnection: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -2033,7 +2033,7 @@ try {
 
 ### Return type
 
-[**\WidgeticApi\Model\SetUserAdapterConnection200Response**](../Model/SetUserAdapterConnection200Response.md)
+[**\WidgeticApi\Model\AdapterConnectionResponse**](../Model/AdapterConnectionResponse.md)
 
 ### Authorization
 
@@ -2048,10 +2048,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `setPartnerDataDatabase_0()`
+## `setPartnerDataDatabase()`
 
 ```php
-setPartnerDataDatabase_0($partner_id, $set_partner_data_database_request): \WidgeticApi\Model\PartnerDataDatabaseResponse
+setPartnerDataDatabase($partner_id, $set_partner_data_database_request): \WidgeticApi\Model\PartnerDataDatabaseResponse
 ```
 
 Keep the data of a partner's compositions in a Neon database of its own
@@ -2079,10 +2079,10 @@ $partner_id = 'partner_id_example'; // string | The partner whose database to se
 $set_partner_data_database_request = new \WidgeticApi\Model\SetPartnerDataDatabaseRequest(); // \WidgeticApi\Model\SetPartnerDataDatabaseRequest
 
 try {
-    $result = $apiInstance->setPartnerDataDatabase_0($partner_id, $set_partner_data_database_request);
+    $result = $apiInstance->setPartnerDataDatabase($partner_id, $set_partner_data_database_request);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->setPartnerDataDatabase_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->setPartnerDataDatabase: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -2110,10 +2110,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `setPartnerDesignDefaults_0()`
+## `setPartnerDesignDefaults()`
 
 ```php
-setPartnerDesignDefaults_0($partner_id, $set_partner_design_defaults_request): \WidgeticApi\Model\GetPartnerDesignDefaults200Response
+setPartnerDesignDefaults($partner_id, $set_partner_design_defaults_request): \WidgeticApi\Model\DesignDefaultsResponse
 ```
 
 Set or clear partner-wide design defaults
@@ -2141,10 +2141,10 @@ $partner_id = 'partner_id_example'; // string
 $set_partner_design_defaults_request = {"design":{"theme":{"radius":12}}}; // \WidgeticApi\Model\SetPartnerDesignDefaultsRequest
 
 try {
-    $result = $apiInstance->setPartnerDesignDefaults_0($partner_id, $set_partner_design_defaults_request);
+    $result = $apiInstance->setPartnerDesignDefaults($partner_id, $set_partner_design_defaults_request);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->setPartnerDesignDefaults_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->setPartnerDesignDefaults: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -2157,7 +2157,7 @@ try {
 
 ### Return type
 
-[**\WidgeticApi\Model\GetPartnerDesignDefaults200Response**](../Model/GetPartnerDesignDefaults200Response.md)
+[**\WidgeticApi\Model\DesignDefaultsResponse**](../Model/DesignDefaultsResponse.md)
 
 ### Authorization
 
@@ -2172,10 +2172,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `setPartnerPreset_0()`
+## `setPartnerPreset()`
 
 ```php
-setPartnerPreset_0($partner_id, $key, $set_partner_preset_request): \WidgeticApi\Model\PartnerPresetResponse
+setPartnerPreset($partner_id, $key, $set_partner_preset_request): \WidgeticApi\Model\PartnerPresetResponse
 ```
 
 Make a widget a preset, or replace a preset
@@ -2204,10 +2204,10 @@ $key = 'key_example'; // string | The name your code uses for the preset
 $set_partner_preset_request = new \WidgeticApi\Model\SetPartnerPresetRequest(); // \WidgeticApi\Model\SetPartnerPresetRequest
 
 try {
-    $result = $apiInstance->setPartnerPreset_0($partner_id, $key, $set_partner_preset_request);
+    $result = $apiInstance->setPartnerPreset($partner_id, $key, $set_partner_preset_request);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->setPartnerPreset_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->setPartnerPreset: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -2236,15 +2236,15 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `setPartnerStorageDestination_0()`
+## `setPartnerStorageDestination()`
 
 ```php
-setPartnerStorageDestination_0($partner_id, $set_partner_storage_destination_request): \WidgeticApi\Model\PartnerStorageDestinationResponse
+setPartnerStorageDestination($partner_id, $set_partner_storage_destination_request): \WidgeticApi\Model\PartnerStorageDestinationResponse
 ```
 
 Set where a partner's uploaded files are stored
 
-Points the partner at a bucket of its own on an S3-compatible service (Cloudflare R2, Amazon S3, Wasabi, MinIO and the like). From then on, every file the account that administers the partner stores is kept in that bucket instead of with Widgetic, whichever way it arrives: a file sent with `uploadsPost` (with an API key, an SDK token, an editor session or from the Widgetic website), a resumable upload, the media library, and the files the agent tools and the MCP server save. It takes none of the account's storage allowance, and its `url` is served from `publicBaseUrl`. The chunks of a resumable upload wait in Widgetic's temporary staging area until it is completed and are removed then: the finished file is stored in your bucket and nowhere else.  A destination is required. Partner storage is not optional: your customers' files, and your own however they arrive, are kept in this destination and nowhere else. An editor session (`createManagedUserEditorSession`) of any surface cannot be made until a destination is set (409 `PARTNER_STORAGE_REQUIRED`), a destination removed later stops the uploads of the sessions already made (the same 409), and your own upload with no destination (on any route, including a resumable upload, which is refused when it is started) is refused in the same way instead of being stored with Widgetic. A partner cannot be activated until it has a destination that works.  The destination is checked before it is saved. Widgetic writes a small test file under `<keyPrefix>widgetic-check/`, reads it back from `<publicBaseUrl>/<its key>`, and deletes it. If any step fails nothing is saved and the answer is 422 `STORAGE_DESTINATION_UNVERIFIED`: `details.step` says where (`endpoint`, `write` or `public_read`), `details.reason` says why, and `param` names the field most likely to be wrong.  What the bucket needs: - an access key that may put objects into it (it may also delete objects, which lets the test file be   cleaned up, but that is not required); - its files publicly readable at `publicBaseUrl`, either because the bucket is public or through a CDN.  The secret access key is stored encrypted and is never returned or logged; a response shows only the last four characters of the access key id (`accessKeyHint`). Saving replaces the whole destination, so send every field again, including the secret. Files already stored stay where they are, and keep working for as long as that bucket stays publicly readable.  Once a destination is set, an upload is never stored with Widgetic instead: when the destination cannot be used the upload is refused with 503 `STORAGE_DESTINATION_UNAVAILABLE`, and when the bucket rejects the file with 502 `STORAGE_DESTINATION_WRITE_FAILED`.  The caller must be the person who administers the partner (an API key of that account works); anyone else is refused with 403 whether or not the partner exists. Widgetic administrators can set any partner's.
+Points the partner at a bucket of its own on an S3-compatible service (Cloudflare R2, Amazon S3, Wasabi, MinIO and the like). From then on, every file the account that administers the partner stores is kept in that bucket instead of with Widgetic, whichever way it arrives: a file sent with `uploadFile` (with an API key, an SDK token, an editor session or from the Widgetic website), a resumable upload, the media library, and the files the agent tools and the MCP server save. It takes none of the account's storage allowance, and its `url` is served from `publicBaseUrl`. The chunks of a resumable upload wait in Widgetic's temporary staging area until it is completed and are removed then: the finished file is stored in your bucket and nowhere else.  A destination is required. Partner storage is not optional: your customers' files, and your own however they arrive, are kept in this destination and nowhere else. An editor session (`createManagedUserEditorSession`) of any surface cannot be made until a destination is set (409 `PARTNER_STORAGE_REQUIRED`), a destination removed later stops the uploads of the sessions already made (the same 409), and your own upload with no destination (on any route, including a resumable upload, which is refused when it is started) is refused in the same way instead of being stored with Widgetic. A partner cannot be activated until it has a destination that works.  The destination is checked before it is saved. Widgetic writes a small test file under `<keyPrefix>widgetic-check/`, reads it back from `<publicBaseUrl>/<its key>`, and deletes it. If any step fails nothing is saved and the answer is 422 `STORAGE_DESTINATION_UNVERIFIED`: `details.step` says where (`endpoint`, `write` or `public_read`), `details.reason` says why, and `param` names the field most likely to be wrong.  What the bucket needs: - an access key that may put objects into it (it may also delete objects, which lets the test file be   cleaned up, but that is not required); - its files publicly readable at `publicBaseUrl`, either because the bucket is public or through a CDN.  The secret access key is stored encrypted and is never returned or logged; a response shows only the last four characters of the access key id (`accessKeyHint`). Saving replaces the whole destination, so send every field again, including the secret. Files already stored stay where they are, and keep working for as long as that bucket stays publicly readable.  Once a destination is set, an upload is never stored with Widgetic instead: when the destination cannot be used the upload is refused with 503 `STORAGE_DESTINATION_UNAVAILABLE`, and when the bucket rejects the file with 502 `STORAGE_DESTINATION_WRITE_FAILED`.  The caller must be the person who administers the partner (an API key of that account works); anyone else is refused with 403 whether or not the partner exists. Widgetic administrators can set any partner's.
 
 ### Example
 
@@ -2267,10 +2267,10 @@ $partner_id = 'partner_id_example'; // string | The partner whose storage destin
 $set_partner_storage_destination_request = new \WidgeticApi\Model\SetPartnerStorageDestinationRequest(); // \WidgeticApi\Model\SetPartnerStorageDestinationRequest
 
 try {
-    $result = $apiInstance->setPartnerStorageDestination_0($partner_id, $set_partner_storage_destination_request);
+    $result = $apiInstance->setPartnerStorageDestination($partner_id, $set_partner_storage_destination_request);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->setPartnerStorageDestination_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->setPartnerStorageDestination: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -2298,10 +2298,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `setPartnerWorkflowPreset_0()`
+## `setPartnerWorkflowPreset()`
 
 ```php
-setPartnerWorkflowPreset_0($partner_id, $key, $offer_workflow_preset_request): \WidgeticApi\Model\SetPartnerWorkflowPreset200Response
+setPartnerWorkflowPreset($partner_id, $key, $offer_workflow_preset_request): \WidgeticApi\Model\SetPartnerWorkflowPreset200Response
 ```
 
 Offer a workflow as a place to start, or replace what a key offers
@@ -2330,10 +2330,10 @@ $key = 'key_example'; // string | The name your code and the picker use for the 
 $offer_workflow_preset_request = new \WidgeticApi\Model\OfferWorkflowPresetRequest(); // \WidgeticApi\Model\OfferWorkflowPresetRequest
 
 try {
-    $result = $apiInstance->setPartnerWorkflowPreset_0($partner_id, $key, $offer_workflow_preset_request);
+    $result = $apiInstance->setPartnerWorkflowPreset($partner_id, $key, $offer_workflow_preset_request);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->setPartnerWorkflowPreset_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->setPartnerWorkflowPreset: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -2362,10 +2362,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `updatePartnerEntryContextSigning_0()`
+## `updatePartnerEntryContextSigning()`
 
 ```php
-updatePartnerEntryContextSigning_0($partner_id, $update_partner_entry_context_signing_request, $idempotency_key): \WidgeticApi\Model\PartnerEntryContextSigningResponse
+updatePartnerEntryContextSigning($partner_id, $update_partner_entry_context_signing_request, $idempotency_key): \WidgeticApi\Model\PartnerEntryContextSigningResponse
 ```
 
 Require a signed context, or stop requiring it
@@ -2394,10 +2394,10 @@ $update_partner_entry_context_signing_request = {"required":true}; // \WidgeticA
 $idempotency_key = 9b2d6f0a-3c41-4e5a-8d77-1f2e3a4b5c6d; // string | Optional: without it the call is carried out every time it is sent. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, `-` and `_`. Send the same key again when you retry (after a timeout, a dropped connection or a `5xx`) and the call is carried out once: the retry gets the first answer back, marked `X-Idempotency-Cached: true`. The same key with a different body is refused with `422`, and a retry that arrives while the first call is still running with `409` (see `Retry-After`).
 
 try {
-    $result = $apiInstance->updatePartnerEntryContextSigning_0($partner_id, $update_partner_entry_context_signing_request, $idempotency_key);
+    $result = $apiInstance->updatePartnerEntryContextSigning($partner_id, $update_partner_entry_context_signing_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->updatePartnerEntryContextSigning_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->updatePartnerEntryContextSigning: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -2426,10 +2426,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `updatePartnerNotificationSettings_0()`
+## `updatePartnerNotificationSettings()`
 
 ```php
-updatePartnerNotificationSettings_0($partner_id, $update_partner_notification_settings_request, $idempotency_key): \WidgeticApi\Model\PartnerNotificationSettingsChangeResponse
+updatePartnerNotificationSettings($partner_id, $update_partner_notification_settings_request, $idempotency_key): \WidgeticApi\Model\PartnerNotificationSettingsChangeResponse
 ```
 
 Choose where your notifications go
@@ -2458,10 +2458,10 @@ $update_partner_notification_settings_request = new \WidgeticApi\Model\UpdatePar
 $idempotency_key = 9b2d6f0a-3c41-4e5a-8d77-1f2e3a4b5c6d; // string | Optional: without it the call is carried out every time it is sent. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, `-` and `_`. Send the same key again when you retry (after a timeout, a dropped connection or a `5xx`) and the call is carried out once: the retry gets the first answer back, marked `X-Idempotency-Cached: true`. The same key with a different body is refused with `422`, and a retry that arrives while the first call is still running with `409` (see `Retry-After`).
 
 try {
-    $result = $apiInstance->updatePartnerNotificationSettings_0($partner_id, $update_partner_notification_settings_request, $idempotency_key);
+    $result = $apiInstance->updatePartnerNotificationSettings($partner_id, $update_partner_notification_settings_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->updatePartnerNotificationSettings_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->updatePartnerNotificationSettings: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -2490,10 +2490,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `verifyPartnerDataDatabase_0()`
+## `verifyPartnerDataDatabase()`
 
 ```php
-verifyPartnerDataDatabase_0($partner_id): \WidgeticApi\Model\PartnerDataDatabaseResponse
+verifyPartnerDataDatabase($partner_id): \WidgeticApi\Model\PartnerDataDatabaseResponse
 ```
 
 Check that a partner's own database still works
@@ -2520,10 +2520,10 @@ $apiInstance = new WidgeticApi\Api\PartnersApi(
 $partner_id = 'partner_id_example'; // string | The partner whose database to check
 
 try {
-    $result = $apiInstance->verifyPartnerDataDatabase_0($partner_id);
+    $result = $apiInstance->verifyPartnerDataDatabase($partner_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->verifyPartnerDataDatabase_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->verifyPartnerDataDatabase: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -2550,10 +2550,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `verifyPartnerStorageDestination_0()`
+## `verifyPartnerStorageDestination()`
 
 ```php
-verifyPartnerStorageDestination_0($partner_id): \WidgeticApi\Model\PartnerStorageDestinationResponse
+verifyPartnerStorageDestination($partner_id): \WidgeticApi\Model\PartnerStorageDestinationResponse
 ```
 
 Check that a partner's storage destination still works
@@ -2580,10 +2580,10 @@ $apiInstance = new WidgeticApi\Api\PartnersApi(
 $partner_id = 'partner_id_example'; // string | The partner whose storage destination to check
 
 try {
-    $result = $apiInstance->verifyPartnerStorageDestination_0($partner_id);
+    $result = $apiInstance->verifyPartnerStorageDestination($partner_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PartnersApi->verifyPartnerStorageDestination_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnersApi->verifyPartnerStorageDestination: ', $e->getMessage(), PHP_EOL;
 }
 ```
 

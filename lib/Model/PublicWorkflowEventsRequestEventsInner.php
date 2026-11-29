@@ -59,7 +59,8 @@ class PublicWorkflowEventsRequestEventsInner implements ModelInterface, ArrayAcc
     protected static $openAPITypes = [
         'k' => 'string',
         'id' => 'string',
-        'c' => 'int'
+        'c' => 'int',
+        'r' => 'string'
     ];
 
     /**
@@ -72,7 +73,8 @@ class PublicWorkflowEventsRequestEventsInner implements ModelInterface, ArrayAcc
     protected static $openAPIFormats = [
         'k' => null,
         'id' => null,
-        'c' => null
+        'c' => null,
+        'r' => null
     ];
 
     /**
@@ -83,7 +85,8 @@ class PublicWorkflowEventsRequestEventsInner implements ModelInterface, ArrayAcc
     protected static array $openAPINullables = [
         'k' => false,
         'id' => false,
-        'c' => false
+        'c' => false,
+        'r' => false
     ];
 
     /**
@@ -174,7 +177,8 @@ class PublicWorkflowEventsRequestEventsInner implements ModelInterface, ArrayAcc
     protected static $attributeMap = [
         'k' => 'k',
         'id' => 'id',
-        'c' => 'c'
+        'c' => 'c',
+        'r' => 'r'
     ];
 
     /**
@@ -185,7 +189,8 @@ class PublicWorkflowEventsRequestEventsInner implements ModelInterface, ArrayAcc
     protected static $setters = [
         'k' => 'setK',
         'id' => 'setId',
-        'c' => 'setC'
+        'c' => 'setC',
+        'r' => 'setR'
     ];
 
     /**
@@ -196,7 +201,8 @@ class PublicWorkflowEventsRequestEventsInner implements ModelInterface, ArrayAcc
     protected static $getters = [
         'k' => 'getK',
         'id' => 'getId',
-        'c' => 'getC'
+        'c' => 'getC',
+        'r' => 'getR'
     ];
 
     /**
@@ -243,6 +249,10 @@ class PublicWorkflowEventsRequestEventsInner implements ModelInterface, ArrayAcc
     public const K_N = 'n';
     public const K_E = 'e';
     public const K_F = 'f';
+    public const R_T = 't';
+    public const R_E = 'e';
+    public const R_B = 'b';
+    public const R_O = 'o';
 
     /**
      * Gets allowable values of the enum
@@ -255,6 +265,21 @@ class PublicWorkflowEventsRequestEventsInner implements ModelInterface, ArrayAcc
             self::K_N,
             self::K_E,
             self::K_F,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getRAllowableValues()
+    {
+        return [
+            self::R_T,
+            self::R_E,
+            self::R_B,
+            self::R_O,
         ];
     }
 
@@ -276,6 +301,7 @@ class PublicWorkflowEventsRequestEventsInner implements ModelInterface, ArrayAcc
         $this->setIfExists('k', $data ?? [], null);
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('c', $data ?? [], null);
+        $this->setIfExists('r', $data ?? [], null);
     }
 
     /**
@@ -330,6 +356,15 @@ class PublicWorkflowEventsRequestEventsInner implements ModelInterface, ArrayAcc
 
         if (!is_null($this->container['c']) && ($this->container['c'] < 1)) {
             $invalidProperties[] = "invalid value for 'c', must be bigger than or equal to 1.";
+        }
+
+        $allowedValues = $this->getRAllowableValues();
+        if (!is_null($this->container['r']) && !in_array($this->container['r'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'r', must be one of '%s'",
+                $this->container['r'],
+                implode("', '", $allowedValues)
+            );
         }
 
         return $invalidProperties;
@@ -447,6 +482,43 @@ class PublicWorkflowEventsRequestEventsInner implements ModelInterface, ArrayAcc
         }
 
         $this->container['c'] = $c;
+
+        return $this;
+    }
+
+    /**
+     * Gets r
+     *
+     * @return string|null
+     */
+    public function getR()
+    {
+        return $this->container['r'];
+    }
+
+    /**
+     * Sets r
+     *
+     * @param string|null $r Only on an `f` event: why moving the visitor on failed. `t` the composition did not appear in time, `e` the widget in it reported an error, `b` the composition could not be built, `o` another reason (a step was already on its way, or the page was going away). Left out by an embed that does not say why; a letter this server does not know is read as left out, and the failure is still counted. On an `n` or an `e` event it is ignored. Never a message: one letter, so that nothing a visitor typed can ride on it.
+     *
+     * @return self
+     */
+    public function setR($r)
+    {
+        if (is_null($r)) {
+            throw new \InvalidArgumentException('non-nullable r cannot be null');
+        }
+        $allowedValues = $this->getRAllowableValues();
+        if (!in_array($r, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'r', must be one of '%s'",
+                    $r,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['r'] = $r;
 
         return $this;
     }

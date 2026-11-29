@@ -12,5 +12,6 @@ Name | Type | Description | Notes
 **managed_user_id** | **string** | The managed user the canvas was made for (Widgetic&#39;s id for the user); null for a canvas that is the account&#39;s own. | [optional]
 **created_at** | **\DateTime** | Timestamp when the canvas was created |
 **updated_at** | **\DateTime** | Timestamp when the canvas was last updated |
+**active_operation** | [**\WidgeticApi\Model\CanvasActiveOperation**](CanvasActiveOperation.md) |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

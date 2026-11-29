@@ -71,19 +71,19 @@ class CanvasesApi
 
     /** @var string[] $contentTypes **/
     public const contentTypes = [
-        'createCanvas_0' => [
+        'createCanvas' => [
             'application/json',
         ],
-        'deleteCanvas_0' => [
+        'deleteCanvas' => [
             'application/json',
         ],
-        'getAllCanvases_0' => [
+        'getAllCanvases' => [
             'application/json',
         ],
-        'getCanvas_0' => [
+        'getCanvas' => [
             'application/json',
         ],
-        'updateCanvas_0' => [
+        'updateCanvas' => [
             'application/json',
         ],
     ];
@@ -135,38 +135,38 @@ class CanvasesApi
     }
 
     /**
-     * Operation createCanvas_0
+     * Operation createCanvas
      *
      * Create Canvas
      *
      * @param  \WidgeticApi\Model\CreateCanvasRequest $create_canvas_request create_canvas_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createCanvas_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createCanvas'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\CanvasResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function createCanvas_0($create_canvas_request, string $contentType = self::contentTypes['createCanvas_0'][0])
+    public function createCanvas($create_canvas_request, string $contentType = self::contentTypes['createCanvas'][0])
     {
-        list($response) = $this->createCanvas_0WithHttpInfo($create_canvas_request, $contentType);
+        list($response) = $this->createCanvasWithHttpInfo($create_canvas_request, $contentType);
         return $response;
     }
 
     /**
-     * Operation createCanvas_0WithHttpInfo
+     * Operation createCanvasWithHttpInfo
      *
      * Create Canvas
      *
      * @param  \WidgeticApi\Model\CreateCanvasRequest $create_canvas_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createCanvas_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createCanvas'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\CanvasResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCanvas_0WithHttpInfo($create_canvas_request, string $contentType = self::contentTypes['createCanvas_0'][0])
+    public function createCanvasWithHttpInfo($create_canvas_request, string $contentType = self::contentTypes['createCanvas'][0])
     {
-        $request = $this->createCanvas_0Request($create_canvas_request, $contentType);
+        $request = $this->createCanvasRequest($create_canvas_request, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -418,19 +418,19 @@ class CanvasesApi
     }
 
     /**
-     * Operation createCanvas_0Async
+     * Operation createCanvasAsync
      *
      * Create Canvas
      *
      * @param  \WidgeticApi\Model\CreateCanvasRequest $create_canvas_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createCanvas_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createCanvas'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCanvas_0Async($create_canvas_request, string $contentType = self::contentTypes['createCanvas_0'][0])
+    public function createCanvasAsync($create_canvas_request, string $contentType = self::contentTypes['createCanvas'][0])
     {
-        return $this->createCanvas_0AsyncWithHttpInfo($create_canvas_request, $contentType)
+        return $this->createCanvasAsyncWithHttpInfo($create_canvas_request, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -439,20 +439,20 @@ class CanvasesApi
     }
 
     /**
-     * Operation createCanvas_0AsyncWithHttpInfo
+     * Operation createCanvasAsyncWithHttpInfo
      *
      * Create Canvas
      *
      * @param  \WidgeticApi\Model\CreateCanvasRequest $create_canvas_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createCanvas_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createCanvas'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCanvas_0AsyncWithHttpInfo($create_canvas_request, string $contentType = self::contentTypes['createCanvas_0'][0])
+    public function createCanvasAsyncWithHttpInfo($create_canvas_request, string $contentType = self::contentTypes['createCanvas'][0])
     {
         $returnType = '\WidgeticApi\Model\CanvasResponse';
-        $request = $this->createCanvas_0Request($create_canvas_request, $contentType);
+        $request = $this->createCanvasRequest($create_canvas_request, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -491,21 +491,21 @@ class CanvasesApi
     }
 
     /**
-     * Create request for operation 'createCanvas_0'
+     * Create request for operation 'createCanvas'
      *
      * @param  \WidgeticApi\Model\CreateCanvasRequest $create_canvas_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createCanvas_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createCanvas'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCanvas_0Request($create_canvas_request, string $contentType = self::contentTypes['createCanvas_0'][0])
+    public function createCanvasRequest($create_canvas_request, string $contentType = self::contentTypes['createCanvas'][0])
     {
 
         // verify the required parameter 'create_canvas_request' is set
         if ($create_canvas_request === null || (is_array($create_canvas_request) && count($create_canvas_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $create_canvas_request when calling createCanvas_0'
+                'Missing the required parameter $create_canvas_request when calling createCanvas'
             );
         }
 
@@ -586,38 +586,38 @@ class CanvasesApi
     }
 
     /**
-     * Operation deleteCanvas_0
+     * Operation deleteCanvas
      *
      * Delete Canvas
      *
      * @param  string $id ID of the canvas (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteCanvas_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteCanvas'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\CanvasResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function deleteCanvas_0($id, string $contentType = self::contentTypes['deleteCanvas_0'][0])
+    public function deleteCanvas($id, string $contentType = self::contentTypes['deleteCanvas'][0])
     {
-        list($response) = $this->deleteCanvas_0WithHttpInfo($id, $contentType);
+        list($response) = $this->deleteCanvasWithHttpInfo($id, $contentType);
         return $response;
     }
 
     /**
-     * Operation deleteCanvas_0WithHttpInfo
+     * Operation deleteCanvasWithHttpInfo
      *
      * Delete Canvas
      *
      * @param  string $id ID of the canvas (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteCanvas_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteCanvas'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\CanvasResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function deleteCanvas_0WithHttpInfo($id, string $contentType = self::contentTypes['deleteCanvas_0'][0])
+    public function deleteCanvasWithHttpInfo($id, string $contentType = self::contentTypes['deleteCanvas'][0])
     {
-        $request = $this->deleteCanvas_0Request($id, $contentType);
+        $request = $this->deleteCanvasRequest($id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -834,19 +834,19 @@ class CanvasesApi
     }
 
     /**
-     * Operation deleteCanvas_0Async
+     * Operation deleteCanvasAsync
      *
      * Delete Canvas
      *
      * @param  string $id ID of the canvas (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteCanvas_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteCanvas'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function deleteCanvas_0Async($id, string $contentType = self::contentTypes['deleteCanvas_0'][0])
+    public function deleteCanvasAsync($id, string $contentType = self::contentTypes['deleteCanvas'][0])
     {
-        return $this->deleteCanvas_0AsyncWithHttpInfo($id, $contentType)
+        return $this->deleteCanvasAsyncWithHttpInfo($id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -855,20 +855,20 @@ class CanvasesApi
     }
 
     /**
-     * Operation deleteCanvas_0AsyncWithHttpInfo
+     * Operation deleteCanvasAsyncWithHttpInfo
      *
      * Delete Canvas
      *
      * @param  string $id ID of the canvas (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteCanvas_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteCanvas'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function deleteCanvas_0AsyncWithHttpInfo($id, string $contentType = self::contentTypes['deleteCanvas_0'][0])
+    public function deleteCanvasAsyncWithHttpInfo($id, string $contentType = self::contentTypes['deleteCanvas'][0])
     {
         $returnType = '\WidgeticApi\Model\CanvasResponse';
-        $request = $this->deleteCanvas_0Request($id, $contentType);
+        $request = $this->deleteCanvasRequest($id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -907,21 +907,21 @@ class CanvasesApi
     }
 
     /**
-     * Create request for operation 'deleteCanvas_0'
+     * Create request for operation 'deleteCanvas'
      *
      * @param  string $id ID of the canvas (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteCanvas_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteCanvas'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function deleteCanvas_0Request($id, string $contentType = self::contentTypes['deleteCanvas_0'][0])
+    public function deleteCanvasRequest($id, string $contentType = self::contentTypes['deleteCanvas'][0])
     {
 
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $id when calling deleteCanvas_0'
+                'Missing the required parameter $id when calling deleteCanvas'
             );
         }
 
@@ -1003,7 +1003,7 @@ class CanvasesApi
     }
 
     /**
-     * Operation getAllCanvases_0
+     * Operation getAllCanvases
      *
      * Get All Canvases
      *
@@ -1016,20 +1016,20 @@ class CanvasesApi
      * @param  \DateTime $updated_before Filter canvases updated before the specified date (ISO 8601 format) (optional)
      * @param  string $managed_user_id List only the canvases made for this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
      * @param  string $managed_user_external_id List only the canvases made for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Send this or &#x60;managedUserId&#x60;, not both. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAllCanvases_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAllCanvases'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\GetAllCanvasesResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function getAllCanvases_0($page = 1, $size = 20, $sort = 'created_at:desc', $created_after = null, $created_before = null, $updated_after = null, $updated_before = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getAllCanvases_0'][0])
+    public function getAllCanvases($page = 1, $size = 20, $sort = 'created_at:desc', $created_after = null, $created_before = null, $updated_after = null, $updated_before = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getAllCanvases'][0])
     {
-        list($response) = $this->getAllCanvases_0WithHttpInfo($page, $size, $sort, $created_after, $created_before, $updated_after, $updated_before, $managed_user_id, $managed_user_external_id, $contentType);
+        list($response) = $this->getAllCanvasesWithHttpInfo($page, $size, $sort, $created_after, $created_before, $updated_after, $updated_before, $managed_user_id, $managed_user_external_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation getAllCanvases_0WithHttpInfo
+     * Operation getAllCanvasesWithHttpInfo
      *
      * Get All Canvases
      *
@@ -1042,15 +1042,15 @@ class CanvasesApi
      * @param  \DateTime $updated_before Filter canvases updated before the specified date (ISO 8601 format) (optional)
      * @param  string $managed_user_id List only the canvases made for this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
      * @param  string $managed_user_external_id List only the canvases made for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Send this or &#x60;managedUserId&#x60;, not both. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAllCanvases_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAllCanvases'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\GetAllCanvasesResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getAllCanvases_0WithHttpInfo($page = 1, $size = 20, $sort = 'created_at:desc', $created_after = null, $created_before = null, $updated_after = null, $updated_before = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getAllCanvases_0'][0])
+    public function getAllCanvasesWithHttpInfo($page = 1, $size = 20, $sort = 'created_at:desc', $created_after = null, $created_before = null, $updated_after = null, $updated_before = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getAllCanvases'][0])
     {
-        $request = $this->getAllCanvases_0Request($page, $size, $sort, $created_after, $created_before, $updated_after, $updated_before, $managed_user_id, $managed_user_external_id, $contentType);
+        $request = $this->getAllCanvasesRequest($page, $size, $sort, $created_after, $created_before, $updated_after, $updated_before, $managed_user_id, $managed_user_external_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1267,7 +1267,7 @@ class CanvasesApi
     }
 
     /**
-     * Operation getAllCanvases_0Async
+     * Operation getAllCanvasesAsync
      *
      * Get All Canvases
      *
@@ -1280,14 +1280,14 @@ class CanvasesApi
      * @param  \DateTime $updated_before Filter canvases updated before the specified date (ISO 8601 format) (optional)
      * @param  string $managed_user_id List only the canvases made for this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
      * @param  string $managed_user_external_id List only the canvases made for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Send this or &#x60;managedUserId&#x60;, not both. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAllCanvases_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAllCanvases'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getAllCanvases_0Async($page = 1, $size = 20, $sort = 'created_at:desc', $created_after = null, $created_before = null, $updated_after = null, $updated_before = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getAllCanvases_0'][0])
+    public function getAllCanvasesAsync($page = 1, $size = 20, $sort = 'created_at:desc', $created_after = null, $created_before = null, $updated_after = null, $updated_before = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getAllCanvases'][0])
     {
-        return $this->getAllCanvases_0AsyncWithHttpInfo($page, $size, $sort, $created_after, $created_before, $updated_after, $updated_before, $managed_user_id, $managed_user_external_id, $contentType)
+        return $this->getAllCanvasesAsyncWithHttpInfo($page, $size, $sort, $created_after, $created_before, $updated_after, $updated_before, $managed_user_id, $managed_user_external_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1296,7 +1296,7 @@ class CanvasesApi
     }
 
     /**
-     * Operation getAllCanvases_0AsyncWithHttpInfo
+     * Operation getAllCanvasesAsyncWithHttpInfo
      *
      * Get All Canvases
      *
@@ -1309,15 +1309,15 @@ class CanvasesApi
      * @param  \DateTime $updated_before Filter canvases updated before the specified date (ISO 8601 format) (optional)
      * @param  string $managed_user_id List only the canvases made for this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
      * @param  string $managed_user_external_id List only the canvases made for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Send this or &#x60;managedUserId&#x60;, not both. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAllCanvases_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAllCanvases'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getAllCanvases_0AsyncWithHttpInfo($page = 1, $size = 20, $sort = 'created_at:desc', $created_after = null, $created_before = null, $updated_after = null, $updated_before = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getAllCanvases_0'][0])
+    public function getAllCanvasesAsyncWithHttpInfo($page = 1, $size = 20, $sort = 'created_at:desc', $created_after = null, $created_before = null, $updated_after = null, $updated_before = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getAllCanvases'][0])
     {
         $returnType = '\WidgeticApi\Model\GetAllCanvasesResponse';
-        $request = $this->getAllCanvases_0Request($page, $size, $sort, $created_after, $created_before, $updated_after, $updated_before, $managed_user_id, $managed_user_external_id, $contentType);
+        $request = $this->getAllCanvasesRequest($page, $size, $sort, $created_after, $created_before, $updated_after, $updated_before, $managed_user_id, $managed_user_external_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1356,7 +1356,7 @@ class CanvasesApi
     }
 
     /**
-     * Create request for operation 'getAllCanvases_0'
+     * Create request for operation 'getAllCanvases'
      *
      * @param  int $page Page number for pagination (optional, default to 1)
      * @param  int $size Number of items per page (optional, default to 20)
@@ -1367,23 +1367,23 @@ class CanvasesApi
      * @param  \DateTime $updated_before Filter canvases updated before the specified date (ISO 8601 format) (optional)
      * @param  string $managed_user_id List only the canvases made for this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
      * @param  string $managed_user_external_id List only the canvases made for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Send this or &#x60;managedUserId&#x60;, not both. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAllCanvases_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAllCanvases'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getAllCanvases_0Request($page = 1, $size = 20, $sort = 'created_at:desc', $created_after = null, $created_before = null, $updated_after = null, $updated_before = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getAllCanvases_0'][0])
+    public function getAllCanvasesRequest($page = 1, $size = 20, $sort = 'created_at:desc', $created_after = null, $created_before = null, $updated_after = null, $updated_before = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getAllCanvases'][0])
     {
 
         if ($page !== null && $page < 1) {
-            throw new \InvalidArgumentException('invalid value for "$page" when calling CanvasesApi.getAllCanvases_0, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException('invalid value for "$page" when calling CanvasesApi.getAllCanvases, must be bigger than or equal to 1.');
         }
         
         if ($size !== null && $size > 100) {
-            throw new \InvalidArgumentException('invalid value for "$size" when calling CanvasesApi.getAllCanvases_0, must be smaller than or equal to 100.');
+            throw new \InvalidArgumentException('invalid value for "$size" when calling CanvasesApi.getAllCanvases, must be smaller than or equal to 100.');
         }
         if ($size !== null && $size < 1) {
-            throw new \InvalidArgumentException('invalid value for "$size" when calling CanvasesApi.getAllCanvases_0, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException('invalid value for "$size" when calling CanvasesApi.getAllCanvases, must be bigger than or equal to 1.');
         }
         
 
@@ -1393,7 +1393,7 @@ class CanvasesApi
 
 
         if ($managed_user_external_id !== null && strlen($managed_user_external_id) > 255) {
-            throw new \InvalidArgumentException('invalid length for "$managed_user_external_id" when calling CanvasesApi.getAllCanvases_0, must be smaller than or equal to 255.');
+            throw new \InvalidArgumentException('invalid length for "$managed_user_external_id" when calling CanvasesApi.getAllCanvases, must be smaller than or equal to 255.');
         }
         
 
@@ -1547,38 +1547,38 @@ class CanvasesApi
     }
 
     /**
-     * Operation getCanvas_0
+     * Operation getCanvas
      *
      * Get Canvas
      *
      * @param  string $id ID of the canvas (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCanvas_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCanvas'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\CanvasResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function getCanvas_0($id, string $contentType = self::contentTypes['getCanvas_0'][0])
+    public function getCanvas($id, string $contentType = self::contentTypes['getCanvas'][0])
     {
-        list($response) = $this->getCanvas_0WithHttpInfo($id, $contentType);
+        list($response) = $this->getCanvasWithHttpInfo($id, $contentType);
         return $response;
     }
 
     /**
-     * Operation getCanvas_0WithHttpInfo
+     * Operation getCanvasWithHttpInfo
      *
      * Get Canvas
      *
      * @param  string $id ID of the canvas (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCanvas_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCanvas'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\CanvasResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getCanvas_0WithHttpInfo($id, string $contentType = self::contentTypes['getCanvas_0'][0])
+    public function getCanvasWithHttpInfo($id, string $contentType = self::contentTypes['getCanvas'][0])
     {
-        $request = $this->getCanvas_0Request($id, $contentType);
+        $request = $this->getCanvasRequest($id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1760,19 +1760,19 @@ class CanvasesApi
     }
 
     /**
-     * Operation getCanvas_0Async
+     * Operation getCanvasAsync
      *
      * Get Canvas
      *
      * @param  string $id ID of the canvas (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCanvas_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCanvas'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getCanvas_0Async($id, string $contentType = self::contentTypes['getCanvas_0'][0])
+    public function getCanvasAsync($id, string $contentType = self::contentTypes['getCanvas'][0])
     {
-        return $this->getCanvas_0AsyncWithHttpInfo($id, $contentType)
+        return $this->getCanvasAsyncWithHttpInfo($id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1781,20 +1781,20 @@ class CanvasesApi
     }
 
     /**
-     * Operation getCanvas_0AsyncWithHttpInfo
+     * Operation getCanvasAsyncWithHttpInfo
      *
      * Get Canvas
      *
      * @param  string $id ID of the canvas (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCanvas_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCanvas'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getCanvas_0AsyncWithHttpInfo($id, string $contentType = self::contentTypes['getCanvas_0'][0])
+    public function getCanvasAsyncWithHttpInfo($id, string $contentType = self::contentTypes['getCanvas'][0])
     {
         $returnType = '\WidgeticApi\Model\CanvasResponse';
-        $request = $this->getCanvas_0Request($id, $contentType);
+        $request = $this->getCanvasRequest($id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1833,21 +1833,21 @@ class CanvasesApi
     }
 
     /**
-     * Create request for operation 'getCanvas_0'
+     * Create request for operation 'getCanvas'
      *
      * @param  string $id ID of the canvas (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCanvas_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getCanvas'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getCanvas_0Request($id, string $contentType = self::contentTypes['getCanvas_0'][0])
+    public function getCanvasRequest($id, string $contentType = self::contentTypes['getCanvas'][0])
     {
 
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $id when calling getCanvas_0'
+                'Missing the required parameter $id when calling getCanvas'
             );
         }
 
@@ -1929,40 +1929,40 @@ class CanvasesApi
     }
 
     /**
-     * Operation updateCanvas_0
+     * Operation updateCanvas
      *
      * Update Canvas
      *
      * @param  string $id ID of the canvas to update (required)
      * @param  \WidgeticApi\Model\UpdateCanvasRequest $update_canvas_request update_canvas_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateCanvas_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateCanvas'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\CanvasResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function updateCanvas_0($id, $update_canvas_request, string $contentType = self::contentTypes['updateCanvas_0'][0])
+    public function updateCanvas($id, $update_canvas_request, string $contentType = self::contentTypes['updateCanvas'][0])
     {
-        list($response) = $this->updateCanvas_0WithHttpInfo($id, $update_canvas_request, $contentType);
+        list($response) = $this->updateCanvasWithHttpInfo($id, $update_canvas_request, $contentType);
         return $response;
     }
 
     /**
-     * Operation updateCanvas_0WithHttpInfo
+     * Operation updateCanvasWithHttpInfo
      *
      * Update Canvas
      *
      * @param  string $id ID of the canvas to update (required)
      * @param  \WidgeticApi\Model\UpdateCanvasRequest $update_canvas_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateCanvas_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateCanvas'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\CanvasResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateCanvas_0WithHttpInfo($id, $update_canvas_request, string $contentType = self::contentTypes['updateCanvas_0'][0])
+    public function updateCanvasWithHttpInfo($id, $update_canvas_request, string $contentType = self::contentTypes['updateCanvas'][0])
     {
-        $request = $this->updateCanvas_0Request($id, $update_canvas_request, $contentType);
+        $request = $this->updateCanvasRequest($id, $update_canvas_request, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2144,20 +2144,20 @@ class CanvasesApi
     }
 
     /**
-     * Operation updateCanvas_0Async
+     * Operation updateCanvasAsync
      *
      * Update Canvas
      *
      * @param  string $id ID of the canvas to update (required)
      * @param  \WidgeticApi\Model\UpdateCanvasRequest $update_canvas_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateCanvas_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateCanvas'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateCanvas_0Async($id, $update_canvas_request, string $contentType = self::contentTypes['updateCanvas_0'][0])
+    public function updateCanvasAsync($id, $update_canvas_request, string $contentType = self::contentTypes['updateCanvas'][0])
     {
-        return $this->updateCanvas_0AsyncWithHttpInfo($id, $update_canvas_request, $contentType)
+        return $this->updateCanvasAsyncWithHttpInfo($id, $update_canvas_request, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2166,21 +2166,21 @@ class CanvasesApi
     }
 
     /**
-     * Operation updateCanvas_0AsyncWithHttpInfo
+     * Operation updateCanvasAsyncWithHttpInfo
      *
      * Update Canvas
      *
      * @param  string $id ID of the canvas to update (required)
      * @param  \WidgeticApi\Model\UpdateCanvasRequest $update_canvas_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateCanvas_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateCanvas'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateCanvas_0AsyncWithHttpInfo($id, $update_canvas_request, string $contentType = self::contentTypes['updateCanvas_0'][0])
+    public function updateCanvasAsyncWithHttpInfo($id, $update_canvas_request, string $contentType = self::contentTypes['updateCanvas'][0])
     {
         $returnType = '\WidgeticApi\Model\CanvasResponse';
-        $request = $this->updateCanvas_0Request($id, $update_canvas_request, $contentType);
+        $request = $this->updateCanvasRequest($id, $update_canvas_request, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2219,29 +2219,29 @@ class CanvasesApi
     }
 
     /**
-     * Create request for operation 'updateCanvas_0'
+     * Create request for operation 'updateCanvas'
      *
      * @param  string $id ID of the canvas to update (required)
      * @param  \WidgeticApi\Model\UpdateCanvasRequest $update_canvas_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateCanvas_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateCanvas'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateCanvas_0Request($id, $update_canvas_request, string $contentType = self::contentTypes['updateCanvas_0'][0])
+    public function updateCanvasRequest($id, $update_canvas_request, string $contentType = self::contentTypes['updateCanvas'][0])
     {
 
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $id when calling updateCanvas_0'
+                'Missing the required parameter $id when calling updateCanvas'
             );
         }
 
         // verify the required parameter 'update_canvas_request' is set
         if ($update_canvas_request === null || (is_array($update_canvas_request) && count($update_canvas_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $update_canvas_request when calling updateCanvas_0'
+                'Missing the required parameter $update_canvas_request when calling updateCanvas'
             );
         }
 

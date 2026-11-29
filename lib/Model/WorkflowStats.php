@@ -65,7 +65,8 @@ class WorkflowStats implements ModelInterface, ArrayAccess, \JsonSerializable
         'started' => 'int',
         'nodes' => '\WidgeticApi\Model\WorkflowCounter[]',
         'edges' => '\WidgeticApi\Model\WorkflowCounter[]',
-        'failed' => '\WidgeticApi\Model\WorkflowCounter[]'
+        'failed' => '\WidgeticApi\Model\WorkflowCounter[]',
+        'failed_reasons' => '\WidgeticApi\Model\WorkflowFailureReasonCounter[]'
     ];
 
     /**
@@ -83,7 +84,8 @@ class WorkflowStats implements ModelInterface, ArrayAccess, \JsonSerializable
         'started' => null,
         'nodes' => null,
         'edges' => null,
-        'failed' => null
+        'failed' => null,
+        'failed_reasons' => null
     ];
 
     /**
@@ -99,7 +101,8 @@ class WorkflowStats implements ModelInterface, ArrayAccess, \JsonSerializable
         'started' => true,
         'nodes' => false,
         'edges' => false,
-        'failed' => false
+        'failed' => false,
+        'failed_reasons' => false
     ];
 
     /**
@@ -195,7 +198,8 @@ class WorkflowStats implements ModelInterface, ArrayAccess, \JsonSerializable
         'started' => 'started',
         'nodes' => 'nodes',
         'edges' => 'edges',
-        'failed' => 'failed'
+        'failed' => 'failed',
+        'failed_reasons' => 'failedReasons'
     ];
 
     /**
@@ -211,7 +215,8 @@ class WorkflowStats implements ModelInterface, ArrayAccess, \JsonSerializable
         'started' => 'setStarted',
         'nodes' => 'setNodes',
         'edges' => 'setEdges',
-        'failed' => 'setFailed'
+        'failed' => 'setFailed',
+        'failed_reasons' => 'setFailedReasons'
     ];
 
     /**
@@ -227,7 +232,8 @@ class WorkflowStats implements ModelInterface, ArrayAccess, \JsonSerializable
         'started' => 'getStarted',
         'nodes' => 'getNodes',
         'edges' => 'getEdges',
-        'failed' => 'getFailed'
+        'failed' => 'getFailed',
+        'failed_reasons' => 'getFailedReasons'
     ];
 
     /**
@@ -295,6 +301,7 @@ class WorkflowStats implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('nodes', $data ?? [], null);
         $this->setIfExists('edges', $data ?? [], null);
         $this->setIfExists('failed', $data ?? [], null);
+        $this->setIfExists('failed_reasons', $data ?? [], null);
     }
 
     /**
@@ -573,7 +580,7 @@ class WorkflowStats implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets failed
      *
-     * @param \WidgeticApi\Model\WorkflowCounter[] $failed Times moving on to a block failed (it did not load in time) and the visitor stayed.
+     * @param \WidgeticApi\Model\WorkflowCounter[] $failed Times moving on to a block failed and the visitor stayed, whatever the reason: every failure is counted here, including the ones whose browser did not say why. A try is counted, not a visitor: a step is tried once more after 30 seconds, so one visitor can count twice.
      *
      * @return self
      */
@@ -583,6 +590,33 @@ class WorkflowStats implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable failed cannot be null');
         }
         $this->container['failed'] = $failed;
+
+        return $this;
+    }
+
+    /**
+     * Gets failed_reasons
+     *
+     * @return \WidgeticApi\Model\WorkflowFailureReasonCounter[]|null
+     */
+    public function getFailedReasons()
+    {
+        return $this->container['failed_reasons'];
+    }
+
+    /**
+     * Sets failed_reasons
+     *
+     * @param \WidgeticApi\Model\WorkflowFailureReasonCounter[]|null $failed_reasons Why those failed, where the visitor's browser said why: one entry for each block and reason that has a count. The reasons of a block add up to at most its `failed` total, never more: a failure reported by an embed that does not say why (an older one) is in `failed` and in none of these, so a block whose reasons add up to less has some of unknown reason. Empty when no failure in the range had a reason. Sent by gateways that keep reasons; a client that reads a gateway without them treats a missing list as empty.
+     *
+     * @return self
+     */
+    public function setFailedReasons($failed_reasons)
+    {
+        if (is_null($failed_reasons)) {
+            throw new \InvalidArgumentException('non-nullable failed_reasons cannot be null');
+        }
+        $this->container['failed_reasons'] = $failed_reasons;
 
         return $this;
     }

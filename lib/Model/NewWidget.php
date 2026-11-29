@@ -289,7 +289,6 @@ class NewWidget implements ModelInterface, ArrayAccess, \JsonSerializable
         return self::$openAPIModelName;
     }
 
-    public const WORKSPACE_TYPE_PERSONAL = 'personal';
     public const WORKSPACE_TYPE_ORGANIZATION = 'organization';
 
     /**
@@ -300,7 +299,6 @@ class NewWidget implements ModelInterface, ArrayAccess, \JsonSerializable
     public function getWorkspaceTypeAllowableValues()
     {
         return [
-            self::WORKSPACE_TYPE_PERSONAL,
             self::WORKSPACE_TYPE_ORGANIZATION,
         ];
     }
@@ -617,7 +615,7 @@ class NewWidget implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets organization_id
      *
-     * @param string|null $organization_id Organization the widget belongs to. You must be a member who may create widgets there.
+     * @param string|null $organization_id The workspace the widget belongs to. You must be a member who may create widgets there. Leave it out and the widget goes where its project is, or, when it names no project, in the workspace your key, your connection or your workspace switcher is working in. Naming a project of one workspace and the id of another is refused (400).
      *
      * @return self
      */
@@ -644,7 +642,7 @@ class NewWidget implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets workspace_type
      *
-     * @param string|null $workspace_type Whether the widget lives in your personal workspace or in an organization's.
+     * @param string|null $workspace_type Always `organization`: every widget lives in a workspace, and there is no personal workspace any more. May be left out.
      *
      * @return self
      */

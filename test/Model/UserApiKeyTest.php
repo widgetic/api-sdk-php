@@ -143,6 +143,15 @@ class UserApiKeyTest extends TestCase
     }
 
     /**
+     * Test attribute "organization_id"
+     */
+    public function testPropertyOrganizationId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "scopes"
      */
     public function testPropertyScopes()

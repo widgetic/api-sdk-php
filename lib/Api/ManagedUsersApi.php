@@ -71,55 +71,58 @@ class ManagedUsersApi
 
     /** @var string[] $contentTypes **/
     public const contentTypes = [
-        'copyPresetForManagedUser_0' => [
+        'copyPresetForManagedUser' => [
             'application/json',
         ],
-        'createCompositionFromPreset_0' => [
+        'createCompositionFromPreset' => [
             'application/json',
         ],
-        'createManagedUserEditorSession_0' => [
+        'createManagedUser' => [
             'application/json',
         ],
-        'createManagedUser_0' => [
+        'createManagedUserEditorSession' => [
             'application/json',
         ],
-        'deleteManagedUser_0' => [
+        'deleteManagedUser' => [
             'application/json',
         ],
-        'getAllManagedUsers_0' => [
+        'getAllManagedUsers' => [
             'application/json',
         ],
-        'getManagedUserById_0' => [
+        'getManagedUserById' => [
             'application/json',
         ],
-        'getManagedUserDesignDefaults_0' => [
+        'getManagedUserDesignDefaults' => [
             'application/json',
         ],
-        'getManagedUserLimits_0' => [
+        'getManagedUserLimits' => [
             'application/json',
         ],
-        'getManagedUserStorageUsage_0' => [
+        'getManagedUserStorageUsage' => [
             'application/json',
         ],
-        'getManagedUserUsage_0' => [
+        'getManagedUserUsage' => [
             'application/json',
         ],
-        'getManagedUsersByManagerId_0' => [
+        'getManagedUsersByManagerId' => [
             'application/json',
         ],
-        'revokeManagedUserEditorSession_0' => [
+        'listManagedUserEntries' => [
             'application/json',
         ],
-        'revokeManagedUserEditorSessions_0' => [
+        'revokeManagedUserEditorSession' => [
             'application/json',
         ],
-        'setManagedUserDesignDefaults_0' => [
+        'revokeManagedUserEditorSessions' => [
             'application/json',
         ],
-        'setManagedUserLimits_0' => [
+        'setManagedUserDesignDefaults' => [
             'application/json',
         ],
-        'updateManagedUser_0' => [
+        'setManagedUserLimits' => [
+            'application/json',
+        ],
+        'updateManagedUser' => [
             'application/json',
         ],
     ];
@@ -171,7 +174,7 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation copyPresetForManagedUser_0
+     * Operation copyPresetForManagedUser
      *
      * Give a managed user a copy of one of your presets
      *
@@ -179,20 +182,20 @@ class ManagedUsersApi
      * @param  string $key The key of the preset to copy (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\CopyPartnerPresetRequest $copy_partner_preset_request copy_partner_preset_request (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['copyPresetForManagedUser_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['copyPresetForManagedUser'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\PartnerPresetCopyResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function copyPresetForManagedUser_0($id, $key, $idempotency_key, $copy_partner_preset_request = null, string $contentType = self::contentTypes['copyPresetForManagedUser_0'][0])
+    public function copyPresetForManagedUser($id, $key, $idempotency_key, $copy_partner_preset_request = null, string $contentType = self::contentTypes['copyPresetForManagedUser'][0])
     {
-        list($response) = $this->copyPresetForManagedUser_0WithHttpInfo($id, $key, $idempotency_key, $copy_partner_preset_request, $contentType);
+        list($response) = $this->copyPresetForManagedUserWithHttpInfo($id, $key, $idempotency_key, $copy_partner_preset_request, $contentType);
         return $response;
     }
 
     /**
-     * Operation copyPresetForManagedUser_0WithHttpInfo
+     * Operation copyPresetForManagedUserWithHttpInfo
      *
      * Give a managed user a copy of one of your presets
      *
@@ -200,15 +203,15 @@ class ManagedUsersApi
      * @param  string $key The key of the preset to copy (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\CopyPartnerPresetRequest $copy_partner_preset_request (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['copyPresetForManagedUser_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['copyPresetForManagedUser'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\PartnerPresetCopyResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function copyPresetForManagedUser_0WithHttpInfo($id, $key, $idempotency_key, $copy_partner_preset_request = null, string $contentType = self::contentTypes['copyPresetForManagedUser_0'][0])
+    public function copyPresetForManagedUserWithHttpInfo($id, $key, $idempotency_key, $copy_partner_preset_request = null, string $contentType = self::contentTypes['copyPresetForManagedUser'][0])
     {
-        $request = $this->copyPresetForManagedUser_0Request($id, $key, $idempotency_key, $copy_partner_preset_request, $contentType);
+        $request = $this->copyPresetForManagedUserRequest($id, $key, $idempotency_key, $copy_partner_preset_request, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -530,7 +533,7 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation copyPresetForManagedUser_0Async
+     * Operation copyPresetForManagedUserAsync
      *
      * Give a managed user a copy of one of your presets
      *
@@ -538,14 +541,14 @@ class ManagedUsersApi
      * @param  string $key The key of the preset to copy (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\CopyPartnerPresetRequest $copy_partner_preset_request (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['copyPresetForManagedUser_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['copyPresetForManagedUser'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function copyPresetForManagedUser_0Async($id, $key, $idempotency_key, $copy_partner_preset_request = null, string $contentType = self::contentTypes['copyPresetForManagedUser_0'][0])
+    public function copyPresetForManagedUserAsync($id, $key, $idempotency_key, $copy_partner_preset_request = null, string $contentType = self::contentTypes['copyPresetForManagedUser'][0])
     {
-        return $this->copyPresetForManagedUser_0AsyncWithHttpInfo($id, $key, $idempotency_key, $copy_partner_preset_request, $contentType)
+        return $this->copyPresetForManagedUserAsyncWithHttpInfo($id, $key, $idempotency_key, $copy_partner_preset_request, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -554,7 +557,7 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation copyPresetForManagedUser_0AsyncWithHttpInfo
+     * Operation copyPresetForManagedUserAsyncWithHttpInfo
      *
      * Give a managed user a copy of one of your presets
      *
@@ -562,15 +565,15 @@ class ManagedUsersApi
      * @param  string $key The key of the preset to copy (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\CopyPartnerPresetRequest $copy_partner_preset_request (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['copyPresetForManagedUser_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['copyPresetForManagedUser'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function copyPresetForManagedUser_0AsyncWithHttpInfo($id, $key, $idempotency_key, $copy_partner_preset_request = null, string $contentType = self::contentTypes['copyPresetForManagedUser_0'][0])
+    public function copyPresetForManagedUserAsyncWithHttpInfo($id, $key, $idempotency_key, $copy_partner_preset_request = null, string $contentType = self::contentTypes['copyPresetForManagedUser'][0])
     {
         $returnType = '\WidgeticApi\Model\PartnerPresetCopyResponse';
-        $request = $this->copyPresetForManagedUser_0Request($id, $key, $idempotency_key, $copy_partner_preset_request, $contentType);
+        $request = $this->copyPresetForManagedUserRequest($id, $key, $idempotency_key, $copy_partner_preset_request, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -609,51 +612,51 @@ class ManagedUsersApi
     }
 
     /**
-     * Create request for operation 'copyPresetForManagedUser_0'
+     * Create request for operation 'copyPresetForManagedUser'
      *
      * @param  string $id The managed user to give the copy to (Widgetic&#39;s id for the user) (required)
      * @param  string $key The key of the preset to copy (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\CopyPartnerPresetRequest $copy_partner_preset_request (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['copyPresetForManagedUser_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['copyPresetForManagedUser'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function copyPresetForManagedUser_0Request($id, $key, $idempotency_key, $copy_partner_preset_request = null, string $contentType = self::contentTypes['copyPresetForManagedUser_0'][0])
+    public function copyPresetForManagedUserRequest($id, $key, $idempotency_key, $copy_partner_preset_request = null, string $contentType = self::contentTypes['copyPresetForManagedUser'][0])
     {
 
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $id when calling copyPresetForManagedUser_0'
+                'Missing the required parameter $id when calling copyPresetForManagedUser'
             );
         }
 
         // verify the required parameter 'key' is set
         if ($key === null || (is_array($key) && count($key) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $key when calling copyPresetForManagedUser_0'
+                'Missing the required parameter $key when calling copyPresetForManagedUser'
             );
         }
         if (!preg_match("/^[a-z0-9][a-z0-9_-]{0,63}$/", $key)) {
-            throw new \InvalidArgumentException("invalid value for \"key\" when calling ManagedUsersApi.copyPresetForManagedUser_0, must conform to the pattern /^[a-z0-9][a-z0-9_-]{0,63}$/.");
+            throw new \InvalidArgumentException("invalid value for \"key\" when calling ManagedUsersApi.copyPresetForManagedUser, must conform to the pattern /^[a-z0-9][a-z0-9_-]{0,63}$/.");
         }
         
         // verify the required parameter 'idempotency_key' is set
         if ($idempotency_key === null || (is_array($idempotency_key) && count($idempotency_key) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $idempotency_key when calling copyPresetForManagedUser_0'
+                'Missing the required parameter $idempotency_key when calling copyPresetForManagedUser'
             );
         }
         if (strlen($idempotency_key) > 50) {
-            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ManagedUsersApi.copyPresetForManagedUser_0, must be smaller than or equal to 50.');
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ManagedUsersApi.copyPresetForManagedUser, must be smaller than or equal to 50.');
         }
         if (strlen($idempotency_key) < 8) {
-            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ManagedUsersApi.copyPresetForManagedUser_0, must be bigger than or equal to 8.');
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ManagedUsersApi.copyPresetForManagedUser, must be bigger than or equal to 8.');
         }
         if (!preg_match("/^[a-zA-Z0-9_-]{8,50}$/", $idempotency_key)) {
-            throw new \InvalidArgumentException("invalid value for \"idempotency_key\" when calling ManagedUsersApi.copyPresetForManagedUser_0, must conform to the pattern /^[a-zA-Z0-9_-]{8,50}$/.");
+            throw new \InvalidArgumentException("invalid value for \"idempotency_key\" when calling ManagedUsersApi.copyPresetForManagedUser, must conform to the pattern /^[a-zA-Z0-9_-]{8,50}$/.");
         }
         
 
@@ -754,7 +757,7 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation createCompositionFromPreset_0
+     * Operation createCompositionFromPreset
      *
      * Create a composition from one of your presets in one call
      *
@@ -762,20 +765,20 @@ class ManagedUsersApi
      * @param  string $key key (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\CreateCompositionFromPresetRequest $create_composition_from_preset_request create_composition_from_preset_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createCompositionFromPreset_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createCompositionFromPreset'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\CreateCompositionFromWidget201Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     * @return \WidgeticApi\Model\CompositionResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function createCompositionFromPreset_0($id, $key, $idempotency_key, $create_composition_from_preset_request, string $contentType = self::contentTypes['createCompositionFromPreset_0'][0])
+    public function createCompositionFromPreset($id, $key, $idempotency_key, $create_composition_from_preset_request, string $contentType = self::contentTypes['createCompositionFromPreset'][0])
     {
-        list($response) = $this->createCompositionFromPreset_0WithHttpInfo($id, $key, $idempotency_key, $create_composition_from_preset_request, $contentType);
+        list($response) = $this->createCompositionFromPresetWithHttpInfo($id, $key, $idempotency_key, $create_composition_from_preset_request, $contentType);
         return $response;
     }
 
     /**
-     * Operation createCompositionFromPreset_0WithHttpInfo
+     * Operation createCompositionFromPresetWithHttpInfo
      *
      * Create a composition from one of your presets in one call
      *
@@ -783,15 +786,15 @@ class ManagedUsersApi
      * @param  string $key (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\CreateCompositionFromPresetRequest $create_composition_from_preset_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createCompositionFromPreset_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createCompositionFromPreset'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\CreateCompositionFromWidget201Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \WidgeticApi\Model\CompositionResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCompositionFromPreset_0WithHttpInfo($id, $key, $idempotency_key, $create_composition_from_preset_request, string $contentType = self::contentTypes['createCompositionFromPreset_0'][0])
+    public function createCompositionFromPresetWithHttpInfo($id, $key, $idempotency_key, $create_composition_from_preset_request, string $contentType = self::contentTypes['createCompositionFromPreset'][0])
     {
-        $request = $this->createCompositionFromPreset_0Request($id, $key, $idempotency_key, $create_composition_from_preset_request, $contentType);
+        $request = $this->createCompositionFromPresetRequest($id, $key, $idempotency_key, $create_composition_from_preset_request, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -818,11 +821,11 @@ class ManagedUsersApi
 
             switch($statusCode) {
                 case 201:
-                    if ('\WidgeticApi\Model\CreateCompositionFromWidget201Response' === '\SplFileObject') {
+                    if ('\WidgeticApi\Model\CompositionResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\CreateCompositionFromWidget201Response' !== 'string') {
+                        if ('\WidgeticApi\Model\CompositionResponse' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -840,7 +843,7 @@ class ManagedUsersApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\CreateCompositionFromWidget201Response', []),
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\CompositionResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -1021,7 +1024,7 @@ class ManagedUsersApi
                 );
             }
 
-            $returnType = '\WidgeticApi\Model\CreateCompositionFromWidget201Response';
+            $returnType = '\WidgeticApi\Model\CompositionResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -1054,7 +1057,7 @@ class ManagedUsersApi
                 case 201:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\WidgeticApi\Model\CreateCompositionFromWidget201Response',
+                        '\WidgeticApi\Model\CompositionResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1113,7 +1116,7 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation createCompositionFromPreset_0Async
+     * Operation createCompositionFromPresetAsync
      *
      * Create a composition from one of your presets in one call
      *
@@ -1121,14 +1124,14 @@ class ManagedUsersApi
      * @param  string $key (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\CreateCompositionFromPresetRequest $create_composition_from_preset_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createCompositionFromPreset_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createCompositionFromPreset'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCompositionFromPreset_0Async($id, $key, $idempotency_key, $create_composition_from_preset_request, string $contentType = self::contentTypes['createCompositionFromPreset_0'][0])
+    public function createCompositionFromPresetAsync($id, $key, $idempotency_key, $create_composition_from_preset_request, string $contentType = self::contentTypes['createCompositionFromPreset'][0])
     {
-        return $this->createCompositionFromPreset_0AsyncWithHttpInfo($id, $key, $idempotency_key, $create_composition_from_preset_request, $contentType)
+        return $this->createCompositionFromPresetAsyncWithHttpInfo($id, $key, $idempotency_key, $create_composition_from_preset_request, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1137,7 +1140,7 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation createCompositionFromPreset_0AsyncWithHttpInfo
+     * Operation createCompositionFromPresetAsyncWithHttpInfo
      *
      * Create a composition from one of your presets in one call
      *
@@ -1145,15 +1148,15 @@ class ManagedUsersApi
      * @param  string $key (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\CreateCompositionFromPresetRequest $create_composition_from_preset_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createCompositionFromPreset_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createCompositionFromPreset'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCompositionFromPreset_0AsyncWithHttpInfo($id, $key, $idempotency_key, $create_composition_from_preset_request, string $contentType = self::contentTypes['createCompositionFromPreset_0'][0])
+    public function createCompositionFromPresetAsyncWithHttpInfo($id, $key, $idempotency_key, $create_composition_from_preset_request, string $contentType = self::contentTypes['createCompositionFromPreset'][0])
     {
-        $returnType = '\WidgeticApi\Model\CreateCompositionFromWidget201Response';
-        $request = $this->createCompositionFromPreset_0Request($id, $key, $idempotency_key, $create_composition_from_preset_request, $contentType);
+        $returnType = '\WidgeticApi\Model\CompositionResponse';
+        $request = $this->createCompositionFromPresetRequest($id, $key, $idempotency_key, $create_composition_from_preset_request, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1192,54 +1195,54 @@ class ManagedUsersApi
     }
 
     /**
-     * Create request for operation 'createCompositionFromPreset_0'
+     * Create request for operation 'createCompositionFromPreset'
      *
      * @param  string $id (required)
      * @param  string $key (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\CreateCompositionFromPresetRequest $create_composition_from_preset_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createCompositionFromPreset_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createCompositionFromPreset'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCompositionFromPreset_0Request($id, $key, $idempotency_key, $create_composition_from_preset_request, string $contentType = self::contentTypes['createCompositionFromPreset_0'][0])
+    public function createCompositionFromPresetRequest($id, $key, $idempotency_key, $create_composition_from_preset_request, string $contentType = self::contentTypes['createCompositionFromPreset'][0])
     {
 
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $id when calling createCompositionFromPreset_0'
+                'Missing the required parameter $id when calling createCompositionFromPreset'
             );
         }
 
         // verify the required parameter 'key' is set
         if ($key === null || (is_array($key) && count($key) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $key when calling createCompositionFromPreset_0'
+                'Missing the required parameter $key when calling createCompositionFromPreset'
             );
         }
 
         // verify the required parameter 'idempotency_key' is set
         if ($idempotency_key === null || (is_array($idempotency_key) && count($idempotency_key) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $idempotency_key when calling createCompositionFromPreset_0'
+                'Missing the required parameter $idempotency_key when calling createCompositionFromPreset'
             );
         }
         if (strlen($idempotency_key) > 50) {
-            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ManagedUsersApi.createCompositionFromPreset_0, must be smaller than or equal to 50.');
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ManagedUsersApi.createCompositionFromPreset, must be smaller than or equal to 50.');
         }
         if (strlen($idempotency_key) < 8) {
-            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ManagedUsersApi.createCompositionFromPreset_0, must be bigger than or equal to 8.');
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ManagedUsersApi.createCompositionFromPreset, must be bigger than or equal to 8.');
         }
         if (!preg_match("/^[a-zA-Z0-9_-]{8,50}$/", $idempotency_key)) {
-            throw new \InvalidArgumentException("invalid value for \"idempotency_key\" when calling ManagedUsersApi.createCompositionFromPreset_0, must conform to the pattern /^[a-zA-Z0-9_-]{8,50}$/.");
+            throw new \InvalidArgumentException("invalid value for \"idempotency_key\" when calling ManagedUsersApi.createCompositionFromPreset, must conform to the pattern /^[a-zA-Z0-9_-]{8,50}$/.");
         }
         
         // verify the required parameter 'create_composition_from_preset_request' is set
         if ($create_composition_from_preset_request === null || (is_array($create_composition_from_preset_request) && count($create_composition_from_preset_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $create_composition_from_preset_request when calling createCompositionFromPreset_0'
+                'Missing the required parameter $create_composition_from_preset_request when calling createCompositionFromPreset'
             );
         }
 
@@ -1340,40 +1343,516 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation createManagedUserEditorSession_0
+     * Operation createManagedUser
+     *
+     * Create Managed User
+     *
+     * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
+     * @param  \WidgeticApi\Model\NewManagedUser $new_managed_user new_managed_user (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createManagedUser'] to see the possible values for this operation
+     *
+     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \WidgeticApi\Model\ManagedUserResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     */
+    public function createManagedUser($idempotency_key, $new_managed_user, string $contentType = self::contentTypes['createManagedUser'][0])
+    {
+        list($response) = $this->createManagedUserWithHttpInfo($idempotency_key, $new_managed_user, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation createManagedUserWithHttpInfo
+     *
+     * Create Managed User
+     *
+     * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
+     * @param  \WidgeticApi\Model\NewManagedUser $new_managed_user (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createManagedUser'] to see the possible values for this operation
+     *
+     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \WidgeticApi\Model\ManagedUserResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function createManagedUserWithHttpInfo($idempotency_key, $new_managed_user, string $contentType = self::contentTypes['createManagedUser'][0])
+    {
+        $request = $this->createManagedUserRequest($idempotency_key, $new_managed_user, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 201:
+                    if ('\WidgeticApi\Model\ManagedUserResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ManagedUserResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ManagedUserResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 409:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            $returnType = '\WidgeticApi\Model\ManagedUserResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 201:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ManagedUserResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation createManagedUserAsync
+     *
+     * Create Managed User
+     *
+     * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
+     * @param  \WidgeticApi\Model\NewManagedUser $new_managed_user (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createManagedUser'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createManagedUserAsync($idempotency_key, $new_managed_user, string $contentType = self::contentTypes['createManagedUser'][0])
+    {
+        return $this->createManagedUserAsyncWithHttpInfo($idempotency_key, $new_managed_user, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation createManagedUserAsyncWithHttpInfo
+     *
+     * Create Managed User
+     *
+     * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
+     * @param  \WidgeticApi\Model\NewManagedUser $new_managed_user (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createManagedUser'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createManagedUserAsyncWithHttpInfo($idempotency_key, $new_managed_user, string $contentType = self::contentTypes['createManagedUser'][0])
+    {
+        $returnType = '\WidgeticApi\Model\ManagedUserResponse';
+        $request = $this->createManagedUserRequest($idempotency_key, $new_managed_user, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'createManagedUser'
+     *
+     * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
+     * @param  \WidgeticApi\Model\NewManagedUser $new_managed_user (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createManagedUser'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function createManagedUserRequest($idempotency_key, $new_managed_user, string $contentType = self::contentTypes['createManagedUser'][0])
+    {
+
+        // verify the required parameter 'idempotency_key' is set
+        if ($idempotency_key === null || (is_array($idempotency_key) && count($idempotency_key) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $idempotency_key when calling createManagedUser'
+            );
+        }
+        if (strlen($idempotency_key) > 50) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ManagedUsersApi.createManagedUser, must be smaller than or equal to 50.');
+        }
+        if (strlen($idempotency_key) < 8) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ManagedUsersApi.createManagedUser, must be bigger than or equal to 8.');
+        }
+        if (!preg_match("/^[a-zA-Z0-9_-]{8,50}$/", $idempotency_key)) {
+            throw new \InvalidArgumentException("invalid value for \"idempotency_key\" when calling ManagedUsersApi.createManagedUser, must conform to the pattern /^[a-zA-Z0-9_-]{8,50}$/.");
+        }
+        
+        // verify the required parameter 'new_managed_user' is set
+        if ($new_managed_user === null || (is_array($new_managed_user) && count($new_managed_user) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $new_managed_user when calling createManagedUser'
+            );
+        }
+
+
+        $resourcePath = '/managed-users';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($new_managed_user)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($new_managed_user));
+            } else {
+                $httpBody = $new_managed_user;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation createManagedUserEditorSession
      *
      * Create an editor session for a managed user
      *
      * @param  string $id The managed user the session is for (Widgetic&#39;s id for the user) (required)
      * @param  \WidgeticApi\Model\NewEditorSession $new_editor_session new_editor_session (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createManagedUserEditorSession_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createManagedUserEditorSession'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\EditorSessionResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function createManagedUserEditorSession_0($id, $new_editor_session, string $contentType = self::contentTypes['createManagedUserEditorSession_0'][0])
+    public function createManagedUserEditorSession($id, $new_editor_session, string $contentType = self::contentTypes['createManagedUserEditorSession'][0])
     {
-        list($response) = $this->createManagedUserEditorSession_0WithHttpInfo($id, $new_editor_session, $contentType);
+        list($response) = $this->createManagedUserEditorSessionWithHttpInfo($id, $new_editor_session, $contentType);
         return $response;
     }
 
     /**
-     * Operation createManagedUserEditorSession_0WithHttpInfo
+     * Operation createManagedUserEditorSessionWithHttpInfo
      *
      * Create an editor session for a managed user
      *
      * @param  string $id The managed user the session is for (Widgetic&#39;s id for the user) (required)
      * @param  \WidgeticApi\Model\NewEditorSession $new_editor_session (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createManagedUserEditorSession_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createManagedUserEditorSession'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\EditorSessionResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createManagedUserEditorSession_0WithHttpInfo($id, $new_editor_session, string $contentType = self::contentTypes['createManagedUserEditorSession_0'][0])
+    public function createManagedUserEditorSessionWithHttpInfo($id, $new_editor_session, string $contentType = self::contentTypes['createManagedUserEditorSession'][0])
     {
-        $request = $this->createManagedUserEditorSession_0Request($id, $new_editor_session, $contentType);
+        $request = $this->createManagedUserEditorSessionRequest($id, $new_editor_session, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1730,20 +2209,20 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation createManagedUserEditorSession_0Async
+     * Operation createManagedUserEditorSessionAsync
      *
      * Create an editor session for a managed user
      *
      * @param  string $id The managed user the session is for (Widgetic&#39;s id for the user) (required)
      * @param  \WidgeticApi\Model\NewEditorSession $new_editor_session (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createManagedUserEditorSession_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createManagedUserEditorSession'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createManagedUserEditorSession_0Async($id, $new_editor_session, string $contentType = self::contentTypes['createManagedUserEditorSession_0'][0])
+    public function createManagedUserEditorSessionAsync($id, $new_editor_session, string $contentType = self::contentTypes['createManagedUserEditorSession'][0])
     {
-        return $this->createManagedUserEditorSession_0AsyncWithHttpInfo($id, $new_editor_session, $contentType)
+        return $this->createManagedUserEditorSessionAsyncWithHttpInfo($id, $new_editor_session, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1752,21 +2231,21 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation createManagedUserEditorSession_0AsyncWithHttpInfo
+     * Operation createManagedUserEditorSessionAsyncWithHttpInfo
      *
      * Create an editor session for a managed user
      *
      * @param  string $id The managed user the session is for (Widgetic&#39;s id for the user) (required)
      * @param  \WidgeticApi\Model\NewEditorSession $new_editor_session (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createManagedUserEditorSession_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createManagedUserEditorSession'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createManagedUserEditorSession_0AsyncWithHttpInfo($id, $new_editor_session, string $contentType = self::contentTypes['createManagedUserEditorSession_0'][0])
+    public function createManagedUserEditorSessionAsyncWithHttpInfo($id, $new_editor_session, string $contentType = self::contentTypes['createManagedUserEditorSession'][0])
     {
         $returnType = '\WidgeticApi\Model\EditorSessionResponse';
-        $request = $this->createManagedUserEditorSession_0Request($id, $new_editor_session, $contentType);
+        $request = $this->createManagedUserEditorSessionRequest($id, $new_editor_session, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1805,29 +2284,29 @@ class ManagedUsersApi
     }
 
     /**
-     * Create request for operation 'createManagedUserEditorSession_0'
+     * Create request for operation 'createManagedUserEditorSession'
      *
      * @param  string $id The managed user the session is for (Widgetic&#39;s id for the user) (required)
      * @param  \WidgeticApi\Model\NewEditorSession $new_editor_session (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createManagedUserEditorSession_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createManagedUserEditorSession'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createManagedUserEditorSession_0Request($id, $new_editor_session, string $contentType = self::contentTypes['createManagedUserEditorSession_0'][0])
+    public function createManagedUserEditorSessionRequest($id, $new_editor_session, string $contentType = self::contentTypes['createManagedUserEditorSession'][0])
     {
 
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $id when calling createManagedUserEditorSession_0'
+                'Missing the required parameter $id when calling createManagedUserEditorSession'
             );
         }
 
         // verify the required parameter 'new_editor_session' is set
         if ($new_editor_session === null || (is_array($new_editor_session) && count($new_editor_session) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $new_editor_session when calling createManagedUserEditorSession_0'
+                'Missing the required parameter $new_editor_session when calling createManagedUserEditorSession'
             );
         }
 
@@ -1916,514 +2395,38 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation createManagedUser_0
-     *
-     * Create Managed User
-     *
-     * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
-     * @param  \WidgeticApi\Model\NewManagedUser $new_managed_user new_managed_user (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createManagedUser_0'] to see the possible values for this operation
-     *
-     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\ManagedUserResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
-     */
-    public function createManagedUser_0($idempotency_key, $new_managed_user, string $contentType = self::contentTypes['createManagedUser_0'][0])
-    {
-        list($response) = $this->createManagedUser_0WithHttpInfo($idempotency_key, $new_managed_user, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation createManagedUser_0WithHttpInfo
-     *
-     * Create Managed User
-     *
-     * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
-     * @param  \WidgeticApi\Model\NewManagedUser $new_managed_user (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createManagedUser_0'] to see the possible values for this operation
-     *
-     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\ManagedUserResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
-     */
-    public function createManagedUser_0WithHttpInfo($idempotency_key, $new_managed_user, string $contentType = self::contentTypes['createManagedUser_0'][0])
-    {
-        $request = $this->createManagedUser_0Request($idempotency_key, $new_managed_user, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 201:
-                    if ('\WidgeticApi\Model\ManagedUserResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ManagedUserResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ManagedUserResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 400:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 401:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 403:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 409:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-            }
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            $returnType = '\WidgeticApi\Model\ManagedUserResponse';
-            if ($returnType === '\SplFileObject') {
-                $content = $response->getBody(); //stream goes to serializer
-            } else {
-                $content = (string) $response->getBody();
-                if ($returnType !== 'string') {
-                    try {
-                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                    } catch (\JsonException $exception) {
-                        throw new ApiException(
-                            sprintf(
-                                'Error JSON decoding server response (%s)',
-                                $request->getUri()
-                            ),
-                            $statusCode,
-                            $response->getHeaders(),
-                            $content
-                        );
-                    }
-                }
-            }
-
-            return [
-                ObjectSerializer::deserialize($content, $returnType, []),
-                $response->getStatusCode(),
-                $response->getHeaders()
-            ];
-
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 201:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ManagedUserResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 400:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 401:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 403:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 409:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-            }
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation createManagedUser_0Async
-     *
-     * Create Managed User
-     *
-     * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
-     * @param  \WidgeticApi\Model\NewManagedUser $new_managed_user (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createManagedUser_0'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function createManagedUser_0Async($idempotency_key, $new_managed_user, string $contentType = self::contentTypes['createManagedUser_0'][0])
-    {
-        return $this->createManagedUser_0AsyncWithHttpInfo($idempotency_key, $new_managed_user, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation createManagedUser_0AsyncWithHttpInfo
-     *
-     * Create Managed User
-     *
-     * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
-     * @param  \WidgeticApi\Model\NewManagedUser $new_managed_user (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createManagedUser_0'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function createManagedUser_0AsyncWithHttpInfo($idempotency_key, $new_managed_user, string $contentType = self::contentTypes['createManagedUser_0'][0])
-    {
-        $returnType = '\WidgeticApi\Model\ManagedUserResponse';
-        $request = $this->createManagedUser_0Request($idempotency_key, $new_managed_user, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'createManagedUser_0'
-     *
-     * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
-     * @param  \WidgeticApi\Model\NewManagedUser $new_managed_user (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createManagedUser_0'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function createManagedUser_0Request($idempotency_key, $new_managed_user, string $contentType = self::contentTypes['createManagedUser_0'][0])
-    {
-
-        // verify the required parameter 'idempotency_key' is set
-        if ($idempotency_key === null || (is_array($idempotency_key) && count($idempotency_key) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $idempotency_key when calling createManagedUser_0'
-            );
-        }
-        if (strlen($idempotency_key) > 50) {
-            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ManagedUsersApi.createManagedUser_0, must be smaller than or equal to 50.');
-        }
-        if (strlen($idempotency_key) < 8) {
-            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ManagedUsersApi.createManagedUser_0, must be bigger than or equal to 8.');
-        }
-        if (!preg_match("/^[a-zA-Z0-9_-]{8,50}$/", $idempotency_key)) {
-            throw new \InvalidArgumentException("invalid value for \"idempotency_key\" when calling ManagedUsersApi.createManagedUser_0, must conform to the pattern /^[a-zA-Z0-9_-]{8,50}$/.");
-        }
-        
-        // verify the required parameter 'new_managed_user' is set
-        if ($new_managed_user === null || (is_array($new_managed_user) && count($new_managed_user) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $new_managed_user when calling createManagedUser_0'
-            );
-        }
-
-
-        $resourcePath = '/managed-users';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-        // header params
-        if ($idempotency_key !== null) {
-            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
-        }
-
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (isset($new_managed_user)) {
-            if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($new_managed_user));
-            } else {
-                $httpBody = $new_managed_user;
-            }
-        } elseif (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-        // this endpoint requires Bearer (JWT) authentication (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation deleteManagedUser_0
+     * Operation deleteManagedUser
      *
      * Delete Managed User
      *
      * @param  string $id ID of the managed user to delete (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteManagedUser_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteManagedUser'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\DeleteManagedUser200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     * @return \WidgeticApi\Model\ManagedUserRemovalResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function deleteManagedUser_0($id, string $contentType = self::contentTypes['deleteManagedUser_0'][0])
+    public function deleteManagedUser($id, string $contentType = self::contentTypes['deleteManagedUser'][0])
     {
-        list($response) = $this->deleteManagedUser_0WithHttpInfo($id, $contentType);
+        list($response) = $this->deleteManagedUserWithHttpInfo($id, $contentType);
         return $response;
     }
 
     /**
-     * Operation deleteManagedUser_0WithHttpInfo
+     * Operation deleteManagedUserWithHttpInfo
      *
      * Delete Managed User
      *
      * @param  string $id ID of the managed user to delete (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteManagedUser_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteManagedUser'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\DeleteManagedUser200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \WidgeticApi\Model\ManagedUserRemovalResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function deleteManagedUser_0WithHttpInfo($id, string $contentType = self::contentTypes['deleteManagedUser_0'][0])
+    public function deleteManagedUserWithHttpInfo($id, string $contentType = self::contentTypes['deleteManagedUser'][0])
     {
-        $request = $this->deleteManagedUser_0Request($id, $contentType);
+        $request = $this->deleteManagedUserRequest($id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2450,11 +2453,11 @@ class ManagedUsersApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\WidgeticApi\Model\DeleteManagedUser200Response' === '\SplFileObject') {
+                    if ('\WidgeticApi\Model\ManagedUserRemovalResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\DeleteManagedUser200Response' !== 'string') {
+                        if ('\WidgeticApi\Model\ManagedUserRemovalResponse' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -2472,7 +2475,7 @@ class ManagedUsersApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\DeleteManagedUser200Response', []),
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ManagedUserRemovalResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -2572,7 +2575,7 @@ class ManagedUsersApi
                 );
             }
 
-            $returnType = '\WidgeticApi\Model\DeleteManagedUser200Response';
+            $returnType = '\WidgeticApi\Model\ManagedUserRemovalResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -2605,7 +2608,7 @@ class ManagedUsersApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\WidgeticApi\Model\DeleteManagedUser200Response',
+                        '\WidgeticApi\Model\ManagedUserRemovalResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2640,19 +2643,19 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation deleteManagedUser_0Async
+     * Operation deleteManagedUserAsync
      *
      * Delete Managed User
      *
      * @param  string $id ID of the managed user to delete (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteManagedUser_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteManagedUser'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function deleteManagedUser_0Async($id, string $contentType = self::contentTypes['deleteManagedUser_0'][0])
+    public function deleteManagedUserAsync($id, string $contentType = self::contentTypes['deleteManagedUser'][0])
     {
-        return $this->deleteManagedUser_0AsyncWithHttpInfo($id, $contentType)
+        return $this->deleteManagedUserAsyncWithHttpInfo($id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2661,20 +2664,20 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation deleteManagedUser_0AsyncWithHttpInfo
+     * Operation deleteManagedUserAsyncWithHttpInfo
      *
      * Delete Managed User
      *
      * @param  string $id ID of the managed user to delete (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteManagedUser_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteManagedUser'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function deleteManagedUser_0AsyncWithHttpInfo($id, string $contentType = self::contentTypes['deleteManagedUser_0'][0])
+    public function deleteManagedUserAsyncWithHttpInfo($id, string $contentType = self::contentTypes['deleteManagedUser'][0])
     {
-        $returnType = '\WidgeticApi\Model\DeleteManagedUser200Response';
-        $request = $this->deleteManagedUser_0Request($id, $contentType);
+        $returnType = '\WidgeticApi\Model\ManagedUserRemovalResponse';
+        $request = $this->deleteManagedUserRequest($id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2713,21 +2716,21 @@ class ManagedUsersApi
     }
 
     /**
-     * Create request for operation 'deleteManagedUser_0'
+     * Create request for operation 'deleteManagedUser'
      *
      * @param  string $id ID of the managed user to delete (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteManagedUser_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteManagedUser'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function deleteManagedUser_0Request($id, string $contentType = self::contentTypes['deleteManagedUser_0'][0])
+    public function deleteManagedUserRequest($id, string $contentType = self::contentTypes['deleteManagedUser'][0])
     {
 
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $id when calling deleteManagedUser_0'
+                'Missing the required parameter $id when calling deleteManagedUser'
             );
         }
 
@@ -2809,42 +2812,42 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation getAllManagedUsers_0
+     * Operation getAllManagedUsers
      *
      * Get Managed Users
      *
      * @param  int $page Page number for pagination (optional, default to 1)
      * @param  int $size Number of items per page (optional, default to 10)
      * @param  string $sort Sort field and direction, &#x60;&lt;field&gt;:&lt;asc|desc&gt;&#x60;. The field is &#x60;createdAt&#x60;, &#x60;updatedAt&#x60; or &#x60;externalId&#x60; (the snake_case spellings &#x60;created_at&#x60;, &#x60;updated_at&#x60; and &#x60;external_id&#x60; work too); &#x60;asc&#x60; or &#x60;desc&#x60; alone sorts by &#x60;createdAt&#x60;. Any other field is a 400. (optional, default to 'createdAt:desc')
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAllManagedUsers_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAllManagedUsers'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\GetAllManagedUsers200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function getAllManagedUsers_0($page = 1, $size = 10, $sort = 'createdAt:desc', string $contentType = self::contentTypes['getAllManagedUsers_0'][0])
+    public function getAllManagedUsers($page = 1, $size = 10, $sort = 'createdAt:desc', string $contentType = self::contentTypes['getAllManagedUsers'][0])
     {
-        list($response) = $this->getAllManagedUsers_0WithHttpInfo($page, $size, $sort, $contentType);
+        list($response) = $this->getAllManagedUsersWithHttpInfo($page, $size, $sort, $contentType);
         return $response;
     }
 
     /**
-     * Operation getAllManagedUsers_0WithHttpInfo
+     * Operation getAllManagedUsersWithHttpInfo
      *
      * Get Managed Users
      *
      * @param  int $page Page number for pagination (optional, default to 1)
      * @param  int $size Number of items per page (optional, default to 10)
      * @param  string $sort Sort field and direction, &#x60;&lt;field&gt;:&lt;asc|desc&gt;&#x60;. The field is &#x60;createdAt&#x60;, &#x60;updatedAt&#x60; or &#x60;externalId&#x60; (the snake_case spellings &#x60;created_at&#x60;, &#x60;updated_at&#x60; and &#x60;external_id&#x60; work too); &#x60;asc&#x60; or &#x60;desc&#x60; alone sorts by &#x60;createdAt&#x60;. Any other field is a 400. (optional, default to 'createdAt:desc')
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAllManagedUsers_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAllManagedUsers'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\GetAllManagedUsers200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getAllManagedUsers_0WithHttpInfo($page = 1, $size = 10, $sort = 'createdAt:desc', string $contentType = self::contentTypes['getAllManagedUsers_0'][0])
+    public function getAllManagedUsersWithHttpInfo($page = 1, $size = 10, $sort = 'createdAt:desc', string $contentType = self::contentTypes['getAllManagedUsers'][0])
     {
-        $request = $this->getAllManagedUsers_0Request($page, $size, $sort, $contentType);
+        $request = $this->getAllManagedUsersRequest($page, $size, $sort, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3026,21 +3029,21 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation getAllManagedUsers_0Async
+     * Operation getAllManagedUsersAsync
      *
      * Get Managed Users
      *
      * @param  int $page Page number for pagination (optional, default to 1)
      * @param  int $size Number of items per page (optional, default to 10)
      * @param  string $sort Sort field and direction, &#x60;&lt;field&gt;:&lt;asc|desc&gt;&#x60;. The field is &#x60;createdAt&#x60;, &#x60;updatedAt&#x60; or &#x60;externalId&#x60; (the snake_case spellings &#x60;created_at&#x60;, &#x60;updated_at&#x60; and &#x60;external_id&#x60; work too); &#x60;asc&#x60; or &#x60;desc&#x60; alone sorts by &#x60;createdAt&#x60;. Any other field is a 400. (optional, default to 'createdAt:desc')
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAllManagedUsers_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAllManagedUsers'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getAllManagedUsers_0Async($page = 1, $size = 10, $sort = 'createdAt:desc', string $contentType = self::contentTypes['getAllManagedUsers_0'][0])
+    public function getAllManagedUsersAsync($page = 1, $size = 10, $sort = 'createdAt:desc', string $contentType = self::contentTypes['getAllManagedUsers'][0])
     {
-        return $this->getAllManagedUsers_0AsyncWithHttpInfo($page, $size, $sort, $contentType)
+        return $this->getAllManagedUsersAsyncWithHttpInfo($page, $size, $sort, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3049,22 +3052,22 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation getAllManagedUsers_0AsyncWithHttpInfo
+     * Operation getAllManagedUsersAsyncWithHttpInfo
      *
      * Get Managed Users
      *
      * @param  int $page Page number for pagination (optional, default to 1)
      * @param  int $size Number of items per page (optional, default to 10)
      * @param  string $sort Sort field and direction, &#x60;&lt;field&gt;:&lt;asc|desc&gt;&#x60;. The field is &#x60;createdAt&#x60;, &#x60;updatedAt&#x60; or &#x60;externalId&#x60; (the snake_case spellings &#x60;created_at&#x60;, &#x60;updated_at&#x60; and &#x60;external_id&#x60; work too); &#x60;asc&#x60; or &#x60;desc&#x60; alone sorts by &#x60;createdAt&#x60;. Any other field is a 400. (optional, default to 'createdAt:desc')
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAllManagedUsers_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAllManagedUsers'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getAllManagedUsers_0AsyncWithHttpInfo($page = 1, $size = 10, $sort = 'createdAt:desc', string $contentType = self::contentTypes['getAllManagedUsers_0'][0])
+    public function getAllManagedUsersAsyncWithHttpInfo($page = 1, $size = 10, $sort = 'createdAt:desc', string $contentType = self::contentTypes['getAllManagedUsers'][0])
     {
         $returnType = '\WidgeticApi\Model\GetAllManagedUsers200Response';
-        $request = $this->getAllManagedUsers_0Request($page, $size, $sort, $contentType);
+        $request = $this->getAllManagedUsersRequest($page, $size, $sort, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3103,28 +3106,28 @@ class ManagedUsersApi
     }
 
     /**
-     * Create request for operation 'getAllManagedUsers_0'
+     * Create request for operation 'getAllManagedUsers'
      *
      * @param  int $page Page number for pagination (optional, default to 1)
      * @param  int $size Number of items per page (optional, default to 10)
      * @param  string $sort Sort field and direction, &#x60;&lt;field&gt;:&lt;asc|desc&gt;&#x60;. The field is &#x60;createdAt&#x60;, &#x60;updatedAt&#x60; or &#x60;externalId&#x60; (the snake_case spellings &#x60;created_at&#x60;, &#x60;updated_at&#x60; and &#x60;external_id&#x60; work too); &#x60;asc&#x60; or &#x60;desc&#x60; alone sorts by &#x60;createdAt&#x60;. Any other field is a 400. (optional, default to 'createdAt:desc')
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAllManagedUsers_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAllManagedUsers'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getAllManagedUsers_0Request($page = 1, $size = 10, $sort = 'createdAt:desc', string $contentType = self::contentTypes['getAllManagedUsers_0'][0])
+    public function getAllManagedUsersRequest($page = 1, $size = 10, $sort = 'createdAt:desc', string $contentType = self::contentTypes['getAllManagedUsers'][0])
     {
 
         if ($page !== null && $page < 1) {
-            throw new \InvalidArgumentException('invalid value for "$page" when calling ManagedUsersApi.getAllManagedUsers_0, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException('invalid value for "$page" when calling ManagedUsersApi.getAllManagedUsers, must be bigger than or equal to 1.');
         }
         
         if ($size !== null && $size > 100) {
-            throw new \InvalidArgumentException('invalid value for "$size" when calling ManagedUsersApi.getAllManagedUsers_0, must be smaller than or equal to 100.');
+            throw new \InvalidArgumentException('invalid value for "$size" when calling ManagedUsersApi.getAllManagedUsers, must be smaller than or equal to 100.');
         }
         if ($size !== null && $size < 1) {
-            throw new \InvalidArgumentException('invalid value for "$size" when calling ManagedUsersApi.getAllManagedUsers_0, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException('invalid value for "$size" when calling ManagedUsersApi.getAllManagedUsers, must be bigger than or equal to 1.');
         }
         
 
@@ -3225,38 +3228,38 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation getManagedUserById_0
+     * Operation getManagedUserById
      *
      * Get Managed User By ID
      *
      * @param  string $id ID of the managed user to retrieve (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserById_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserById'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\ManagedUserResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function getManagedUserById_0($id, string $contentType = self::contentTypes['getManagedUserById_0'][0])
+    public function getManagedUserById($id, string $contentType = self::contentTypes['getManagedUserById'][0])
     {
-        list($response) = $this->getManagedUserById_0WithHttpInfo($id, $contentType);
+        list($response) = $this->getManagedUserByIdWithHttpInfo($id, $contentType);
         return $response;
     }
 
     /**
-     * Operation getManagedUserById_0WithHttpInfo
+     * Operation getManagedUserByIdWithHttpInfo
      *
      * Get Managed User By ID
      *
      * @param  string $id ID of the managed user to retrieve (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserById_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserById'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\ManagedUserResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getManagedUserById_0WithHttpInfo($id, string $contentType = self::contentTypes['getManagedUserById_0'][0])
+    public function getManagedUserByIdWithHttpInfo($id, string $contentType = self::contentTypes['getManagedUserById'][0])
     {
-        $request = $this->getManagedUserById_0Request($id, $contentType);
+        $request = $this->getManagedUserByIdRequest($id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3473,19 +3476,19 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation getManagedUserById_0Async
+     * Operation getManagedUserByIdAsync
      *
      * Get Managed User By ID
      *
      * @param  string $id ID of the managed user to retrieve (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserById_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserById'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getManagedUserById_0Async($id, string $contentType = self::contentTypes['getManagedUserById_0'][0])
+    public function getManagedUserByIdAsync($id, string $contentType = self::contentTypes['getManagedUserById'][0])
     {
-        return $this->getManagedUserById_0AsyncWithHttpInfo($id, $contentType)
+        return $this->getManagedUserByIdAsyncWithHttpInfo($id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3494,20 +3497,20 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation getManagedUserById_0AsyncWithHttpInfo
+     * Operation getManagedUserByIdAsyncWithHttpInfo
      *
      * Get Managed User By ID
      *
      * @param  string $id ID of the managed user to retrieve (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserById_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserById'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getManagedUserById_0AsyncWithHttpInfo($id, string $contentType = self::contentTypes['getManagedUserById_0'][0])
+    public function getManagedUserByIdAsyncWithHttpInfo($id, string $contentType = self::contentTypes['getManagedUserById'][0])
     {
         $returnType = '\WidgeticApi\Model\ManagedUserResponse';
-        $request = $this->getManagedUserById_0Request($id, $contentType);
+        $request = $this->getManagedUserByIdRequest($id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3546,21 +3549,21 @@ class ManagedUsersApi
     }
 
     /**
-     * Create request for operation 'getManagedUserById_0'
+     * Create request for operation 'getManagedUserById'
      *
      * @param  string $id ID of the managed user to retrieve (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserById_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserById'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getManagedUserById_0Request($id, string $contentType = self::contentTypes['getManagedUserById_0'][0])
+    public function getManagedUserByIdRequest($id, string $contentType = self::contentTypes['getManagedUserById'][0])
     {
 
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $id when calling getManagedUserById_0'
+                'Missing the required parameter $id when calling getManagedUserById'
             );
         }
 
@@ -3642,38 +3645,38 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation getManagedUserDesignDefaults_0
+     * Operation getManagedUserDesignDefaults
      *
      * Read design defaults for one managed user
      *
      * @param  string $id id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserDesignDefaults_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserDesignDefaults'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\GetPartnerDesignDefaults200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     * @return \WidgeticApi\Model\DesignDefaultsResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function getManagedUserDesignDefaults_0($id, string $contentType = self::contentTypes['getManagedUserDesignDefaults_0'][0])
+    public function getManagedUserDesignDefaults($id, string $contentType = self::contentTypes['getManagedUserDesignDefaults'][0])
     {
-        list($response) = $this->getManagedUserDesignDefaults_0WithHttpInfo($id, $contentType);
+        list($response) = $this->getManagedUserDesignDefaultsWithHttpInfo($id, $contentType);
         return $response;
     }
 
     /**
-     * Operation getManagedUserDesignDefaults_0WithHttpInfo
+     * Operation getManagedUserDesignDefaultsWithHttpInfo
      *
      * Read design defaults for one managed user
      *
      * @param  string $id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserDesignDefaults_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserDesignDefaults'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\GetPartnerDesignDefaults200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \WidgeticApi\Model\DesignDefaultsResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getManagedUserDesignDefaults_0WithHttpInfo($id, string $contentType = self::contentTypes['getManagedUserDesignDefaults_0'][0])
+    public function getManagedUserDesignDefaultsWithHttpInfo($id, string $contentType = self::contentTypes['getManagedUserDesignDefaults'][0])
     {
-        $request = $this->getManagedUserDesignDefaults_0Request($id, $contentType);
+        $request = $this->getManagedUserDesignDefaultsRequest($id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3700,11 +3703,11 @@ class ManagedUsersApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\WidgeticApi\Model\GetPartnerDesignDefaults200Response' === '\SplFileObject') {
+                    if ('\WidgeticApi\Model\DesignDefaultsResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\GetPartnerDesignDefaults200Response' !== 'string') {
+                        if ('\WidgeticApi\Model\DesignDefaultsResponse' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -3722,7 +3725,7 @@ class ManagedUsersApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\GetPartnerDesignDefaults200Response', []),
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\DesignDefaultsResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -3822,7 +3825,7 @@ class ManagedUsersApi
                 );
             }
 
-            $returnType = '\WidgeticApi\Model\GetPartnerDesignDefaults200Response';
+            $returnType = '\WidgeticApi\Model\DesignDefaultsResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -3855,7 +3858,7 @@ class ManagedUsersApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\WidgeticApi\Model\GetPartnerDesignDefaults200Response',
+                        '\WidgeticApi\Model\DesignDefaultsResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3890,19 +3893,19 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation getManagedUserDesignDefaults_0Async
+     * Operation getManagedUserDesignDefaultsAsync
      *
      * Read design defaults for one managed user
      *
      * @param  string $id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserDesignDefaults_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserDesignDefaults'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getManagedUserDesignDefaults_0Async($id, string $contentType = self::contentTypes['getManagedUserDesignDefaults_0'][0])
+    public function getManagedUserDesignDefaultsAsync($id, string $contentType = self::contentTypes['getManagedUserDesignDefaults'][0])
     {
-        return $this->getManagedUserDesignDefaults_0AsyncWithHttpInfo($id, $contentType)
+        return $this->getManagedUserDesignDefaultsAsyncWithHttpInfo($id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3911,20 +3914,20 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation getManagedUserDesignDefaults_0AsyncWithHttpInfo
+     * Operation getManagedUserDesignDefaultsAsyncWithHttpInfo
      *
      * Read design defaults for one managed user
      *
      * @param  string $id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserDesignDefaults_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserDesignDefaults'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getManagedUserDesignDefaults_0AsyncWithHttpInfo($id, string $contentType = self::contentTypes['getManagedUserDesignDefaults_0'][0])
+    public function getManagedUserDesignDefaultsAsyncWithHttpInfo($id, string $contentType = self::contentTypes['getManagedUserDesignDefaults'][0])
     {
-        $returnType = '\WidgeticApi\Model\GetPartnerDesignDefaults200Response';
-        $request = $this->getManagedUserDesignDefaults_0Request($id, $contentType);
+        $returnType = '\WidgeticApi\Model\DesignDefaultsResponse';
+        $request = $this->getManagedUserDesignDefaultsRequest($id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3963,21 +3966,21 @@ class ManagedUsersApi
     }
 
     /**
-     * Create request for operation 'getManagedUserDesignDefaults_0'
+     * Create request for operation 'getManagedUserDesignDefaults'
      *
      * @param  string $id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserDesignDefaults_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserDesignDefaults'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getManagedUserDesignDefaults_0Request($id, string $contentType = self::contentTypes['getManagedUserDesignDefaults_0'][0])
+    public function getManagedUserDesignDefaultsRequest($id, string $contentType = self::contentTypes['getManagedUserDesignDefaults'][0])
     {
 
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $id when calling getManagedUserDesignDefaults_0'
+                'Missing the required parameter $id when calling getManagedUserDesignDefaults'
             );
         }
 
@@ -4059,38 +4062,38 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation getManagedUserLimits_0
+     * Operation getManagedUserLimits
      *
      * Read monthly credit cap and usage for one managed user
      *
      * @param  string $id id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserLimits_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserLimits'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\GetManagedUserLimits200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     * @return \WidgeticApi\Model\ManagedUserLimitsResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function getManagedUserLimits_0($id, string $contentType = self::contentTypes['getManagedUserLimits_0'][0])
+    public function getManagedUserLimits($id, string $contentType = self::contentTypes['getManagedUserLimits'][0])
     {
-        list($response) = $this->getManagedUserLimits_0WithHttpInfo($id, $contentType);
+        list($response) = $this->getManagedUserLimitsWithHttpInfo($id, $contentType);
         return $response;
     }
 
     /**
-     * Operation getManagedUserLimits_0WithHttpInfo
+     * Operation getManagedUserLimitsWithHttpInfo
      *
      * Read monthly credit cap and usage for one managed user
      *
      * @param  string $id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserLimits_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserLimits'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\GetManagedUserLimits200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \WidgeticApi\Model\ManagedUserLimitsResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getManagedUserLimits_0WithHttpInfo($id, string $contentType = self::contentTypes['getManagedUserLimits_0'][0])
+    public function getManagedUserLimitsWithHttpInfo($id, string $contentType = self::contentTypes['getManagedUserLimits'][0])
     {
-        $request = $this->getManagedUserLimits_0Request($id, $contentType);
+        $request = $this->getManagedUserLimitsRequest($id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4117,11 +4120,11 @@ class ManagedUsersApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\WidgeticApi\Model\GetManagedUserLimits200Response' === '\SplFileObject') {
+                    if ('\WidgeticApi\Model\ManagedUserLimitsResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\GetManagedUserLimits200Response' !== 'string') {
+                        if ('\WidgeticApi\Model\ManagedUserLimitsResponse' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -4139,7 +4142,7 @@ class ManagedUsersApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\GetManagedUserLimits200Response', []),
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ManagedUserLimitsResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -4239,7 +4242,7 @@ class ManagedUsersApi
                 );
             }
 
-            $returnType = '\WidgeticApi\Model\GetManagedUserLimits200Response';
+            $returnType = '\WidgeticApi\Model\ManagedUserLimitsResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -4272,7 +4275,7 @@ class ManagedUsersApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\WidgeticApi\Model\GetManagedUserLimits200Response',
+                        '\WidgeticApi\Model\ManagedUserLimitsResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4307,19 +4310,19 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation getManagedUserLimits_0Async
+     * Operation getManagedUserLimitsAsync
      *
      * Read monthly credit cap and usage for one managed user
      *
      * @param  string $id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserLimits_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserLimits'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getManagedUserLimits_0Async($id, string $contentType = self::contentTypes['getManagedUserLimits_0'][0])
+    public function getManagedUserLimitsAsync($id, string $contentType = self::contentTypes['getManagedUserLimits'][0])
     {
-        return $this->getManagedUserLimits_0AsyncWithHttpInfo($id, $contentType)
+        return $this->getManagedUserLimitsAsyncWithHttpInfo($id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4328,20 +4331,20 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation getManagedUserLimits_0AsyncWithHttpInfo
+     * Operation getManagedUserLimitsAsyncWithHttpInfo
      *
      * Read monthly credit cap and usage for one managed user
      *
      * @param  string $id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserLimits_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserLimits'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getManagedUserLimits_0AsyncWithHttpInfo($id, string $contentType = self::contentTypes['getManagedUserLimits_0'][0])
+    public function getManagedUserLimitsAsyncWithHttpInfo($id, string $contentType = self::contentTypes['getManagedUserLimits'][0])
     {
-        $returnType = '\WidgeticApi\Model\GetManagedUserLimits200Response';
-        $request = $this->getManagedUserLimits_0Request($id, $contentType);
+        $returnType = '\WidgeticApi\Model\ManagedUserLimitsResponse';
+        $request = $this->getManagedUserLimitsRequest($id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4380,21 +4383,21 @@ class ManagedUsersApi
     }
 
     /**
-     * Create request for operation 'getManagedUserLimits_0'
+     * Create request for operation 'getManagedUserLimits'
      *
      * @param  string $id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserLimits_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserLimits'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getManagedUserLimits_0Request($id, string $contentType = self::contentTypes['getManagedUserLimits_0'][0])
+    public function getManagedUserLimitsRequest($id, string $contentType = self::contentTypes['getManagedUserLimits'][0])
     {
 
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $id when calling getManagedUserLimits_0'
+                'Missing the required parameter $id when calling getManagedUserLimits'
             );
         }
 
@@ -4476,38 +4479,38 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation getManagedUserStorageUsage_0
+     * Operation getManagedUserStorageUsage
      *
      * Storage used by one managed user&#39;s uploads
      *
      * @param  string $id id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserStorageUsage_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserStorageUsage'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\GetManagedUserStorageUsage200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function getManagedUserStorageUsage_0($id, string $contentType = self::contentTypes['getManagedUserStorageUsage_0'][0])
+    public function getManagedUserStorageUsage($id, string $contentType = self::contentTypes['getManagedUserStorageUsage'][0])
     {
-        list($response) = $this->getManagedUserStorageUsage_0WithHttpInfo($id, $contentType);
+        list($response) = $this->getManagedUserStorageUsageWithHttpInfo($id, $contentType);
         return $response;
     }
 
     /**
-     * Operation getManagedUserStorageUsage_0WithHttpInfo
+     * Operation getManagedUserStorageUsageWithHttpInfo
      *
      * Storage used by one managed user&#39;s uploads
      *
      * @param  string $id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserStorageUsage_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserStorageUsage'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\GetManagedUserStorageUsage200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getManagedUserStorageUsage_0WithHttpInfo($id, string $contentType = self::contentTypes['getManagedUserStorageUsage_0'][0])
+    public function getManagedUserStorageUsageWithHttpInfo($id, string $contentType = self::contentTypes['getManagedUserStorageUsage'][0])
     {
-        $request = $this->getManagedUserStorageUsage_0Request($id, $contentType);
+        $request = $this->getManagedUserStorageUsageRequest($id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4724,19 +4727,19 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation getManagedUserStorageUsage_0Async
+     * Operation getManagedUserStorageUsageAsync
      *
      * Storage used by one managed user&#39;s uploads
      *
      * @param  string $id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserStorageUsage_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserStorageUsage'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getManagedUserStorageUsage_0Async($id, string $contentType = self::contentTypes['getManagedUserStorageUsage_0'][0])
+    public function getManagedUserStorageUsageAsync($id, string $contentType = self::contentTypes['getManagedUserStorageUsage'][0])
     {
-        return $this->getManagedUserStorageUsage_0AsyncWithHttpInfo($id, $contentType)
+        return $this->getManagedUserStorageUsageAsyncWithHttpInfo($id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4745,20 +4748,20 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation getManagedUserStorageUsage_0AsyncWithHttpInfo
+     * Operation getManagedUserStorageUsageAsyncWithHttpInfo
      *
      * Storage used by one managed user&#39;s uploads
      *
      * @param  string $id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserStorageUsage_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserStorageUsage'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getManagedUserStorageUsage_0AsyncWithHttpInfo($id, string $contentType = self::contentTypes['getManagedUserStorageUsage_0'][0])
+    public function getManagedUserStorageUsageAsyncWithHttpInfo($id, string $contentType = self::contentTypes['getManagedUserStorageUsage'][0])
     {
         $returnType = '\WidgeticApi\Model\GetManagedUserStorageUsage200Response';
-        $request = $this->getManagedUserStorageUsage_0Request($id, $contentType);
+        $request = $this->getManagedUserStorageUsageRequest($id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4797,21 +4800,21 @@ class ManagedUsersApi
     }
 
     /**
-     * Create request for operation 'getManagedUserStorageUsage_0'
+     * Create request for operation 'getManagedUserStorageUsage'
      *
      * @param  string $id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserStorageUsage_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserStorageUsage'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getManagedUserStorageUsage_0Request($id, string $contentType = self::contentTypes['getManagedUserStorageUsage_0'][0])
+    public function getManagedUserStorageUsageRequest($id, string $contentType = self::contentTypes['getManagedUserStorageUsage'][0])
     {
 
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $id when calling getManagedUserStorageUsage_0'
+                'Missing the required parameter $id when calling getManagedUserStorageUsage'
             );
         }
 
@@ -4893,42 +4896,42 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation getManagedUserUsage_0
+     * Operation getManagedUserUsage
      *
      * What a managed user&#39;s editor sessions spent
      *
      * @param  string $id The managed user whose usage you want (Widgetic&#39;s id for the user) (required)
      * @param  string $start_date Start of the period, included: an ISO 8601 date (&#x60;2026-10-01&#x60;) or date-time with its offset (&#x60;2026-10-01T08:00:00Z&#x60;). Default: 30 days before &#x60;endDate&#x60;. (optional)
      * @param  string $end_date End of the period, not included, in the same forms. Default: now. It must be after &#x60;startDate&#x60;, by at most 366 days. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserUsage_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserUsage'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\ManagedUserUsageResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function getManagedUserUsage_0($id, $start_date = null, $end_date = null, string $contentType = self::contentTypes['getManagedUserUsage_0'][0])
+    public function getManagedUserUsage($id, $start_date = null, $end_date = null, string $contentType = self::contentTypes['getManagedUserUsage'][0])
     {
-        list($response) = $this->getManagedUserUsage_0WithHttpInfo($id, $start_date, $end_date, $contentType);
+        list($response) = $this->getManagedUserUsageWithHttpInfo($id, $start_date, $end_date, $contentType);
         return $response;
     }
 
     /**
-     * Operation getManagedUserUsage_0WithHttpInfo
+     * Operation getManagedUserUsageWithHttpInfo
      *
      * What a managed user&#39;s editor sessions spent
      *
      * @param  string $id The managed user whose usage you want (Widgetic&#39;s id for the user) (required)
      * @param  string $start_date Start of the period, included: an ISO 8601 date (&#x60;2026-10-01&#x60;) or date-time with its offset (&#x60;2026-10-01T08:00:00Z&#x60;). Default: 30 days before &#x60;endDate&#x60;. (optional)
      * @param  string $end_date End of the period, not included, in the same forms. Default: now. It must be after &#x60;startDate&#x60;, by at most 366 days. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserUsage_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserUsage'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\ManagedUserUsageResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getManagedUserUsage_0WithHttpInfo($id, $start_date = null, $end_date = null, string $contentType = self::contentTypes['getManagedUserUsage_0'][0])
+    public function getManagedUserUsageWithHttpInfo($id, $start_date = null, $end_date = null, string $contentType = self::contentTypes['getManagedUserUsage'][0])
     {
-        $request = $this->getManagedUserUsage_0Request($id, $start_date, $end_date, $contentType);
+        $request = $this->getManagedUserUsageRequest($id, $start_date, $end_date, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5180,21 +5183,21 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation getManagedUserUsage_0Async
+     * Operation getManagedUserUsageAsync
      *
      * What a managed user&#39;s editor sessions spent
      *
      * @param  string $id The managed user whose usage you want (Widgetic&#39;s id for the user) (required)
      * @param  string $start_date Start of the period, included: an ISO 8601 date (&#x60;2026-10-01&#x60;) or date-time with its offset (&#x60;2026-10-01T08:00:00Z&#x60;). Default: 30 days before &#x60;endDate&#x60;. (optional)
      * @param  string $end_date End of the period, not included, in the same forms. Default: now. It must be after &#x60;startDate&#x60;, by at most 366 days. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserUsage_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserUsage'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getManagedUserUsage_0Async($id, $start_date = null, $end_date = null, string $contentType = self::contentTypes['getManagedUserUsage_0'][0])
+    public function getManagedUserUsageAsync($id, $start_date = null, $end_date = null, string $contentType = self::contentTypes['getManagedUserUsage'][0])
     {
-        return $this->getManagedUserUsage_0AsyncWithHttpInfo($id, $start_date, $end_date, $contentType)
+        return $this->getManagedUserUsageAsyncWithHttpInfo($id, $start_date, $end_date, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5203,22 +5206,22 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation getManagedUserUsage_0AsyncWithHttpInfo
+     * Operation getManagedUserUsageAsyncWithHttpInfo
      *
      * What a managed user&#39;s editor sessions spent
      *
      * @param  string $id The managed user whose usage you want (Widgetic&#39;s id for the user) (required)
      * @param  string $start_date Start of the period, included: an ISO 8601 date (&#x60;2026-10-01&#x60;) or date-time with its offset (&#x60;2026-10-01T08:00:00Z&#x60;). Default: 30 days before &#x60;endDate&#x60;. (optional)
      * @param  string $end_date End of the period, not included, in the same forms. Default: now. It must be after &#x60;startDate&#x60;, by at most 366 days. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserUsage_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserUsage'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getManagedUserUsage_0AsyncWithHttpInfo($id, $start_date = null, $end_date = null, string $contentType = self::contentTypes['getManagedUserUsage_0'][0])
+    public function getManagedUserUsageAsyncWithHttpInfo($id, $start_date = null, $end_date = null, string $contentType = self::contentTypes['getManagedUserUsage'][0])
     {
         $returnType = '\WidgeticApi\Model\ManagedUserUsageResponse';
-        $request = $this->getManagedUserUsage_0Request($id, $start_date, $end_date, $contentType);
+        $request = $this->getManagedUserUsageRequest($id, $start_date, $end_date, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5257,23 +5260,23 @@ class ManagedUsersApi
     }
 
     /**
-     * Create request for operation 'getManagedUserUsage_0'
+     * Create request for operation 'getManagedUserUsage'
      *
      * @param  string $id The managed user whose usage you want (Widgetic&#39;s id for the user) (required)
      * @param  string $start_date Start of the period, included: an ISO 8601 date (&#x60;2026-10-01&#x60;) or date-time with its offset (&#x60;2026-10-01T08:00:00Z&#x60;). Default: 30 days before &#x60;endDate&#x60;. (optional)
      * @param  string $end_date End of the period, not included, in the same forms. Default: now. It must be after &#x60;startDate&#x60;, by at most 366 days. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserUsage_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserUsage'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getManagedUserUsage_0Request($id, $start_date = null, $end_date = null, string $contentType = self::contentTypes['getManagedUserUsage_0'][0])
+    public function getManagedUserUsageRequest($id, $start_date = null, $end_date = null, string $contentType = self::contentTypes['getManagedUserUsage'][0])
     {
 
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $id when calling getManagedUserUsage_0'
+                'Missing the required parameter $id when calling getManagedUserUsage'
             );
         }
 
@@ -5375,7 +5378,7 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation getManagedUsersByManagerId_0
+     * Operation getManagedUsersByManagerId
      *
      * Get Managed Users By Manager
      *
@@ -5383,20 +5386,20 @@ class ManagedUsersApi
      * @param  int $page Page number for pagination (optional, default to 1)
      * @param  int $size Number of items per page (optional, default to 10)
      * @param  string $sort Sort field and direction, &#x60;&lt;field&gt;:&lt;asc|desc&gt;&#x60;. The field is &#x60;createdAt&#x60;, &#x60;updatedAt&#x60; or &#x60;externalId&#x60; (the snake_case spellings &#x60;created_at&#x60;, &#x60;updated_at&#x60; and &#x60;external_id&#x60; work too); &#x60;asc&#x60; or &#x60;desc&#x60; alone sorts by &#x60;createdAt&#x60;. Any other field is a 400. (optional, default to 'createdAt:desc')
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUsersByManagerId_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUsersByManagerId'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\GetManagedUsersByManagerIdResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function getManagedUsersByManagerId_0($manager_id, $page = 1, $size = 10, $sort = 'createdAt:desc', string $contentType = self::contentTypes['getManagedUsersByManagerId_0'][0])
+    public function getManagedUsersByManagerId($manager_id, $page = 1, $size = 10, $sort = 'createdAt:desc', string $contentType = self::contentTypes['getManagedUsersByManagerId'][0])
     {
-        list($response) = $this->getManagedUsersByManagerId_0WithHttpInfo($manager_id, $page, $size, $sort, $contentType);
+        list($response) = $this->getManagedUsersByManagerIdWithHttpInfo($manager_id, $page, $size, $sort, $contentType);
         return $response;
     }
 
     /**
-     * Operation getManagedUsersByManagerId_0WithHttpInfo
+     * Operation getManagedUsersByManagerIdWithHttpInfo
      *
      * Get Managed Users By Manager
      *
@@ -5404,15 +5407,15 @@ class ManagedUsersApi
      * @param  int $page Page number for pagination (optional, default to 1)
      * @param  int $size Number of items per page (optional, default to 10)
      * @param  string $sort Sort field and direction, &#x60;&lt;field&gt;:&lt;asc|desc&gt;&#x60;. The field is &#x60;createdAt&#x60;, &#x60;updatedAt&#x60; or &#x60;externalId&#x60; (the snake_case spellings &#x60;created_at&#x60;, &#x60;updated_at&#x60; and &#x60;external_id&#x60; work too); &#x60;asc&#x60; or &#x60;desc&#x60; alone sorts by &#x60;createdAt&#x60;. Any other field is a 400. (optional, default to 'createdAt:desc')
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUsersByManagerId_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUsersByManagerId'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\GetManagedUsersByManagerIdResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getManagedUsersByManagerId_0WithHttpInfo($manager_id, $page = 1, $size = 10, $sort = 'createdAt:desc', string $contentType = self::contentTypes['getManagedUsersByManagerId_0'][0])
+    public function getManagedUsersByManagerIdWithHttpInfo($manager_id, $page = 1, $size = 10, $sort = 'createdAt:desc', string $contentType = self::contentTypes['getManagedUsersByManagerId'][0])
     {
-        $request = $this->getManagedUsersByManagerId_0Request($manager_id, $page, $size, $sort, $contentType);
+        $request = $this->getManagedUsersByManagerIdRequest($manager_id, $page, $size, $sort, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5594,7 +5597,7 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation getManagedUsersByManagerId_0Async
+     * Operation getManagedUsersByManagerIdAsync
      *
      * Get Managed Users By Manager
      *
@@ -5602,14 +5605,14 @@ class ManagedUsersApi
      * @param  int $page Page number for pagination (optional, default to 1)
      * @param  int $size Number of items per page (optional, default to 10)
      * @param  string $sort Sort field and direction, &#x60;&lt;field&gt;:&lt;asc|desc&gt;&#x60;. The field is &#x60;createdAt&#x60;, &#x60;updatedAt&#x60; or &#x60;externalId&#x60; (the snake_case spellings &#x60;created_at&#x60;, &#x60;updated_at&#x60; and &#x60;external_id&#x60; work too); &#x60;asc&#x60; or &#x60;desc&#x60; alone sorts by &#x60;createdAt&#x60;. Any other field is a 400. (optional, default to 'createdAt:desc')
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUsersByManagerId_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUsersByManagerId'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getManagedUsersByManagerId_0Async($manager_id, $page = 1, $size = 10, $sort = 'createdAt:desc', string $contentType = self::contentTypes['getManagedUsersByManagerId_0'][0])
+    public function getManagedUsersByManagerIdAsync($manager_id, $page = 1, $size = 10, $sort = 'createdAt:desc', string $contentType = self::contentTypes['getManagedUsersByManagerId'][0])
     {
-        return $this->getManagedUsersByManagerId_0AsyncWithHttpInfo($manager_id, $page, $size, $sort, $contentType)
+        return $this->getManagedUsersByManagerIdAsyncWithHttpInfo($manager_id, $page, $size, $sort, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5618,7 +5621,7 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation getManagedUsersByManagerId_0AsyncWithHttpInfo
+     * Operation getManagedUsersByManagerIdAsyncWithHttpInfo
      *
      * Get Managed Users By Manager
      *
@@ -5626,15 +5629,15 @@ class ManagedUsersApi
      * @param  int $page Page number for pagination (optional, default to 1)
      * @param  int $size Number of items per page (optional, default to 10)
      * @param  string $sort Sort field and direction, &#x60;&lt;field&gt;:&lt;asc|desc&gt;&#x60;. The field is &#x60;createdAt&#x60;, &#x60;updatedAt&#x60; or &#x60;externalId&#x60; (the snake_case spellings &#x60;created_at&#x60;, &#x60;updated_at&#x60; and &#x60;external_id&#x60; work too); &#x60;asc&#x60; or &#x60;desc&#x60; alone sorts by &#x60;createdAt&#x60;. Any other field is a 400. (optional, default to 'createdAt:desc')
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUsersByManagerId_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUsersByManagerId'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getManagedUsersByManagerId_0AsyncWithHttpInfo($manager_id, $page = 1, $size = 10, $sort = 'createdAt:desc', string $contentType = self::contentTypes['getManagedUsersByManagerId_0'][0])
+    public function getManagedUsersByManagerIdAsyncWithHttpInfo($manager_id, $page = 1, $size = 10, $sort = 'createdAt:desc', string $contentType = self::contentTypes['getManagedUsersByManagerId'][0])
     {
         $returnType = '\WidgeticApi\Model\GetManagedUsersByManagerIdResponse';
-        $request = $this->getManagedUsersByManagerId_0Request($manager_id, $page, $size, $sort, $contentType);
+        $request = $this->getManagedUsersByManagerIdRequest($manager_id, $page, $size, $sort, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5673,36 +5676,36 @@ class ManagedUsersApi
     }
 
     /**
-     * Create request for operation 'getManagedUsersByManagerId_0'
+     * Create request for operation 'getManagedUsersByManagerId'
      *
      * @param  string $manager_id ID of the manager (required)
      * @param  int $page Page number for pagination (optional, default to 1)
      * @param  int $size Number of items per page (optional, default to 10)
      * @param  string $sort Sort field and direction, &#x60;&lt;field&gt;:&lt;asc|desc&gt;&#x60;. The field is &#x60;createdAt&#x60;, &#x60;updatedAt&#x60; or &#x60;externalId&#x60; (the snake_case spellings &#x60;created_at&#x60;, &#x60;updated_at&#x60; and &#x60;external_id&#x60; work too); &#x60;asc&#x60; or &#x60;desc&#x60; alone sorts by &#x60;createdAt&#x60;. Any other field is a 400. (optional, default to 'createdAt:desc')
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUsersByManagerId_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUsersByManagerId'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getManagedUsersByManagerId_0Request($manager_id, $page = 1, $size = 10, $sort = 'createdAt:desc', string $contentType = self::contentTypes['getManagedUsersByManagerId_0'][0])
+    public function getManagedUsersByManagerIdRequest($manager_id, $page = 1, $size = 10, $sort = 'createdAt:desc', string $contentType = self::contentTypes['getManagedUsersByManagerId'][0])
     {
 
         // verify the required parameter 'manager_id' is set
         if ($manager_id === null || (is_array($manager_id) && count($manager_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $manager_id when calling getManagedUsersByManagerId_0'
+                'Missing the required parameter $manager_id when calling getManagedUsersByManagerId'
             );
         }
 
         if ($page !== null && $page < 1) {
-            throw new \InvalidArgumentException('invalid value for "$page" when calling ManagedUsersApi.getManagedUsersByManagerId_0, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException('invalid value for "$page" when calling ManagedUsersApi.getManagedUsersByManagerId, must be bigger than or equal to 1.');
         }
         
         if ($size !== null && $size > 100) {
-            throw new \InvalidArgumentException('invalid value for "$size" when calling ManagedUsersApi.getManagedUsersByManagerId_0, must be smaller than or equal to 100.');
+            throw new \InvalidArgumentException('invalid value for "$size" when calling ManagedUsersApi.getManagedUsersByManagerId, must be smaller than or equal to 100.');
         }
         if ($size !== null && $size < 1) {
-            throw new \InvalidArgumentException('invalid value for "$size" when calling ManagedUsersApi.getManagedUsersByManagerId_0, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException('invalid value for "$size" when calling ManagedUsersApi.getManagedUsersByManagerId, must be bigger than or equal to 1.');
         }
         
 
@@ -5811,40 +5814,56 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation revokeManagedUserEditorSession_0
+     * Operation listManagedUserEntries
      *
-     * End one editor session of a managed user
+     * List entries across a managed user&#39;s compositions
      *
-     * @param  string $id The managed user the session is for (required)
-     * @param  string $session_id The &#x60;sessionId&#x60; of the session, from &#x60;createManagedUserEditorSession&#x60; (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revokeManagedUserEditorSession_0'] to see the possible values for this operation
+     * @param  string $id id (required)
+     * @param  string $composition_id composition_id (optional)
+     * @param  string $table table (optional)
+     * @param  int $limit limit (optional, default to 25)
+     * @param  string $order &#x60;desc&#x60; (the default) lists the newest entry first, &#x60;asc&#x60; the oldest. Entries are sorted by their time, then by their id (compared as text, byte by byte) in the same direction, so the order of two entries made at the same instant is always the same; an entry with no time counts as the oldest. A table with no time column is sorted by its id. The managed-user feed sorts by time, then by composition id, table and id. (optional, default to 'desc')
+     * @param  \DateTime $since Only entries made at this time or later: &#x60;since&#x60; is INCLUSIVE (an entry made at exactly &#x60;since&#x60; is returned). A date and time with an offset, such as &#x60;2026-10-01T00:00:00Z&#x60;; anything else answers 400 &#x60;INVALID_SINCE&#x60;. An entry with no time never matches, and a table with no time column answers 400 &#x60;ENTRY_TABLE_HAS_NO_TIME&#x60;. (optional)
+     * @param  \DateTime $until Only entries made before this time: &#x60;until&#x60; is EXCLUSIVE (an entry made at exactly &#x60;until&#x60; is NOT returned), so &#x60;since&#x3D;A&amp;until&#x3D;B&#x60; followed by &#x60;since&#x3D;B&amp;until&#x3D;C&#x60; counts every entry once. Same form and same refusals as &#x60;since&#x60; (400 &#x60;INVALID_UNTIL&#x60;). (optional)
+     * @param  string $cursor cursor (optional)
+     * @param  array<string,string> $context Host context filters as &#x60;context[key]&#x3D;value&#x60; (max 5 keys, counting dotted &#x60;context.key&#x60; too). Use &#x60;column.&lt;name&gt;&#x3D;value&#x60; for columns whose names collide with reserved parameters. (optional)
+     * @param  array<string,string> $filter Column filters as &#x60;filter[columnName]&#x3D;value&#x60; (same meaning as bare &#x60;columnName&#x3D;value&#x60; or &#x60;column.columnName&#x3D;value&#x60;; max 10 column filters counting all spellings). A plain &#x60;filter&#x3D;value&#x60; still filters a column named &#x60;filter&#x60;. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listManagedUserEntries'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\DeleteManagedUser200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     * @return \WidgeticApi\Model\ManagedUserEntriesPageSuccess|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function revokeManagedUserEditorSession_0($id, $session_id, string $contentType = self::contentTypes['revokeManagedUserEditorSession_0'][0])
+    public function listManagedUserEntries($id, $composition_id = null, $table = null, $limit = 25, $order = 'desc', $since = null, $until = null, $cursor = null, $context = null, $filter = null, string $contentType = self::contentTypes['listManagedUserEntries'][0])
     {
-        list($response) = $this->revokeManagedUserEditorSession_0WithHttpInfo($id, $session_id, $contentType);
+        list($response) = $this->listManagedUserEntriesWithHttpInfo($id, $composition_id, $table, $limit, $order, $since, $until, $cursor, $context, $filter, $contentType);
         return $response;
     }
 
     /**
-     * Operation revokeManagedUserEditorSession_0WithHttpInfo
+     * Operation listManagedUserEntriesWithHttpInfo
      *
-     * End one editor session of a managed user
+     * List entries across a managed user&#39;s compositions
      *
-     * @param  string $id The managed user the session is for (required)
-     * @param  string $session_id The &#x60;sessionId&#x60; of the session, from &#x60;createManagedUserEditorSession&#x60; (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revokeManagedUserEditorSession_0'] to see the possible values for this operation
+     * @param  string $id (required)
+     * @param  string $composition_id (optional)
+     * @param  string $table (optional)
+     * @param  int $limit (optional, default to 25)
+     * @param  string $order &#x60;desc&#x60; (the default) lists the newest entry first, &#x60;asc&#x60; the oldest. Entries are sorted by their time, then by their id (compared as text, byte by byte) in the same direction, so the order of two entries made at the same instant is always the same; an entry with no time counts as the oldest. A table with no time column is sorted by its id. The managed-user feed sorts by time, then by composition id, table and id. (optional, default to 'desc')
+     * @param  \DateTime $since Only entries made at this time or later: &#x60;since&#x60; is INCLUSIVE (an entry made at exactly &#x60;since&#x60; is returned). A date and time with an offset, such as &#x60;2026-10-01T00:00:00Z&#x60;; anything else answers 400 &#x60;INVALID_SINCE&#x60;. An entry with no time never matches, and a table with no time column answers 400 &#x60;ENTRY_TABLE_HAS_NO_TIME&#x60;. (optional)
+     * @param  \DateTime $until Only entries made before this time: &#x60;until&#x60; is EXCLUSIVE (an entry made at exactly &#x60;until&#x60; is NOT returned), so &#x60;since&#x3D;A&amp;until&#x3D;B&#x60; followed by &#x60;since&#x3D;B&amp;until&#x3D;C&#x60; counts every entry once. Same form and same refusals as &#x60;since&#x60; (400 &#x60;INVALID_UNTIL&#x60;). (optional)
+     * @param  string $cursor (optional)
+     * @param  array<string,string> $context Host context filters as &#x60;context[key]&#x3D;value&#x60; (max 5 keys, counting dotted &#x60;context.key&#x60; too). Use &#x60;column.&lt;name&gt;&#x3D;value&#x60; for columns whose names collide with reserved parameters. (optional)
+     * @param  array<string,string> $filter Column filters as &#x60;filter[columnName]&#x3D;value&#x60; (same meaning as bare &#x60;columnName&#x3D;value&#x60; or &#x60;column.columnName&#x3D;value&#x60;; max 10 column filters counting all spellings). A plain &#x60;filter&#x3D;value&#x60; still filters a column named &#x60;filter&#x60;. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listManagedUserEntries'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\DeleteManagedUser200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \WidgeticApi\Model\ManagedUserEntriesPageSuccess|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function revokeManagedUserEditorSession_0WithHttpInfo($id, $session_id, string $contentType = self::contentTypes['revokeManagedUserEditorSession_0'][0])
+    public function listManagedUserEntriesWithHttpInfo($id, $composition_id = null, $table = null, $limit = 25, $order = 'desc', $since = null, $until = null, $cursor = null, $context = null, $filter = null, string $contentType = self::contentTypes['listManagedUserEntries'][0])
     {
-        $request = $this->revokeManagedUserEditorSession_0Request($id, $session_id, $contentType);
+        $request = $this->listManagedUserEntriesRequest($id, $composition_id, $table, $limit, $order, $since, $until, $cursor, $context, $filter, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5871,11 +5890,11 @@ class ManagedUsersApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\WidgeticApi\Model\DeleteManagedUser200Response' === '\SplFileObject') {
+                    if ('\WidgeticApi\Model\ManagedUserEntriesPageSuccess' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\DeleteManagedUser200Response' !== 'string') {
+                        if ('\WidgeticApi\Model\ManagedUserEntriesPageSuccess' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -5893,7 +5912,622 @@ class ManagedUsersApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\DeleteManagedUser200Response', []),
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ManagedUserEntriesPageSuccess', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            $returnType = '\WidgeticApi\Model\ManagedUserEntriesPageSuccess';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ManagedUserEntriesPageSuccess',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation listManagedUserEntriesAsync
+     *
+     * List entries across a managed user&#39;s compositions
+     *
+     * @param  string $id (required)
+     * @param  string $composition_id (optional)
+     * @param  string $table (optional)
+     * @param  int $limit (optional, default to 25)
+     * @param  string $order &#x60;desc&#x60; (the default) lists the newest entry first, &#x60;asc&#x60; the oldest. Entries are sorted by their time, then by their id (compared as text, byte by byte) in the same direction, so the order of two entries made at the same instant is always the same; an entry with no time counts as the oldest. A table with no time column is sorted by its id. The managed-user feed sorts by time, then by composition id, table and id. (optional, default to 'desc')
+     * @param  \DateTime $since Only entries made at this time or later: &#x60;since&#x60; is INCLUSIVE (an entry made at exactly &#x60;since&#x60; is returned). A date and time with an offset, such as &#x60;2026-10-01T00:00:00Z&#x60;; anything else answers 400 &#x60;INVALID_SINCE&#x60;. An entry with no time never matches, and a table with no time column answers 400 &#x60;ENTRY_TABLE_HAS_NO_TIME&#x60;. (optional)
+     * @param  \DateTime $until Only entries made before this time: &#x60;until&#x60; is EXCLUSIVE (an entry made at exactly &#x60;until&#x60; is NOT returned), so &#x60;since&#x3D;A&amp;until&#x3D;B&#x60; followed by &#x60;since&#x3D;B&amp;until&#x3D;C&#x60; counts every entry once. Same form and same refusals as &#x60;since&#x60; (400 &#x60;INVALID_UNTIL&#x60;). (optional)
+     * @param  string $cursor (optional)
+     * @param  array<string,string> $context Host context filters as &#x60;context[key]&#x3D;value&#x60; (max 5 keys, counting dotted &#x60;context.key&#x60; too). Use &#x60;column.&lt;name&gt;&#x3D;value&#x60; for columns whose names collide with reserved parameters. (optional)
+     * @param  array<string,string> $filter Column filters as &#x60;filter[columnName]&#x3D;value&#x60; (same meaning as bare &#x60;columnName&#x3D;value&#x60; or &#x60;column.columnName&#x3D;value&#x60;; max 10 column filters counting all spellings). A plain &#x60;filter&#x3D;value&#x60; still filters a column named &#x60;filter&#x60;. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listManagedUserEntries'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listManagedUserEntriesAsync($id, $composition_id = null, $table = null, $limit = 25, $order = 'desc', $since = null, $until = null, $cursor = null, $context = null, $filter = null, string $contentType = self::contentTypes['listManagedUserEntries'][0])
+    {
+        return $this->listManagedUserEntriesAsyncWithHttpInfo($id, $composition_id, $table, $limit, $order, $since, $until, $cursor, $context, $filter, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation listManagedUserEntriesAsyncWithHttpInfo
+     *
+     * List entries across a managed user&#39;s compositions
+     *
+     * @param  string $id (required)
+     * @param  string $composition_id (optional)
+     * @param  string $table (optional)
+     * @param  int $limit (optional, default to 25)
+     * @param  string $order &#x60;desc&#x60; (the default) lists the newest entry first, &#x60;asc&#x60; the oldest. Entries are sorted by their time, then by their id (compared as text, byte by byte) in the same direction, so the order of two entries made at the same instant is always the same; an entry with no time counts as the oldest. A table with no time column is sorted by its id. The managed-user feed sorts by time, then by composition id, table and id. (optional, default to 'desc')
+     * @param  \DateTime $since Only entries made at this time or later: &#x60;since&#x60; is INCLUSIVE (an entry made at exactly &#x60;since&#x60; is returned). A date and time with an offset, such as &#x60;2026-10-01T00:00:00Z&#x60;; anything else answers 400 &#x60;INVALID_SINCE&#x60;. An entry with no time never matches, and a table with no time column answers 400 &#x60;ENTRY_TABLE_HAS_NO_TIME&#x60;. (optional)
+     * @param  \DateTime $until Only entries made before this time: &#x60;until&#x60; is EXCLUSIVE (an entry made at exactly &#x60;until&#x60; is NOT returned), so &#x60;since&#x3D;A&amp;until&#x3D;B&#x60; followed by &#x60;since&#x3D;B&amp;until&#x3D;C&#x60; counts every entry once. Same form and same refusals as &#x60;since&#x60; (400 &#x60;INVALID_UNTIL&#x60;). (optional)
+     * @param  string $cursor (optional)
+     * @param  array<string,string> $context Host context filters as &#x60;context[key]&#x3D;value&#x60; (max 5 keys, counting dotted &#x60;context.key&#x60; too). Use &#x60;column.&lt;name&gt;&#x3D;value&#x60; for columns whose names collide with reserved parameters. (optional)
+     * @param  array<string,string> $filter Column filters as &#x60;filter[columnName]&#x3D;value&#x60; (same meaning as bare &#x60;columnName&#x3D;value&#x60; or &#x60;column.columnName&#x3D;value&#x60;; max 10 column filters counting all spellings). A plain &#x60;filter&#x3D;value&#x60; still filters a column named &#x60;filter&#x60;. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listManagedUserEntries'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listManagedUserEntriesAsyncWithHttpInfo($id, $composition_id = null, $table = null, $limit = 25, $order = 'desc', $since = null, $until = null, $cursor = null, $context = null, $filter = null, string $contentType = self::contentTypes['listManagedUserEntries'][0])
+    {
+        $returnType = '\WidgeticApi\Model\ManagedUserEntriesPageSuccess';
+        $request = $this->listManagedUserEntriesRequest($id, $composition_id, $table, $limit, $order, $since, $until, $cursor, $context, $filter, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'listManagedUserEntries'
+     *
+     * @param  string $id (required)
+     * @param  string $composition_id (optional)
+     * @param  string $table (optional)
+     * @param  int $limit (optional, default to 25)
+     * @param  string $order &#x60;desc&#x60; (the default) lists the newest entry first, &#x60;asc&#x60; the oldest. Entries are sorted by their time, then by their id (compared as text, byte by byte) in the same direction, so the order of two entries made at the same instant is always the same; an entry with no time counts as the oldest. A table with no time column is sorted by its id. The managed-user feed sorts by time, then by composition id, table and id. (optional, default to 'desc')
+     * @param  \DateTime $since Only entries made at this time or later: &#x60;since&#x60; is INCLUSIVE (an entry made at exactly &#x60;since&#x60; is returned). A date and time with an offset, such as &#x60;2026-10-01T00:00:00Z&#x60;; anything else answers 400 &#x60;INVALID_SINCE&#x60;. An entry with no time never matches, and a table with no time column answers 400 &#x60;ENTRY_TABLE_HAS_NO_TIME&#x60;. (optional)
+     * @param  \DateTime $until Only entries made before this time: &#x60;until&#x60; is EXCLUSIVE (an entry made at exactly &#x60;until&#x60; is NOT returned), so &#x60;since&#x3D;A&amp;until&#x3D;B&#x60; followed by &#x60;since&#x3D;B&amp;until&#x3D;C&#x60; counts every entry once. Same form and same refusals as &#x60;since&#x60; (400 &#x60;INVALID_UNTIL&#x60;). (optional)
+     * @param  string $cursor (optional)
+     * @param  array<string,string> $context Host context filters as &#x60;context[key]&#x3D;value&#x60; (max 5 keys, counting dotted &#x60;context.key&#x60; too). Use &#x60;column.&lt;name&gt;&#x3D;value&#x60; for columns whose names collide with reserved parameters. (optional)
+     * @param  array<string,string> $filter Column filters as &#x60;filter[columnName]&#x3D;value&#x60; (same meaning as bare &#x60;columnName&#x3D;value&#x60; or &#x60;column.columnName&#x3D;value&#x60;; max 10 column filters counting all spellings). A plain &#x60;filter&#x3D;value&#x60; still filters a column named &#x60;filter&#x60;. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listManagedUserEntries'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function listManagedUserEntriesRequest($id, $composition_id = null, $table = null, $limit = 25, $order = 'desc', $since = null, $until = null, $cursor = null, $context = null, $filter = null, string $contentType = self::contentTypes['listManagedUserEntries'][0])
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling listManagedUserEntries'
+            );
+        }
+
+
+        if ($table !== null && strlen($table) > 63) {
+            throw new \InvalidArgumentException('invalid length for "$table" when calling ManagedUsersApi.listManagedUserEntries, must be smaller than or equal to 63.');
+        }
+        
+        if ($limit !== null && $limit > 100) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling ManagedUsersApi.listManagedUserEntries, must be smaller than or equal to 100.');
+        }
+        if ($limit !== null && $limit < 1) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling ManagedUsersApi.listManagedUserEntries, must be bigger than or equal to 1.');
+        }
+        
+
+
+
+
+
+
+
+        $resourcePath = '/managed-users/{id}/entries';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $composition_id,
+            'compositionId', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $table,
+            'table', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $limit,
+            'limit', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $order,
+            'order', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $since,
+            'since', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $until,
+            'until', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $cursor,
+            'cursor', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $context,
+            'context', // param base name
+            'object', // openApiType
+            'deepObject', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $filter,
+            'filter', // param base name
+            'object', // openApiType
+            'deepObject', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation revokeManagedUserEditorSession
+     *
+     * End one editor session of a managed user
+     *
+     * @param  string $id The managed user the session is for (required)
+     * @param  string $session_id The &#x60;sessionId&#x60; of the session, from &#x60;createManagedUserEditorSession&#x60; (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revokeManagedUserEditorSession'] to see the possible values for this operation
+     *
+     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \WidgeticApi\Model\ManagedUserRemovalResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     */
+    public function revokeManagedUserEditorSession($id, $session_id, string $contentType = self::contentTypes['revokeManagedUserEditorSession'][0])
+    {
+        list($response) = $this->revokeManagedUserEditorSessionWithHttpInfo($id, $session_id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation revokeManagedUserEditorSessionWithHttpInfo
+     *
+     * End one editor session of a managed user
+     *
+     * @param  string $id The managed user the session is for (required)
+     * @param  string $session_id The &#x60;sessionId&#x60; of the session, from &#x60;createManagedUserEditorSession&#x60; (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revokeManagedUserEditorSession'] to see the possible values for this operation
+     *
+     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \WidgeticApi\Model\ManagedUserRemovalResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function revokeManagedUserEditorSessionWithHttpInfo($id, $session_id, string $contentType = self::contentTypes['revokeManagedUserEditorSession'][0])
+    {
+        $request = $this->revokeManagedUserEditorSessionRequest($id, $session_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    if ('\WidgeticApi\Model\ManagedUserRemovalResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ManagedUserRemovalResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ManagedUserRemovalResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -5993,7 +6627,7 @@ class ManagedUsersApi
                 );
             }
 
-            $returnType = '\WidgeticApi\Model\DeleteManagedUser200Response';
+            $returnType = '\WidgeticApi\Model\ManagedUserRemovalResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -6026,7 +6660,7 @@ class ManagedUsersApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\WidgeticApi\Model\DeleteManagedUser200Response',
+                        '\WidgeticApi\Model\ManagedUserRemovalResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6061,20 +6695,20 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation revokeManagedUserEditorSession_0Async
+     * Operation revokeManagedUserEditorSessionAsync
      *
      * End one editor session of a managed user
      *
      * @param  string $id The managed user the session is for (required)
      * @param  string $session_id The &#x60;sessionId&#x60; of the session, from &#x60;createManagedUserEditorSession&#x60; (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revokeManagedUserEditorSession_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revokeManagedUserEditorSession'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function revokeManagedUserEditorSession_0Async($id, $session_id, string $contentType = self::contentTypes['revokeManagedUserEditorSession_0'][0])
+    public function revokeManagedUserEditorSessionAsync($id, $session_id, string $contentType = self::contentTypes['revokeManagedUserEditorSession'][0])
     {
-        return $this->revokeManagedUserEditorSession_0AsyncWithHttpInfo($id, $session_id, $contentType)
+        return $this->revokeManagedUserEditorSessionAsyncWithHttpInfo($id, $session_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6083,21 +6717,21 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation revokeManagedUserEditorSession_0AsyncWithHttpInfo
+     * Operation revokeManagedUserEditorSessionAsyncWithHttpInfo
      *
      * End one editor session of a managed user
      *
      * @param  string $id The managed user the session is for (required)
      * @param  string $session_id The &#x60;sessionId&#x60; of the session, from &#x60;createManagedUserEditorSession&#x60; (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revokeManagedUserEditorSession_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revokeManagedUserEditorSession'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function revokeManagedUserEditorSession_0AsyncWithHttpInfo($id, $session_id, string $contentType = self::contentTypes['revokeManagedUserEditorSession_0'][0])
+    public function revokeManagedUserEditorSessionAsyncWithHttpInfo($id, $session_id, string $contentType = self::contentTypes['revokeManagedUserEditorSession'][0])
     {
-        $returnType = '\WidgeticApi\Model\DeleteManagedUser200Response';
-        $request = $this->revokeManagedUserEditorSession_0Request($id, $session_id, $contentType);
+        $returnType = '\WidgeticApi\Model\ManagedUserRemovalResponse';
+        $request = $this->revokeManagedUserEditorSessionRequest($id, $session_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6136,29 +6770,29 @@ class ManagedUsersApi
     }
 
     /**
-     * Create request for operation 'revokeManagedUserEditorSession_0'
+     * Create request for operation 'revokeManagedUserEditorSession'
      *
      * @param  string $id The managed user the session is for (required)
      * @param  string $session_id The &#x60;sessionId&#x60; of the session, from &#x60;createManagedUserEditorSession&#x60; (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revokeManagedUserEditorSession_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revokeManagedUserEditorSession'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function revokeManagedUserEditorSession_0Request($id, $session_id, string $contentType = self::contentTypes['revokeManagedUserEditorSession_0'][0])
+    public function revokeManagedUserEditorSessionRequest($id, $session_id, string $contentType = self::contentTypes['revokeManagedUserEditorSession'][0])
     {
 
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $id when calling revokeManagedUserEditorSession_0'
+                'Missing the required parameter $id when calling revokeManagedUserEditorSession'
             );
         }
 
         // verify the required parameter 'session_id' is set
         if ($session_id === null || (is_array($session_id) && count($session_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $session_id when calling revokeManagedUserEditorSession_0'
+                'Missing the required parameter $session_id when calling revokeManagedUserEditorSession'
             );
         }
 
@@ -6248,38 +6882,38 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation revokeManagedUserEditorSessions_0
+     * Operation revokeManagedUserEditorSessions
      *
      * End every editor session of a managed user
      *
      * @param  string $id The managed user whose sessions end (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revokeManagedUserEditorSessions_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revokeManagedUserEditorSessions'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\RevokeManagedUserEditorSessionsResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function revokeManagedUserEditorSessions_0($id, string $contentType = self::contentTypes['revokeManagedUserEditorSessions_0'][0])
+    public function revokeManagedUserEditorSessions($id, string $contentType = self::contentTypes['revokeManagedUserEditorSessions'][0])
     {
-        list($response) = $this->revokeManagedUserEditorSessions_0WithHttpInfo($id, $contentType);
+        list($response) = $this->revokeManagedUserEditorSessionsWithHttpInfo($id, $contentType);
         return $response;
     }
 
     /**
-     * Operation revokeManagedUserEditorSessions_0WithHttpInfo
+     * Operation revokeManagedUserEditorSessionsWithHttpInfo
      *
      * End every editor session of a managed user
      *
      * @param  string $id The managed user whose sessions end (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revokeManagedUserEditorSessions_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revokeManagedUserEditorSessions'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\RevokeManagedUserEditorSessionsResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function revokeManagedUserEditorSessions_0WithHttpInfo($id, string $contentType = self::contentTypes['revokeManagedUserEditorSessions_0'][0])
+    public function revokeManagedUserEditorSessionsWithHttpInfo($id, string $contentType = self::contentTypes['revokeManagedUserEditorSessions'][0])
     {
-        $request = $this->revokeManagedUserEditorSessions_0Request($id, $contentType);
+        $request = $this->revokeManagedUserEditorSessionsRequest($id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -6496,19 +7130,19 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation revokeManagedUserEditorSessions_0Async
+     * Operation revokeManagedUserEditorSessionsAsync
      *
      * End every editor session of a managed user
      *
      * @param  string $id The managed user whose sessions end (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revokeManagedUserEditorSessions_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revokeManagedUserEditorSessions'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function revokeManagedUserEditorSessions_0Async($id, string $contentType = self::contentTypes['revokeManagedUserEditorSessions_0'][0])
+    public function revokeManagedUserEditorSessionsAsync($id, string $contentType = self::contentTypes['revokeManagedUserEditorSessions'][0])
     {
-        return $this->revokeManagedUserEditorSessions_0AsyncWithHttpInfo($id, $contentType)
+        return $this->revokeManagedUserEditorSessionsAsyncWithHttpInfo($id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6517,20 +7151,20 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation revokeManagedUserEditorSessions_0AsyncWithHttpInfo
+     * Operation revokeManagedUserEditorSessionsAsyncWithHttpInfo
      *
      * End every editor session of a managed user
      *
      * @param  string $id The managed user whose sessions end (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revokeManagedUserEditorSessions_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revokeManagedUserEditorSessions'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function revokeManagedUserEditorSessions_0AsyncWithHttpInfo($id, string $contentType = self::contentTypes['revokeManagedUserEditorSessions_0'][0])
+    public function revokeManagedUserEditorSessionsAsyncWithHttpInfo($id, string $contentType = self::contentTypes['revokeManagedUserEditorSessions'][0])
     {
         $returnType = '\WidgeticApi\Model\RevokeManagedUserEditorSessionsResponse';
-        $request = $this->revokeManagedUserEditorSessions_0Request($id, $contentType);
+        $request = $this->revokeManagedUserEditorSessionsRequest($id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6569,21 +7203,21 @@ class ManagedUsersApi
     }
 
     /**
-     * Create request for operation 'revokeManagedUserEditorSessions_0'
+     * Create request for operation 'revokeManagedUserEditorSessions'
      *
      * @param  string $id The managed user whose sessions end (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revokeManagedUserEditorSessions_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revokeManagedUserEditorSessions'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function revokeManagedUserEditorSessions_0Request($id, string $contentType = self::contentTypes['revokeManagedUserEditorSessions_0'][0])
+    public function revokeManagedUserEditorSessionsRequest($id, string $contentType = self::contentTypes['revokeManagedUserEditorSessions'][0])
     {
 
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $id when calling revokeManagedUserEditorSessions_0'
+                'Missing the required parameter $id when calling revokeManagedUserEditorSessions'
             );
         }
 
@@ -6665,40 +7299,40 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation setManagedUserDesignDefaults_0
+     * Operation setManagedUserDesignDefaults
      *
      * Set or clear design defaults for one managed user
      *
      * @param  string $id id (required)
      * @param  \WidgeticApi\Model\SetPartnerDesignDefaultsRequest $set_partner_design_defaults_request set_partner_design_defaults_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setManagedUserDesignDefaults_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setManagedUserDesignDefaults'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\GetPartnerDesignDefaults200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     * @return \WidgeticApi\Model\DesignDefaultsResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function setManagedUserDesignDefaults_0($id, $set_partner_design_defaults_request, string $contentType = self::contentTypes['setManagedUserDesignDefaults_0'][0])
+    public function setManagedUserDesignDefaults($id, $set_partner_design_defaults_request, string $contentType = self::contentTypes['setManagedUserDesignDefaults'][0])
     {
-        list($response) = $this->setManagedUserDesignDefaults_0WithHttpInfo($id, $set_partner_design_defaults_request, $contentType);
+        list($response) = $this->setManagedUserDesignDefaultsWithHttpInfo($id, $set_partner_design_defaults_request, $contentType);
         return $response;
     }
 
     /**
-     * Operation setManagedUserDesignDefaults_0WithHttpInfo
+     * Operation setManagedUserDesignDefaultsWithHttpInfo
      *
      * Set or clear design defaults for one managed user
      *
      * @param  string $id (required)
      * @param  \WidgeticApi\Model\SetPartnerDesignDefaultsRequest $set_partner_design_defaults_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setManagedUserDesignDefaults_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setManagedUserDesignDefaults'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\GetPartnerDesignDefaults200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \WidgeticApi\Model\DesignDefaultsResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function setManagedUserDesignDefaults_0WithHttpInfo($id, $set_partner_design_defaults_request, string $contentType = self::contentTypes['setManagedUserDesignDefaults_0'][0])
+    public function setManagedUserDesignDefaultsWithHttpInfo($id, $set_partner_design_defaults_request, string $contentType = self::contentTypes['setManagedUserDesignDefaults'][0])
     {
-        $request = $this->setManagedUserDesignDefaults_0Request($id, $set_partner_design_defaults_request, $contentType);
+        $request = $this->setManagedUserDesignDefaultsRequest($id, $set_partner_design_defaults_request, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -6725,11 +7359,11 @@ class ManagedUsersApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\WidgeticApi\Model\GetPartnerDesignDefaults200Response' === '\SplFileObject') {
+                    if ('\WidgeticApi\Model\DesignDefaultsResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\GetPartnerDesignDefaults200Response' !== 'string') {
+                        if ('\WidgeticApi\Model\DesignDefaultsResponse' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -6747,7 +7381,7 @@ class ManagedUsersApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\GetPartnerDesignDefaults200Response', []),
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\DesignDefaultsResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -6874,7 +7508,7 @@ class ManagedUsersApi
                 );
             }
 
-            $returnType = '\WidgeticApi\Model\GetPartnerDesignDefaults200Response';
+            $returnType = '\WidgeticApi\Model\DesignDefaultsResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -6907,7 +7541,7 @@ class ManagedUsersApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\WidgeticApi\Model\GetPartnerDesignDefaults200Response',
+                        '\WidgeticApi\Model\DesignDefaultsResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6950,20 +7584,20 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation setManagedUserDesignDefaults_0Async
+     * Operation setManagedUserDesignDefaultsAsync
      *
      * Set or clear design defaults for one managed user
      *
      * @param  string $id (required)
      * @param  \WidgeticApi\Model\SetPartnerDesignDefaultsRequest $set_partner_design_defaults_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setManagedUserDesignDefaults_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setManagedUserDesignDefaults'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function setManagedUserDesignDefaults_0Async($id, $set_partner_design_defaults_request, string $contentType = self::contentTypes['setManagedUserDesignDefaults_0'][0])
+    public function setManagedUserDesignDefaultsAsync($id, $set_partner_design_defaults_request, string $contentType = self::contentTypes['setManagedUserDesignDefaults'][0])
     {
-        return $this->setManagedUserDesignDefaults_0AsyncWithHttpInfo($id, $set_partner_design_defaults_request, $contentType)
+        return $this->setManagedUserDesignDefaultsAsyncWithHttpInfo($id, $set_partner_design_defaults_request, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6972,21 +7606,21 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation setManagedUserDesignDefaults_0AsyncWithHttpInfo
+     * Operation setManagedUserDesignDefaultsAsyncWithHttpInfo
      *
      * Set or clear design defaults for one managed user
      *
      * @param  string $id (required)
      * @param  \WidgeticApi\Model\SetPartnerDesignDefaultsRequest $set_partner_design_defaults_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setManagedUserDesignDefaults_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setManagedUserDesignDefaults'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function setManagedUserDesignDefaults_0AsyncWithHttpInfo($id, $set_partner_design_defaults_request, string $contentType = self::contentTypes['setManagedUserDesignDefaults_0'][0])
+    public function setManagedUserDesignDefaultsAsyncWithHttpInfo($id, $set_partner_design_defaults_request, string $contentType = self::contentTypes['setManagedUserDesignDefaults'][0])
     {
-        $returnType = '\WidgeticApi\Model\GetPartnerDesignDefaults200Response';
-        $request = $this->setManagedUserDesignDefaults_0Request($id, $set_partner_design_defaults_request, $contentType);
+        $returnType = '\WidgeticApi\Model\DesignDefaultsResponse';
+        $request = $this->setManagedUserDesignDefaultsRequest($id, $set_partner_design_defaults_request, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -7025,29 +7659,29 @@ class ManagedUsersApi
     }
 
     /**
-     * Create request for operation 'setManagedUserDesignDefaults_0'
+     * Create request for operation 'setManagedUserDesignDefaults'
      *
      * @param  string $id (required)
      * @param  \WidgeticApi\Model\SetPartnerDesignDefaultsRequest $set_partner_design_defaults_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setManagedUserDesignDefaults_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setManagedUserDesignDefaults'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function setManagedUserDesignDefaults_0Request($id, $set_partner_design_defaults_request, string $contentType = self::contentTypes['setManagedUserDesignDefaults_0'][0])
+    public function setManagedUserDesignDefaultsRequest($id, $set_partner_design_defaults_request, string $contentType = self::contentTypes['setManagedUserDesignDefaults'][0])
     {
 
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $id when calling setManagedUserDesignDefaults_0'
+                'Missing the required parameter $id when calling setManagedUserDesignDefaults'
             );
         }
 
         // verify the required parameter 'set_partner_design_defaults_request' is set
         if ($set_partner_design_defaults_request === null || (is_array($set_partner_design_defaults_request) && count($set_partner_design_defaults_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $set_partner_design_defaults_request when calling setManagedUserDesignDefaults_0'
+                'Missing the required parameter $set_partner_design_defaults_request when calling setManagedUserDesignDefaults'
             );
         }
 
@@ -7136,40 +7770,40 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation setManagedUserLimits_0
+     * Operation setManagedUserLimits
      *
      * Set or clear the monthly credit cap for one managed user
      *
      * @param  string $id id (required)
      * @param  \WidgeticApi\Model\SetManagedUserLimitsRequest $set_managed_user_limits_request set_managed_user_limits_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setManagedUserLimits_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setManagedUserLimits'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\GetManagedUserLimits200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     * @return \WidgeticApi\Model\ManagedUserLimitsResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function setManagedUserLimits_0($id, $set_managed_user_limits_request, string $contentType = self::contentTypes['setManagedUserLimits_0'][0])
+    public function setManagedUserLimits($id, $set_managed_user_limits_request, string $contentType = self::contentTypes['setManagedUserLimits'][0])
     {
-        list($response) = $this->setManagedUserLimits_0WithHttpInfo($id, $set_managed_user_limits_request, $contentType);
+        list($response) = $this->setManagedUserLimitsWithHttpInfo($id, $set_managed_user_limits_request, $contentType);
         return $response;
     }
 
     /**
-     * Operation setManagedUserLimits_0WithHttpInfo
+     * Operation setManagedUserLimitsWithHttpInfo
      *
      * Set or clear the monthly credit cap for one managed user
      *
      * @param  string $id (required)
      * @param  \WidgeticApi\Model\SetManagedUserLimitsRequest $set_managed_user_limits_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setManagedUserLimits_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setManagedUserLimits'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\GetManagedUserLimits200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \WidgeticApi\Model\ManagedUserLimitsResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function setManagedUserLimits_0WithHttpInfo($id, $set_managed_user_limits_request, string $contentType = self::contentTypes['setManagedUserLimits_0'][0])
+    public function setManagedUserLimitsWithHttpInfo($id, $set_managed_user_limits_request, string $contentType = self::contentTypes['setManagedUserLimits'][0])
     {
-        $request = $this->setManagedUserLimits_0Request($id, $set_managed_user_limits_request, $contentType);
+        $request = $this->setManagedUserLimitsRequest($id, $set_managed_user_limits_request, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -7196,11 +7830,11 @@ class ManagedUsersApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\WidgeticApi\Model\GetManagedUserLimits200Response' === '\SplFileObject') {
+                    if ('\WidgeticApi\Model\ManagedUserLimitsResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\GetManagedUserLimits200Response' !== 'string') {
+                        if ('\WidgeticApi\Model\ManagedUserLimitsResponse' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -7218,7 +7852,7 @@ class ManagedUsersApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\GetManagedUserLimits200Response', []),
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ManagedUserLimitsResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -7345,7 +7979,7 @@ class ManagedUsersApi
                 );
             }
 
-            $returnType = '\WidgeticApi\Model\GetManagedUserLimits200Response';
+            $returnType = '\WidgeticApi\Model\ManagedUserLimitsResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -7378,7 +8012,7 @@ class ManagedUsersApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\WidgeticApi\Model\GetManagedUserLimits200Response',
+                        '\WidgeticApi\Model\ManagedUserLimitsResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7421,20 +8055,20 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation setManagedUserLimits_0Async
+     * Operation setManagedUserLimitsAsync
      *
      * Set or clear the monthly credit cap for one managed user
      *
      * @param  string $id (required)
      * @param  \WidgeticApi\Model\SetManagedUserLimitsRequest $set_managed_user_limits_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setManagedUserLimits_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setManagedUserLimits'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function setManagedUserLimits_0Async($id, $set_managed_user_limits_request, string $contentType = self::contentTypes['setManagedUserLimits_0'][0])
+    public function setManagedUserLimitsAsync($id, $set_managed_user_limits_request, string $contentType = self::contentTypes['setManagedUserLimits'][0])
     {
-        return $this->setManagedUserLimits_0AsyncWithHttpInfo($id, $set_managed_user_limits_request, $contentType)
+        return $this->setManagedUserLimitsAsyncWithHttpInfo($id, $set_managed_user_limits_request, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -7443,21 +8077,21 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation setManagedUserLimits_0AsyncWithHttpInfo
+     * Operation setManagedUserLimitsAsyncWithHttpInfo
      *
      * Set or clear the monthly credit cap for one managed user
      *
      * @param  string $id (required)
      * @param  \WidgeticApi\Model\SetManagedUserLimitsRequest $set_managed_user_limits_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setManagedUserLimits_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setManagedUserLimits'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function setManagedUserLimits_0AsyncWithHttpInfo($id, $set_managed_user_limits_request, string $contentType = self::contentTypes['setManagedUserLimits_0'][0])
+    public function setManagedUserLimitsAsyncWithHttpInfo($id, $set_managed_user_limits_request, string $contentType = self::contentTypes['setManagedUserLimits'][0])
     {
-        $returnType = '\WidgeticApi\Model\GetManagedUserLimits200Response';
-        $request = $this->setManagedUserLimits_0Request($id, $set_managed_user_limits_request, $contentType);
+        $returnType = '\WidgeticApi\Model\ManagedUserLimitsResponse';
+        $request = $this->setManagedUserLimitsRequest($id, $set_managed_user_limits_request, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -7496,29 +8130,29 @@ class ManagedUsersApi
     }
 
     /**
-     * Create request for operation 'setManagedUserLimits_0'
+     * Create request for operation 'setManagedUserLimits'
      *
      * @param  string $id (required)
      * @param  \WidgeticApi\Model\SetManagedUserLimitsRequest $set_managed_user_limits_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setManagedUserLimits_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setManagedUserLimits'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function setManagedUserLimits_0Request($id, $set_managed_user_limits_request, string $contentType = self::contentTypes['setManagedUserLimits_0'][0])
+    public function setManagedUserLimitsRequest($id, $set_managed_user_limits_request, string $contentType = self::contentTypes['setManagedUserLimits'][0])
     {
 
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $id when calling setManagedUserLimits_0'
+                'Missing the required parameter $id when calling setManagedUserLimits'
             );
         }
 
         // verify the required parameter 'set_managed_user_limits_request' is set
         if ($set_managed_user_limits_request === null || (is_array($set_managed_user_limits_request) && count($set_managed_user_limits_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $set_managed_user_limits_request when calling setManagedUserLimits_0'
+                'Missing the required parameter $set_managed_user_limits_request when calling setManagedUserLimits'
             );
         }
 
@@ -7607,42 +8241,42 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation updateManagedUser_0
+     * Operation updateManagedUser
      *
      * Update Managed User
      *
      * @param  string $id ID of the managed user to update (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\UpdateManagedUser $update_managed_user update_managed_user (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateManagedUser_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateManagedUser'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\ManagedUserResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function updateManagedUser_0($id, $idempotency_key, $update_managed_user, string $contentType = self::contentTypes['updateManagedUser_0'][0])
+    public function updateManagedUser($id, $idempotency_key, $update_managed_user, string $contentType = self::contentTypes['updateManagedUser'][0])
     {
-        list($response) = $this->updateManagedUser_0WithHttpInfo($id, $idempotency_key, $update_managed_user, $contentType);
+        list($response) = $this->updateManagedUserWithHttpInfo($id, $idempotency_key, $update_managed_user, $contentType);
         return $response;
     }
 
     /**
-     * Operation updateManagedUser_0WithHttpInfo
+     * Operation updateManagedUserWithHttpInfo
      *
      * Update Managed User
      *
      * @param  string $id ID of the managed user to update (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\UpdateManagedUser $update_managed_user (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateManagedUser_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateManagedUser'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\ManagedUserResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateManagedUser_0WithHttpInfo($id, $idempotency_key, $update_managed_user, string $contentType = self::contentTypes['updateManagedUser_0'][0])
+    public function updateManagedUserWithHttpInfo($id, $idempotency_key, $update_managed_user, string $contentType = self::contentTypes['updateManagedUser'][0])
     {
-        $request = $this->updateManagedUser_0Request($id, $idempotency_key, $update_managed_user, $contentType);
+        $request = $this->updateManagedUserRequest($id, $idempotency_key, $update_managed_user, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -7929,21 +8563,21 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation updateManagedUser_0Async
+     * Operation updateManagedUserAsync
      *
      * Update Managed User
      *
      * @param  string $id ID of the managed user to update (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\UpdateManagedUser $update_managed_user (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateManagedUser_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateManagedUser'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateManagedUser_0Async($id, $idempotency_key, $update_managed_user, string $contentType = self::contentTypes['updateManagedUser_0'][0])
+    public function updateManagedUserAsync($id, $idempotency_key, $update_managed_user, string $contentType = self::contentTypes['updateManagedUser'][0])
     {
-        return $this->updateManagedUser_0AsyncWithHttpInfo($id, $idempotency_key, $update_managed_user, $contentType)
+        return $this->updateManagedUserAsyncWithHttpInfo($id, $idempotency_key, $update_managed_user, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -7952,22 +8586,22 @@ class ManagedUsersApi
     }
 
     /**
-     * Operation updateManagedUser_0AsyncWithHttpInfo
+     * Operation updateManagedUserAsyncWithHttpInfo
      *
      * Update Managed User
      *
      * @param  string $id ID of the managed user to update (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\UpdateManagedUser $update_managed_user (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateManagedUser_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateManagedUser'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateManagedUser_0AsyncWithHttpInfo($id, $idempotency_key, $update_managed_user, string $contentType = self::contentTypes['updateManagedUser_0'][0])
+    public function updateManagedUserAsyncWithHttpInfo($id, $idempotency_key, $update_managed_user, string $contentType = self::contentTypes['updateManagedUser'][0])
     {
         $returnType = '\WidgeticApi\Model\ManagedUserResponse';
-        $request = $this->updateManagedUser_0Request($id, $idempotency_key, $update_managed_user, $contentType);
+        $request = $this->updateManagedUserRequest($id, $idempotency_key, $update_managed_user, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -8006,46 +8640,46 @@ class ManagedUsersApi
     }
 
     /**
-     * Create request for operation 'updateManagedUser_0'
+     * Create request for operation 'updateManagedUser'
      *
      * @param  string $id ID of the managed user to update (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\UpdateManagedUser $update_managed_user (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateManagedUser_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateManagedUser'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateManagedUser_0Request($id, $idempotency_key, $update_managed_user, string $contentType = self::contentTypes['updateManagedUser_0'][0])
+    public function updateManagedUserRequest($id, $idempotency_key, $update_managed_user, string $contentType = self::contentTypes['updateManagedUser'][0])
     {
 
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $id when calling updateManagedUser_0'
+                'Missing the required parameter $id when calling updateManagedUser'
             );
         }
 
         // verify the required parameter 'idempotency_key' is set
         if ($idempotency_key === null || (is_array($idempotency_key) && count($idempotency_key) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $idempotency_key when calling updateManagedUser_0'
+                'Missing the required parameter $idempotency_key when calling updateManagedUser'
             );
         }
         if (strlen($idempotency_key) > 50) {
-            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ManagedUsersApi.updateManagedUser_0, must be smaller than or equal to 50.');
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ManagedUsersApi.updateManagedUser, must be smaller than or equal to 50.');
         }
         if (strlen($idempotency_key) < 8) {
-            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ManagedUsersApi.updateManagedUser_0, must be bigger than or equal to 8.');
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ManagedUsersApi.updateManagedUser, must be bigger than or equal to 8.');
         }
         if (!preg_match("/^[a-zA-Z0-9_-]{8,50}$/", $idempotency_key)) {
-            throw new \InvalidArgumentException("invalid value for \"idempotency_key\" when calling ManagedUsersApi.updateManagedUser_0, must conform to the pattern /^[a-zA-Z0-9_-]{8,50}$/.");
+            throw new \InvalidArgumentException("invalid value for \"idempotency_key\" when calling ManagedUsersApi.updateManagedUser, must conform to the pattern /^[a-zA-Z0-9_-]{8,50}$/.");
         }
         
         // verify the required parameter 'update_managed_user' is set
         if ($update_managed_user === null || (is_array($update_managed_user) && count($update_managed_user) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $update_managed_user when calling updateManagedUser_0'
+                'Missing the required parameter $update_managed_user when calling updateManagedUser'
             );
         }
 

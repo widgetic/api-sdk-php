@@ -381,8 +381,8 @@ class BrandSpacing implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['radius_s'] === null) {
             $invalidProperties[] = "'radius_s' can't be null";
         }
-        if (($this->container['radius_s'] > 64)) {
-            $invalidProperties[] = "invalid value for 'radius_s', must be smaller than or equal to 64.";
+        if (($this->container['radius_s'] > 40)) {
+            $invalidProperties[] = "invalid value for 'radius_s', must be smaller than or equal to 40.";
         }
 
         if (($this->container['radius_s'] < 0)) {
@@ -392,8 +392,8 @@ class BrandSpacing implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['radius_m'] === null) {
             $invalidProperties[] = "'radius_m' can't be null";
         }
-        if (($this->container['radius_m'] > 64)) {
-            $invalidProperties[] = "invalid value for 'radius_m', must be smaller than or equal to 64.";
+        if (($this->container['radius_m'] > 40)) {
+            $invalidProperties[] = "invalid value for 'radius_m', must be smaller than or equal to 40.";
         }
 
         if (($this->container['radius_m'] < 0)) {
@@ -403,8 +403,8 @@ class BrandSpacing implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['radius_l'] === null) {
             $invalidProperties[] = "'radius_l' can't be null";
         }
-        if (($this->container['radius_l'] > 64)) {
-            $invalidProperties[] = "invalid value for 'radius_l', must be smaller than or equal to 64.";
+        if (($this->container['radius_l'] > 40)) {
+            $invalidProperties[] = "invalid value for 'radius_l', must be smaller than or equal to 40.";
         }
 
         if (($this->container['radius_l'] < 0)) {
@@ -624,8 +624,8 @@ class BrandSpacing implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable radius_s cannot be null');
         }
 
-        if (($radius_s > 64)) {
-            throw new \InvalidArgumentException('invalid value for $radius_s when calling BrandSpacing., must be smaller than or equal to 64.');
+        if (($radius_s > 40)) {
+            throw new \InvalidArgumentException('invalid value for $radius_s when calling BrandSpacing., must be smaller than or equal to 40.');
         }
         if (($radius_s < 0)) {
             throw new \InvalidArgumentException('invalid value for $radius_s when calling BrandSpacing., must be bigger than or equal to 0.');
@@ -659,8 +659,8 @@ class BrandSpacing implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable radius_m cannot be null');
         }
 
-        if (($radius_m > 64)) {
-            throw new \InvalidArgumentException('invalid value for $radius_m when calling BrandSpacing., must be smaller than or equal to 64.');
+        if (($radius_m > 40)) {
+            throw new \InvalidArgumentException('invalid value for $radius_m when calling BrandSpacing., must be smaller than or equal to 40.');
         }
         if (($radius_m < 0)) {
             throw new \InvalidArgumentException('invalid value for $radius_m when calling BrandSpacing., must be bigger than or equal to 0.');
@@ -694,8 +694,8 @@ class BrandSpacing implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable radius_l cannot be null');
         }
 
-        if (($radius_l > 64)) {
-            throw new \InvalidArgumentException('invalid value for $radius_l when calling BrandSpacing., must be smaller than or equal to 64.');
+        if (($radius_l > 40)) {
+            throw new \InvalidArgumentException('invalid value for $radius_l when calling BrandSpacing., must be smaller than or equal to 40.');
         }
         if (($radius_l < 0)) {
             throw new \InvalidArgumentException('invalid value for $radius_l when calling BrandSpacing., must be bigger than or equal to 0.');

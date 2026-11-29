@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  * BrandKitTokensTest Class Doc Comment
  *
  * @category    Class
- * @description Colors, fonts by role, spacing and corner radii of a Brand Kit.
+ * @description Colors, fonts by role, text styles, spacing and corner radii of a Brand Kit.
  * @package     WidgeticApi
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech
@@ -92,6 +92,15 @@ class BrandKitTokensTest extends TestCase
      * Test attribute "fonts"
      */
     public function testPropertyFonts()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "text_styles"
+     */
+    public function testPropertyTextStyles()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

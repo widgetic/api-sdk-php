@@ -72,96 +72,96 @@ class BrandKitApiTest extends TestCase
     }
 
     /**
-     * Test case for deleteBrandKitAsset_0
-     *
-     * Remove a font or icon from the Brand Kit.
-     *
-     */
-    public function testDeleteBrandKitAsset0()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for deleteBrandKit_0
+     * Test case for deleteBrandKit
      *
      * Reset the Brand Kit to the default.
      *
      */
-    public function testDeleteBrandKit0()
+    public function testDeleteBrandKit()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getBrandKit_0
+     * Test case for deleteBrandKitAsset
+     *
+     * Remove a font or icon from the Brand Kit.
+     *
+     */
+    public function testDeleteBrandKitAsset()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for getBrandKit
      *
      * The Brand Kit of the current workspace.
      *
      */
-    public function testGetBrandKit0()
+    public function testGetBrandKit()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for patchBrandKitAsset_0
-     *
-     * Rename an icon or relabel a font variant.
-     *
-     */
-    public function testPatchBrandKitAsset0()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for patchBrandKit_0
+     * Test case for patchBrandKit
      *
      * Change part of the Brand Kit.
      *
      */
-    public function testPatchBrandKit0()
+    public function testPatchBrandKit()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for postBrandKitFont_0
+     * Test case for patchBrandKitAsset
+     *
+     * Rename an icon or relabel a font variant.
+     *
+     */
+    public function testPatchBrandKitAsset()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for postBrandKitFont
      *
      * Upload a font file to the Brand Kit.
      *
      */
-    public function testPostBrandKitFont0()
+    public function testPostBrandKitFont()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for postBrandKitIcon_0
+     * Test case for postBrandKitIcon
      *
      * Add a named SVG icon to the Brand Kit.
      *
      */
-    public function testPostBrandKitIcon0()
+    public function testPostBrandKitIcon()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for putBrandKit_0
+     * Test case for putBrandKit
      *
      * Save Brand Kit tokens.
      *
      */
-    public function testPutBrandKit0()
+    public function testPutBrandKit()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

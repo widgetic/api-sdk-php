@@ -72,24 +72,24 @@ class EntitlementsApiTest extends TestCase
     }
 
     /**
-     * Test case for getManagedUserEntitlements_0
+     * Test case for getManagedUserEntitlements
      *
      * Get managed user entitlements.
      *
      */
-    public function testGetManagedUserEntitlements0()
+    public function testGetManagedUserEntitlements()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getPartnerEntitlements_0
+     * Test case for getPartnerEntitlements
      *
      * Get partner entitlements.
      *
      */
-    public function testGetPartnerEntitlements0()
+    public function testGetPartnerEntitlements()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

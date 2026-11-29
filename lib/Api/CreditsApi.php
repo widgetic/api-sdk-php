@@ -71,10 +71,10 @@ class CreditsApi
 
     /** @var string[] $contentTypes **/
     public const contentTypes = [
-        'getUserCreditBalance_0' => [
+        'getUserCreditBalance' => [
             'application/json',
         ],
-        'getUserCreditTransactions_0' => [
+        'getUserCreditTransactions' => [
             'application/json',
         ],
     ];
@@ -126,38 +126,38 @@ class CreditsApi
     }
 
     /**
-     * Operation getUserCreditBalance_0
+     * Operation getUserCreditBalance
      *
      * Get an account&#39;s credit balance
      *
      * @param  string $user_id The account whose balance to read (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserCreditBalance_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserCreditBalance'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\AccountCreditBalanceResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     * @return \WidgeticApi\Model\AccountCreditBalanceResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function getUserCreditBalance_0($user_id, string $contentType = self::contentTypes['getUserCreditBalance_0'][0])
+    public function getUserCreditBalance($user_id, string $contentType = self::contentTypes['getUserCreditBalance'][0])
     {
-        list($response) = $this->getUserCreditBalance_0WithHttpInfo($user_id, $contentType);
+        list($response) = $this->getUserCreditBalanceWithHttpInfo($user_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation getUserCreditBalance_0WithHttpInfo
+     * Operation getUserCreditBalanceWithHttpInfo
      *
      * Get an account&#39;s credit balance
      *
      * @param  string $user_id The account whose balance to read (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserCreditBalance_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserCreditBalance'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\AccountCreditBalanceResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \WidgeticApi\Model\AccountCreditBalanceResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getUserCreditBalance_0WithHttpInfo($user_id, string $contentType = self::contentTypes['getUserCreditBalance_0'][0])
+    public function getUserCreditBalanceWithHttpInfo($user_id, string $contentType = self::contentTypes['getUserCreditBalance'][0])
     {
-        $request = $this->getUserCreditBalance_0Request($user_id, $contentType);
+        $request = $this->getUserCreditBalanceRequest($user_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -291,6 +291,33 @@ class CreditsApi
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
+                case 503:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
             }
 
             if ($statusCode < 200 || $statusCode > 299) {
@@ -368,25 +395,33 @@ class CreditsApi
                     );
                     $e->setResponseObject($data);
                     break;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
             }
             throw $e;
         }
     }
 
     /**
-     * Operation getUserCreditBalance_0Async
+     * Operation getUserCreditBalanceAsync
      *
      * Get an account&#39;s credit balance
      *
      * @param  string $user_id The account whose balance to read (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserCreditBalance_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserCreditBalance'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getUserCreditBalance_0Async($user_id, string $contentType = self::contentTypes['getUserCreditBalance_0'][0])
+    public function getUserCreditBalanceAsync($user_id, string $contentType = self::contentTypes['getUserCreditBalance'][0])
     {
-        return $this->getUserCreditBalance_0AsyncWithHttpInfo($user_id, $contentType)
+        return $this->getUserCreditBalanceAsyncWithHttpInfo($user_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -395,20 +430,20 @@ class CreditsApi
     }
 
     /**
-     * Operation getUserCreditBalance_0AsyncWithHttpInfo
+     * Operation getUserCreditBalanceAsyncWithHttpInfo
      *
      * Get an account&#39;s credit balance
      *
      * @param  string $user_id The account whose balance to read (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserCreditBalance_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserCreditBalance'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getUserCreditBalance_0AsyncWithHttpInfo($user_id, string $contentType = self::contentTypes['getUserCreditBalance_0'][0])
+    public function getUserCreditBalanceAsyncWithHttpInfo($user_id, string $contentType = self::contentTypes['getUserCreditBalance'][0])
     {
         $returnType = '\WidgeticApi\Model\AccountCreditBalanceResponse';
-        $request = $this->getUserCreditBalance_0Request($user_id, $contentType);
+        $request = $this->getUserCreditBalanceRequest($user_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -447,21 +482,21 @@ class CreditsApi
     }
 
     /**
-     * Create request for operation 'getUserCreditBalance_0'
+     * Create request for operation 'getUserCreditBalance'
      *
      * @param  string $user_id The account whose balance to read (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserCreditBalance_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserCreditBalance'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getUserCreditBalance_0Request($user_id, string $contentType = self::contentTypes['getUserCreditBalance_0'][0])
+    public function getUserCreditBalanceRequest($user_id, string $contentType = self::contentTypes['getUserCreditBalance'][0])
     {
 
         // verify the required parameter 'user_id' is set
         if ($user_id === null || (is_array($user_id) && count($user_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $user_id when calling getUserCreditBalance_0'
+                'Missing the required parameter $user_id when calling getUserCreditBalance'
             );
         }
 
@@ -543,7 +578,7 @@ class CreditsApi
     }
 
     /**
-     * Operation getUserCreditTransactions_0
+     * Operation getUserCreditTransactions
      *
      * List an account&#39;s credit ledger
      *
@@ -551,20 +586,20 @@ class CreditsApi
      * @param  string $transaction_type Only entries of this type, for instance &#x60;debit&#x60; for the credits spent. The types are listed on &#x60;AccountCreditTransaction&#x60;. (optional)
      * @param  int $limit Maximum number of entries to return (optional, default to 100)
      * @param  int $offset Number of entries to skip (optional, default to 0)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserCreditTransactions_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserCreditTransactions'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\GetPartnerCreditTransactions200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     * @return \WidgeticApi\Model\AccountCreditTransactionListResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function getUserCreditTransactions_0($user_id, $transaction_type = null, $limit = 100, $offset = 0, string $contentType = self::contentTypes['getUserCreditTransactions_0'][0])
+    public function getUserCreditTransactions($user_id, $transaction_type = null, $limit = 100, $offset = 0, string $contentType = self::contentTypes['getUserCreditTransactions'][0])
     {
-        list($response) = $this->getUserCreditTransactions_0WithHttpInfo($user_id, $transaction_type, $limit, $offset, $contentType);
+        list($response) = $this->getUserCreditTransactionsWithHttpInfo($user_id, $transaction_type, $limit, $offset, $contentType);
         return $response;
     }
 
     /**
-     * Operation getUserCreditTransactions_0WithHttpInfo
+     * Operation getUserCreditTransactionsWithHttpInfo
      *
      * List an account&#39;s credit ledger
      *
@@ -572,15 +607,15 @@ class CreditsApi
      * @param  string $transaction_type Only entries of this type, for instance &#x60;debit&#x60; for the credits spent. The types are listed on &#x60;AccountCreditTransaction&#x60;. (optional)
      * @param  int $limit Maximum number of entries to return (optional, default to 100)
      * @param  int $offset Number of entries to skip (optional, default to 0)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserCreditTransactions_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserCreditTransactions'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\GetPartnerCreditTransactions200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \WidgeticApi\Model\AccountCreditTransactionListResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getUserCreditTransactions_0WithHttpInfo($user_id, $transaction_type = null, $limit = 100, $offset = 0, string $contentType = self::contentTypes['getUserCreditTransactions_0'][0])
+    public function getUserCreditTransactionsWithHttpInfo($user_id, $transaction_type = null, $limit = 100, $offset = 0, string $contentType = self::contentTypes['getUserCreditTransactions'][0])
     {
-        $request = $this->getUserCreditTransactions_0Request($user_id, $transaction_type, $limit, $offset, $contentType);
+        $request = $this->getUserCreditTransactionsRequest($user_id, $transaction_type, $limit, $offset, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -607,11 +642,11 @@ class CreditsApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\WidgeticApi\Model\GetPartnerCreditTransactions200Response' === '\SplFileObject') {
+                    if ('\WidgeticApi\Model\AccountCreditTransactionListResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\GetPartnerCreditTransactions200Response' !== 'string') {
+                        if ('\WidgeticApi\Model\AccountCreditTransactionListResponse' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -629,7 +664,7 @@ class CreditsApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\GetPartnerCreditTransactions200Response', []),
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\AccountCreditTransactionListResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -661,6 +696,33 @@ class CreditsApi
                         $response->getHeaders()
                     ];
                 case 403:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 503:
                     if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -702,7 +764,7 @@ class CreditsApi
                 );
             }
 
-            $returnType = '\WidgeticApi\Model\GetPartnerCreditTransactions200Response';
+            $returnType = '\WidgeticApi\Model\AccountCreditTransactionListResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -735,7 +797,7 @@ class CreditsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\WidgeticApi\Model\GetPartnerCreditTransactions200Response',
+                        '\WidgeticApi\Model\AccountCreditTransactionListResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -756,13 +818,21 @@ class CreditsApi
                     );
                     $e->setResponseObject($data);
                     break;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
             }
             throw $e;
         }
     }
 
     /**
-     * Operation getUserCreditTransactions_0Async
+     * Operation getUserCreditTransactionsAsync
      *
      * List an account&#39;s credit ledger
      *
@@ -770,14 +840,14 @@ class CreditsApi
      * @param  string $transaction_type Only entries of this type, for instance &#x60;debit&#x60; for the credits spent. The types are listed on &#x60;AccountCreditTransaction&#x60;. (optional)
      * @param  int $limit Maximum number of entries to return (optional, default to 100)
      * @param  int $offset Number of entries to skip (optional, default to 0)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserCreditTransactions_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserCreditTransactions'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getUserCreditTransactions_0Async($user_id, $transaction_type = null, $limit = 100, $offset = 0, string $contentType = self::contentTypes['getUserCreditTransactions_0'][0])
+    public function getUserCreditTransactionsAsync($user_id, $transaction_type = null, $limit = 100, $offset = 0, string $contentType = self::contentTypes['getUserCreditTransactions'][0])
     {
-        return $this->getUserCreditTransactions_0AsyncWithHttpInfo($user_id, $transaction_type, $limit, $offset, $contentType)
+        return $this->getUserCreditTransactionsAsyncWithHttpInfo($user_id, $transaction_type, $limit, $offset, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -786,7 +856,7 @@ class CreditsApi
     }
 
     /**
-     * Operation getUserCreditTransactions_0AsyncWithHttpInfo
+     * Operation getUserCreditTransactionsAsyncWithHttpInfo
      *
      * List an account&#39;s credit ledger
      *
@@ -794,15 +864,15 @@ class CreditsApi
      * @param  string $transaction_type Only entries of this type, for instance &#x60;debit&#x60; for the credits spent. The types are listed on &#x60;AccountCreditTransaction&#x60;. (optional)
      * @param  int $limit Maximum number of entries to return (optional, default to 100)
      * @param  int $offset Number of entries to skip (optional, default to 0)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserCreditTransactions_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserCreditTransactions'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getUserCreditTransactions_0AsyncWithHttpInfo($user_id, $transaction_type = null, $limit = 100, $offset = 0, string $contentType = self::contentTypes['getUserCreditTransactions_0'][0])
+    public function getUserCreditTransactionsAsyncWithHttpInfo($user_id, $transaction_type = null, $limit = 100, $offset = 0, string $contentType = self::contentTypes['getUserCreditTransactions'][0])
     {
-        $returnType = '\WidgeticApi\Model\GetPartnerCreditTransactions200Response';
-        $request = $this->getUserCreditTransactions_0Request($user_id, $transaction_type, $limit, $offset, $contentType);
+        $returnType = '\WidgeticApi\Model\AccountCreditTransactionListResponse';
+        $request = $this->getUserCreditTransactionsRequest($user_id, $transaction_type, $limit, $offset, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -841,37 +911,37 @@ class CreditsApi
     }
 
     /**
-     * Create request for operation 'getUserCreditTransactions_0'
+     * Create request for operation 'getUserCreditTransactions'
      *
      * @param  string $user_id The account whose ledger to read (required)
      * @param  string $transaction_type Only entries of this type, for instance &#x60;debit&#x60; for the credits spent. The types are listed on &#x60;AccountCreditTransaction&#x60;. (optional)
      * @param  int $limit Maximum number of entries to return (optional, default to 100)
      * @param  int $offset Number of entries to skip (optional, default to 0)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserCreditTransactions_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserCreditTransactions'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getUserCreditTransactions_0Request($user_id, $transaction_type = null, $limit = 100, $offset = 0, string $contentType = self::contentTypes['getUserCreditTransactions_0'][0])
+    public function getUserCreditTransactionsRequest($user_id, $transaction_type = null, $limit = 100, $offset = 0, string $contentType = self::contentTypes['getUserCreditTransactions'][0])
     {
 
         // verify the required parameter 'user_id' is set
         if ($user_id === null || (is_array($user_id) && count($user_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $user_id when calling getUserCreditTransactions_0'
+                'Missing the required parameter $user_id when calling getUserCreditTransactions'
             );
         }
 
 
         if ($limit !== null && $limit > 500) {
-            throw new \InvalidArgumentException('invalid value for "$limit" when calling CreditsApi.getUserCreditTransactions_0, must be smaller than or equal to 500.');
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling CreditsApi.getUserCreditTransactions, must be smaller than or equal to 500.');
         }
         if ($limit !== null && $limit < 1) {
-            throw new \InvalidArgumentException('invalid value for "$limit" when calling CreditsApi.getUserCreditTransactions_0, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling CreditsApi.getUserCreditTransactions, must be bigger than or equal to 1.');
         }
         
         if ($offset !== null && $offset < 0) {
-            throw new \InvalidArgumentException('invalid value for "$offset" when calling CreditsApi.getUserCreditTransactions_0, must be bigger than or equal to 0.');
+            throw new \InvalidArgumentException('invalid value for "$offset" when calling CreditsApi.getUserCreditTransactions, must be bigger than or equal to 0.');
         }
         
 

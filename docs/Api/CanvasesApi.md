@@ -4,17 +4,17 @@ All URIs are relative to https://api.widgetic.com/v1, except if the operation de
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**createCanvas_0()**](CanvasesApi.md#createCanvas_0) | **POST** /canvases | Create Canvas |
-| [**deleteCanvas_0()**](CanvasesApi.md#deleteCanvas_0) | **DELETE** /canvases/{id} | Delete Canvas |
-| [**getAllCanvases_0()**](CanvasesApi.md#getAllCanvases_0) | **GET** /canvases | Get All Canvases |
-| [**getCanvas_0()**](CanvasesApi.md#getCanvas_0) | **GET** /canvases/{id} | Get Canvas |
-| [**updateCanvas_0()**](CanvasesApi.md#updateCanvas_0) | **PUT** /canvases/{id} | Update Canvas |
+| [**createCanvas()**](CanvasesApi.md#createCanvas) | **POST** /canvases | Create Canvas |
+| [**deleteCanvas()**](CanvasesApi.md#deleteCanvas) | **DELETE** /canvases/{id} | Delete Canvas |
+| [**getAllCanvases()**](CanvasesApi.md#getAllCanvases) | **GET** /canvases | Get All Canvases |
+| [**getCanvas()**](CanvasesApi.md#getCanvas) | **GET** /canvases/{id} | Get Canvas |
+| [**updateCanvas()**](CanvasesApi.md#updateCanvas) | **PUT** /canvases/{id} | Update Canvas |
 
 
-## `createCanvas_0()`
+## `createCanvas()`
 
 ```php
-createCanvas_0($create_canvas_request): \WidgeticApi\Model\CanvasResponse
+createCanvas($create_canvas_request): \WidgeticApi\Model\CanvasResponse
 ```
 
 Create Canvas
@@ -41,10 +41,10 @@ $apiInstance = new WidgeticApi\Api\CanvasesApi(
 $create_canvas_request = new \WidgeticApi\Model\CreateCanvasRequest(); // \WidgeticApi\Model\CreateCanvasRequest
 
 try {
-    $result = $apiInstance->createCanvas_0($create_canvas_request);
+    $result = $apiInstance->createCanvas($create_canvas_request);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CanvasesApi->createCanvas_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CanvasesApi->createCanvas: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -71,10 +71,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `deleteCanvas_0()`
+## `deleteCanvas()`
 
 ```php
-deleteCanvas_0($id): \WidgeticApi\Model\CanvasResponse
+deleteCanvas($id): \WidgeticApi\Model\CanvasResponse
 ```
 
 Delete Canvas
@@ -101,10 +101,10 @@ $apiInstance = new WidgeticApi\Api\CanvasesApi(
 $id = 'id_example'; // string | ID of the canvas
 
 try {
-    $result = $apiInstance->deleteCanvas_0($id);
+    $result = $apiInstance->deleteCanvas($id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CanvasesApi->deleteCanvas_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CanvasesApi->deleteCanvas: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -131,10 +131,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getAllCanvases_0()`
+## `getAllCanvases()`
 
 ```php
-getAllCanvases_0($page, $size, $sort, $created_after, $created_before, $updated_after, $updated_before, $managed_user_id, $managed_user_external_id): \WidgeticApi\Model\GetAllCanvasesResponse
+getAllCanvases($page, $size, $sort, $created_after, $created_before, $updated_after, $updated_before, $managed_user_id, $managed_user_external_id): \WidgeticApi\Model\GetAllCanvasesResponse
 ```
 
 Get All Canvases
@@ -169,10 +169,10 @@ $managed_user_id = 'managed_user_id_example'; // string | List only the canvases
 $managed_user_external_id = 'managed_user_external_id_example'; // string | List only the canvases made for the managed user you registered with this `externalId` (your own identifier for the user). Send this or `managedUserId`, not both.
 
 try {
-    $result = $apiInstance->getAllCanvases_0($page, $size, $sort, $created_after, $created_before, $updated_after, $updated_before, $managed_user_id, $managed_user_external_id);
+    $result = $apiInstance->getAllCanvases($page, $size, $sort, $created_after, $created_before, $updated_after, $updated_before, $managed_user_id, $managed_user_external_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CanvasesApi->getAllCanvases_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CanvasesApi->getAllCanvases: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -207,10 +207,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getCanvas_0()`
+## `getCanvas()`
 
 ```php
-getCanvas_0($id): \WidgeticApi\Model\CanvasResponse
+getCanvas($id): \WidgeticApi\Model\CanvasResponse
 ```
 
 Get Canvas
@@ -237,10 +237,10 @@ $apiInstance = new WidgeticApi\Api\CanvasesApi(
 $id = 'id_example'; // string | ID of the canvas
 
 try {
-    $result = $apiInstance->getCanvas_0($id);
+    $result = $apiInstance->getCanvas($id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CanvasesApi->getCanvas_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CanvasesApi->getCanvas: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -267,10 +267,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `updateCanvas_0()`
+## `updateCanvas()`
 
 ```php
-updateCanvas_0($id, $update_canvas_request): \WidgeticApi\Model\CanvasResponse
+updateCanvas($id, $update_canvas_request): \WidgeticApi\Model\CanvasResponse
 ```
 
 Update Canvas
@@ -298,10 +298,10 @@ $id = 'id_example'; // string | ID of the canvas to update
 $update_canvas_request = new \WidgeticApi\Model\UpdateCanvasRequest(); // \WidgeticApi\Model\UpdateCanvasRequest
 
 try {
-    $result = $apiInstance->updateCanvas_0($id, $update_canvas_request);
+    $result = $apiInstance->updateCanvas($id, $update_canvas_request);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CanvasesApi->updateCanvas_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CanvasesApi->updateCanvas: ', $e->getMessage(), PHP_EOL;
 }
 ```
 

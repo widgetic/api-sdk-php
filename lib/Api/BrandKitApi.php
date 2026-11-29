@@ -71,28 +71,28 @@ class BrandKitApi
 
     /** @var string[] $contentTypes **/
     public const contentTypes = [
-        'deleteBrandKitAsset_0' => [
+        'deleteBrandKit' => [
             'application/json',
         ],
-        'deleteBrandKit_0' => [
+        'deleteBrandKitAsset' => [
             'application/json',
         ],
-        'getBrandKit_0' => [
+        'getBrandKit' => [
             'application/json',
         ],
-        'patchBrandKitAsset_0' => [
+        'patchBrandKit' => [
             'application/json',
         ],
-        'patchBrandKit_0' => [
+        'patchBrandKitAsset' => [
             'application/json',
         ],
-        'postBrandKitFont_0' => [
+        'postBrandKitFont' => [
             'multipart/form-data',
         ],
-        'postBrandKitIcon_0' => [
+        'postBrandKitIcon' => [
             'application/json',
         ],
-        'putBrandKit_0' => [
+        'putBrandKit' => [
             'application/json',
         ],
     ];
@@ -144,40 +144,452 @@ class BrandKitApi
     }
 
     /**
-     * Operation deleteBrandKitAsset_0
+     * Operation deleteBrandKit
+     *
+     * Reset the Brand Kit to the default
+     *
+     * @param  string $organization_id organization_id (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteBrandKit'] to see the possible values for this operation
+     *
+     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \WidgeticApi\Model\BrandKitViewResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     */
+    public function deleteBrandKit($organization_id = null, string $contentType = self::contentTypes['deleteBrandKit'][0])
+    {
+        list($response) = $this->deleteBrandKitWithHttpInfo($organization_id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation deleteBrandKitWithHttpInfo
+     *
+     * Reset the Brand Kit to the default
+     *
+     * @param  string $organization_id (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteBrandKit'] to see the possible values for this operation
+     *
+     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \WidgeticApi\Model\BrandKitViewResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function deleteBrandKitWithHttpInfo($organization_id = null, string $contentType = self::contentTypes['deleteBrandKit'][0])
+    {
+        $request = $this->deleteBrandKitRequest($organization_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    if ('\WidgeticApi\Model\BrandKitViewResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\BrandKitViewResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\BrandKitViewResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 503:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            $returnType = '\WidgeticApi\Model\BrandKitViewResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\BrandKitViewResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation deleteBrandKitAsync
+     *
+     * Reset the Brand Kit to the default
+     *
+     * @param  string $organization_id (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteBrandKit'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function deleteBrandKitAsync($organization_id = null, string $contentType = self::contentTypes['deleteBrandKit'][0])
+    {
+        return $this->deleteBrandKitAsyncWithHttpInfo($organization_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation deleteBrandKitAsyncWithHttpInfo
+     *
+     * Reset the Brand Kit to the default
+     *
+     * @param  string $organization_id (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteBrandKit'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function deleteBrandKitAsyncWithHttpInfo($organization_id = null, string $contentType = self::contentTypes['deleteBrandKit'][0])
+    {
+        $returnType = '\WidgeticApi\Model\BrandKitViewResponse';
+        $request = $this->deleteBrandKitRequest($organization_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'deleteBrandKit'
+     *
+     * @param  string $organization_id (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteBrandKit'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function deleteBrandKitRequest($organization_id = null, string $contentType = self::contentTypes['deleteBrandKit'][0])
+    {
+
+
+
+        $resourcePath = '/brand-kit';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $organization_id,
+            'organizationId', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'DELETE',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation deleteBrandKitAsset
      *
      * Remove a font or icon from the Brand Kit
      *
      * @param  string $asset_id asset_id (required)
      * @param  string $organization_id organization_id (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteBrandKitAsset_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteBrandKitAsset'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\BrandKitViewResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function deleteBrandKitAsset_0($asset_id, $organization_id = null, string $contentType = self::contentTypes['deleteBrandKitAsset_0'][0])
+    public function deleteBrandKitAsset($asset_id, $organization_id = null, string $contentType = self::contentTypes['deleteBrandKitAsset'][0])
     {
-        list($response) = $this->deleteBrandKitAsset_0WithHttpInfo($asset_id, $organization_id, $contentType);
+        list($response) = $this->deleteBrandKitAssetWithHttpInfo($asset_id, $organization_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation deleteBrandKitAsset_0WithHttpInfo
+     * Operation deleteBrandKitAssetWithHttpInfo
      *
      * Remove a font or icon from the Brand Kit
      *
      * @param  string $asset_id (required)
      * @param  string $organization_id (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteBrandKitAsset_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteBrandKitAsset'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\BrandKitViewResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function deleteBrandKitAsset_0WithHttpInfo($asset_id, $organization_id = null, string $contentType = self::contentTypes['deleteBrandKitAsset_0'][0])
+    public function deleteBrandKitAssetWithHttpInfo($asset_id, $organization_id = null, string $contentType = self::contentTypes['deleteBrandKitAsset'][0])
     {
-        $request = $this->deleteBrandKitAsset_0Request($asset_id, $organization_id, $contentType);
+        $request = $this->deleteBrandKitAssetRequest($asset_id, $organization_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -429,20 +841,20 @@ class BrandKitApi
     }
 
     /**
-     * Operation deleteBrandKitAsset_0Async
+     * Operation deleteBrandKitAssetAsync
      *
      * Remove a font or icon from the Brand Kit
      *
      * @param  string $asset_id (required)
      * @param  string $organization_id (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteBrandKitAsset_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteBrandKitAsset'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function deleteBrandKitAsset_0Async($asset_id, $organization_id = null, string $contentType = self::contentTypes['deleteBrandKitAsset_0'][0])
+    public function deleteBrandKitAssetAsync($asset_id, $organization_id = null, string $contentType = self::contentTypes['deleteBrandKitAsset'][0])
     {
-        return $this->deleteBrandKitAsset_0AsyncWithHttpInfo($asset_id, $organization_id, $contentType)
+        return $this->deleteBrandKitAssetAsyncWithHttpInfo($asset_id, $organization_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -451,21 +863,21 @@ class BrandKitApi
     }
 
     /**
-     * Operation deleteBrandKitAsset_0AsyncWithHttpInfo
+     * Operation deleteBrandKitAssetAsyncWithHttpInfo
      *
      * Remove a font or icon from the Brand Kit
      *
      * @param  string $asset_id (required)
      * @param  string $organization_id (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteBrandKitAsset_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteBrandKitAsset'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function deleteBrandKitAsset_0AsyncWithHttpInfo($asset_id, $organization_id = null, string $contentType = self::contentTypes['deleteBrandKitAsset_0'][0])
+    public function deleteBrandKitAssetAsyncWithHttpInfo($asset_id, $organization_id = null, string $contentType = self::contentTypes['deleteBrandKitAsset'][0])
     {
         $returnType = '\WidgeticApi\Model\BrandKitViewResponse';
-        $request = $this->deleteBrandKitAsset_0Request($asset_id, $organization_id, $contentType);
+        $request = $this->deleteBrandKitAssetRequest($asset_id, $organization_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -504,22 +916,22 @@ class BrandKitApi
     }
 
     /**
-     * Create request for operation 'deleteBrandKitAsset_0'
+     * Create request for operation 'deleteBrandKitAsset'
      *
      * @param  string $asset_id (required)
      * @param  string $organization_id (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteBrandKitAsset_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteBrandKitAsset'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function deleteBrandKitAsset_0Request($asset_id, $organization_id = null, string $contentType = self::contentTypes['deleteBrandKitAsset_0'][0])
+    public function deleteBrandKitAssetRequest($asset_id, $organization_id = null, string $contentType = self::contentTypes['deleteBrandKitAsset'][0])
     {
 
         // verify the required parameter 'asset_id' is set
         if ($asset_id === null || (is_array($asset_id) && count($asset_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $asset_id when calling deleteBrandKitAsset_0'
+                'Missing the required parameter $asset_id when calling deleteBrandKitAsset'
             );
         }
 
@@ -611,38 +1023,38 @@ class BrandKitApi
     }
 
     /**
-     * Operation deleteBrandKit_0
+     * Operation getBrandKit
      *
-     * Reset the Brand Kit to the default
+     * The Brand Kit of the current workspace
      *
-     * @param  string $organization_id organization_id (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteBrandKit_0'] to see the possible values for this operation
+     * @param  string $organization_id An organisation&#39;s kit; omit for the caller&#39;s current workspace. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBrandKit'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\BrandKitViewResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function deleteBrandKit_0($organization_id = null, string $contentType = self::contentTypes['deleteBrandKit_0'][0])
+    public function getBrandKit($organization_id = null, string $contentType = self::contentTypes['getBrandKit'][0])
     {
-        list($response) = $this->deleteBrandKit_0WithHttpInfo($organization_id, $contentType);
+        list($response) = $this->getBrandKitWithHttpInfo($organization_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation deleteBrandKit_0WithHttpInfo
+     * Operation getBrandKitWithHttpInfo
      *
-     * Reset the Brand Kit to the default
+     * The Brand Kit of the current workspace
      *
-     * @param  string $organization_id (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteBrandKit_0'] to see the possible values for this operation
+     * @param  string $organization_id An organisation&#39;s kit; omit for the caller&#39;s current workspace. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBrandKit'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\BrandKitViewResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function deleteBrandKit_0WithHttpInfo($organization_id = null, string $contentType = self::contentTypes['deleteBrandKit_0'][0])
+    public function getBrandKitWithHttpInfo($organization_id = null, string $contentType = self::contentTypes['getBrandKit'][0])
     {
-        $request = $this->deleteBrandKit_0Request($organization_id, $contentType);
+        $request = $this->getBrandKitRequest($organization_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -859,19 +1271,19 @@ class BrandKitApi
     }
 
     /**
-     * Operation deleteBrandKit_0Async
+     * Operation getBrandKitAsync
      *
-     * Reset the Brand Kit to the default
+     * The Brand Kit of the current workspace
      *
-     * @param  string $organization_id (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteBrandKit_0'] to see the possible values for this operation
+     * @param  string $organization_id An organisation&#39;s kit; omit for the caller&#39;s current workspace. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBrandKit'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function deleteBrandKit_0Async($organization_id = null, string $contentType = self::contentTypes['deleteBrandKit_0'][0])
+    public function getBrandKitAsync($organization_id = null, string $contentType = self::contentTypes['getBrandKit'][0])
     {
-        return $this->deleteBrandKit_0AsyncWithHttpInfo($organization_id, $contentType)
+        return $this->getBrandKitAsyncWithHttpInfo($organization_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -880,20 +1292,20 @@ class BrandKitApi
     }
 
     /**
-     * Operation deleteBrandKit_0AsyncWithHttpInfo
+     * Operation getBrandKitAsyncWithHttpInfo
      *
-     * Reset the Brand Kit to the default
+     * The Brand Kit of the current workspace
      *
-     * @param  string $organization_id (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteBrandKit_0'] to see the possible values for this operation
+     * @param  string $organization_id An organisation&#39;s kit; omit for the caller&#39;s current workspace. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBrandKit'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function deleteBrandKit_0AsyncWithHttpInfo($organization_id = null, string $contentType = self::contentTypes['deleteBrandKit_0'][0])
+    public function getBrandKitAsyncWithHttpInfo($organization_id = null, string $contentType = self::contentTypes['getBrandKit'][0])
     {
         $returnType = '\WidgeticApi\Model\BrandKitViewResponse';
-        $request = $this->deleteBrandKit_0Request($organization_id, $contentType);
+        $request = $this->getBrandKitRequest($organization_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -932,427 +1344,15 @@ class BrandKitApi
     }
 
     /**
-     * Create request for operation 'deleteBrandKit_0'
+     * Create request for operation 'getBrandKit'
      *
-     * @param  string $organization_id (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteBrandKit_0'] to see the possible values for this operation
+     * @param  string $organization_id An organisation&#39;s kit; omit for the caller&#39;s current workspace. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBrandKit'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function deleteBrandKit_0Request($organization_id = null, string $contentType = self::contentTypes['deleteBrandKit_0'][0])
-    {
-
-
-
-        $resourcePath = '/brand-kit';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $organization_id,
-            'organizationId', // param base name
-            'string', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
-
-
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-        // this endpoint requires Bearer (JWT) authentication (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'DELETE',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation getBrandKit_0
-     *
-     * The Brand Kit of the current workspace
-     *
-     * @param  string $organization_id An organisation&#39;s kit; omit for the caller&#39;s current workspace. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBrandKit_0'] to see the possible values for this operation
-     *
-     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\BrandKitViewResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
-     */
-    public function getBrandKit_0($organization_id = null, string $contentType = self::contentTypes['getBrandKit_0'][0])
-    {
-        list($response) = $this->getBrandKit_0WithHttpInfo($organization_id, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation getBrandKit_0WithHttpInfo
-     *
-     * The Brand Kit of the current workspace
-     *
-     * @param  string $organization_id An organisation&#39;s kit; omit for the caller&#39;s current workspace. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBrandKit_0'] to see the possible values for this operation
-     *
-     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\BrandKitViewResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
-     */
-    public function getBrandKit_0WithHttpInfo($organization_id = null, string $contentType = self::contentTypes['getBrandKit_0'][0])
-    {
-        $request = $this->getBrandKit_0Request($organization_id, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 200:
-                    if ('\WidgeticApi\Model\BrandKitViewResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\BrandKitViewResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\BrandKitViewResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 401:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 403:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 503:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-            }
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            $returnType = '\WidgeticApi\Model\BrandKitViewResponse';
-            if ($returnType === '\SplFileObject') {
-                $content = $response->getBody(); //stream goes to serializer
-            } else {
-                $content = (string) $response->getBody();
-                if ($returnType !== 'string') {
-                    try {
-                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                    } catch (\JsonException $exception) {
-                        throw new ApiException(
-                            sprintf(
-                                'Error JSON decoding server response (%s)',
-                                $request->getUri()
-                            ),
-                            $statusCode,
-                            $response->getHeaders(),
-                            $content
-                        );
-                    }
-                }
-            }
-
-            return [
-                ObjectSerializer::deserialize($content, $returnType, []),
-                $response->getStatusCode(),
-                $response->getHeaders()
-            ];
-
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\BrandKitViewResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 401:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 403:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 503:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-            }
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation getBrandKit_0Async
-     *
-     * The Brand Kit of the current workspace
-     *
-     * @param  string $organization_id An organisation&#39;s kit; omit for the caller&#39;s current workspace. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBrandKit_0'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function getBrandKit_0Async($organization_id = null, string $contentType = self::contentTypes['getBrandKit_0'][0])
-    {
-        return $this->getBrandKit_0AsyncWithHttpInfo($organization_id, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation getBrandKit_0AsyncWithHttpInfo
-     *
-     * The Brand Kit of the current workspace
-     *
-     * @param  string $organization_id An organisation&#39;s kit; omit for the caller&#39;s current workspace. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBrandKit_0'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function getBrandKit_0AsyncWithHttpInfo($organization_id = null, string $contentType = self::contentTypes['getBrandKit_0'][0])
-    {
-        $returnType = '\WidgeticApi\Model\BrandKitViewResponse';
-        $request = $this->getBrandKit_0Request($organization_id, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'getBrandKit_0'
-     *
-     * @param  string $organization_id An organisation&#39;s kit; omit for the caller&#39;s current workspace. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBrandKit_0'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function getBrandKit_0Request($organization_id = null, string $contentType = self::contentTypes['getBrandKit_0'][0])
+    public function getBrandKitRequest($organization_id = null, string $contentType = self::contentTypes['getBrandKit'][0])
     {
 
 
@@ -1435,42 +1435,543 @@ class BrandKitApi
     }
 
     /**
-     * Operation patchBrandKitAsset_0
+     * Operation patchBrandKit
+     *
+     * Change part of the Brand Kit
+     *
+     * @param  \WidgeticApi\Model\PatchBrandKitRequest $patch_brand_kit_request patch_brand_kit_request (required)
+     * @param  string $organization_id organization_id (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['patchBrandKit'] to see the possible values for this operation
+     *
+     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \WidgeticApi\Model\BrandKitViewResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     */
+    public function patchBrandKit($patch_brand_kit_request, $organization_id = null, string $contentType = self::contentTypes['patchBrandKit'][0])
+    {
+        list($response) = $this->patchBrandKitWithHttpInfo($patch_brand_kit_request, $organization_id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation patchBrandKitWithHttpInfo
+     *
+     * Change part of the Brand Kit
+     *
+     * @param  \WidgeticApi\Model\PatchBrandKitRequest $patch_brand_kit_request (required)
+     * @param  string $organization_id (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['patchBrandKit'] to see the possible values for this operation
+     *
+     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \WidgeticApi\Model\BrandKitViewResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function patchBrandKitWithHttpInfo($patch_brand_kit_request, $organization_id = null, string $contentType = self::contentTypes['patchBrandKit'][0])
+    {
+        $request = $this->patchBrandKitRequest($patch_brand_kit_request, $organization_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    if ('\WidgeticApi\Model\BrandKitViewResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\BrandKitViewResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\BrandKitViewResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 409:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 503:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            $returnType = '\WidgeticApi\Model\BrandKitViewResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\BrandKitViewResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation patchBrandKitAsync
+     *
+     * Change part of the Brand Kit
+     *
+     * @param  \WidgeticApi\Model\PatchBrandKitRequest $patch_brand_kit_request (required)
+     * @param  string $organization_id (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['patchBrandKit'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function patchBrandKitAsync($patch_brand_kit_request, $organization_id = null, string $contentType = self::contentTypes['patchBrandKit'][0])
+    {
+        return $this->patchBrandKitAsyncWithHttpInfo($patch_brand_kit_request, $organization_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation patchBrandKitAsyncWithHttpInfo
+     *
+     * Change part of the Brand Kit
+     *
+     * @param  \WidgeticApi\Model\PatchBrandKitRequest $patch_brand_kit_request (required)
+     * @param  string $organization_id (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['patchBrandKit'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function patchBrandKitAsyncWithHttpInfo($patch_brand_kit_request, $organization_id = null, string $contentType = self::contentTypes['patchBrandKit'][0])
+    {
+        $returnType = '\WidgeticApi\Model\BrandKitViewResponse';
+        $request = $this->patchBrandKitRequest($patch_brand_kit_request, $organization_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'patchBrandKit'
+     *
+     * @param  \WidgeticApi\Model\PatchBrandKitRequest $patch_brand_kit_request (required)
+     * @param  string $organization_id (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['patchBrandKit'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function patchBrandKitRequest($patch_brand_kit_request, $organization_id = null, string $contentType = self::contentTypes['patchBrandKit'][0])
+    {
+
+        // verify the required parameter 'patch_brand_kit_request' is set
+        if ($patch_brand_kit_request === null || (is_array($patch_brand_kit_request) && count($patch_brand_kit_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $patch_brand_kit_request when calling patchBrandKit'
+            );
+        }
+
+
+
+        $resourcePath = '/brand-kit';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $organization_id,
+            'organizationId', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($patch_brand_kit_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($patch_brand_kit_request));
+            } else {
+                $httpBody = $patch_brand_kit_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'PATCH',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation patchBrandKitAsset
      *
      * Rename an icon or relabel a font variant
      *
      * @param  string $asset_id asset_id (required)
      * @param  \WidgeticApi\Model\PatchBrandKitAssetRequest $patch_brand_kit_asset_request patch_brand_kit_asset_request (required)
      * @param  string $organization_id organization_id (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['patchBrandKitAsset_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['patchBrandKitAsset'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\BrandKitViewResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function patchBrandKitAsset_0($asset_id, $patch_brand_kit_asset_request, $organization_id = null, string $contentType = self::contentTypes['patchBrandKitAsset_0'][0])
+    public function patchBrandKitAsset($asset_id, $patch_brand_kit_asset_request, $organization_id = null, string $contentType = self::contentTypes['patchBrandKitAsset'][0])
     {
-        list($response) = $this->patchBrandKitAsset_0WithHttpInfo($asset_id, $patch_brand_kit_asset_request, $organization_id, $contentType);
+        list($response) = $this->patchBrandKitAssetWithHttpInfo($asset_id, $patch_brand_kit_asset_request, $organization_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation patchBrandKitAsset_0WithHttpInfo
+     * Operation patchBrandKitAssetWithHttpInfo
      *
      * Rename an icon or relabel a font variant
      *
      * @param  string $asset_id (required)
      * @param  \WidgeticApi\Model\PatchBrandKitAssetRequest $patch_brand_kit_asset_request (required)
      * @param  string $organization_id (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['patchBrandKitAsset_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['patchBrandKitAsset'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\BrandKitViewResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function patchBrandKitAsset_0WithHttpInfo($asset_id, $patch_brand_kit_asset_request, $organization_id = null, string $contentType = self::contentTypes['patchBrandKitAsset_0'][0])
+    public function patchBrandKitAssetWithHttpInfo($asset_id, $patch_brand_kit_asset_request, $organization_id = null, string $contentType = self::contentTypes['patchBrandKitAsset'][0])
     {
-        $request = $this->patchBrandKitAsset_0Request($asset_id, $patch_brand_kit_asset_request, $organization_id, $contentType);
+        $request = $this->patchBrandKitAssetRequest($asset_id, $patch_brand_kit_asset_request, $organization_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1792,21 +2293,21 @@ class BrandKitApi
     }
 
     /**
-     * Operation patchBrandKitAsset_0Async
+     * Operation patchBrandKitAssetAsync
      *
      * Rename an icon or relabel a font variant
      *
      * @param  string $asset_id (required)
      * @param  \WidgeticApi\Model\PatchBrandKitAssetRequest $patch_brand_kit_asset_request (required)
      * @param  string $organization_id (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['patchBrandKitAsset_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['patchBrandKitAsset'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function patchBrandKitAsset_0Async($asset_id, $patch_brand_kit_asset_request, $organization_id = null, string $contentType = self::contentTypes['patchBrandKitAsset_0'][0])
+    public function patchBrandKitAssetAsync($asset_id, $patch_brand_kit_asset_request, $organization_id = null, string $contentType = self::contentTypes['patchBrandKitAsset'][0])
     {
-        return $this->patchBrandKitAsset_0AsyncWithHttpInfo($asset_id, $patch_brand_kit_asset_request, $organization_id, $contentType)
+        return $this->patchBrandKitAssetAsyncWithHttpInfo($asset_id, $patch_brand_kit_asset_request, $organization_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1815,22 +2316,22 @@ class BrandKitApi
     }
 
     /**
-     * Operation patchBrandKitAsset_0AsyncWithHttpInfo
+     * Operation patchBrandKitAssetAsyncWithHttpInfo
      *
      * Rename an icon or relabel a font variant
      *
      * @param  string $asset_id (required)
      * @param  \WidgeticApi\Model\PatchBrandKitAssetRequest $patch_brand_kit_asset_request (required)
      * @param  string $organization_id (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['patchBrandKitAsset_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['patchBrandKitAsset'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function patchBrandKitAsset_0AsyncWithHttpInfo($asset_id, $patch_brand_kit_asset_request, $organization_id = null, string $contentType = self::contentTypes['patchBrandKitAsset_0'][0])
+    public function patchBrandKitAssetAsyncWithHttpInfo($asset_id, $patch_brand_kit_asset_request, $organization_id = null, string $contentType = self::contentTypes['patchBrandKitAsset'][0])
     {
         $returnType = '\WidgeticApi\Model\BrandKitViewResponse';
-        $request = $this->patchBrandKitAsset_0Request($asset_id, $patch_brand_kit_asset_request, $organization_id, $contentType);
+        $request = $this->patchBrandKitAssetRequest($asset_id, $patch_brand_kit_asset_request, $organization_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1869,30 +2370,30 @@ class BrandKitApi
     }
 
     /**
-     * Create request for operation 'patchBrandKitAsset_0'
+     * Create request for operation 'patchBrandKitAsset'
      *
      * @param  string $asset_id (required)
      * @param  \WidgeticApi\Model\PatchBrandKitAssetRequest $patch_brand_kit_asset_request (required)
      * @param  string $organization_id (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['patchBrandKitAsset_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['patchBrandKitAsset'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function patchBrandKitAsset_0Request($asset_id, $patch_brand_kit_asset_request, $organization_id = null, string $contentType = self::contentTypes['patchBrandKitAsset_0'][0])
+    public function patchBrandKitAssetRequest($asset_id, $patch_brand_kit_asset_request, $organization_id = null, string $contentType = self::contentTypes['patchBrandKitAsset'][0])
     {
 
         // verify the required parameter 'asset_id' is set
         if ($asset_id === null || (is_array($asset_id) && count($asset_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $asset_id when calling patchBrandKitAsset_0'
+                'Missing the required parameter $asset_id when calling patchBrandKitAsset'
             );
         }
 
         // verify the required parameter 'patch_brand_kit_asset_request' is set
         if ($patch_brand_kit_asset_request === null || (is_array($patch_brand_kit_asset_request) && count($patch_brand_kit_asset_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $patch_brand_kit_asset_request when calling patchBrandKitAsset_0'
+                'Missing the required parameter $patch_brand_kit_asset_request when calling patchBrandKitAsset'
             );
         }
 
@@ -1991,508 +2492,7 @@ class BrandKitApi
     }
 
     /**
-     * Operation patchBrandKit_0
-     *
-     * Change part of the Brand Kit
-     *
-     * @param  \WidgeticApi\Model\PatchBrandKitRequest $patch_brand_kit_request patch_brand_kit_request (required)
-     * @param  string $organization_id organization_id (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['patchBrandKit_0'] to see the possible values for this operation
-     *
-     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\BrandKitViewResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
-     */
-    public function patchBrandKit_0($patch_brand_kit_request, $organization_id = null, string $contentType = self::contentTypes['patchBrandKit_0'][0])
-    {
-        list($response) = $this->patchBrandKit_0WithHttpInfo($patch_brand_kit_request, $organization_id, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation patchBrandKit_0WithHttpInfo
-     *
-     * Change part of the Brand Kit
-     *
-     * @param  \WidgeticApi\Model\PatchBrandKitRequest $patch_brand_kit_request (required)
-     * @param  string $organization_id (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['patchBrandKit_0'] to see the possible values for this operation
-     *
-     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\BrandKitViewResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
-     */
-    public function patchBrandKit_0WithHttpInfo($patch_brand_kit_request, $organization_id = null, string $contentType = self::contentTypes['patchBrandKit_0'][0])
-    {
-        $request = $this->patchBrandKit_0Request($patch_brand_kit_request, $organization_id, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 200:
-                    if ('\WidgeticApi\Model\BrandKitViewResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\BrandKitViewResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\BrandKitViewResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 400:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 401:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 403:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 409:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 503:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-            }
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            $returnType = '\WidgeticApi\Model\BrandKitViewResponse';
-            if ($returnType === '\SplFileObject') {
-                $content = $response->getBody(); //stream goes to serializer
-            } else {
-                $content = (string) $response->getBody();
-                if ($returnType !== 'string') {
-                    try {
-                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                    } catch (\JsonException $exception) {
-                        throw new ApiException(
-                            sprintf(
-                                'Error JSON decoding server response (%s)',
-                                $request->getUri()
-                            ),
-                            $statusCode,
-                            $response->getHeaders(),
-                            $content
-                        );
-                    }
-                }
-            }
-
-            return [
-                ObjectSerializer::deserialize($content, $returnType, []),
-                $response->getStatusCode(),
-                $response->getHeaders()
-            ];
-
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\BrandKitViewResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 400:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 401:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 403:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 409:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 503:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-            }
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation patchBrandKit_0Async
-     *
-     * Change part of the Brand Kit
-     *
-     * @param  \WidgeticApi\Model\PatchBrandKitRequest $patch_brand_kit_request (required)
-     * @param  string $organization_id (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['patchBrandKit_0'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function patchBrandKit_0Async($patch_brand_kit_request, $organization_id = null, string $contentType = self::contentTypes['patchBrandKit_0'][0])
-    {
-        return $this->patchBrandKit_0AsyncWithHttpInfo($patch_brand_kit_request, $organization_id, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation patchBrandKit_0AsyncWithHttpInfo
-     *
-     * Change part of the Brand Kit
-     *
-     * @param  \WidgeticApi\Model\PatchBrandKitRequest $patch_brand_kit_request (required)
-     * @param  string $organization_id (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['patchBrandKit_0'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function patchBrandKit_0AsyncWithHttpInfo($patch_brand_kit_request, $organization_id = null, string $contentType = self::contentTypes['patchBrandKit_0'][0])
-    {
-        $returnType = '\WidgeticApi\Model\BrandKitViewResponse';
-        $request = $this->patchBrandKit_0Request($patch_brand_kit_request, $organization_id, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'patchBrandKit_0'
-     *
-     * @param  \WidgeticApi\Model\PatchBrandKitRequest $patch_brand_kit_request (required)
-     * @param  string $organization_id (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['patchBrandKit_0'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function patchBrandKit_0Request($patch_brand_kit_request, $organization_id = null, string $contentType = self::contentTypes['patchBrandKit_0'][0])
-    {
-
-        // verify the required parameter 'patch_brand_kit_request' is set
-        if ($patch_brand_kit_request === null || (is_array($patch_brand_kit_request) && count($patch_brand_kit_request) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $patch_brand_kit_request when calling patchBrandKit_0'
-            );
-        }
-
-
-
-        $resourcePath = '/brand-kit';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $organization_id,
-            'organizationId', // param base name
-            'string', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
-
-
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (isset($patch_brand_kit_request)) {
-            if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($patch_brand_kit_request));
-            } else {
-                $httpBody = $patch_brand_kit_request;
-            }
-        } elseif (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-        // this endpoint requires Bearer (JWT) authentication (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'PATCH',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation postBrandKitFont_0
+     * Operation postBrandKitFont
      *
      * Upload a font file to the Brand Kit
      *
@@ -2501,20 +2501,20 @@ class BrandKitApi
      * @param  int $weight weight (required)
      * @param  string $organization_id organization_id (optional)
      * @param  string $style style (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postBrandKitFont_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postBrandKitFont'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\BrandKitViewResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function postBrandKitFont_0($file, $family, $weight, $organization_id = null, $style = null, string $contentType = self::contentTypes['postBrandKitFont_0'][0])
+    public function postBrandKitFont($file, $family, $weight, $organization_id = null, $style = null, string $contentType = self::contentTypes['postBrandKitFont'][0])
     {
-        list($response) = $this->postBrandKitFont_0WithHttpInfo($file, $family, $weight, $organization_id, $style, $contentType);
+        list($response) = $this->postBrandKitFontWithHttpInfo($file, $family, $weight, $organization_id, $style, $contentType);
         return $response;
     }
 
     /**
-     * Operation postBrandKitFont_0WithHttpInfo
+     * Operation postBrandKitFontWithHttpInfo
      *
      * Upload a font file to the Brand Kit
      *
@@ -2523,15 +2523,15 @@ class BrandKitApi
      * @param  int $weight (required)
      * @param  string $organization_id (optional)
      * @param  string $style (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postBrandKitFont_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postBrandKitFont'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\BrandKitViewResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function postBrandKitFont_0WithHttpInfo($file, $family, $weight, $organization_id = null, $style = null, string $contentType = self::contentTypes['postBrandKitFont_0'][0])
+    public function postBrandKitFontWithHttpInfo($file, $family, $weight, $organization_id = null, $style = null, string $contentType = self::contentTypes['postBrandKitFont'][0])
     {
-        $request = $this->postBrandKitFont_0Request($file, $family, $weight, $organization_id, $style, $contentType);
+        $request = $this->postBrandKitFontRequest($file, $family, $weight, $organization_id, $style, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2923,7 +2923,7 @@ class BrandKitApi
     }
 
     /**
-     * Operation postBrandKitFont_0Async
+     * Operation postBrandKitFontAsync
      *
      * Upload a font file to the Brand Kit
      *
@@ -2932,14 +2932,14 @@ class BrandKitApi
      * @param  int $weight (required)
      * @param  string $organization_id (optional)
      * @param  string $style (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postBrandKitFont_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postBrandKitFont'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function postBrandKitFont_0Async($file, $family, $weight, $organization_id = null, $style = null, string $contentType = self::contentTypes['postBrandKitFont_0'][0])
+    public function postBrandKitFontAsync($file, $family, $weight, $organization_id = null, $style = null, string $contentType = self::contentTypes['postBrandKitFont'][0])
     {
-        return $this->postBrandKitFont_0AsyncWithHttpInfo($file, $family, $weight, $organization_id, $style, $contentType)
+        return $this->postBrandKitFontAsyncWithHttpInfo($file, $family, $weight, $organization_id, $style, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2948,7 +2948,7 @@ class BrandKitApi
     }
 
     /**
-     * Operation postBrandKitFont_0AsyncWithHttpInfo
+     * Operation postBrandKitFontAsyncWithHttpInfo
      *
      * Upload a font file to the Brand Kit
      *
@@ -2957,15 +2957,15 @@ class BrandKitApi
      * @param  int $weight (required)
      * @param  string $organization_id (optional)
      * @param  string $style (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postBrandKitFont_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postBrandKitFont'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function postBrandKitFont_0AsyncWithHttpInfo($file, $family, $weight, $organization_id = null, $style = null, string $contentType = self::contentTypes['postBrandKitFont_0'][0])
+    public function postBrandKitFontAsyncWithHttpInfo($file, $family, $weight, $organization_id = null, $style = null, string $contentType = self::contentTypes['postBrandKitFont'][0])
     {
         $returnType = '\WidgeticApi\Model\BrandKitViewResponse';
-        $request = $this->postBrandKitFont_0Request($file, $family, $weight, $organization_id, $style, $contentType);
+        $request = $this->postBrandKitFontRequest($file, $family, $weight, $organization_id, $style, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3004,39 +3004,39 @@ class BrandKitApi
     }
 
     /**
-     * Create request for operation 'postBrandKitFont_0'
+     * Create request for operation 'postBrandKitFont'
      *
      * @param  \SplFileObject $file (required)
      * @param  string $family (required)
      * @param  int $weight (required)
      * @param  string $organization_id (optional)
      * @param  string $style (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postBrandKitFont_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postBrandKitFont'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function postBrandKitFont_0Request($file, $family, $weight, $organization_id = null, $style = null, string $contentType = self::contentTypes['postBrandKitFont_0'][0])
+    public function postBrandKitFontRequest($file, $family, $weight, $organization_id = null, $style = null, string $contentType = self::contentTypes['postBrandKitFont'][0])
     {
 
         // verify the required parameter 'file' is set
         if ($file === null || (is_array($file) && count($file) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $file when calling postBrandKitFont_0'
+                'Missing the required parameter $file when calling postBrandKitFont'
             );
         }
 
         // verify the required parameter 'family' is set
         if ($family === null || (is_array($family) && count($family) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $family when calling postBrandKitFont_0'
+                'Missing the required parameter $family when calling postBrandKitFont'
             );
         }
 
         // verify the required parameter 'weight' is set
         if ($weight === null || (is_array($weight) && count($weight) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $weight when calling postBrandKitFont_0'
+                'Missing the required parameter $weight when calling postBrandKitFont'
             );
         }
 
@@ -3145,40 +3145,40 @@ class BrandKitApi
     }
 
     /**
-     * Operation postBrandKitIcon_0
+     * Operation postBrandKitIcon
      *
      * Add a named SVG icon to the Brand Kit
      *
      * @param  \WidgeticApi\Model\PostBrandKitIconRequest $post_brand_kit_icon_request post_brand_kit_icon_request (required)
      * @param  string $organization_id organization_id (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postBrandKitIcon_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postBrandKitIcon'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\BrandKitViewResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function postBrandKitIcon_0($post_brand_kit_icon_request, $organization_id = null, string $contentType = self::contentTypes['postBrandKitIcon_0'][0])
+    public function postBrandKitIcon($post_brand_kit_icon_request, $organization_id = null, string $contentType = self::contentTypes['postBrandKitIcon'][0])
     {
-        list($response) = $this->postBrandKitIcon_0WithHttpInfo($post_brand_kit_icon_request, $organization_id, $contentType);
+        list($response) = $this->postBrandKitIconWithHttpInfo($post_brand_kit_icon_request, $organization_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation postBrandKitIcon_0WithHttpInfo
+     * Operation postBrandKitIconWithHttpInfo
      *
      * Add a named SVG icon to the Brand Kit
      *
      * @param  \WidgeticApi\Model\PostBrandKitIconRequest $post_brand_kit_icon_request (required)
      * @param  string $organization_id (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postBrandKitIcon_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postBrandKitIcon'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\BrandKitViewResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function postBrandKitIcon_0WithHttpInfo($post_brand_kit_icon_request, $organization_id = null, string $contentType = self::contentTypes['postBrandKitIcon_0'][0])
+    public function postBrandKitIconWithHttpInfo($post_brand_kit_icon_request, $organization_id = null, string $contentType = self::contentTypes['postBrandKitIcon'][0])
     {
-        $request = $this->postBrandKitIcon_0Request($post_brand_kit_icon_request, $organization_id, $contentType);
+        $request = $this->postBrandKitIconRequest($post_brand_kit_icon_request, $organization_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3535,20 +3535,20 @@ class BrandKitApi
     }
 
     /**
-     * Operation postBrandKitIcon_0Async
+     * Operation postBrandKitIconAsync
      *
      * Add a named SVG icon to the Brand Kit
      *
      * @param  \WidgeticApi\Model\PostBrandKitIconRequest $post_brand_kit_icon_request (required)
      * @param  string $organization_id (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postBrandKitIcon_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postBrandKitIcon'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function postBrandKitIcon_0Async($post_brand_kit_icon_request, $organization_id = null, string $contentType = self::contentTypes['postBrandKitIcon_0'][0])
+    public function postBrandKitIconAsync($post_brand_kit_icon_request, $organization_id = null, string $contentType = self::contentTypes['postBrandKitIcon'][0])
     {
-        return $this->postBrandKitIcon_0AsyncWithHttpInfo($post_brand_kit_icon_request, $organization_id, $contentType)
+        return $this->postBrandKitIconAsyncWithHttpInfo($post_brand_kit_icon_request, $organization_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3557,21 +3557,21 @@ class BrandKitApi
     }
 
     /**
-     * Operation postBrandKitIcon_0AsyncWithHttpInfo
+     * Operation postBrandKitIconAsyncWithHttpInfo
      *
      * Add a named SVG icon to the Brand Kit
      *
      * @param  \WidgeticApi\Model\PostBrandKitIconRequest $post_brand_kit_icon_request (required)
      * @param  string $organization_id (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postBrandKitIcon_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postBrandKitIcon'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function postBrandKitIcon_0AsyncWithHttpInfo($post_brand_kit_icon_request, $organization_id = null, string $contentType = self::contentTypes['postBrandKitIcon_0'][0])
+    public function postBrandKitIconAsyncWithHttpInfo($post_brand_kit_icon_request, $organization_id = null, string $contentType = self::contentTypes['postBrandKitIcon'][0])
     {
         $returnType = '\WidgeticApi\Model\BrandKitViewResponse';
-        $request = $this->postBrandKitIcon_0Request($post_brand_kit_icon_request, $organization_id, $contentType);
+        $request = $this->postBrandKitIconRequest($post_brand_kit_icon_request, $organization_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3610,22 +3610,22 @@ class BrandKitApi
     }
 
     /**
-     * Create request for operation 'postBrandKitIcon_0'
+     * Create request for operation 'postBrandKitIcon'
      *
      * @param  \WidgeticApi\Model\PostBrandKitIconRequest $post_brand_kit_icon_request (required)
      * @param  string $organization_id (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postBrandKitIcon_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postBrandKitIcon'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function postBrandKitIcon_0Request($post_brand_kit_icon_request, $organization_id = null, string $contentType = self::contentTypes['postBrandKitIcon_0'][0])
+    public function postBrandKitIconRequest($post_brand_kit_icon_request, $organization_id = null, string $contentType = self::contentTypes['postBrandKitIcon'][0])
     {
 
         // verify the required parameter 'post_brand_kit_icon_request' is set
         if ($post_brand_kit_icon_request === null || (is_array($post_brand_kit_icon_request) && count($post_brand_kit_icon_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $post_brand_kit_icon_request when calling postBrandKitIcon_0'
+                'Missing the required parameter $post_brand_kit_icon_request when calling postBrandKitIcon'
             );
         }
 
@@ -3716,40 +3716,40 @@ class BrandKitApi
     }
 
     /**
-     * Operation putBrandKit_0
+     * Operation putBrandKit
      *
      * Save Brand Kit tokens
      *
      * @param  \WidgeticApi\Model\PutBrandKitRequest $put_brand_kit_request put_brand_kit_request (required)
      * @param  string $organization_id organization_id (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['putBrandKit_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['putBrandKit'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\BrandKitViewResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function putBrandKit_0($put_brand_kit_request, $organization_id = null, string $contentType = self::contentTypes['putBrandKit_0'][0])
+    public function putBrandKit($put_brand_kit_request, $organization_id = null, string $contentType = self::contentTypes['putBrandKit'][0])
     {
-        list($response) = $this->putBrandKit_0WithHttpInfo($put_brand_kit_request, $organization_id, $contentType);
+        list($response) = $this->putBrandKitWithHttpInfo($put_brand_kit_request, $organization_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation putBrandKit_0WithHttpInfo
+     * Operation putBrandKitWithHttpInfo
      *
      * Save Brand Kit tokens
      *
      * @param  \WidgeticApi\Model\PutBrandKitRequest $put_brand_kit_request (required)
      * @param  string $organization_id (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['putBrandKit_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['putBrandKit'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\BrandKitViewResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function putBrandKit_0WithHttpInfo($put_brand_kit_request, $organization_id = null, string $contentType = self::contentTypes['putBrandKit_0'][0])
+    public function putBrandKitWithHttpInfo($put_brand_kit_request, $organization_id = null, string $contentType = self::contentTypes['putBrandKit'][0])
     {
-        $request = $this->putBrandKit_0Request($put_brand_kit_request, $organization_id, $contentType);
+        $request = $this->putBrandKitRequest($put_brand_kit_request, $organization_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4036,20 +4036,20 @@ class BrandKitApi
     }
 
     /**
-     * Operation putBrandKit_0Async
+     * Operation putBrandKitAsync
      *
      * Save Brand Kit tokens
      *
      * @param  \WidgeticApi\Model\PutBrandKitRequest $put_brand_kit_request (required)
      * @param  string $organization_id (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['putBrandKit_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['putBrandKit'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function putBrandKit_0Async($put_brand_kit_request, $organization_id = null, string $contentType = self::contentTypes['putBrandKit_0'][0])
+    public function putBrandKitAsync($put_brand_kit_request, $organization_id = null, string $contentType = self::contentTypes['putBrandKit'][0])
     {
-        return $this->putBrandKit_0AsyncWithHttpInfo($put_brand_kit_request, $organization_id, $contentType)
+        return $this->putBrandKitAsyncWithHttpInfo($put_brand_kit_request, $organization_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4058,21 +4058,21 @@ class BrandKitApi
     }
 
     /**
-     * Operation putBrandKit_0AsyncWithHttpInfo
+     * Operation putBrandKitAsyncWithHttpInfo
      *
      * Save Brand Kit tokens
      *
      * @param  \WidgeticApi\Model\PutBrandKitRequest $put_brand_kit_request (required)
      * @param  string $organization_id (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['putBrandKit_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['putBrandKit'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function putBrandKit_0AsyncWithHttpInfo($put_brand_kit_request, $organization_id = null, string $contentType = self::contentTypes['putBrandKit_0'][0])
+    public function putBrandKitAsyncWithHttpInfo($put_brand_kit_request, $organization_id = null, string $contentType = self::contentTypes['putBrandKit'][0])
     {
         $returnType = '\WidgeticApi\Model\BrandKitViewResponse';
-        $request = $this->putBrandKit_0Request($put_brand_kit_request, $organization_id, $contentType);
+        $request = $this->putBrandKitRequest($put_brand_kit_request, $organization_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4111,22 +4111,22 @@ class BrandKitApi
     }
 
     /**
-     * Create request for operation 'putBrandKit_0'
+     * Create request for operation 'putBrandKit'
      *
      * @param  \WidgeticApi\Model\PutBrandKitRequest $put_brand_kit_request (required)
      * @param  string $organization_id (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['putBrandKit_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['putBrandKit'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function putBrandKit_0Request($put_brand_kit_request, $organization_id = null, string $contentType = self::contentTypes['putBrandKit_0'][0])
+    public function putBrandKitRequest($put_brand_kit_request, $organization_id = null, string $contentType = self::contentTypes['putBrandKit'][0])
     {
 
         // verify the required parameter 'put_brand_kit_request' is set
         if ($put_brand_kit_request === null || (is_array($put_brand_kit_request) && count($put_brand_kit_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $put_brand_kit_request when calling putBrandKit_0'
+                'Missing the required parameter $put_brand_kit_request when calling putBrandKit'
             );
         }
 

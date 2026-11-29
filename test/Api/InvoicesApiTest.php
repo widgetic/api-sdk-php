@@ -72,12 +72,12 @@ class InvoicesApiTest extends TestCase
     }
 
     /**
-     * Test case for getInvoicesByPartnerId_0
+     * Test case for getInvoicesByPartnerId
      *
      * List a partner's invoices.
      *
      */
-    public function testGetInvoicesByPartnerId0()
+    public function testGetInvoicesByPartnerId()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

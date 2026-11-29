@@ -72,264 +72,228 @@ class WorkflowsApiTest extends TestCase
     }
 
     /**
-     * Test case for archiveWorkspaceWorkflow_0
+     * Test case for archiveWorkspaceWorkflow
      *
      * Archive a Workflow.
      *
      */
-    public function testArchiveWorkspaceWorkflow0()
+    public function testArchiveWorkspaceWorkflow()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for createWorkspaceWorkflowFromPreset_0
-     *
-     * Start a Workflow from a starting point.
-     *
-     */
-    public function testCreateWorkspaceWorkflowFromPreset0()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for createWorkspaceWorkflow_0
+     * Test case for createWorkspaceWorkflow
      *
      * Create a Workflow.
      *
      */
-    public function testCreateWorkspaceWorkflow0()
+    public function testCreateWorkspaceWorkflow()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for deleteWorkspaceWorkflow_0
+     * Test case for createWorkspaceWorkflowFromPreset
+     *
+     * Start a Workflow from a starting point.
+     *
+     */
+    public function testCreateWorkspaceWorkflowFromPreset()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for deleteWorkspaceWorkflow
      *
      * Delete a Workflow.
      *
      */
-    public function testDeleteWorkspaceWorkflow0()
+    public function testDeleteWorkspaceWorkflow()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for discardWorkspaceWorkflowChanges_0
+     * Test case for discardWorkspaceWorkflowChanges
      *
      * Discard the Unpublished Changes of a Workflow.
      *
      */
-    public function testDiscardWorkspaceWorkflowChanges0()
+    public function testDiscardWorkspaceWorkflowChanges()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for duplicateWorkspaceWorkflow_0
+     * Test case for duplicateWorkspaceWorkflow
      *
      * Duplicate a Workflow.
      *
      */
-    public function testDuplicateWorkspaceWorkflow0()
+    public function testDuplicateWorkspaceWorkflow()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getWorkspaceWorkflowStats_0
-     *
-     * Get what Visitors Did in a Workflow.
-     *
-     */
-    public function testGetWorkspaceWorkflowStats0()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for getWorkspaceWorkflowVersion_0
-     *
-     * Get a Published Version of a Workflow.
-     *
-     */
-    public function testGetWorkspaceWorkflowVersion0()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for getWorkspaceWorkflow_0
+     * Test case for getWorkspaceWorkflow
      *
      * Get a Workflow.
      *
      */
-    public function testGetWorkspaceWorkflow0()
+    public function testGetWorkspaceWorkflow()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for listPartnerWorkflowPresets_1
+     * Test case for getWorkspaceWorkflowStats
      *
-     * List the workflows a partner offers as places to start.
+     * Get what Visitors Did in a Workflow.
      *
      */
-    public function testListPartnerWorkflowPresets1()
+    public function testGetWorkspaceWorkflowStats()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for listWorkspaceWorkflowCompositionOptions_0
+     * Test case for getWorkspaceWorkflowVersion
+     *
+     * Get a Published Version of a Workflow.
+     *
+     */
+    public function testGetWorkspaceWorkflowVersion()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for listWorkspaceWorkflowCompositionOptions
      *
      * List the compositions a workflow can show, and what each can do.
      *
      */
-    public function testListWorkspaceWorkflowCompositionOptions0()
+    public function testListWorkspaceWorkflowCompositionOptions()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for listWorkspaceWorkflowPresets_0
+     * Test case for listWorkspaceWorkflowPresets
      *
      * List the starting points for a new Workflow.
      *
      */
-    public function testListWorkspaceWorkflowPresets0()
+    public function testListWorkspaceWorkflowPresets()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for listWorkspaceWorkflowVersions_0
+     * Test case for listWorkspaceWorkflowVersions
      *
      * List the Published Versions of a Workflow.
      *
      */
-    public function testListWorkspaceWorkflowVersions0()
+    public function testListWorkspaceWorkflowVersions()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for listWorkspaceWorkflows_0
+     * Test case for listWorkspaceWorkflows
      *
      * List the Workflows of a Workspace.
      *
      */
-    public function testListWorkspaceWorkflows0()
+    public function testListWorkspaceWorkflows()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for pauseWorkspaceWorkflow_0
+     * Test case for pauseWorkspaceWorkflow
      *
      * Pause a Workflow.
      *
      */
-    public function testPauseWorkspaceWorkflow0()
+    public function testPauseWorkspaceWorkflow()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for publishWorkspaceWorkflow_0
+     * Test case for publishWorkspaceWorkflow
      *
      * Publish the Draft of a Workflow.
      *
      */
-    public function testPublishWorkspaceWorkflow0()
+    public function testPublishWorkspaceWorkflow()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for removePartnerWorkflowPreset_1
-     *
-     * Stop offering a workflow as a place to start.
-     *
-     */
-    public function testRemovePartnerWorkflowPreset1()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for restoreWorkspaceWorkflowVersion_0
+     * Test case for restoreWorkspaceWorkflowVersion
      *
      * Restore a Version of a Workflow into the Draft.
      *
      */
-    public function testRestoreWorkspaceWorkflowVersion0()
+    public function testRestoreWorkspaceWorkflowVersion()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for resumeWorkspaceWorkflow_0
+     * Test case for resumeWorkspaceWorkflow
      *
      * Resume a Paused Workflow.
      *
      */
-    public function testResumeWorkspaceWorkflow0()
+    public function testResumeWorkspaceWorkflow()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for saveWorkspaceWorkflow_0
+     * Test case for saveWorkspaceWorkflow
      *
      * Save the Draft of a Workflow.
      *
      */
-    public function testSaveWorkspaceWorkflow0()
+    public function testSaveWorkspaceWorkflow()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for setPartnerWorkflowPreset_1
-     *
-     * Offer a workflow as a place to start, or replace what a key offers.
-     *
-     */
-    public function testSetPartnerWorkflowPreset1()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for unarchiveWorkspaceWorkflow_0
+     * Test case for unarchiveWorkspaceWorkflow
      *
      * Unarchive a Workflow.
      *
      */
-    public function testUnarchiveWorkspaceWorkflow0()
+    public function testUnarchiveWorkspaceWorkflow()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

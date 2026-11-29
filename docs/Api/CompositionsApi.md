@@ -4,48 +4,51 @@ All URIs are relative to https://api.widgetic.com/v1, except if the operation de
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**addAiAnswersKnowledgeDocument_0()**](CompositionsApi.md#addAiAnswersKnowledgeDocument_0) | **POST** /compositions/{id}/adapters/ai-answers/knowledge/documents | Add a document for a widget&#39;s AI to answer from |
-| [**addAiAnswersKnowledgeFile_0()**](CompositionsApi.md#addAiAnswersKnowledgeFile_0) | **POST** /compositions/{id}/adapters/ai-answers/knowledge/documents/file | Add a text file or a picture of a document (a PDF once PDFs are read) for a widget&#39;s AI to answer from |
-| [**checkCompositionAccess_0()**](CompositionsApi.md#checkCompositionAccess_0) | **GET** /compositions/{id}/access | Check Composition Access |
-| [**createCompositionContentItem_0()**](CompositionsApi.md#createCompositionContentItem_0) | **POST** /compositions/{id}/content/{list}/items | Add a content list item |
-| [**createCompositionDatabaseRecord_0()**](CompositionsApi.md#createCompositionDatabaseRecord_0) | **POST** /compositions/{id}/database/{table} | Create Record In Composition Database |
-| [**createComposition_0()**](CompositionsApi.md#createComposition_0) | **POST** /compositions | Create Composition |
-| [**deleteCompositionContentItem_0()**](CompositionsApi.md#deleteCompositionContentItem_0) | **DELETE** /compositions/{id}/content/{list}/items/{itemId} | Delete a content list item |
-| [**deleteCompositionDataSource_0()**](CompositionsApi.md#deleteCompositionDataSource_0) | **DELETE** /compositions/{id}/data-source | Remove the composition data source binding |
-| [**deleteCompositionDatabaseRecord_0()**](CompositionsApi.md#deleteCompositionDatabaseRecord_0) | **DELETE** /compositions/{id}/database/{table}/{recordId} | Delete Record From Composition Database |
-| [**deleteComposition_0()**](CompositionsApi.md#deleteComposition_0) | **DELETE** /compositions/{id} | Delete Composition |
-| [**describeCompositionEntries_0()**](CompositionsApi.md#describeCompositionEntries_0) | **GET** /compositions/{id}/entries | Describe What a Composition Keeps |
-| [**duplicateComposition_0()**](CompositionsApi.md#duplicateComposition_0) | **POST** /compositions/{id}/duplicate | Duplicate Composition |
-| [**getAiAnswersKnowledge_0()**](CompositionsApi.md#getAiAnswersKnowledge_0) | **GET** /compositions/{id}/adapters/ai-answers/knowledge | See the documents a widget&#39;s AI answers from |
-| [**getAllCompositions_0()**](CompositionsApi.md#getAllCompositions_0) | **GET** /compositions | Get All Compositions |
-| [**getCompositionById_0()**](CompositionsApi.md#getCompositionById_0) | **GET** /compositions/{id} | Get Composition |
-| [**getCompositionContentSchema_0()**](CompositionsApi.md#getCompositionContentSchema_0) | **GET** /compositions/{id}/schema/content | Get Content Schema |
-| [**getCompositionContent_0()**](CompositionsApi.md#getCompositionContent_0) | **GET** /compositions/{id}/content | Get Current Content |
-| [**getCompositionDataSource_0()**](CompositionsApi.md#getCompositionDataSource_0) | **GET** /compositions/{id}/data-source | Read the composition data source binding |
-| [**getCompositionDatabaseRecord_0()**](CompositionsApi.md#getCompositionDatabaseRecord_0) | **GET** /compositions/{id}/database/{table}/{recordId} | Get Record From Composition Database |
-| [**getCompositionDatabaseRecords_0()**](CompositionsApi.md#getCompositionDatabaseRecords_0) | **GET** /compositions/{id}/database/{table} | Get All Records From Composition Database Table |
-| [**getCompositionDesignSchema_0()**](CompositionsApi.md#getCompositionDesignSchema_0) | **GET** /compositions/{id}/schema/design | Get Design Schema |
-| [**getCompositionDesign_0()**](CompositionsApi.md#getCompositionDesign_0) | **GET** /compositions/{id}/design | Get Composition Design |
-| [**getCompositionEmbedSchema_0()**](CompositionsApi.md#getCompositionEmbedSchema_0) | **GET** /compositions/{id}/schema/embed | Get Embed Schema |
-| [**getCompositionEmbedSettings_0()**](CompositionsApi.md#getCompositionEmbedSettings_0) | **GET** /compositions/{id}/embed-settings | Get Composition Embed Settings |
-| [**getCompositionPreview_0()**](CompositionsApi.md#getCompositionPreview_0) | **GET** /compositions/{id}/preview | Get Composition Preview |
-| [**getCompositionVersions_0()**](CompositionsApi.md#getCompositionVersions_0) | **GET** /compositions/{id}/versions | Get Composition Versions |
-| [**getCompositionsBatch_0()**](CompositionsApi.md#getCompositionsBatch_0) | **POST** /compositions/batch | Get Compositions Batch |
-| [**patchCompositionContentItem_0()**](CompositionsApi.md#patchCompositionContentItem_0) | **PATCH** /compositions/{id}/content/{list}/items/{itemId} | Update a content list item |
-| [**readCompositionEntries_0()**](CompositionsApi.md#readCompositionEntries_0) | **GET** /compositions/{id}/entries/{table} | Read the Entries of a Composition&#39;s Table |
-| [**removeAiAnswersKnowledgeDocument_0()**](CompositionsApi.md#removeAiAnswersKnowledgeDocument_0) | **DELETE** /compositions/{id}/adapters/ai-answers/knowledge/documents/{documentId} | Remove a document from a widget&#39;s knowledge base |
-| [**setCompositionDataSource_0()**](CompositionsApi.md#setCompositionDataSource_0) | **PUT** /compositions/{id}/data-source | Bind a public JSON data source for embed refresh |
-| [**setDynamicContent_0()**](CompositionsApi.md#setDynamicContent_0) | **PUT** /compositions/{id}/content | Set Dynamic Content |
-| [**updateCompositionDatabaseRecord_0()**](CompositionsApi.md#updateCompositionDatabaseRecord_0) | **PUT** /compositions/{id}/database/{table}/{recordId} | Update Record In Composition Database |
-| [**updateCompositionStatus_0()**](CompositionsApi.md#updateCompositionStatus_0) | **PUT** /compositions/{id}/status | Update Composition Status |
-| [**updateComposition_0()**](CompositionsApi.md#updateComposition_0) | **PUT** /compositions/{id} | Update Composition |
-| [**validateCompositionContent_0()**](CompositionsApi.md#validateCompositionContent_0) | **POST** /compositions/{id}/content/validate | Validate Content |
+| [**addAiAnswersKnowledgeDocument()**](CompositionsApi.md#addAiAnswersKnowledgeDocument) | **POST** /compositions/{id}/adapters/ai-answers/knowledge/documents | Add a document for a widget&#39;s AI to answer from |
+| [**addAiAnswersKnowledgeFile()**](CompositionsApi.md#addAiAnswersKnowledgeFile) | **POST** /compositions/{id}/adapters/ai-answers/knowledge/documents/file | Add a text file or a picture of a document (a PDF once PDFs are read) for a widget&#39;s AI to answer from |
+| [**checkCompositionAccess()**](CompositionsApi.md#checkCompositionAccess) | **GET** /compositions/{id}/access | Check Composition Access |
+| [**createComposition()**](CompositionsApi.md#createComposition) | **POST** /compositions | Create Composition |
+| [**createCompositionContentItem()**](CompositionsApi.md#createCompositionContentItem) | **POST** /compositions/{id}/content/{list}/items | Add a content list item |
+| [**createCompositionDatabaseRecord()**](CompositionsApi.md#createCompositionDatabaseRecord) | **POST** /compositions/{id}/database/{table} | Create Record In Composition Database |
+| [**deleteComposition()**](CompositionsApi.md#deleteComposition) | **DELETE** /compositions/{id} | Delete Composition |
+| [**deleteCompositionContentItem()**](CompositionsApi.md#deleteCompositionContentItem) | **DELETE** /compositions/{id}/content/{list}/items/{itemId} | Delete a content list item |
+| [**deleteCompositionDataSource()**](CompositionsApi.md#deleteCompositionDataSource) | **DELETE** /compositions/{id}/data-source | Remove the composition data source binding |
+| [**deleteCompositionDatabaseRecord()**](CompositionsApi.md#deleteCompositionDatabaseRecord) | **DELETE** /compositions/{id}/database/{table}/{recordId} | Delete Record From Composition Database |
+| [**deleteCompositionEntryItems()**](CompositionsApi.md#deleteCompositionEntryItems) | **DELETE** /compositions/{id}/entries/{table}/items | Delete composition entry items by id or host context |
+| [**describeCompositionEntries()**](CompositionsApi.md#describeCompositionEntries) | **GET** /compositions/{id}/entries | Describe What a Composition Keeps |
+| [**duplicateComposition()**](CompositionsApi.md#duplicateComposition) | **POST** /compositions/{id}/duplicate | Duplicate Composition |
+| [**exportCompositionEntryItems()**](CompositionsApi.md#exportCompositionEntryItems) | **GET** /compositions/{id}/entries/{table}/export | Export composition entry items |
+| [**getAiAnswersKnowledge()**](CompositionsApi.md#getAiAnswersKnowledge) | **GET** /compositions/{id}/adapters/ai-answers/knowledge | See the documents a widget&#39;s AI answers from |
+| [**getAllCompositions()**](CompositionsApi.md#getAllCompositions) | **GET** /compositions | Get All Compositions |
+| [**getCompositionById()**](CompositionsApi.md#getCompositionById) | **GET** /compositions/{id} | Get Composition |
+| [**getCompositionContent()**](CompositionsApi.md#getCompositionContent) | **GET** /compositions/{id}/content | Get Current Content |
+| [**getCompositionContentSchema()**](CompositionsApi.md#getCompositionContentSchema) | **GET** /compositions/{id}/schema/content | Get Content Schema |
+| [**getCompositionDataSource()**](CompositionsApi.md#getCompositionDataSource) | **GET** /compositions/{id}/data-source | Read the composition data source binding |
+| [**getCompositionDatabaseRecord()**](CompositionsApi.md#getCompositionDatabaseRecord) | **GET** /compositions/{id}/database/{table}/{recordId} | Get Record From Composition Database |
+| [**getCompositionDatabaseRecords()**](CompositionsApi.md#getCompositionDatabaseRecords) | **GET** /compositions/{id}/database/{table} | Get All Records From Composition Database Table |
+| [**getCompositionDesign()**](CompositionsApi.md#getCompositionDesign) | **GET** /compositions/{id}/design | Get Composition Design |
+| [**getCompositionDesignSchema()**](CompositionsApi.md#getCompositionDesignSchema) | **GET** /compositions/{id}/schema/design | Get Design Schema |
+| [**getCompositionEmbedSchema()**](CompositionsApi.md#getCompositionEmbedSchema) | **GET** /compositions/{id}/schema/embed | Get Embed Schema |
+| [**getCompositionEmbedSettings()**](CompositionsApi.md#getCompositionEmbedSettings) | **GET** /compositions/{id}/embed-settings | Get Composition Embed Settings |
+| [**getCompositionPreview()**](CompositionsApi.md#getCompositionPreview) | **GET** /compositions/{id}/preview | Get Composition Preview |
+| [**getCompositionVersions()**](CompositionsApi.md#getCompositionVersions) | **GET** /compositions/{id}/versions | Get Composition Versions |
+| [**getCompositionsBatch()**](CompositionsApi.md#getCompositionsBatch) | **POST** /compositions/batch | Get Compositions Batch |
+| [**listCompositionEntryItems()**](CompositionsApi.md#listCompositionEntryItems) | **GET** /compositions/{id}/entries/{table}/items | List composition entry items with paging and filters |
+| [**patchCompositionContentItem()**](CompositionsApi.md#patchCompositionContentItem) | **PATCH** /compositions/{id}/content/{list}/items/{itemId} | Update a content list item |
+| [**readCompositionEntries()**](CompositionsApi.md#readCompositionEntries) | **GET** /compositions/{id}/entries/{table} | Read the Entries of a Composition&#39;s Table |
+| [**removeAiAnswersKnowledgeDocument()**](CompositionsApi.md#removeAiAnswersKnowledgeDocument) | **DELETE** /compositions/{id}/adapters/ai-answers/knowledge/documents/{documentId} | Remove a document from a widget&#39;s knowledge base |
+| [**setCompositionDataSource()**](CompositionsApi.md#setCompositionDataSource) | **PUT** /compositions/{id}/data-source | Bind a public JSON data source for embed refresh |
+| [**setDynamicContent()**](CompositionsApi.md#setDynamicContent) | **PUT** /compositions/{id}/content | Set Dynamic Content |
+| [**updateComposition()**](CompositionsApi.md#updateComposition) | **PUT** /compositions/{id} | Update Composition |
+| [**updateCompositionDatabaseRecord()**](CompositionsApi.md#updateCompositionDatabaseRecord) | **PUT** /compositions/{id}/database/{table}/{recordId} | Update Record In Composition Database |
+| [**updateCompositionStatus()**](CompositionsApi.md#updateCompositionStatus) | **PUT** /compositions/{id}/status | Update Composition Status |
+| [**validateCompositionContent()**](CompositionsApi.md#validateCompositionContent) | **POST** /compositions/{id}/content/validate | Validate Content |
 
 
-## `addAiAnswersKnowledgeDocument_0()`
+## `addAiAnswersKnowledgeDocument()`
 
 ```php
-addAiAnswersKnowledgeDocument_0($id, $add_ai_answers_knowledge_document_request, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\AddAiAnswersKnowledgeDocument201Response
+addAiAnswersKnowledgeDocument($id, $add_ai_answers_knowledge_document_request, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\AiAnswersKnowledgeDocumentResponse
 ```
 
 Add a document for a widget's AI to answer from
@@ -75,10 +78,10 @@ $x_managed_user_id = 3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90; // string | The id Wi
 $x_managed_user_external_id = customer-1042; // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
 
 try {
-    $result = $apiInstance->addAiAnswersKnowledgeDocument_0($id, $add_ai_answers_knowledge_document_request, $x_managed_user_id, $x_managed_user_external_id);
+    $result = $apiInstance->addAiAnswersKnowledgeDocument($id, $add_ai_answers_knowledge_document_request, $x_managed_user_id, $x_managed_user_external_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CompositionsApi->addAiAnswersKnowledgeDocument_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CompositionsApi->addAiAnswersKnowledgeDocument: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -93,7 +96,7 @@ try {
 
 ### Return type
 
-[**\WidgeticApi\Model\AddAiAnswersKnowledgeDocument201Response**](../Model/AddAiAnswersKnowledgeDocument201Response.md)
+[**\WidgeticApi\Model\AiAnswersKnowledgeDocumentResponse**](../Model/AiAnswersKnowledgeDocumentResponse.md)
 
 ### Authorization
 
@@ -108,10 +111,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `addAiAnswersKnowledgeFile_0()`
+## `addAiAnswersKnowledgeFile()`
 
 ```php
-addAiAnswersKnowledgeFile_0($id, $file, $x_managed_user_id, $x_managed_user_external_id, $title): \WidgeticApi\Model\AddAiAnswersKnowledgeDocument201Response
+addAiAnswersKnowledgeFile($id, $file, $x_managed_user_id, $x_managed_user_external_id, $title): \WidgeticApi\Model\AiAnswersKnowledgeDocumentResponse
 ```
 
 Add a text file or a picture of a document (a PDF once PDFs are read) for a widget's AI to answer from
@@ -142,10 +145,10 @@ $x_managed_user_external_id = customer-1042; // string | Your own id for the man
 $title = 'title_example'; // string | What the document is called, on one line. Visitors see it as the source of an answer. Left out, the name of the file stands in for it
 
 try {
-    $result = $apiInstance->addAiAnswersKnowledgeFile_0($id, $file, $x_managed_user_id, $x_managed_user_external_id, $title);
+    $result = $apiInstance->addAiAnswersKnowledgeFile($id, $file, $x_managed_user_id, $x_managed_user_external_id, $title);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CompositionsApi->addAiAnswersKnowledgeFile_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CompositionsApi->addAiAnswersKnowledgeFile: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -161,7 +164,7 @@ try {
 
 ### Return type
 
-[**\WidgeticApi\Model\AddAiAnswersKnowledgeDocument201Response**](../Model/AddAiAnswersKnowledgeDocument201Response.md)
+[**\WidgeticApi\Model\AiAnswersKnowledgeDocumentResponse**](../Model/AiAnswersKnowledgeDocumentResponse.md)
 
 ### Authorization
 
@@ -176,10 +179,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `checkCompositionAccess_0()`
+## `checkCompositionAccess()`
 
 ```php
-checkCompositionAccess_0($id): \WidgeticApi\Model\CheckCompositionAccessResponse
+checkCompositionAccess($id): \WidgeticApi\Model\CheckCompositionAccessResponse
 ```
 
 Check Composition Access
@@ -206,10 +209,10 @@ $apiInstance = new WidgeticApi\Api\CompositionsApi(
 $id = 'id_example'; // string | Composition ID
 
 try {
-    $result = $apiInstance->checkCompositionAccess_0($id);
+    $result = $apiInstance->checkCompositionAccess($id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CompositionsApi->checkCompositionAccess_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CompositionsApi->checkCompositionAccess: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -236,10 +239,76 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `createCompositionContentItem_0()`
+## `createComposition()`
 
 ```php
-createCompositionContentItem_0($id, $list, $idempotency_key, $create_composition_content_item_request, $if_match, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\CreateCompositionContentItem201Response
+createComposition($idempotency_key, $new_composition, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\CompositionResponse
+```
+
+Create Composition
+
+Creates a new composition.  To make the composition for one of your managed users, send `managedUserId` or `managedUserExternalId`. The composition stays in your account and is yours to edit; the tag lets you list one user's compositions with `getAllCompositions`. The managed user must be yours and active: one that is not yours, or does not exist, is answered with 404 and `MANAGED_USER_NOT_FOUND`, and one that is switched off with 409 and `MANAGED_USER_INACTIVE`. The tag is set here and does not change afterwards. A copy made with `duplicateComposition` keeps the tag of the original.  An editor session with the `creator` surface may call this to start a composition of a widget it built: it sends only `name`, `widgetId` (a widget made for the session's managed user) and `content`, and the composition is always made for that managed user.  Send `databaseSchema` to give the composition tables of its own for what visitors send it (the shape, the allowed types and the limits are described on the field). A `databaseSchema` that cannot be used is refused before anything is created, with `400` and `INVALID_DATABASE_SCHEMA`. If the composition is created but its tables cannot be made just now, the answer is still `201` and `meta.warnings` says so.  Leave `databaseSchema` out and the composition gets the tables its widget declares in its own source (`src/lib/meta/database.json`), if it declares any: they are made the same way, in a schema of the composition's own. A widget that keeps nothing leaves the composition without tables. If the widget's file cannot be used, or its tables cannot be made just now, the answer is still `201` and `meta.warnings` says so. The widget is read as it was when it was last published (as it is now, when it never was).  The `Idempotency-Key` header is required (`400` without it). Send the same key when you retry, so one composition is created, not two.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: apiKeyAuth
+$config = WidgeticApi\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new WidgeticApi\Api\CompositionsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$idempotency_key = 9b2d6f0a-3c41-4e5a-8d77-1f2e3a4b5c6d; // string | Required: a call without it is refused with `400`. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, `-` and `_`. Send the same key again when you retry (after a timeout, a dropped connection or a `5xx`) and the call is carried out once: the retry gets the first answer back, marked `X-Idempotency-Cached: true`. The same key with a different body is refused with `422`, and a retry that arrives while the first call is still running with `409` (see `Retry-After`).
+$new_composition = new \WidgeticApi\Model\NewComposition(); // \WidgeticApi\Model\NewComposition
+$x_managed_user_id = 3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90; // string | The id Widgetic gave the managed user (`POST /managed-users`). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
+$x_managed_user_external_id = customer-1042; // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
+
+try {
+    $result = $apiInstance->createComposition($idempotency_key, $new_composition, $x_managed_user_id, $x_managed_user_external_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling CompositionsApi->createComposition: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **idempotency_key** | **string**| Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). | |
+| **new_composition** | [**\WidgeticApi\Model\NewComposition**](../Model/NewComposition.md)|  | |
+| **x_managed_user_id** | **string**| The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | [optional] |
+| **x_managed_user_external_id** | **string**| Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | [optional] |
+
+### Return type
+
+[**\WidgeticApi\Model\CompositionResponse**](../Model/CompositionResponse.md)
+
+### Authorization
+
+[apiKeyAuth](../../README.md#apiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `createCompositionContentItem()`
+
+```php
+createCompositionContentItem($id, $list, $idempotency_key, $create_composition_content_item_request, $if_match, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\ContentItemWriteResultResponse
 ```
 
 Add a content list item
@@ -272,10 +341,10 @@ $x_managed_user_id = 3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90; // string | The id Wi
 $x_managed_user_external_id = customer-1042; // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
 
 try {
-    $result = $apiInstance->createCompositionContentItem_0($id, $list, $idempotency_key, $create_composition_content_item_request, $if_match, $x_managed_user_id, $x_managed_user_external_id);
+    $result = $apiInstance->createCompositionContentItem($id, $list, $idempotency_key, $create_composition_content_item_request, $if_match, $x_managed_user_id, $x_managed_user_external_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CompositionsApi->createCompositionContentItem_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CompositionsApi->createCompositionContentItem: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -293,7 +362,7 @@ try {
 
 ### Return type
 
-[**\WidgeticApi\Model\CreateCompositionContentItem201Response**](../Model/CreateCompositionContentItem201Response.md)
+[**\WidgeticApi\Model\ContentItemWriteResultResponse**](../Model/ContentItemWriteResultResponse.md)
 
 ### Authorization
 
@@ -308,10 +377,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `createCompositionDatabaseRecord_0()`
+## `createCompositionDatabaseRecord()`
 
 ```php
-createCompositionDatabaseRecord_0($id, $table, $idempotency_key, $body, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\CreateCompositionDatabaseRecord201Response
+createCompositionDatabaseRecord($id, $table, $idempotency_key, $body, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\CompositionDatabaseRecordResponse
 ```
 
 Create Record In Composition Database
@@ -343,10 +412,10 @@ $x_managed_user_id = 3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90; // string | The id Wi
 $x_managed_user_external_id = customer-1042; // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
 
 try {
-    $result = $apiInstance->createCompositionDatabaseRecord_0($id, $table, $idempotency_key, $body, $x_managed_user_id, $x_managed_user_external_id);
+    $result = $apiInstance->createCompositionDatabaseRecord($id, $table, $idempotency_key, $body, $x_managed_user_id, $x_managed_user_external_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CompositionsApi->createCompositionDatabaseRecord_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CompositionsApi->createCompositionDatabaseRecord: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -363,7 +432,7 @@ try {
 
 ### Return type
 
-[**\WidgeticApi\Model\CreateCompositionDatabaseRecord201Response**](../Model/CreateCompositionDatabaseRecord201Response.md)
+[**\WidgeticApi\Model\CompositionDatabaseRecordResponse**](../Model/CompositionDatabaseRecordResponse.md)
 
 ### Authorization
 
@@ -378,15 +447,15 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `createComposition_0()`
+## `deleteComposition()`
 
 ```php
-createComposition_0($idempotency_key, $new_composition, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\CreateCompositionFromWidget201Response
+deleteComposition($id, $x_managed_user_id, $x_managed_user_external_id)
 ```
 
-Create Composition
+Delete Composition
 
-Creates a new composition.  To make the composition for one of your managed users, send `managedUserId` or `managedUserExternalId`. The composition stays in your account and is yours to edit; the tag lets you list one user's compositions with `getAllCompositions`. The managed user must be yours and active: one that is not yours, or does not exist, is answered with 404 and `MANAGED_USER_NOT_FOUND`, and one that is switched off with 409 and `MANAGED_USER_INACTIVE`. The tag is set here and does not change afterwards. A copy made with `duplicateComposition` keeps the tag of the original.  An editor session with the `creator` surface may call this to start a composition of a widget it built: it sends only `name`, `widgetId` (a widget made for the session's managed user) and `content`, and the composition is always made for that managed user.  Send `databaseSchema` to give the composition tables of its own for what visitors send it (the shape, the allowed types and the limits are described on the field). A `databaseSchema` that cannot be used is refused before anything is created, with `400` and `INVALID_DATABASE_SCHEMA`. If the composition is created but its tables cannot be made just now, the answer is still `201` and `meta.warnings` says so.  Leave `databaseSchema` out and the composition gets the tables its widget declares in its own source (`src/lib/meta/database.json`), if it declares any: they are made the same way, in a schema of the composition's own. A widget that keeps nothing leaves the composition without tables. If the widget's file cannot be used, or its tables cannot be made just now, the answer is still `201` and `meta.warnings` says so. The widget is read as it was when it was last published (as it is now, when it never was).  The `Idempotency-Key` header is required (`400` without it). Send the same key when you retry, so one composition is created, not two.
+Deletes a specific composition, and the data it keeps (the tables it declared and what visitors left in them).
 
 ### Example
 
@@ -405,16 +474,14 @@ $apiInstance = new WidgeticApi\Api\CompositionsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$idempotency_key = 9b2d6f0a-3c41-4e5a-8d77-1f2e3a4b5c6d; // string | Required: a call without it is refused with `400`. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, `-` and `_`. Send the same key again when you retry (after a timeout, a dropped connection or a `5xx`) and the call is carried out once: the retry gets the first answer back, marked `X-Idempotency-Cached: true`. The same key with a different body is refused with `422`, and a retry that arrives while the first call is still running with `409` (see `Retry-After`).
-$new_composition = new \WidgeticApi\Model\NewComposition(); // \WidgeticApi\Model\NewComposition
+$id = 'id_example'; // string | The ID of the composition to delete
 $x_managed_user_id = 3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90; // string | The id Widgetic gave the managed user (`POST /managed-users`). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
 $x_managed_user_external_id = customer-1042; // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
 
 try {
-    $result = $apiInstance->createComposition_0($idempotency_key, $new_composition, $x_managed_user_id, $x_managed_user_external_id);
-    print_r($result);
+    $apiInstance->deleteComposition($id, $x_managed_user_id, $x_managed_user_external_id);
 } catch (Exception $e) {
-    echo 'Exception when calling CompositionsApi->createComposition_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CompositionsApi->deleteComposition: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -422,14 +489,13 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **idempotency_key** | **string**| Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). | |
-| **new_composition** | [**\WidgeticApi\Model\NewComposition**](../Model/NewComposition.md)|  | |
+| **id** | **string**| The ID of the composition to delete | |
 | **x_managed_user_id** | **string**| The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | [optional] |
 | **x_managed_user_external_id** | **string**| Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | [optional] |
 
 ### Return type
 
-[**\WidgeticApi\Model\CreateCompositionFromWidget201Response**](../Model/CreateCompositionFromWidget201Response.md)
+void (empty response body)
 
 ### Authorization
 
@@ -437,17 +503,17 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json`
+- **Content-Type**: Not defined
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `deleteCompositionContentItem_0()`
+## `deleteCompositionContentItem()`
 
 ```php
-deleteCompositionContentItem_0($id, $list, $item_id, $idempotency_key, $if_match, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\DeleteCompositionContentItemResponse
+deleteCompositionContentItem($id, $list, $item_id, $idempotency_key, $if_match, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\DeleteCompositionContentItemResponse
 ```
 
 Delete a content list item
@@ -478,10 +544,10 @@ $x_managed_user_id = 3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90; // string | The id Wi
 $x_managed_user_external_id = customer-1042; // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
 
 try {
-    $result = $apiInstance->deleteCompositionContentItem_0($id, $list, $item_id, $idempotency_key, $if_match, $x_managed_user_id, $x_managed_user_external_id);
+    $result = $apiInstance->deleteCompositionContentItem($id, $list, $item_id, $idempotency_key, $if_match, $x_managed_user_id, $x_managed_user_external_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CompositionsApi->deleteCompositionContentItem_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CompositionsApi->deleteCompositionContentItem: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -514,10 +580,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `deleteCompositionDataSource_0()`
+## `deleteCompositionDataSource()`
 
 ```php
-deleteCompositionDataSource_0($id, $idempotency_key, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\DeleteCompositionDataSourceResponse
+deleteCompositionDataSource($id, $idempotency_key, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\DeleteCompositionDataSourceResponse
 ```
 
 Remove the composition data source binding
@@ -547,10 +613,10 @@ $x_managed_user_id = 3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90; // string | The id Wi
 $x_managed_user_external_id = customer-1042; // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
 
 try {
-    $result = $apiInstance->deleteCompositionDataSource_0($id, $idempotency_key, $x_managed_user_id, $x_managed_user_external_id);
+    $result = $apiInstance->deleteCompositionDataSource($id, $idempotency_key, $x_managed_user_id, $x_managed_user_external_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CompositionsApi->deleteCompositionDataSource_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CompositionsApi->deleteCompositionDataSource: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -580,10 +646,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `deleteCompositionDatabaseRecord_0()`
+## `deleteCompositionDatabaseRecord()`
 
 ```php
-deleteCompositionDatabaseRecord_0($id, $table, $record_id, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\CreateCompositionDatabaseRecord201Response
+deleteCompositionDatabaseRecord($id, $table, $record_id, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\CompositionDatabaseRecordResponse
 ```
 
 Delete Record From Composition Database
@@ -614,10 +680,10 @@ $x_managed_user_id = 3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90; // string | The id Wi
 $x_managed_user_external_id = customer-1042; // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
 
 try {
-    $result = $apiInstance->deleteCompositionDatabaseRecord_0($id, $table, $record_id, $x_managed_user_id, $x_managed_user_external_id);
+    $result = $apiInstance->deleteCompositionDatabaseRecord($id, $table, $record_id, $x_managed_user_id, $x_managed_user_external_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CompositionsApi->deleteCompositionDatabaseRecord_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CompositionsApi->deleteCompositionDatabaseRecord: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -633,7 +699,7 @@ try {
 
 ### Return type
 
-[**\WidgeticApi\Model\CreateCompositionDatabaseRecord201Response**](../Model/CreateCompositionDatabaseRecord201Response.md)
+[**\WidgeticApi\Model\CompositionDatabaseRecordResponse**](../Model/CompositionDatabaseRecordResponse.md)
 
 ### Authorization
 
@@ -648,15 +714,15 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `deleteComposition_0()`
+## `deleteCompositionEntryItems()`
 
 ```php
-deleteComposition_0($id, $x_managed_user_id, $x_managed_user_external_id)
+deleteCompositionEntryItems($id, $table, $ids, $context, $filter, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\CompositionEntryDeleteSuccess
 ```
 
-Delete Composition
+Delete composition entry items by id or host context
 
-Deletes a specific composition, and the data it keeps (the tables it declared and what visitors left in them).
+Delete by comma-separated ids (1–100) or by context filters (not both). Rate limit 30 requests per minute.
 
 ### Example
 
@@ -675,14 +741,19 @@ $apiInstance = new WidgeticApi\Api\CompositionsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$id = 'id_example'; // string | The ID of the composition to delete
+$id = 'id_example'; // string
+$table = 'table_example'; // string
+$ids = 'ids_example'; // string
+$context = array('key' => 'context_example'); // array<string,string> | Host context filters as `context[key]=value` (max 5 keys, counting dotted `context.key` too). Use `column.<name>=value` for columns whose names collide with reserved parameters.
+$filter = array('key' => 'filter_example'); // array<string,string> | Column filters as `filter[columnName]=value` (same meaning as bare `columnName=value` or `column.columnName=value`; max 10 column filters counting all spellings). A plain `filter=value` still filters a column named `filter`.
 $x_managed_user_id = 3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90; // string | The id Widgetic gave the managed user (`POST /managed-users`). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
 $x_managed_user_external_id = customer-1042; // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
 
 try {
-    $apiInstance->deleteComposition_0($id, $x_managed_user_id, $x_managed_user_external_id);
+    $result = $apiInstance->deleteCompositionEntryItems($id, $table, $ids, $context, $filter, $x_managed_user_id, $x_managed_user_external_id);
+    print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CompositionsApi->deleteComposition_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CompositionsApi->deleteCompositionEntryItems: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -690,13 +761,17 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **id** | **string**| The ID of the composition to delete | |
+| **id** | **string**|  | |
+| **table** | **string**|  | |
+| **ids** | **string**|  | [optional] |
+| **context** | [**array<string,string>**](../Model/string.md)| Host context filters as &#x60;context[key]&#x3D;value&#x60; (max 5 keys, counting dotted &#x60;context.key&#x60; too). Use &#x60;column.&lt;name&gt;&#x3D;value&#x60; for columns whose names collide with reserved parameters. | [optional] |
+| **filter** | [**array<string,string>**](../Model/string.md)| Column filters as &#x60;filter[columnName]&#x3D;value&#x60; (same meaning as bare &#x60;columnName&#x3D;value&#x60; or &#x60;column.columnName&#x3D;value&#x60;; max 10 column filters counting all spellings). A plain &#x60;filter&#x3D;value&#x60; still filters a column named &#x60;filter&#x60;. | [optional] |
 | **x_managed_user_id** | **string**| The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | [optional] |
 | **x_managed_user_external_id** | **string**| Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | [optional] |
 
 ### Return type
 
-void (empty response body)
+[**\WidgeticApi\Model\CompositionEntryDeleteSuccess**](../Model/CompositionEntryDeleteSuccess.md)
 
 ### Authorization
 
@@ -711,10 +786,10 @@ void (empty response body)
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `describeCompositionEntries_0()`
+## `describeCompositionEntries()`
 
 ```php
-describeCompositionEntries_0($id, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\CompositionEntriesDescriptionResponse
+describeCompositionEntries($id, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\CompositionEntriesDescriptionResponse
 ```
 
 Describe What a Composition Keeps
@@ -743,10 +818,10 @@ $x_managed_user_id = 3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90; // string | The id Wi
 $x_managed_user_external_id = customer-1042; // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
 
 try {
-    $result = $apiInstance->describeCompositionEntries_0($id, $x_managed_user_id, $x_managed_user_external_id);
+    $result = $apiInstance->describeCompositionEntries($id, $x_managed_user_id, $x_managed_user_external_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CompositionsApi->describeCompositionEntries_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CompositionsApi->describeCompositionEntries: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -775,10 +850,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `duplicateComposition_0()`
+## `duplicateComposition()`
 
 ```php
-duplicateComposition_0($id, $idempotency_key, $x_managed_user_id, $x_managed_user_external_id, $duplicate_composition_request): \WidgeticApi\Model\DuplicateComposition202Response
+duplicateComposition($id, $idempotency_key, $x_managed_user_id, $x_managed_user_external_id, $duplicate_composition_request): \WidgeticApi\Model\DuplicateComposition202Response
 ```
 
 Duplicate Composition
@@ -809,10 +884,10 @@ $x_managed_user_external_id = customer-1042; // string | Your own id for the man
 $duplicate_composition_request = new \WidgeticApi\Model\DuplicateCompositionRequest(); // \WidgeticApi\Model\DuplicateCompositionRequest
 
 try {
-    $result = $apiInstance->duplicateComposition_0($id, $idempotency_key, $x_managed_user_id, $x_managed_user_external_id, $duplicate_composition_request);
+    $result = $apiInstance->duplicateComposition($id, $idempotency_key, $x_managed_user_id, $x_managed_user_external_id, $duplicate_composition_request);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CompositionsApi->duplicateComposition_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CompositionsApi->duplicateComposition: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -843,10 +918,88 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getAiAnswersKnowledge_0()`
+## `exportCompositionEntryItems()`
 
 ```php
-getAiAnswersKnowledge_0($id, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\GetAiAnswersKnowledge200Response
+exportCompositionEntryItems($id, $table, $format, $order, $since, $until, $context, $filter, $x_managed_user_id, $x_managed_user_external_id): string
+```
+
+Export composition entry items
+
+Streams up to 50,000 matching rows in batches of 1,000. Tables without cursor paging export at most one batch; when more rows exist the response sets `X-Widgetic-Export-Truncated: true`. Rate limit 20 requests per minute.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: apiKeyAuth
+$config = WidgeticApi\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new WidgeticApi\Api\CompositionsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+$table = 'table_example'; // string
+$format = 'csv'; // string
+$order = 'desc'; // string | `desc` (the default) lists the newest entry first, `asc` the oldest. Entries are sorted by their time, then by their id (compared as text, byte by byte) in the same direction, so the order of two entries made at the same instant is always the same; an entry with no time counts as the oldest. A table with no time column is sorted by its id. The managed-user feed sorts by time, then by composition id, table and id.
+$since = new \DateTime("2013-10-20T19:20:30+01:00"); // \DateTime | Only entries made at this time or later: `since` is INCLUSIVE (an entry made at exactly `since` is returned). A date and time with an offset, such as `2026-10-01T00:00:00Z`; anything else answers 400 `INVALID_SINCE`. An entry with no time never matches, and a table with no time column answers 400 `ENTRY_TABLE_HAS_NO_TIME`.
+$until = new \DateTime("2013-10-20T19:20:30+01:00"); // \DateTime | Only entries made before this time: `until` is EXCLUSIVE (an entry made at exactly `until` is NOT returned), so `since=A&until=B` followed by `since=B&until=C` counts every entry once. Same form and same refusals as `since` (400 `INVALID_UNTIL`).
+$context = array('key' => 'context_example'); // array<string,string> | Host context filters as `context[key]=value` (max 5 keys, counting dotted `context.key` too). Use `column.<name>=value` for columns whose names collide with reserved parameters.
+$filter = array('key' => 'filter_example'); // array<string,string> | Column filters as `filter[columnName]=value` (same meaning as bare `columnName=value` or `column.columnName=value`; max 10 column filters counting all spellings). A plain `filter=value` still filters a column named `filter`.
+$x_managed_user_id = 3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90; // string | The id Widgetic gave the managed user (`POST /managed-users`). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
+$x_managed_user_external_id = customer-1042; // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
+
+try {
+    $result = $apiInstance->exportCompositionEntryItems($id, $table, $format, $order, $since, $until, $context, $filter, $x_managed_user_id, $x_managed_user_external_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling CompositionsApi->exportCompositionEntryItems: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **string**|  | |
+| **table** | **string**|  | |
+| **format** | **string**|  | [optional] [default to &#39;csv&#39;] |
+| **order** | **string**| &#x60;desc&#x60; (the default) lists the newest entry first, &#x60;asc&#x60; the oldest. Entries are sorted by their time, then by their id (compared as text, byte by byte) in the same direction, so the order of two entries made at the same instant is always the same; an entry with no time counts as the oldest. A table with no time column is sorted by its id. The managed-user feed sorts by time, then by composition id, table and id. | [optional] [default to &#39;desc&#39;] |
+| **since** | **\DateTime**| Only entries made at this time or later: &#x60;since&#x60; is INCLUSIVE (an entry made at exactly &#x60;since&#x60; is returned). A date and time with an offset, such as &#x60;2026-10-01T00:00:00Z&#x60;; anything else answers 400 &#x60;INVALID_SINCE&#x60;. An entry with no time never matches, and a table with no time column answers 400 &#x60;ENTRY_TABLE_HAS_NO_TIME&#x60;. | [optional] |
+| **until** | **\DateTime**| Only entries made before this time: &#x60;until&#x60; is EXCLUSIVE (an entry made at exactly &#x60;until&#x60; is NOT returned), so &#x60;since&#x3D;A&amp;until&#x3D;B&#x60; followed by &#x60;since&#x3D;B&amp;until&#x3D;C&#x60; counts every entry once. Same form and same refusals as &#x60;since&#x60; (400 &#x60;INVALID_UNTIL&#x60;). | [optional] |
+| **context** | [**array<string,string>**](../Model/string.md)| Host context filters as &#x60;context[key]&#x3D;value&#x60; (max 5 keys, counting dotted &#x60;context.key&#x60; too). Use &#x60;column.&lt;name&gt;&#x3D;value&#x60; for columns whose names collide with reserved parameters. | [optional] |
+| **filter** | [**array<string,string>**](../Model/string.md)| Column filters as &#x60;filter[columnName]&#x3D;value&#x60; (same meaning as bare &#x60;columnName&#x3D;value&#x60; or &#x60;column.columnName&#x3D;value&#x60;; max 10 column filters counting all spellings). A plain &#x60;filter&#x3D;value&#x60; still filters a column named &#x60;filter&#x60;. | [optional] |
+| **x_managed_user_id** | **string**| The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | [optional] |
+| **x_managed_user_external_id** | **string**| Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | [optional] |
+
+### Return type
+
+**string**
+
+### Authorization
+
+[apiKeyAuth](../../README.md#apiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `text/csv`, `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getAiAnswersKnowledge()`
+
+```php
+getAiAnswersKnowledge($id, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\GetAiAnswersKnowledge200Response
 ```
 
 See the documents a widget's AI answers from
@@ -875,10 +1028,10 @@ $x_managed_user_id = 3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90; // string | The id Wi
 $x_managed_user_external_id = customer-1042; // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
 
 try {
-    $result = $apiInstance->getAiAnswersKnowledge_0($id, $x_managed_user_id, $x_managed_user_external_id);
+    $result = $apiInstance->getAiAnswersKnowledge($id, $x_managed_user_id, $x_managed_user_external_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CompositionsApi->getAiAnswersKnowledge_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CompositionsApi->getAiAnswersKnowledge: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -907,10 +1060,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getAllCompositions_0()`
+## `getAllCompositions()`
 
 ```php
-getAllCompositions_0($page, $size, $sort, $widget_id, $workspace, $project_folder, $status, $managed_user_id, $managed_user_external_id, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\GetAllCompositions200Response
+getAllCompositions($page, $size, $sort, $widget_id, $workspace, $project_folder, $status, $managed_user_id, $managed_user_external_id, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\GetAllCompositions200Response
 ```
 
 Get All Compositions
@@ -947,10 +1100,10 @@ $x_managed_user_id = 3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90; // string | The id Wi
 $x_managed_user_external_id = customer-1042; // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
 
 try {
-    $result = $apiInstance->getAllCompositions_0($page, $size, $sort, $widget_id, $workspace, $project_folder, $status, $managed_user_id, $managed_user_external_id, $x_managed_user_id, $x_managed_user_external_id);
+    $result = $apiInstance->getAllCompositions($page, $size, $sort, $widget_id, $workspace, $project_folder, $status, $managed_user_id, $managed_user_external_id, $x_managed_user_id, $x_managed_user_external_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CompositionsApi->getAllCompositions_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CompositionsApi->getAllCompositions: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -987,10 +1140,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getCompositionById_0()`
+## `getCompositionById()`
 
 ```php
-getCompositionById_0($id, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\CreateCompositionFromWidget201Response
+getCompositionById($id, $if_none_match, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\CompositionResponse
 ```
 
 Get Composition
@@ -1015,14 +1168,15 @@ $apiInstance = new WidgeticApi\Api\CompositionsApi(
     $config
 );
 $id = 'id_example'; // string | Composition ID
+$if_none_match = 'if_none_match_example'; // string | When it contains the composition's current content version (as quoted integer, e.g. `\"3\"`), and nothing else on the row changed that the version does not cover, the answer is 304 with an ETag and no body. Express's weak body-hash validators never match a numeric content version.
 $x_managed_user_id = 3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90; // string | The id Widgetic gave the managed user (`POST /managed-users`). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
 $x_managed_user_external_id = customer-1042; // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
 
 try {
-    $result = $apiInstance->getCompositionById_0($id, $x_managed_user_id, $x_managed_user_external_id);
+    $result = $apiInstance->getCompositionById($id, $if_none_match, $x_managed_user_id, $x_managed_user_external_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CompositionsApi->getCompositionById_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CompositionsApi->getCompositionById: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -1031,12 +1185,13 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **id** | **string**| Composition ID | |
+| **if_none_match** | **string**| When it contains the composition&#39;s current content version (as quoted integer, e.g. &#x60;\&quot;3\&quot;&#x60;), and nothing else on the row changed that the version does not cover, the answer is 304 with an ETag and no body. Express&#39;s weak body-hash validators never match a numeric content version. | [optional] |
 | **x_managed_user_id** | **string**| The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | [optional] |
 | **x_managed_user_external_id** | **string**| Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | [optional] |
 
 ### Return type
 
-[**\WidgeticApi\Model\CreateCompositionFromWidget201Response**](../Model/CreateCompositionFromWidget201Response.md)
+[**\WidgeticApi\Model\CompositionResponse**](../Model/CompositionResponse.md)
 
 ### Authorization
 
@@ -1051,74 +1206,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getCompositionContentSchema_0()`
+## `getCompositionContent()`
 
 ```php
-getCompositionContentSchema_0($id, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\GetCompositionContentSchemaResponse
-```
-
-Get Content Schema
-
-Retrieves the content schema for a composition based on its widget type
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: apiKeyAuth
-$config = WidgeticApi\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new WidgeticApi\Api\CompositionsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$id = 'id_example'; // string | ID of the composition
-$x_managed_user_id = 3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90; // string | The id Widgetic gave the managed user (`POST /managed-users`). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
-$x_managed_user_external_id = customer-1042; // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
-
-try {
-    $result = $apiInstance->getCompositionContentSchema_0($id, $x_managed_user_id, $x_managed_user_external_id);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling CompositionsApi->getCompositionContentSchema_0: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **id** | **string**| ID of the composition | |
-| **x_managed_user_id** | **string**| The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | [optional] |
-| **x_managed_user_external_id** | **string**| Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | [optional] |
-
-### Return type
-
-[**\WidgeticApi\Model\GetCompositionContentSchemaResponse**](../Model/GetCompositionContentSchemaResponse.md)
-
-### Authorization
-
-[apiKeyAuth](../../README.md#apiKeyAuth)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
-## `getCompositionContent_0()`
-
-```php
-getCompositionContent_0($id, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\GetCompositionContentResponse
+getCompositionContent($id, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\GetCompositionContentResponse
 ```
 
 Get Current Content
@@ -1147,10 +1238,10 @@ $x_managed_user_id = 3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90; // string | The id Wi
 $x_managed_user_external_id = customer-1042; // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
 
 try {
-    $result = $apiInstance->getCompositionContent_0($id, $x_managed_user_id, $x_managed_user_external_id);
+    $result = $apiInstance->getCompositionContent($id, $x_managed_user_id, $x_managed_user_external_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CompositionsApi->getCompositionContent_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CompositionsApi->getCompositionContent: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -1179,10 +1270,74 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getCompositionDataSource_0()`
+## `getCompositionContentSchema()`
 
 ```php
-getCompositionDataSource_0($id, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\GetCompositionDataSourceResponse
+getCompositionContentSchema($id, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\GetCompositionContentSchemaResponse
+```
+
+Get Content Schema
+
+Retrieves the content schema for a composition based on its widget type
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: apiKeyAuth
+$config = WidgeticApi\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new WidgeticApi\Api\CompositionsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string | ID of the composition
+$x_managed_user_id = 3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90; // string | The id Widgetic gave the managed user (`POST /managed-users`). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
+$x_managed_user_external_id = customer-1042; // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
+
+try {
+    $result = $apiInstance->getCompositionContentSchema($id, $x_managed_user_id, $x_managed_user_external_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling CompositionsApi->getCompositionContentSchema: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **string**| ID of the composition | |
+| **x_managed_user_id** | **string**| The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | [optional] |
+| **x_managed_user_external_id** | **string**| Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | [optional] |
+
+### Return type
+
+[**\WidgeticApi\Model\GetCompositionContentSchemaResponse**](../Model/GetCompositionContentSchemaResponse.md)
+
+### Authorization
+
+[apiKeyAuth](../../README.md#apiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getCompositionDataSource()`
+
+```php
+getCompositionDataSource($id, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\GetCompositionDataSourceResponse
 ```
 
 Read the composition data source binding
@@ -1211,10 +1366,10 @@ $x_managed_user_id = 3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90; // string | The id Wi
 $x_managed_user_external_id = customer-1042; // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
 
 try {
-    $result = $apiInstance->getCompositionDataSource_0($id, $x_managed_user_id, $x_managed_user_external_id);
+    $result = $apiInstance->getCompositionDataSource($id, $x_managed_user_id, $x_managed_user_external_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CompositionsApi->getCompositionDataSource_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CompositionsApi->getCompositionDataSource: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -1243,10 +1398,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getCompositionDatabaseRecord_0()`
+## `getCompositionDatabaseRecord()`
 
 ```php
-getCompositionDatabaseRecord_0($id, $table, $record_id, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\CreateCompositionDatabaseRecord201Response
+getCompositionDatabaseRecord($id, $table, $record_id, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\CompositionDatabaseRecordResponse
 ```
 
 Get Record From Composition Database
@@ -1277,10 +1432,10 @@ $x_managed_user_id = 3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90; // string | The id Wi
 $x_managed_user_external_id = customer-1042; // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
 
 try {
-    $result = $apiInstance->getCompositionDatabaseRecord_0($id, $table, $record_id, $x_managed_user_id, $x_managed_user_external_id);
+    $result = $apiInstance->getCompositionDatabaseRecord($id, $table, $record_id, $x_managed_user_id, $x_managed_user_external_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CompositionsApi->getCompositionDatabaseRecord_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CompositionsApi->getCompositionDatabaseRecord: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -1296,7 +1451,7 @@ try {
 
 ### Return type
 
-[**\WidgeticApi\Model\CreateCompositionDatabaseRecord201Response**](../Model/CreateCompositionDatabaseRecord201Response.md)
+[**\WidgeticApi\Model\CompositionDatabaseRecordResponse**](../Model/CompositionDatabaseRecordResponse.md)
 
 ### Authorization
 
@@ -1311,10 +1466,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getCompositionDatabaseRecords_0()`
+## `getCompositionDatabaseRecords()`
 
 ```php
-getCompositionDatabaseRecords_0($id, $table, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\GetCompositionDatabaseRecords200Response
+getCompositionDatabaseRecords($id, $table, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\GetCompositionDatabaseRecords200Response
 ```
 
 Get All Records From Composition Database Table
@@ -1344,10 +1499,10 @@ $x_managed_user_id = 3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90; // string | The id Wi
 $x_managed_user_external_id = customer-1042; // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
 
 try {
-    $result = $apiInstance->getCompositionDatabaseRecords_0($id, $table, $x_managed_user_id, $x_managed_user_external_id);
+    $result = $apiInstance->getCompositionDatabaseRecords($id, $table, $x_managed_user_id, $x_managed_user_external_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CompositionsApi->getCompositionDatabaseRecords_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CompositionsApi->getCompositionDatabaseRecords: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -1377,74 +1532,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getCompositionDesignSchema_0()`
+## `getCompositionDesign()`
 
 ```php
-getCompositionDesignSchema_0($id, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\GetCompositionDesignSchemaResponse
-```
-
-Get Design Schema
-
-Retrieves the design schema for a composition based on its widget type
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: apiKeyAuth
-$config = WidgeticApi\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new WidgeticApi\Api\CompositionsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$id = 'id_example'; // string | ID of the composition
-$x_managed_user_id = 3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90; // string | The id Widgetic gave the managed user (`POST /managed-users`). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
-$x_managed_user_external_id = customer-1042; // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
-
-try {
-    $result = $apiInstance->getCompositionDesignSchema_0($id, $x_managed_user_id, $x_managed_user_external_id);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling CompositionsApi->getCompositionDesignSchema_0: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **id** | **string**| ID of the composition | |
-| **x_managed_user_id** | **string**| The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | [optional] |
-| **x_managed_user_external_id** | **string**| Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | [optional] |
-
-### Return type
-
-[**\WidgeticApi\Model\GetCompositionDesignSchemaResponse**](../Model/GetCompositionDesignSchemaResponse.md)
-
-### Authorization
-
-[apiKeyAuth](../../README.md#apiKeyAuth)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
-## `getCompositionDesign_0()`
-
-```php
-getCompositionDesign_0($id, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\GetCompositionDesignResponse
+getCompositionDesign($id, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\GetCompositionDesignResponse
 ```
 
 Get Composition Design
@@ -1473,10 +1564,10 @@ $x_managed_user_id = 3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90; // string | The id Wi
 $x_managed_user_external_id = customer-1042; // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
 
 try {
-    $result = $apiInstance->getCompositionDesign_0($id, $x_managed_user_id, $x_managed_user_external_id);
+    $result = $apiInstance->getCompositionDesign($id, $x_managed_user_id, $x_managed_user_external_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CompositionsApi->getCompositionDesign_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CompositionsApi->getCompositionDesign: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -1505,10 +1596,74 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getCompositionEmbedSchema_0()`
+## `getCompositionDesignSchema()`
 
 ```php
-getCompositionEmbedSchema_0($id, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\GetCompositionEmbedSchemaResponse
+getCompositionDesignSchema($id, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\GetCompositionDesignSchemaResponse
+```
+
+Get Design Schema
+
+Retrieves the design schema for a composition based on its widget type
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: apiKeyAuth
+$config = WidgeticApi\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new WidgeticApi\Api\CompositionsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string | ID of the composition
+$x_managed_user_id = 3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90; // string | The id Widgetic gave the managed user (`POST /managed-users`). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
+$x_managed_user_external_id = customer-1042; // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
+
+try {
+    $result = $apiInstance->getCompositionDesignSchema($id, $x_managed_user_id, $x_managed_user_external_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling CompositionsApi->getCompositionDesignSchema: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **string**| ID of the composition | |
+| **x_managed_user_id** | **string**| The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | [optional] |
+| **x_managed_user_external_id** | **string**| Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | [optional] |
+
+### Return type
+
+[**\WidgeticApi\Model\GetCompositionDesignSchemaResponse**](../Model/GetCompositionDesignSchemaResponse.md)
+
+### Authorization
+
+[apiKeyAuth](../../README.md#apiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getCompositionEmbedSchema()`
+
+```php
+getCompositionEmbedSchema($id, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\GetCompositionEmbedSchemaResponse
 ```
 
 Get Embed Schema
@@ -1537,10 +1692,10 @@ $x_managed_user_id = 3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90; // string | The id Wi
 $x_managed_user_external_id = customer-1042; // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
 
 try {
-    $result = $apiInstance->getCompositionEmbedSchema_0($id, $x_managed_user_id, $x_managed_user_external_id);
+    $result = $apiInstance->getCompositionEmbedSchema($id, $x_managed_user_id, $x_managed_user_external_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CompositionsApi->getCompositionEmbedSchema_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CompositionsApi->getCompositionEmbedSchema: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -1569,10 +1724,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getCompositionEmbedSettings_0()`
+## `getCompositionEmbedSettings()`
 
 ```php
-getCompositionEmbedSettings_0($id, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\GetCompositionEmbedSettingsResponse
+getCompositionEmbedSettings($id, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\GetCompositionEmbedSettingsResponse
 ```
 
 Get Composition Embed Settings
@@ -1601,10 +1756,10 @@ $x_managed_user_id = 3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90; // string | The id Wi
 $x_managed_user_external_id = customer-1042; // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
 
 try {
-    $result = $apiInstance->getCompositionEmbedSettings_0($id, $x_managed_user_id, $x_managed_user_external_id);
+    $result = $apiInstance->getCompositionEmbedSettings($id, $x_managed_user_id, $x_managed_user_external_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CompositionsApi->getCompositionEmbedSettings_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CompositionsApi->getCompositionEmbedSettings: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -1633,10 +1788,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getCompositionPreview_0()`
+## `getCompositionPreview()`
 
 ```php
-getCompositionPreview_0($id, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\GetCompositionPreviewResponse
+getCompositionPreview($id, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\GetCompositionPreviewResponse
 ```
 
 Get Composition Preview
@@ -1665,10 +1820,10 @@ $x_managed_user_id = 3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90; // string | The id Wi
 $x_managed_user_external_id = customer-1042; // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
 
 try {
-    $result = $apiInstance->getCompositionPreview_0($id, $x_managed_user_id, $x_managed_user_external_id);
+    $result = $apiInstance->getCompositionPreview($id, $x_managed_user_id, $x_managed_user_external_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CompositionsApi->getCompositionPreview_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CompositionsApi->getCompositionPreview: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -1697,10 +1852,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getCompositionVersions_0()`
+## `getCompositionVersions()`
 
 ```php
-getCompositionVersions_0($id, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\GetCompositionVersions200Response
+getCompositionVersions($id, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\GetCompositionVersions200Response
 ```
 
 Get Composition Versions
@@ -1729,10 +1884,10 @@ $x_managed_user_id = 3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90; // string | The id Wi
 $x_managed_user_external_id = customer-1042; // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
 
 try {
-    $result = $apiInstance->getCompositionVersions_0($id, $x_managed_user_id, $x_managed_user_external_id);
+    $result = $apiInstance->getCompositionVersions($id, $x_managed_user_id, $x_managed_user_external_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CompositionsApi->getCompositionVersions_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CompositionsApi->getCompositionVersions: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -1761,10 +1916,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getCompositionsBatch_0()`
+## `getCompositionsBatch()`
 
 ```php
-getCompositionsBatch_0($get_compositions_batch_request): \WidgeticApi\Model\GetCompositionsBatchResponse
+getCompositionsBatch($get_compositions_batch_request): \WidgeticApi\Model\GetCompositionsBatchResponse
 ```
 
 Get Compositions Batch
@@ -1791,10 +1946,10 @@ $apiInstance = new WidgeticApi\Api\CompositionsApi(
 $get_compositions_batch_request = new \WidgeticApi\Model\GetCompositionsBatchRequest(); // \WidgeticApi\Model\GetCompositionsBatchRequest
 
 try {
-    $result = $apiInstance->getCompositionsBatch_0($get_compositions_batch_request);
+    $result = $apiInstance->getCompositionsBatch($get_compositions_batch_request);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CompositionsApi->getCompositionsBatch_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CompositionsApi->getCompositionsBatch: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -1821,10 +1976,90 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `patchCompositionContentItem_0()`
+## `listCompositionEntryItems()`
 
 ```php
-patchCompositionContentItem_0($id, $list, $item_id, $idempotency_key, $request_body, $if_match, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\CreateCompositionContentItem201Response
+listCompositionEntryItems($id, $table, $limit, $order, $since, $until, $cursor, $context, $filter, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\CompositionEntryItemsPageSuccess
+```
+
+List composition entry items with paging and filters
+
+Reads one widget table with cursor paging (time then id in byte order), optional since/until on the time column, and up to five context filters plus ten column filters. Rate limit 120 requests per minute. Each read batch uses a 5 s statement timeout.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: apiKeyAuth
+$config = WidgeticApi\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new WidgeticApi\Api\CompositionsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+$table = 'table_example'; // string
+$limit = 25; // int
+$order = 'desc'; // string | `desc` (the default) lists the newest entry first, `asc` the oldest. Entries are sorted by their time, then by their id (compared as text, byte by byte) in the same direction, so the order of two entries made at the same instant is always the same; an entry with no time counts as the oldest. A table with no time column is sorted by its id. The managed-user feed sorts by time, then by composition id, table and id.
+$since = new \DateTime("2013-10-20T19:20:30+01:00"); // \DateTime | Only entries made at this time or later: `since` is INCLUSIVE (an entry made at exactly `since` is returned). A date and time with an offset, such as `2026-10-01T00:00:00Z`; anything else answers 400 `INVALID_SINCE`. An entry with no time never matches, and a table with no time column answers 400 `ENTRY_TABLE_HAS_NO_TIME`.
+$until = new \DateTime("2013-10-20T19:20:30+01:00"); // \DateTime | Only entries made before this time: `until` is EXCLUSIVE (an entry made at exactly `until` is NOT returned), so `since=A&until=B` followed by `since=B&until=C` counts every entry once. Same form and same refusals as `since` (400 `INVALID_UNTIL`).
+$cursor = 'cursor_example'; // string
+$context = array('key' => 'context_example'); // array<string,string> | Host context filters as `context[key]=value` (max 5 keys, counting dotted `context.key` too). Use `column.<name>=value` for columns whose names collide with reserved parameters.
+$filter = array('key' => 'filter_example'); // array<string,string> | Column filters as `filter[columnName]=value` (same meaning as bare `columnName=value` or `column.columnName=value`; max 10 column filters counting all spellings). A plain `filter=value` still filters a column named `filter`.
+$x_managed_user_id = 3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90; // string | The id Widgetic gave the managed user (`POST /managed-users`). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
+$x_managed_user_external_id = customer-1042; // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
+
+try {
+    $result = $apiInstance->listCompositionEntryItems($id, $table, $limit, $order, $since, $until, $cursor, $context, $filter, $x_managed_user_id, $x_managed_user_external_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling CompositionsApi->listCompositionEntryItems: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **string**|  | |
+| **table** | **string**|  | |
+| **limit** | **int**|  | [optional] [default to 25] |
+| **order** | **string**| &#x60;desc&#x60; (the default) lists the newest entry first, &#x60;asc&#x60; the oldest. Entries are sorted by their time, then by their id (compared as text, byte by byte) in the same direction, so the order of two entries made at the same instant is always the same; an entry with no time counts as the oldest. A table with no time column is sorted by its id. The managed-user feed sorts by time, then by composition id, table and id. | [optional] [default to &#39;desc&#39;] |
+| **since** | **\DateTime**| Only entries made at this time or later: &#x60;since&#x60; is INCLUSIVE (an entry made at exactly &#x60;since&#x60; is returned). A date and time with an offset, such as &#x60;2026-10-01T00:00:00Z&#x60;; anything else answers 400 &#x60;INVALID_SINCE&#x60;. An entry with no time never matches, and a table with no time column answers 400 &#x60;ENTRY_TABLE_HAS_NO_TIME&#x60;. | [optional] |
+| **until** | **\DateTime**| Only entries made before this time: &#x60;until&#x60; is EXCLUSIVE (an entry made at exactly &#x60;until&#x60; is NOT returned), so &#x60;since&#x3D;A&amp;until&#x3D;B&#x60; followed by &#x60;since&#x3D;B&amp;until&#x3D;C&#x60; counts every entry once. Same form and same refusals as &#x60;since&#x60; (400 &#x60;INVALID_UNTIL&#x60;). | [optional] |
+| **cursor** | **string**|  | [optional] |
+| **context** | [**array<string,string>**](../Model/string.md)| Host context filters as &#x60;context[key]&#x3D;value&#x60; (max 5 keys, counting dotted &#x60;context.key&#x60; too). Use &#x60;column.&lt;name&gt;&#x3D;value&#x60; for columns whose names collide with reserved parameters. | [optional] |
+| **filter** | [**array<string,string>**](../Model/string.md)| Column filters as &#x60;filter[columnName]&#x3D;value&#x60; (same meaning as bare &#x60;columnName&#x3D;value&#x60; or &#x60;column.columnName&#x3D;value&#x60;; max 10 column filters counting all spellings). A plain &#x60;filter&#x3D;value&#x60; still filters a column named &#x60;filter&#x60;. | [optional] |
+| **x_managed_user_id** | **string**| The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | [optional] |
+| **x_managed_user_external_id** | **string**| Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | [optional] |
+
+### Return type
+
+[**\WidgeticApi\Model\CompositionEntryItemsPageSuccess**](../Model/CompositionEntryItemsPageSuccess.md)
+
+### Authorization
+
+[apiKeyAuth](../../README.md#apiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `patchCompositionContentItem()`
+
+```php
+patchCompositionContentItem($id, $list, $item_id, $idempotency_key, $request_body, $if_match, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\ContentItemWriteResultResponse
 ```
 
 Update a content list item
@@ -1856,10 +2091,10 @@ $x_managed_user_id = 3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90; // string | The id Wi
 $x_managed_user_external_id = customer-1042; // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
 
 try {
-    $result = $apiInstance->patchCompositionContentItem_0($id, $list, $item_id, $idempotency_key, $request_body, $if_match, $x_managed_user_id, $x_managed_user_external_id);
+    $result = $apiInstance->patchCompositionContentItem($id, $list, $item_id, $idempotency_key, $request_body, $if_match, $x_managed_user_id, $x_managed_user_external_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CompositionsApi->patchCompositionContentItem_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CompositionsApi->patchCompositionContentItem: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -1878,7 +2113,7 @@ try {
 
 ### Return type
 
-[**\WidgeticApi\Model\CreateCompositionContentItem201Response**](../Model/CreateCompositionContentItem201Response.md)
+[**\WidgeticApi\Model\ContentItemWriteResultResponse**](../Model/ContentItemWriteResultResponse.md)
 
 ### Authorization
 
@@ -1893,10 +2128,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `readCompositionEntries_0()`
+## `readCompositionEntries()`
 
 ```php
-readCompositionEntries_0($id, $table, $group_by, $rows, $aggregate, $column, $since, $until, $context, $filter, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\CompositionEntriesReadingResponse
+readCompositionEntries($id, $table, $group_by, $rows, $aggregate, $column, $since, $until, $context, $filter, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\CompositionEntriesReadingResponse
 ```
 
 Read the Entries of a Composition's Table
@@ -1934,10 +2169,10 @@ $x_managed_user_id = 3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90; // string | The id Wi
 $x_managed_user_external_id = customer-1042; // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
 
 try {
-    $result = $apiInstance->readCompositionEntries_0($id, $table, $group_by, $rows, $aggregate, $column, $since, $until, $context, $filter, $x_managed_user_id, $x_managed_user_external_id);
+    $result = $apiInstance->readCompositionEntries($id, $table, $group_by, $rows, $aggregate, $column, $since, $until, $context, $filter, $x_managed_user_id, $x_managed_user_external_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CompositionsApi->readCompositionEntries_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CompositionsApi->readCompositionEntries: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -1975,10 +2210,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `removeAiAnswersKnowledgeDocument_0()`
+## `removeAiAnswersKnowledgeDocument()`
 
 ```php
-removeAiAnswersKnowledgeDocument_0($id, $document_id, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\RemoveAiAnswersKnowledgeDocument200Response
+removeAiAnswersKnowledgeDocument($id, $document_id, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\RemoveAiAnswersKnowledgeDocument200Response
 ```
 
 Remove a document from a widget's knowledge base
@@ -2008,10 +2243,10 @@ $x_managed_user_id = 3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90; // string | The id Wi
 $x_managed_user_external_id = customer-1042; // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
 
 try {
-    $result = $apiInstance->removeAiAnswersKnowledgeDocument_0($id, $document_id, $x_managed_user_id, $x_managed_user_external_id);
+    $result = $apiInstance->removeAiAnswersKnowledgeDocument($id, $document_id, $x_managed_user_id, $x_managed_user_external_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CompositionsApi->removeAiAnswersKnowledgeDocument_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CompositionsApi->removeAiAnswersKnowledgeDocument: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -2041,10 +2276,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `setCompositionDataSource_0()`
+## `setCompositionDataSource()`
 
 ```php
-setCompositionDataSource_0($id, $idempotency_key, $set_composition_data_source_request, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\CompositionDataSourceResponse
+setCompositionDataSource($id, $idempotency_key, $set_composition_data_source_request, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\CompositionDataSourceResponse
 ```
 
 Bind a public JSON data source for embed refresh
@@ -2075,10 +2310,10 @@ $x_managed_user_id = 3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90; // string | The id Wi
 $x_managed_user_external_id = customer-1042; // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
 
 try {
-    $result = $apiInstance->setCompositionDataSource_0($id, $idempotency_key, $set_composition_data_source_request, $x_managed_user_id, $x_managed_user_external_id);
+    $result = $apiInstance->setCompositionDataSource($id, $idempotency_key, $set_composition_data_source_request, $x_managed_user_id, $x_managed_user_external_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CompositionsApi->setCompositionDataSource_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CompositionsApi->setCompositionDataSource: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -2109,10 +2344,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `setDynamicContent_0()`
+## `setDynamicContent()`
 
 ```php
-setDynamicContent_0($id, $idempotency_key, $set_dynamic_content_request, $if_match, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\SetDynamicContentResponse
+setDynamicContent($id, $idempotency_key, $set_dynamic_content_request, $if_match, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\SetDynamicContentResponse
 ```
 
 Set Dynamic Content
@@ -2144,10 +2379,10 @@ $x_managed_user_id = 3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90; // string | The id Wi
 $x_managed_user_external_id = customer-1042; // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
 
 try {
-    $result = $apiInstance->setDynamicContent_0($id, $idempotency_key, $set_dynamic_content_request, $if_match, $x_managed_user_id, $x_managed_user_external_id);
+    $result = $apiInstance->setDynamicContent($id, $idempotency_key, $set_dynamic_content_request, $if_match, $x_managed_user_id, $x_managed_user_external_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CompositionsApi->setDynamicContent_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CompositionsApi->setDynamicContent: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -2179,10 +2414,80 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `updateCompositionDatabaseRecord_0()`
+## `updateComposition()`
 
 ```php
-updateCompositionDatabaseRecord_0($id, $table, $record_id, $idempotency_key, $body, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\CreateCompositionDatabaseRecord201Response
+updateComposition($id, $idempotency_key, $update_composition, $if_match, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\CompositionResponse
+```
+
+Update Composition
+
+Updates a specific composition.  The `Idempotency-Key` header is required (`400` without it). Send the same key when you retry.  An editor session (see `createManagedUserEditorSession`) can send only `name`, `content`, `design` and `embedSettings`, and only for a composition made for its managed user. A body that names any other field is refused with `403` and `EDITOR_SESSION_FIELD_NOT_ALLOWED`.  Send `databaseSchema` to add tables to the composition: the tables that are missing are made, and the ones that exist are left as they are. A `databaseSchema` that cannot be used is refused before anything is saved, with `400` and `INVALID_DATABASE_SCHEMA`. If the composition is saved but its tables cannot be made just now, the answer is still `200` and `meta.warnings` says so.  **When several people edit the same composition.** A save that carries `content` can name the content version it started from in the `If-Match` header (the `contentVersion` of the composition you read, or the `ETag` of an earlier answer). If somebody saved the content since, nothing is overwritten: the save is refused with `412` and `CONTENT_VERSION_MISMATCH`, and `error.details.currentVersion` is the version to start again from. For a composition a team shares, `error.details` also says who got there first: `lastEditedBy` (`{ id, name }`, or `null` when nobody can be named) and `lastEditedAt`. An editor session, or a call made for one managed user, is told the version only. A save without `If-Match` still goes through, and the other person's change is replaced, as it always was.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: apiKeyAuth
+$config = WidgeticApi\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new WidgeticApi\Api\CompositionsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string | Composition ID
+$idempotency_key = 9b2d6f0a-3c41-4e5a-8d77-1f2e3a4b5c6d; // string | Required: a call without it is refused with `400`. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, `-` and `_`. Send the same key again when you retry (after a timeout, a dropped connection or a `5xx`) and the call is carried out once: the retry gets the first answer back, marked `X-Idempotency-Cached: true`. The same key with a different body is refused with `422`, and a retry that arrives while the first call is still running with `409` (see `Retry-After`).
+$update_composition = new \WidgeticApi\Model\UpdateComposition(); // \WidgeticApi\Model\UpdateComposition
+$if_match = 'if_match_example'; // string | Optional content version from `contentVersion` or an `ETag` (`\"3\"`, `3`, or `*`). Read only when the body has `content`.
+$x_managed_user_id = 3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90; // string | The id Widgetic gave the managed user (`POST /managed-users`). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
+$x_managed_user_external_id = customer-1042; // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
+
+try {
+    $result = $apiInstance->updateComposition($id, $idempotency_key, $update_composition, $if_match, $x_managed_user_id, $x_managed_user_external_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling CompositionsApi->updateComposition: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **string**| Composition ID | |
+| **idempotency_key** | **string**| Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). | |
+| **update_composition** | [**\WidgeticApi\Model\UpdateComposition**](../Model/UpdateComposition.md)|  | |
+| **if_match** | **string**| Optional content version from &#x60;contentVersion&#x60; or an &#x60;ETag&#x60; (&#x60;\&quot;3\&quot;&#x60;, &#x60;3&#x60;, or &#x60;*&#x60;). Read only when the body has &#x60;content&#x60;. | [optional] |
+| **x_managed_user_id** | **string**| The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | [optional] |
+| **x_managed_user_external_id** | **string**| Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | [optional] |
+
+### Return type
+
+[**\WidgeticApi\Model\CompositionResponse**](../Model/CompositionResponse.md)
+
+### Authorization
+
+[apiKeyAuth](../../README.md#apiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `updateCompositionDatabaseRecord()`
+
+```php
+updateCompositionDatabaseRecord($id, $table, $record_id, $idempotency_key, $body, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\CompositionDatabaseRecordResponse
 ```
 
 Update Record In Composition Database
@@ -2215,10 +2520,10 @@ $x_managed_user_id = 3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90; // string | The id Wi
 $x_managed_user_external_id = customer-1042; // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
 
 try {
-    $result = $apiInstance->updateCompositionDatabaseRecord_0($id, $table, $record_id, $idempotency_key, $body, $x_managed_user_id, $x_managed_user_external_id);
+    $result = $apiInstance->updateCompositionDatabaseRecord($id, $table, $record_id, $idempotency_key, $body, $x_managed_user_id, $x_managed_user_external_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CompositionsApi->updateCompositionDatabaseRecord_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CompositionsApi->updateCompositionDatabaseRecord: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -2236,7 +2541,7 @@ try {
 
 ### Return type
 
-[**\WidgeticApi\Model\CreateCompositionDatabaseRecord201Response**](../Model/CreateCompositionDatabaseRecord201Response.md)
+[**\WidgeticApi\Model\CompositionDatabaseRecordResponse**](../Model/CompositionDatabaseRecordResponse.md)
 
 ### Authorization
 
@@ -2251,10 +2556,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `updateCompositionStatus_0()`
+## `updateCompositionStatus()`
 
 ```php
-updateCompositionStatus_0($id, $idempotency_key, $update_composition_status_request, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\CompositionResponse
+updateCompositionStatus($id, $idempotency_key, $update_composition_status_request, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\CompositionResponse
 ```
 
 Update Composition Status
@@ -2285,10 +2590,10 @@ $x_managed_user_id = 3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90; // string | The id Wi
 $x_managed_user_external_id = customer-1042; // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
 
 try {
-    $result = $apiInstance->updateCompositionStatus_0($id, $idempotency_key, $update_composition_status_request, $x_managed_user_id, $x_managed_user_external_id);
+    $result = $apiInstance->updateCompositionStatus($id, $idempotency_key, $update_composition_status_request, $x_managed_user_id, $x_managed_user_external_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CompositionsApi->updateCompositionStatus_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CompositionsApi->updateCompositionStatus: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -2319,80 +2624,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `updateComposition_0()`
+## `validateCompositionContent()`
 
 ```php
-updateComposition_0($id, $idempotency_key, $update_composition, $if_match, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\CreateCompositionFromWidget201Response
-```
-
-Update Composition
-
-Updates a specific composition.  The `Idempotency-Key` header is required (`400` without it). Send the same key when you retry.  An editor session (see `createManagedUserEditorSession`) can send only `name`, `content`, `design` and `embedSettings`, and only for a composition made for its managed user. A body that names any other field is refused with `403` and `EDITOR_SESSION_FIELD_NOT_ALLOWED`.  Send `databaseSchema` to add tables to the composition: the tables that are missing are made, and the ones that exist are left as they are. A `databaseSchema` that cannot be used is refused before anything is saved, with `400` and `INVALID_DATABASE_SCHEMA`. If the composition is saved but its tables cannot be made just now, the answer is still `200` and `meta.warnings` says so.  **When several people edit the same composition.** A save that carries `content` can name the content version it started from in the `If-Match` header (the `contentVersion` of the composition you read, or the `ETag` of an earlier answer). If somebody saved the content since, nothing is overwritten: the save is refused with `412` and `CONTENT_VERSION_MISMATCH`, and `error.details.currentVersion` is the version to start again from. For a composition a team shares, `error.details` also says who got there first: `lastEditedBy` (`{ id, name }`, or `null` when nobody can be named) and `lastEditedAt`. An editor session, or a call made for one managed user, is told the version only. A save without `If-Match` still goes through, and the other person's change is replaced, as it always was.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: apiKeyAuth
-$config = WidgeticApi\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new WidgeticApi\Api\CompositionsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$id = 'id_example'; // string | Composition ID
-$idempotency_key = 9b2d6f0a-3c41-4e5a-8d77-1f2e3a4b5c6d; // string | Required: a call without it is refused with `400`. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, `-` and `_`. Send the same key again when you retry (after a timeout, a dropped connection or a `5xx`) and the call is carried out once: the retry gets the first answer back, marked `X-Idempotency-Cached: true`. The same key with a different body is refused with `422`, and a retry that arrives while the first call is still running with `409` (see `Retry-After`).
-$update_composition = new \WidgeticApi\Model\UpdateComposition(); // \WidgeticApi\Model\UpdateComposition
-$if_match = 'if_match_example'; // string | Optional content version from `contentVersion` or an `ETag` (`\"3\"`, `3`, or `*`). Read only when the body has `content`.
-$x_managed_user_id = 3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90; // string | The id Widgetic gave the managed user (`POST /managed-users`). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
-$x_managed_user_external_id = customer-1042; // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
-
-try {
-    $result = $apiInstance->updateComposition_0($id, $idempotency_key, $update_composition, $if_match, $x_managed_user_id, $x_managed_user_external_id);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling CompositionsApi->updateComposition_0: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **id** | **string**| Composition ID | |
-| **idempotency_key** | **string**| Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). | |
-| **update_composition** | [**\WidgeticApi\Model\UpdateComposition**](../Model/UpdateComposition.md)|  | |
-| **if_match** | **string**| Optional content version from &#x60;contentVersion&#x60; or an &#x60;ETag&#x60; (&#x60;\&quot;3\&quot;&#x60;, &#x60;3&#x60;, or &#x60;*&#x60;). Read only when the body has &#x60;content&#x60;. | [optional] |
-| **x_managed_user_id** | **string**| The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | [optional] |
-| **x_managed_user_external_id** | **string**| Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | [optional] |
-
-### Return type
-
-[**\WidgeticApi\Model\CreateCompositionFromWidget201Response**](../Model/CreateCompositionFromWidget201Response.md)
-
-### Authorization
-
-[apiKeyAuth](../../README.md#apiKeyAuth)
-
-### HTTP request headers
-
-- **Content-Type**: `application/json`
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
-## `validateCompositionContent_0()`
-
-```php
-validateCompositionContent_0($id, $idempotency_key, $request_body, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\ValidateCompositionContentResponse
+validateCompositionContent($id, $idempotency_key, $request_body, $x_managed_user_id, $x_managed_user_external_id): \WidgeticApi\Model\ValidateCompositionContentResponse
 ```
 
 Validate Content
@@ -2423,10 +2658,10 @@ $x_managed_user_id = 3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90; // string | The id Wi
 $x_managed_user_external_id = customer-1042; // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user.
 
 try {
-    $result = $apiInstance->validateCompositionContent_0($id, $idempotency_key, $request_body, $x_managed_user_id, $x_managed_user_external_id);
+    $result = $apiInstance->validateCompositionContent($id, $idempotency_key, $request_body, $x_managed_user_id, $x_managed_user_external_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CompositionsApi->validateCompositionContent_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CompositionsApi->validateCompositionContent: ', $e->getMessage(), PHP_EOL;
 }
 ```
 

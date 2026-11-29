@@ -72,432 +72,468 @@ class CompositionsApiTest extends TestCase
     }
 
     /**
-     * Test case for addAiAnswersKnowledgeDocument_0
+     * Test case for addAiAnswersKnowledgeDocument
      *
      * Add a document for a widget's AI to answer from.
      *
      */
-    public function testAddAiAnswersKnowledgeDocument0()
+    public function testAddAiAnswersKnowledgeDocument()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for addAiAnswersKnowledgeFile_0
+     * Test case for addAiAnswersKnowledgeFile
      *
      * Add a text file or a picture of a document (a PDF once PDFs are read) for a widget's AI to answer from.
      *
      */
-    public function testAddAiAnswersKnowledgeFile0()
+    public function testAddAiAnswersKnowledgeFile()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for checkCompositionAccess_0
+     * Test case for checkCompositionAccess
      *
      * Check Composition Access.
      *
      */
-    public function testCheckCompositionAccess0()
+    public function testCheckCompositionAccess()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for createCompositionContentItem_0
-     *
-     * Add a content list item.
-     *
-     */
-    public function testCreateCompositionContentItem0()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for createCompositionDatabaseRecord_0
-     *
-     * Create Record In Composition Database.
-     *
-     */
-    public function testCreateCompositionDatabaseRecord0()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for createComposition_0
+     * Test case for createComposition
      *
      * Create Composition.
      *
      */
-    public function testCreateComposition0()
+    public function testCreateComposition()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for deleteCompositionContentItem_0
+     * Test case for createCompositionContentItem
      *
-     * Delete a content list item.
+     * Add a content list item.
      *
      */
-    public function testDeleteCompositionContentItem0()
+    public function testCreateCompositionContentItem()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for deleteCompositionDataSource_0
+     * Test case for createCompositionDatabaseRecord
      *
-     * Remove the composition data source binding.
+     * Create Record In Composition Database.
      *
      */
-    public function testDeleteCompositionDataSource0()
+    public function testCreateCompositionDatabaseRecord()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for deleteCompositionDatabaseRecord_0
-     *
-     * Delete Record From Composition Database.
-     *
-     */
-    public function testDeleteCompositionDatabaseRecord0()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for deleteComposition_0
+     * Test case for deleteComposition
      *
      * Delete Composition.
      *
      */
-    public function testDeleteComposition0()
+    public function testDeleteComposition()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for describeCompositionEntries_0
+     * Test case for deleteCompositionContentItem
+     *
+     * Delete a content list item.
+     *
+     */
+    public function testDeleteCompositionContentItem()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for deleteCompositionDataSource
+     *
+     * Remove the composition data source binding.
+     *
+     */
+    public function testDeleteCompositionDataSource()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for deleteCompositionDatabaseRecord
+     *
+     * Delete Record From Composition Database.
+     *
+     */
+    public function testDeleteCompositionDatabaseRecord()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for deleteCompositionEntryItems
+     *
+     * Delete composition entry items by id or host context.
+     *
+     */
+    public function testDeleteCompositionEntryItems()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for describeCompositionEntries
      *
      * Describe What a Composition Keeps.
      *
      */
-    public function testDescribeCompositionEntries0()
+    public function testDescribeCompositionEntries()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for duplicateComposition_0
+     * Test case for duplicateComposition
      *
      * Duplicate Composition.
      *
      */
-    public function testDuplicateComposition0()
+    public function testDuplicateComposition()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getAiAnswersKnowledge_0
+     * Test case for exportCompositionEntryItems
+     *
+     * Export composition entry items.
+     *
+     */
+    public function testExportCompositionEntryItems()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for getAiAnswersKnowledge
      *
      * See the documents a widget's AI answers from.
      *
      */
-    public function testGetAiAnswersKnowledge0()
+    public function testGetAiAnswersKnowledge()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getAllCompositions_0
+     * Test case for getAllCompositions
      *
      * Get All Compositions.
      *
      */
-    public function testGetAllCompositions0()
+    public function testGetAllCompositions()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getCompositionById_0
+     * Test case for getCompositionById
      *
      * Get Composition.
      *
      */
-    public function testGetCompositionById0()
+    public function testGetCompositionById()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getCompositionContentSchema_0
-     *
-     * Get Content Schema.
-     *
-     */
-    public function testGetCompositionContentSchema0()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for getCompositionContent_0
+     * Test case for getCompositionContent
      *
      * Get Current Content.
      *
      */
-    public function testGetCompositionContent0()
+    public function testGetCompositionContent()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getCompositionDataSource_0
+     * Test case for getCompositionContentSchema
+     *
+     * Get Content Schema.
+     *
+     */
+    public function testGetCompositionContentSchema()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for getCompositionDataSource
      *
      * Read the composition data source binding.
      *
      */
-    public function testGetCompositionDataSource0()
+    public function testGetCompositionDataSource()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getCompositionDatabaseRecord_0
+     * Test case for getCompositionDatabaseRecord
      *
      * Get Record From Composition Database.
      *
      */
-    public function testGetCompositionDatabaseRecord0()
+    public function testGetCompositionDatabaseRecord()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getCompositionDatabaseRecords_0
+     * Test case for getCompositionDatabaseRecords
      *
      * Get All Records From Composition Database Table.
      *
      */
-    public function testGetCompositionDatabaseRecords0()
+    public function testGetCompositionDatabaseRecords()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getCompositionDesignSchema_0
-     *
-     * Get Design Schema.
-     *
-     */
-    public function testGetCompositionDesignSchema0()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for getCompositionDesign_0
+     * Test case for getCompositionDesign
      *
      * Get Composition Design.
      *
      */
-    public function testGetCompositionDesign0()
+    public function testGetCompositionDesign()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getCompositionEmbedSchema_0
+     * Test case for getCompositionDesignSchema
+     *
+     * Get Design Schema.
+     *
+     */
+    public function testGetCompositionDesignSchema()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for getCompositionEmbedSchema
      *
      * Get Embed Schema.
      *
      */
-    public function testGetCompositionEmbedSchema0()
+    public function testGetCompositionEmbedSchema()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getCompositionEmbedSettings_0
+     * Test case for getCompositionEmbedSettings
      *
      * Get Composition Embed Settings.
      *
      */
-    public function testGetCompositionEmbedSettings0()
+    public function testGetCompositionEmbedSettings()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getCompositionPreview_0
+     * Test case for getCompositionPreview
      *
      * Get Composition Preview.
      *
      */
-    public function testGetCompositionPreview0()
+    public function testGetCompositionPreview()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getCompositionVersions_0
+     * Test case for getCompositionVersions
      *
      * Get Composition Versions.
      *
      */
-    public function testGetCompositionVersions0()
+    public function testGetCompositionVersions()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getCompositionsBatch_0
+     * Test case for getCompositionsBatch
      *
      * Get Compositions Batch.
      *
      */
-    public function testGetCompositionsBatch0()
+    public function testGetCompositionsBatch()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for patchCompositionContentItem_0
+     * Test case for listCompositionEntryItems
+     *
+     * List composition entry items with paging and filters.
+     *
+     */
+    public function testListCompositionEntryItems()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for patchCompositionContentItem
      *
      * Update a content list item.
      *
      */
-    public function testPatchCompositionContentItem0()
+    public function testPatchCompositionContentItem()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for readCompositionEntries_0
+     * Test case for readCompositionEntries
      *
      * Read the Entries of a Composition's Table.
      *
      */
-    public function testReadCompositionEntries0()
+    public function testReadCompositionEntries()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for removeAiAnswersKnowledgeDocument_0
+     * Test case for removeAiAnswersKnowledgeDocument
      *
      * Remove a document from a widget's knowledge base.
      *
      */
-    public function testRemoveAiAnswersKnowledgeDocument0()
+    public function testRemoveAiAnswersKnowledgeDocument()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for setCompositionDataSource_0
+     * Test case for setCompositionDataSource
      *
      * Bind a public JSON data source for embed refresh.
      *
      */
-    public function testSetCompositionDataSource0()
+    public function testSetCompositionDataSource()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for setDynamicContent_0
+     * Test case for setDynamicContent
      *
      * Set Dynamic Content.
      *
      */
-    public function testSetDynamicContent0()
+    public function testSetDynamicContent()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for updateCompositionDatabaseRecord_0
-     *
-     * Update Record In Composition Database.
-     *
-     */
-    public function testUpdateCompositionDatabaseRecord0()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for updateCompositionStatus_0
-     *
-     * Update Composition Status.
-     *
-     */
-    public function testUpdateCompositionStatus0()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for updateComposition_0
+     * Test case for updateComposition
      *
      * Update Composition.
      *
      */
-    public function testUpdateComposition0()
+    public function testUpdateComposition()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for validateCompositionContent_0
+     * Test case for updateCompositionDatabaseRecord
+     *
+     * Update Record In Composition Database.
+     *
+     */
+    public function testUpdateCompositionDatabaseRecord()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for updateCompositionStatus
+     *
+     * Update Composition Status.
+     *
+     */
+    public function testUpdateCompositionStatus()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for validateCompositionContent
      *
      * Validate Content.
      *
      */
-    public function testValidateCompositionContent0()
+    public function testValidateCompositionContent()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

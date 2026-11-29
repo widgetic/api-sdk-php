@@ -35,7 +35,7 @@ use \WidgeticApi\ObjectSerializer;
  * BrandKitTokens Class Doc Comment
  *
  * @category Class
- * @description Colors, fonts by role, spacing and corner radii of a Brand Kit.
+ * @description Colors, fonts by role, text styles, spacing and corner radii of a Brand Kit.
  * @package  WidgeticApi
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -60,6 +60,7 @@ class BrandKitTokens implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'colors' => '\WidgeticApi\Model\BrandColor[]',
         'fonts' => '\WidgeticApi\Model\BrandKitTokensFonts',
+        'text_styles' => '\WidgeticApi\Model\BrandTextStyle[]',
         'spacing' => '\WidgeticApi\Model\BrandSpacing',
         'instructions' => 'string'
     ];
@@ -74,6 +75,7 @@ class BrandKitTokens implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'colors' => null,
         'fonts' => null,
+        'text_styles' => null,
         'spacing' => null,
         'instructions' => null
     ];
@@ -86,6 +88,7 @@ class BrandKitTokens implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static array $openAPINullables = [
         'colors' => false,
         'fonts' => false,
+        'text_styles' => false,
         'spacing' => false,
         'instructions' => false
     ];
@@ -178,6 +181,7 @@ class BrandKitTokens implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'colors' => 'colors',
         'fonts' => 'fonts',
+        'text_styles' => 'textStyles',
         'spacing' => 'spacing',
         'instructions' => 'instructions'
     ];
@@ -190,6 +194,7 @@ class BrandKitTokens implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'colors' => 'setColors',
         'fonts' => 'setFonts',
+        'text_styles' => 'setTextStyles',
         'spacing' => 'setSpacing',
         'instructions' => 'setInstructions'
     ];
@@ -202,6 +207,7 @@ class BrandKitTokens implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'colors' => 'getColors',
         'fonts' => 'getFonts',
+        'text_styles' => 'getTextStyles',
         'spacing' => 'getSpacing',
         'instructions' => 'getInstructions'
     ];
@@ -265,6 +271,7 @@ class BrandKitTokens implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->setIfExists('colors', $data ?? [], null);
         $this->setIfExists('fonts', $data ?? [], null);
+        $this->setIfExists('text_styles', $data ?? [], null);
         $this->setIfExists('spacing', $data ?? [], null);
         $this->setIfExists('instructions', $data ?? [], null);
     }
@@ -306,6 +313,10 @@ class BrandKitTokens implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['fonts'] === null) {
             $invalidProperties[] = "'fonts' can't be null";
         }
+        if (!is_null($this->container['text_styles']) && (count($this->container['text_styles']) > 12)) {
+            $invalidProperties[] = "invalid value for 'text_styles', number of items must be less than or equal to 12.";
+        }
+
         if ($this->container['spacing'] === null) {
             $invalidProperties[] = "'spacing' can't be null";
         }
@@ -382,6 +393,37 @@ class BrandKitTokens implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable fonts cannot be null');
         }
         $this->container['fonts'] = $fonts;
+
+        return $this;
+    }
+
+    /**
+     * Gets text_styles
+     *
+     * @return \WidgeticApi\Model\BrandTextStyle[]|null
+     */
+    public function getTextStyles()
+    {
+        return $this->container['text_styles'];
+    }
+
+    /**
+     * Sets text_styles
+     *
+     * @param \WidgeticApi\Model\BrandTextStyle[]|null $text_styles The owner's text styles (family, weight and size). When there are some, they are what every widget made with the kit is told about type and the fonts by role are not used; with none, the fonts by role apply. A font file that is deleted takes the text styles made from it with it. Left out when the kit has none.
+     *
+     * @return self
+     */
+    public function setTextStyles($text_styles)
+    {
+        if (is_null($text_styles)) {
+            throw new \InvalidArgumentException('non-nullable text_styles cannot be null');
+        }
+
+        if ((count($text_styles) > 12)) {
+            throw new \InvalidArgumentException('invalid value for $text_styles when calling BrandKitTokens., number of items must be less than or equal to 12.');
+        }
+        $this->container['text_styles'] = $text_styles;
 
         return $this;
     }

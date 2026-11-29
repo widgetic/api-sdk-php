@@ -71,127 +71,127 @@ class PartnersApi
 
     /** @var string[] $contentTypes **/
     public const contentTypes = [
-        'confirmPartnerAdapterConnection_0' => [
+        'confirmPartnerAdapterConnection' => [
             'application/json',
         ],
-        'createPartnerExtraCreditsInvoice_0' => [
+        'createPartnerExtraCreditsInvoice' => [
             'application/json',
         ],
-        'getMyPartners_0' => [
+        'getMyPartners' => [
             'application/json',
         ],
-        'getPartnerAdapterConnections_0' => [
+        'getPartnerAdapterConnections' => [
             'application/json',
         ],
-        'getPartnerAnalyticsByManagedUser_0' => [
+        'getPartnerAnalyticsByManagedUser' => [
             'application/json',
         ],
-        'getPartnerAnalyticsSummary_0' => [
+        'getPartnerAnalyticsSummary' => [
             'application/json',
         ],
-        'getPartnerAnalyticsTimeline_0' => [
+        'getPartnerAnalyticsTimeline' => [
             'application/json',
         ],
-        'getPartnerAnalyticsTopWidgets_0' => [
+        'getPartnerAnalyticsTopWidgets' => [
             'application/json',
         ],
-        'getPartnerBillingOverview_0' => [
+        'getPartnerBillingOverview' => [
             'application/json',
         ],
-        'getPartnerContract_0' => [
+        'getPartnerContract' => [
             'application/json',
         ],
-        'getPartnerCreditBalance_0' => [
+        'getPartnerCreditBalance' => [
             'application/json',
         ],
-        'getPartnerCreditTransactions_0' => [
+        'getPartnerCreditTransactions' => [
             'application/json',
         ],
-        'getPartnerDataDatabase_0' => [
+        'getPartnerDataDatabase' => [
             'application/json',
         ],
-        'getPartnerDesignDefaults_0' => [
+        'getPartnerDesignDefaults' => [
             'application/json',
         ],
-        'getPartnerEntryContextSigning_0' => [
+        'getPartnerEntryContextSigning' => [
             'application/json',
         ],
-        'getPartnerNotificationSettings_0' => [
+        'getPartnerNotificationSettings' => [
             'application/json',
         ],
-        'getPartnerStorageDestination_0' => [
+        'getPartnerStorageDestination' => [
             'application/json',
         ],
-        'getPartnerStorageUsage_0' => [
+        'getPartnerStorageUsage' => [
             'application/json',
         ],
-        'listPartnerNotificationDeliveries_0' => [
+        'listPartnerNotificationDeliveries' => [
             'application/json',
         ],
-        'listPartnerNotifications_0' => [
+        'listPartnerNotifications' => [
             'application/json',
         ],
-        'listPartnerPresets_0' => [
+        'listPartnerPresets' => [
             'application/json',
         ],
-        'listPartnerWorkflowPresets_0' => [
+        'listPartnerWorkflowPresets' => [
             'application/json',
         ],
-        'removePartnerAdapterConnection_0' => [
+        'removePartnerAdapterConnection' => [
             'application/json',
         ],
-        'removePartnerDataDatabase_0' => [
+        'removePartnerDataDatabase' => [
             'application/json',
         ],
-        'removePartnerPreset_0' => [
+        'removePartnerPreset' => [
             'application/json',
         ],
-        'removePartnerStorageDestination_0' => [
+        'removePartnerStorageDestination' => [
             'application/json',
         ],
-        'removePartnerWorkflowPreset_0' => [
+        'removePartnerWorkflowPreset' => [
             'application/json',
         ],
-        'replayPartnerNotificationDelivery_0' => [
+        'replayPartnerNotificationDelivery' => [
             'application/json',
         ],
-        'rotatePartnerEntryContextSecret_0' => [
+        'rotatePartnerEntryContextSecret' => [
             'application/json',
         ],
-        'rotatePartnerWebhookSecret_0' => [
+        'rotatePartnerWebhookSecret' => [
             'application/json',
         ],
-        'sendPartnerNotificationTestEvent_0' => [
+        'sendPartnerNotificationTestEvent' => [
             'application/json',
         ],
-        'setPartnerAdapterConnection_0' => [
+        'setPartnerAdapterConnection' => [
             'application/json',
         ],
-        'setPartnerDataDatabase_0' => [
+        'setPartnerDataDatabase' => [
             'application/json',
         ],
-        'setPartnerDesignDefaults_0' => [
+        'setPartnerDesignDefaults' => [
             'application/json',
         ],
-        'setPartnerPreset_0' => [
+        'setPartnerPreset' => [
             'application/json',
         ],
-        'setPartnerStorageDestination_0' => [
+        'setPartnerStorageDestination' => [
             'application/json',
         ],
-        'setPartnerWorkflowPreset_0' => [
+        'setPartnerWorkflowPreset' => [
             'application/json',
         ],
-        'updatePartnerEntryContextSigning_0' => [
+        'updatePartnerEntryContextSigning' => [
             'application/json',
         ],
-        'updatePartnerNotificationSettings_0' => [
+        'updatePartnerNotificationSettings' => [
             'application/json',
         ],
-        'verifyPartnerDataDatabase_0' => [
+        'verifyPartnerDataDatabase' => [
             'application/json',
         ],
-        'verifyPartnerStorageDestination_0' => [
+        'verifyPartnerStorageDestination' => [
             'application/json',
         ],
     ];
@@ -243,7 +243,7 @@ class PartnersApi
     }
 
     /**
-     * Operation confirmPartnerAdapterConnection_0
+     * Operation confirmPartnerAdapterConnection
      *
      * Confirm a partner&#39;s adapter address with the code that was emailed to it
      *
@@ -251,20 +251,20 @@ class PartnersApi
      * @param  string $adapter_id The adapter the address is for (required)
      * @param  string $credential_key The credential&#39;s name within the adapter (required)
      * @param  \WidgeticApi\Model\ConfirmAdapterConnectionRequest $confirm_adapter_connection_request confirm_adapter_connection_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['confirmPartnerAdapterConnection_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['confirmPartnerAdapterConnection'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\SetUserAdapterConnection200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     * @return \WidgeticApi\Model\AdapterConnectionResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function confirmPartnerAdapterConnection_0($partner_id, $adapter_id, $credential_key, $confirm_adapter_connection_request, string $contentType = self::contentTypes['confirmPartnerAdapterConnection_0'][0])
+    public function confirmPartnerAdapterConnection($partner_id, $adapter_id, $credential_key, $confirm_adapter_connection_request, string $contentType = self::contentTypes['confirmPartnerAdapterConnection'][0])
     {
-        list($response) = $this->confirmPartnerAdapterConnection_0WithHttpInfo($partner_id, $adapter_id, $credential_key, $confirm_adapter_connection_request, $contentType);
+        list($response) = $this->confirmPartnerAdapterConnectionWithHttpInfo($partner_id, $adapter_id, $credential_key, $confirm_adapter_connection_request, $contentType);
         return $response;
     }
 
     /**
-     * Operation confirmPartnerAdapterConnection_0WithHttpInfo
+     * Operation confirmPartnerAdapterConnectionWithHttpInfo
      *
      * Confirm a partner&#39;s adapter address with the code that was emailed to it
      *
@@ -272,15 +272,15 @@ class PartnersApi
      * @param  string $adapter_id The adapter the address is for (required)
      * @param  string $credential_key The credential&#39;s name within the adapter (required)
      * @param  \WidgeticApi\Model\ConfirmAdapterConnectionRequest $confirm_adapter_connection_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['confirmPartnerAdapterConnection_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['confirmPartnerAdapterConnection'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\SetUserAdapterConnection200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \WidgeticApi\Model\AdapterConnectionResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function confirmPartnerAdapterConnection_0WithHttpInfo($partner_id, $adapter_id, $credential_key, $confirm_adapter_connection_request, string $contentType = self::contentTypes['confirmPartnerAdapterConnection_0'][0])
+    public function confirmPartnerAdapterConnectionWithHttpInfo($partner_id, $adapter_id, $credential_key, $confirm_adapter_connection_request, string $contentType = self::contentTypes['confirmPartnerAdapterConnection'][0])
     {
-        $request = $this->confirmPartnerAdapterConnection_0Request($partner_id, $adapter_id, $credential_key, $confirm_adapter_connection_request, $contentType);
+        $request = $this->confirmPartnerAdapterConnectionRequest($partner_id, $adapter_id, $credential_key, $confirm_adapter_connection_request, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -307,11 +307,11 @@ class PartnersApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\WidgeticApi\Model\SetUserAdapterConnection200Response' === '\SplFileObject') {
+                    if ('\WidgeticApi\Model\AdapterConnectionResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\SetUserAdapterConnection200Response' !== 'string') {
+                        if ('\WidgeticApi\Model\AdapterConnectionResponse' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -329,7 +329,7 @@ class PartnersApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\SetUserAdapterConnection200Response', []),
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\AdapterConnectionResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -564,7 +564,7 @@ class PartnersApi
                 );
             }
 
-            $returnType = '\WidgeticApi\Model\SetUserAdapterConnection200Response';
+            $returnType = '\WidgeticApi\Model\AdapterConnectionResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -597,7 +597,7 @@ class PartnersApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\WidgeticApi\Model\SetUserAdapterConnection200Response',
+                        '\WidgeticApi\Model\AdapterConnectionResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -672,7 +672,7 @@ class PartnersApi
     }
 
     /**
-     * Operation confirmPartnerAdapterConnection_0Async
+     * Operation confirmPartnerAdapterConnectionAsync
      *
      * Confirm a partner&#39;s adapter address with the code that was emailed to it
      *
@@ -680,14 +680,14 @@ class PartnersApi
      * @param  string $adapter_id The adapter the address is for (required)
      * @param  string $credential_key The credential&#39;s name within the adapter (required)
      * @param  \WidgeticApi\Model\ConfirmAdapterConnectionRequest $confirm_adapter_connection_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['confirmPartnerAdapterConnection_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['confirmPartnerAdapterConnection'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function confirmPartnerAdapterConnection_0Async($partner_id, $adapter_id, $credential_key, $confirm_adapter_connection_request, string $contentType = self::contentTypes['confirmPartnerAdapterConnection_0'][0])
+    public function confirmPartnerAdapterConnectionAsync($partner_id, $adapter_id, $credential_key, $confirm_adapter_connection_request, string $contentType = self::contentTypes['confirmPartnerAdapterConnection'][0])
     {
-        return $this->confirmPartnerAdapterConnection_0AsyncWithHttpInfo($partner_id, $adapter_id, $credential_key, $confirm_adapter_connection_request, $contentType)
+        return $this->confirmPartnerAdapterConnectionAsyncWithHttpInfo($partner_id, $adapter_id, $credential_key, $confirm_adapter_connection_request, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -696,7 +696,7 @@ class PartnersApi
     }
 
     /**
-     * Operation confirmPartnerAdapterConnection_0AsyncWithHttpInfo
+     * Operation confirmPartnerAdapterConnectionAsyncWithHttpInfo
      *
      * Confirm a partner&#39;s adapter address with the code that was emailed to it
      *
@@ -704,15 +704,15 @@ class PartnersApi
      * @param  string $adapter_id The adapter the address is for (required)
      * @param  string $credential_key The credential&#39;s name within the adapter (required)
      * @param  \WidgeticApi\Model\ConfirmAdapterConnectionRequest $confirm_adapter_connection_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['confirmPartnerAdapterConnection_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['confirmPartnerAdapterConnection'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function confirmPartnerAdapterConnection_0AsyncWithHttpInfo($partner_id, $adapter_id, $credential_key, $confirm_adapter_connection_request, string $contentType = self::contentTypes['confirmPartnerAdapterConnection_0'][0])
+    public function confirmPartnerAdapterConnectionAsyncWithHttpInfo($partner_id, $adapter_id, $credential_key, $confirm_adapter_connection_request, string $contentType = self::contentTypes['confirmPartnerAdapterConnection'][0])
     {
-        $returnType = '\WidgeticApi\Model\SetUserAdapterConnection200Response';
-        $request = $this->confirmPartnerAdapterConnection_0Request($partner_id, $adapter_id, $credential_key, $confirm_adapter_connection_request, $contentType);
+        $returnType = '\WidgeticApi\Model\AdapterConnectionResponse';
+        $request = $this->confirmPartnerAdapterConnectionRequest($partner_id, $adapter_id, $credential_key, $confirm_adapter_connection_request, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -751,51 +751,51 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'confirmPartnerAdapterConnection_0'
+     * Create request for operation 'confirmPartnerAdapterConnection'
      *
      * @param  string $partner_id The partner that keeps the address (required)
      * @param  string $adapter_id The adapter the address is for (required)
      * @param  string $credential_key The credential&#39;s name within the adapter (required)
      * @param  \WidgeticApi\Model\ConfirmAdapterConnectionRequest $confirm_adapter_connection_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['confirmPartnerAdapterConnection_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['confirmPartnerAdapterConnection'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function confirmPartnerAdapterConnection_0Request($partner_id, $adapter_id, $credential_key, $confirm_adapter_connection_request, string $contentType = self::contentTypes['confirmPartnerAdapterConnection_0'][0])
+    public function confirmPartnerAdapterConnectionRequest($partner_id, $adapter_id, $credential_key, $confirm_adapter_connection_request, string $contentType = self::contentTypes['confirmPartnerAdapterConnection'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling confirmPartnerAdapterConnection_0'
+                'Missing the required parameter $partner_id when calling confirmPartnerAdapterConnection'
             );
         }
 
         // verify the required parameter 'adapter_id' is set
         if ($adapter_id === null || (is_array($adapter_id) && count($adapter_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $adapter_id when calling confirmPartnerAdapterConnection_0'
+                'Missing the required parameter $adapter_id when calling confirmPartnerAdapterConnection'
             );
         }
         if (strlen($adapter_id) > 40) {
-            throw new \InvalidArgumentException('invalid length for "$adapter_id" when calling PartnersApi.confirmPartnerAdapterConnection_0, must be smaller than or equal to 40.');
+            throw new \InvalidArgumentException('invalid length for "$adapter_id" when calling PartnersApi.confirmPartnerAdapterConnection, must be smaller than or equal to 40.');
         }
         
         // verify the required parameter 'credential_key' is set
         if ($credential_key === null || (is_array($credential_key) && count($credential_key) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $credential_key when calling confirmPartnerAdapterConnection_0'
+                'Missing the required parameter $credential_key when calling confirmPartnerAdapterConnection'
             );
         }
         if (strlen($credential_key) > 40) {
-            throw new \InvalidArgumentException('invalid length for "$credential_key" when calling PartnersApi.confirmPartnerAdapterConnection_0, must be smaller than or equal to 40.');
+            throw new \InvalidArgumentException('invalid length for "$credential_key" when calling PartnersApi.confirmPartnerAdapterConnection, must be smaller than or equal to 40.');
         }
         
         // verify the required parameter 'confirm_adapter_connection_request' is set
         if ($confirm_adapter_connection_request === null || (is_array($confirm_adapter_connection_request) && count($confirm_adapter_connection_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $confirm_adapter_connection_request when calling confirmPartnerAdapterConnection_0'
+                'Missing the required parameter $confirm_adapter_connection_request when calling confirmPartnerAdapterConnection'
             );
         }
 
@@ -900,42 +900,42 @@ class PartnersApi
     }
 
     /**
-     * Operation createPartnerExtraCreditsInvoice_0
+     * Operation createPartnerExtraCreditsInvoice
      *
      * Buy extra credits for a partner
      *
      * @param  string $partner_id Partner ID (required)
      * @param  string $idempotency_key A key of your own for this purchase, so that a retry cannot make a second invoice (required)
      * @param  \WidgeticApi\Model\RequestExtraCredits $request_extra_credits request_extra_credits (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createPartnerExtraCreditsInvoice_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createPartnerExtraCreditsInvoice'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\PartnerExtraCreditsInvoiceResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function createPartnerExtraCreditsInvoice_0($partner_id, $idempotency_key, $request_extra_credits, string $contentType = self::contentTypes['createPartnerExtraCreditsInvoice_0'][0])
+    public function createPartnerExtraCreditsInvoice($partner_id, $idempotency_key, $request_extra_credits, string $contentType = self::contentTypes['createPartnerExtraCreditsInvoice'][0])
     {
-        list($response) = $this->createPartnerExtraCreditsInvoice_0WithHttpInfo($partner_id, $idempotency_key, $request_extra_credits, $contentType);
+        list($response) = $this->createPartnerExtraCreditsInvoiceWithHttpInfo($partner_id, $idempotency_key, $request_extra_credits, $contentType);
         return $response;
     }
 
     /**
-     * Operation createPartnerExtraCreditsInvoice_0WithHttpInfo
+     * Operation createPartnerExtraCreditsInvoiceWithHttpInfo
      *
      * Buy extra credits for a partner
      *
      * @param  string $partner_id Partner ID (required)
      * @param  string $idempotency_key A key of your own for this purchase, so that a retry cannot make a second invoice (required)
      * @param  \WidgeticApi\Model\RequestExtraCredits $request_extra_credits (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createPartnerExtraCreditsInvoice_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createPartnerExtraCreditsInvoice'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\PartnerExtraCreditsInvoiceResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createPartnerExtraCreditsInvoice_0WithHttpInfo($partner_id, $idempotency_key, $request_extra_credits, string $contentType = self::contentTypes['createPartnerExtraCreditsInvoice_0'][0])
+    public function createPartnerExtraCreditsInvoiceWithHttpInfo($partner_id, $idempotency_key, $request_extra_credits, string $contentType = self::contentTypes['createPartnerExtraCreditsInvoice'][0])
     {
-        $request = $this->createPartnerExtraCreditsInvoice_0Request($partner_id, $idempotency_key, $request_extra_credits, $contentType);
+        $request = $this->createPartnerExtraCreditsInvoiceRequest($partner_id, $idempotency_key, $request_extra_credits, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1327,21 +1327,21 @@ class PartnersApi
     }
 
     /**
-     * Operation createPartnerExtraCreditsInvoice_0Async
+     * Operation createPartnerExtraCreditsInvoiceAsync
      *
      * Buy extra credits for a partner
      *
      * @param  string $partner_id Partner ID (required)
      * @param  string $idempotency_key A key of your own for this purchase, so that a retry cannot make a second invoice (required)
      * @param  \WidgeticApi\Model\RequestExtraCredits $request_extra_credits (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createPartnerExtraCreditsInvoice_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createPartnerExtraCreditsInvoice'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createPartnerExtraCreditsInvoice_0Async($partner_id, $idempotency_key, $request_extra_credits, string $contentType = self::contentTypes['createPartnerExtraCreditsInvoice_0'][0])
+    public function createPartnerExtraCreditsInvoiceAsync($partner_id, $idempotency_key, $request_extra_credits, string $contentType = self::contentTypes['createPartnerExtraCreditsInvoice'][0])
     {
-        return $this->createPartnerExtraCreditsInvoice_0AsyncWithHttpInfo($partner_id, $idempotency_key, $request_extra_credits, $contentType)
+        return $this->createPartnerExtraCreditsInvoiceAsyncWithHttpInfo($partner_id, $idempotency_key, $request_extra_credits, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1350,22 +1350,22 @@ class PartnersApi
     }
 
     /**
-     * Operation createPartnerExtraCreditsInvoice_0AsyncWithHttpInfo
+     * Operation createPartnerExtraCreditsInvoiceAsyncWithHttpInfo
      *
      * Buy extra credits for a partner
      *
      * @param  string $partner_id Partner ID (required)
      * @param  string $idempotency_key A key of your own for this purchase, so that a retry cannot make a second invoice (required)
      * @param  \WidgeticApi\Model\RequestExtraCredits $request_extra_credits (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createPartnerExtraCreditsInvoice_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createPartnerExtraCreditsInvoice'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createPartnerExtraCreditsInvoice_0AsyncWithHttpInfo($partner_id, $idempotency_key, $request_extra_credits, string $contentType = self::contentTypes['createPartnerExtraCreditsInvoice_0'][0])
+    public function createPartnerExtraCreditsInvoiceAsyncWithHttpInfo($partner_id, $idempotency_key, $request_extra_credits, string $contentType = self::contentTypes['createPartnerExtraCreditsInvoice'][0])
     {
         $returnType = '\WidgeticApi\Model\PartnerExtraCreditsInvoiceResponse';
-        $request = $this->createPartnerExtraCreditsInvoice_0Request($partner_id, $idempotency_key, $request_extra_credits, $contentType);
+        $request = $this->createPartnerExtraCreditsInvoiceRequest($partner_id, $idempotency_key, $request_extra_credits, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1404,46 +1404,46 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'createPartnerExtraCreditsInvoice_0'
+     * Create request for operation 'createPartnerExtraCreditsInvoice'
      *
      * @param  string $partner_id Partner ID (required)
      * @param  string $idempotency_key A key of your own for this purchase, so that a retry cannot make a second invoice (required)
      * @param  \WidgeticApi\Model\RequestExtraCredits $request_extra_credits (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createPartnerExtraCreditsInvoice_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createPartnerExtraCreditsInvoice'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createPartnerExtraCreditsInvoice_0Request($partner_id, $idempotency_key, $request_extra_credits, string $contentType = self::contentTypes['createPartnerExtraCreditsInvoice_0'][0])
+    public function createPartnerExtraCreditsInvoiceRequest($partner_id, $idempotency_key, $request_extra_credits, string $contentType = self::contentTypes['createPartnerExtraCreditsInvoice'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling createPartnerExtraCreditsInvoice_0'
+                'Missing the required parameter $partner_id when calling createPartnerExtraCreditsInvoice'
             );
         }
 
         // verify the required parameter 'idempotency_key' is set
         if ($idempotency_key === null || (is_array($idempotency_key) && count($idempotency_key) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $idempotency_key when calling createPartnerExtraCreditsInvoice_0'
+                'Missing the required parameter $idempotency_key when calling createPartnerExtraCreditsInvoice'
             );
         }
         if (strlen($idempotency_key) > 50) {
-            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PartnersApi.createPartnerExtraCreditsInvoice_0, must be smaller than or equal to 50.');
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PartnersApi.createPartnerExtraCreditsInvoice, must be smaller than or equal to 50.');
         }
         if (strlen($idempotency_key) < 8) {
-            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PartnersApi.createPartnerExtraCreditsInvoice_0, must be bigger than or equal to 8.');
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PartnersApi.createPartnerExtraCreditsInvoice, must be bigger than or equal to 8.');
         }
         if (!preg_match("/^[A-Za-z0-9_-]+$/", $idempotency_key)) {
-            throw new \InvalidArgumentException("invalid value for \"idempotency_key\" when calling PartnersApi.createPartnerExtraCreditsInvoice_0, must conform to the pattern /^[A-Za-z0-9_-]+$/.");
+            throw new \InvalidArgumentException("invalid value for \"idempotency_key\" when calling PartnersApi.createPartnerExtraCreditsInvoice, must conform to the pattern /^[A-Za-z0-9_-]+$/.");
         }
         
         // verify the required parameter 'request_extra_credits' is set
         if ($request_extra_credits === null || (is_array($request_extra_credits) && count($request_extra_credits) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $request_extra_credits when calling createPartnerExtraCreditsInvoice_0'
+                'Missing the required parameter $request_extra_credits when calling createPartnerExtraCreditsInvoice'
             );
         }
 
@@ -1536,36 +1536,36 @@ class PartnersApi
     }
 
     /**
-     * Operation getMyPartners_0
+     * Operation getMyPartners
      *
      * Find the partner you administer
      *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getMyPartners_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getMyPartners'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\MyPartnersResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function getMyPartners_0(string $contentType = self::contentTypes['getMyPartners_0'][0])
+    public function getMyPartners(string $contentType = self::contentTypes['getMyPartners'][0])
     {
-        list($response) = $this->getMyPartners_0WithHttpInfo($contentType);
+        list($response) = $this->getMyPartnersWithHttpInfo($contentType);
         return $response;
     }
 
     /**
-     * Operation getMyPartners_0WithHttpInfo
+     * Operation getMyPartnersWithHttpInfo
      *
      * Find the partner you administer
      *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getMyPartners_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getMyPartners'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\MyPartnersResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getMyPartners_0WithHttpInfo(string $contentType = self::contentTypes['getMyPartners_0'][0])
+    public function getMyPartnersWithHttpInfo(string $contentType = self::contentTypes['getMyPartners'][0])
     {
-        $request = $this->getMyPartners_0Request($contentType);
+        $request = $this->getMyPartnersRequest($contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1747,18 +1747,18 @@ class PartnersApi
     }
 
     /**
-     * Operation getMyPartners_0Async
+     * Operation getMyPartnersAsync
      *
      * Find the partner you administer
      *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getMyPartners_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getMyPartners'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getMyPartners_0Async(string $contentType = self::contentTypes['getMyPartners_0'][0])
+    public function getMyPartnersAsync(string $contentType = self::contentTypes['getMyPartners'][0])
     {
-        return $this->getMyPartners_0AsyncWithHttpInfo($contentType)
+        return $this->getMyPartnersAsyncWithHttpInfo($contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1767,19 +1767,19 @@ class PartnersApi
     }
 
     /**
-     * Operation getMyPartners_0AsyncWithHttpInfo
+     * Operation getMyPartnersAsyncWithHttpInfo
      *
      * Find the partner you administer
      *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getMyPartners_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getMyPartners'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getMyPartners_0AsyncWithHttpInfo(string $contentType = self::contentTypes['getMyPartners_0'][0])
+    public function getMyPartnersAsyncWithHttpInfo(string $contentType = self::contentTypes['getMyPartners'][0])
     {
         $returnType = '\WidgeticApi\Model\MyPartnersResponse';
-        $request = $this->getMyPartners_0Request($contentType);
+        $request = $this->getMyPartnersRequest($contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1818,14 +1818,14 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'getMyPartners_0'
+     * Create request for operation 'getMyPartners'
      *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getMyPartners_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getMyPartners'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getMyPartners_0Request(string $contentType = self::contentTypes['getMyPartners_0'][0])
+    public function getMyPartnersRequest(string $contentType = self::contentTypes['getMyPartners'][0])
     {
 
 
@@ -1898,38 +1898,38 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerAdapterConnections_0
+     * Operation getPartnerAdapterConnections
      *
      * See which adapter keys a partner has connected
      *
      * @param  string $partner_id The partner whose adapter keys to list (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAdapterConnections_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAdapterConnections'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\GetUserAdapterConnections200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     * @return \WidgeticApi\Model\AdapterConnectionListResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function getPartnerAdapterConnections_0($partner_id, string $contentType = self::contentTypes['getPartnerAdapterConnections_0'][0])
+    public function getPartnerAdapterConnections($partner_id, string $contentType = self::contentTypes['getPartnerAdapterConnections'][0])
     {
-        list($response) = $this->getPartnerAdapterConnections_0WithHttpInfo($partner_id, $contentType);
+        list($response) = $this->getPartnerAdapterConnectionsWithHttpInfo($partner_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation getPartnerAdapterConnections_0WithHttpInfo
+     * Operation getPartnerAdapterConnectionsWithHttpInfo
      *
      * See which adapter keys a partner has connected
      *
      * @param  string $partner_id The partner whose adapter keys to list (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAdapterConnections_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAdapterConnections'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\GetUserAdapterConnections200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \WidgeticApi\Model\AdapterConnectionListResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getPartnerAdapterConnections_0WithHttpInfo($partner_id, string $contentType = self::contentTypes['getPartnerAdapterConnections_0'][0])
+    public function getPartnerAdapterConnectionsWithHttpInfo($partner_id, string $contentType = self::contentTypes['getPartnerAdapterConnections'][0])
     {
-        $request = $this->getPartnerAdapterConnections_0Request($partner_id, $contentType);
+        $request = $this->getPartnerAdapterConnectionsRequest($partner_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1956,11 +1956,11 @@ class PartnersApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\WidgeticApi\Model\GetUserAdapterConnections200Response' === '\SplFileObject') {
+                    if ('\WidgeticApi\Model\AdapterConnectionListResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\GetUserAdapterConnections200Response' !== 'string') {
+                        if ('\WidgeticApi\Model\AdapterConnectionListResponse' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -1978,7 +1978,7 @@ class PartnersApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\GetUserAdapterConnections200Response', []),
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\AdapterConnectionListResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -2132,7 +2132,7 @@ class PartnersApi
                 );
             }
 
-            $returnType = '\WidgeticApi\Model\GetUserAdapterConnections200Response';
+            $returnType = '\WidgeticApi\Model\AdapterConnectionListResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -2165,7 +2165,7 @@ class PartnersApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\WidgeticApi\Model\GetUserAdapterConnections200Response',
+                        '\WidgeticApi\Model\AdapterConnectionListResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2216,19 +2216,19 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerAdapterConnections_0Async
+     * Operation getPartnerAdapterConnectionsAsync
      *
      * See which adapter keys a partner has connected
      *
      * @param  string $partner_id The partner whose adapter keys to list (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAdapterConnections_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAdapterConnections'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPartnerAdapterConnections_0Async($partner_id, string $contentType = self::contentTypes['getPartnerAdapterConnections_0'][0])
+    public function getPartnerAdapterConnectionsAsync($partner_id, string $contentType = self::contentTypes['getPartnerAdapterConnections'][0])
     {
-        return $this->getPartnerAdapterConnections_0AsyncWithHttpInfo($partner_id, $contentType)
+        return $this->getPartnerAdapterConnectionsAsyncWithHttpInfo($partner_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2237,20 +2237,20 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerAdapterConnections_0AsyncWithHttpInfo
+     * Operation getPartnerAdapterConnectionsAsyncWithHttpInfo
      *
      * See which adapter keys a partner has connected
      *
      * @param  string $partner_id The partner whose adapter keys to list (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAdapterConnections_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAdapterConnections'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPartnerAdapterConnections_0AsyncWithHttpInfo($partner_id, string $contentType = self::contentTypes['getPartnerAdapterConnections_0'][0])
+    public function getPartnerAdapterConnectionsAsyncWithHttpInfo($partner_id, string $contentType = self::contentTypes['getPartnerAdapterConnections'][0])
     {
-        $returnType = '\WidgeticApi\Model\GetUserAdapterConnections200Response';
-        $request = $this->getPartnerAdapterConnections_0Request($partner_id, $contentType);
+        $returnType = '\WidgeticApi\Model\AdapterConnectionListResponse';
+        $request = $this->getPartnerAdapterConnectionsRequest($partner_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2289,21 +2289,21 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'getPartnerAdapterConnections_0'
+     * Create request for operation 'getPartnerAdapterConnections'
      *
      * @param  string $partner_id The partner whose adapter keys to list (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAdapterConnections_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAdapterConnections'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getPartnerAdapterConnections_0Request($partner_id, string $contentType = self::contentTypes['getPartnerAdapterConnections_0'][0])
+    public function getPartnerAdapterConnectionsRequest($partner_id, string $contentType = self::contentTypes['getPartnerAdapterConnections'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling getPartnerAdapterConnections_0'
+                'Missing the required parameter $partner_id when calling getPartnerAdapterConnections'
             );
         }
 
@@ -2385,7 +2385,7 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerAnalyticsByManagedUser_0
+     * Operation getPartnerAnalyticsByManagedUser
      *
      * What each managed user&#39;s widgets did
      *
@@ -2394,20 +2394,20 @@ class PartnersApi
      * @param  string $end_date End of the period, not included, in the same forms. Default now. At most 366 days after &#x60;startDate&#x60;. (optional)
      * @param  int $limit How many managed users to list at most (optional, default to 50)
      * @param  int $offset How many managed users to skip (optional, default to 0)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsByManagedUser_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsByManagedUser'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\PartnerAnalyticsByManagedUserResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function getPartnerAnalyticsByManagedUser_0($partner_id, $start_date = null, $end_date = null, $limit = 50, $offset = 0, string $contentType = self::contentTypes['getPartnerAnalyticsByManagedUser_0'][0])
+    public function getPartnerAnalyticsByManagedUser($partner_id, $start_date = null, $end_date = null, $limit = 50, $offset = 0, string $contentType = self::contentTypes['getPartnerAnalyticsByManagedUser'][0])
     {
-        list($response) = $this->getPartnerAnalyticsByManagedUser_0WithHttpInfo($partner_id, $start_date, $end_date, $limit, $offset, $contentType);
+        list($response) = $this->getPartnerAnalyticsByManagedUserWithHttpInfo($partner_id, $start_date, $end_date, $limit, $offset, $contentType);
         return $response;
     }
 
     /**
-     * Operation getPartnerAnalyticsByManagedUser_0WithHttpInfo
+     * Operation getPartnerAnalyticsByManagedUserWithHttpInfo
      *
      * What each managed user&#39;s widgets did
      *
@@ -2416,15 +2416,15 @@ class PartnersApi
      * @param  string $end_date End of the period, not included, in the same forms. Default now. At most 366 days after &#x60;startDate&#x60;. (optional)
      * @param  int $limit How many managed users to list at most (optional, default to 50)
      * @param  int $offset How many managed users to skip (optional, default to 0)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsByManagedUser_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsByManagedUser'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\PartnerAnalyticsByManagedUserResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getPartnerAnalyticsByManagedUser_0WithHttpInfo($partner_id, $start_date = null, $end_date = null, $limit = 50, $offset = 0, string $contentType = self::contentTypes['getPartnerAnalyticsByManagedUser_0'][0])
+    public function getPartnerAnalyticsByManagedUserWithHttpInfo($partner_id, $start_date = null, $end_date = null, $limit = 50, $offset = 0, string $contentType = self::contentTypes['getPartnerAnalyticsByManagedUser'][0])
     {
-        $request = $this->getPartnerAnalyticsByManagedUser_0Request($partner_id, $start_date, $end_date, $limit, $offset, $contentType);
+        $request = $this->getPartnerAnalyticsByManagedUserRequest($partner_id, $start_date, $end_date, $limit, $offset, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2746,7 +2746,7 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerAnalyticsByManagedUser_0Async
+     * Operation getPartnerAnalyticsByManagedUserAsync
      *
      * What each managed user&#39;s widgets did
      *
@@ -2755,14 +2755,14 @@ class PartnersApi
      * @param  string $end_date End of the period, not included, in the same forms. Default now. At most 366 days after &#x60;startDate&#x60;. (optional)
      * @param  int $limit How many managed users to list at most (optional, default to 50)
      * @param  int $offset How many managed users to skip (optional, default to 0)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsByManagedUser_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsByManagedUser'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPartnerAnalyticsByManagedUser_0Async($partner_id, $start_date = null, $end_date = null, $limit = 50, $offset = 0, string $contentType = self::contentTypes['getPartnerAnalyticsByManagedUser_0'][0])
+    public function getPartnerAnalyticsByManagedUserAsync($partner_id, $start_date = null, $end_date = null, $limit = 50, $offset = 0, string $contentType = self::contentTypes['getPartnerAnalyticsByManagedUser'][0])
     {
-        return $this->getPartnerAnalyticsByManagedUser_0AsyncWithHttpInfo($partner_id, $start_date, $end_date, $limit, $offset, $contentType)
+        return $this->getPartnerAnalyticsByManagedUserAsyncWithHttpInfo($partner_id, $start_date, $end_date, $limit, $offset, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2771,7 +2771,7 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerAnalyticsByManagedUser_0AsyncWithHttpInfo
+     * Operation getPartnerAnalyticsByManagedUserAsyncWithHttpInfo
      *
      * What each managed user&#39;s widgets did
      *
@@ -2780,15 +2780,15 @@ class PartnersApi
      * @param  string $end_date End of the period, not included, in the same forms. Default now. At most 366 days after &#x60;startDate&#x60;. (optional)
      * @param  int $limit How many managed users to list at most (optional, default to 50)
      * @param  int $offset How many managed users to skip (optional, default to 0)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsByManagedUser_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsByManagedUser'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPartnerAnalyticsByManagedUser_0AsyncWithHttpInfo($partner_id, $start_date = null, $end_date = null, $limit = 50, $offset = 0, string $contentType = self::contentTypes['getPartnerAnalyticsByManagedUser_0'][0])
+    public function getPartnerAnalyticsByManagedUserAsyncWithHttpInfo($partner_id, $start_date = null, $end_date = null, $limit = 50, $offset = 0, string $contentType = self::contentTypes['getPartnerAnalyticsByManagedUser'][0])
     {
         $returnType = '\WidgeticApi\Model\PartnerAnalyticsByManagedUserResponse';
-        $request = $this->getPartnerAnalyticsByManagedUser_0Request($partner_id, $start_date, $end_date, $limit, $offset, $contentType);
+        $request = $this->getPartnerAnalyticsByManagedUserRequest($partner_id, $start_date, $end_date, $limit, $offset, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2827,42 +2827,42 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'getPartnerAnalyticsByManagedUser_0'
+     * Create request for operation 'getPartnerAnalyticsByManagedUser'
      *
      * @param  string $partner_id The partner whose managed users to report on (required)
      * @param  string $start_date Start of the period, included. An ISO 8601 date (&#x60;2026-10-01&#x60;) or date-time with its offset. Default 30 days before &#x60;endDate&#x60;. (optional)
      * @param  string $end_date End of the period, not included, in the same forms. Default now. At most 366 days after &#x60;startDate&#x60;. (optional)
      * @param  int $limit How many managed users to list at most (optional, default to 50)
      * @param  int $offset How many managed users to skip (optional, default to 0)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsByManagedUser_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsByManagedUser'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getPartnerAnalyticsByManagedUser_0Request($partner_id, $start_date = null, $end_date = null, $limit = 50, $offset = 0, string $contentType = self::contentTypes['getPartnerAnalyticsByManagedUser_0'][0])
+    public function getPartnerAnalyticsByManagedUserRequest($partner_id, $start_date = null, $end_date = null, $limit = 50, $offset = 0, string $contentType = self::contentTypes['getPartnerAnalyticsByManagedUser'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling getPartnerAnalyticsByManagedUser_0'
+                'Missing the required parameter $partner_id when calling getPartnerAnalyticsByManagedUser'
             );
         }
 
 
 
         if ($limit !== null && $limit > 100) {
-            throw new \InvalidArgumentException('invalid value for "$limit" when calling PartnersApi.getPartnerAnalyticsByManagedUser_0, must be smaller than or equal to 100.');
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling PartnersApi.getPartnerAnalyticsByManagedUser, must be smaller than or equal to 100.');
         }
         if ($limit !== null && $limit < 1) {
-            throw new \InvalidArgumentException('invalid value for "$limit" when calling PartnersApi.getPartnerAnalyticsByManagedUser_0, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling PartnersApi.getPartnerAnalyticsByManagedUser, must be bigger than or equal to 1.');
         }
         
         if ($offset !== null && $offset > 100000) {
-            throw new \InvalidArgumentException('invalid value for "$offset" when calling PartnersApi.getPartnerAnalyticsByManagedUser_0, must be smaller than or equal to 100000.');
+            throw new \InvalidArgumentException('invalid value for "$offset" when calling PartnersApi.getPartnerAnalyticsByManagedUser, must be smaller than or equal to 100000.');
         }
         if ($offset !== null && $offset < 0) {
-            throw new \InvalidArgumentException('invalid value for "$offset" when calling PartnersApi.getPartnerAnalyticsByManagedUser_0, must be bigger than or equal to 0.');
+            throw new \InvalidArgumentException('invalid value for "$offset" when calling PartnersApi.getPartnerAnalyticsByManagedUser, must be bigger than or equal to 0.');
         }
         
 
@@ -2979,7 +2979,7 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerAnalyticsSummary_0
+     * Operation getPartnerAnalyticsSummary
      *
      * What was done with a partner&#39;s published widgets
      *
@@ -2988,20 +2988,20 @@ class PartnersApi
      * @param  string $end_date End of the period, not included, in the same forms. Default now. It must be after &#x60;startDate&#x60;, by at most 366 days. (optional)
      * @param  string $managed_user_id Report only on this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
      * @param  string $managed_user_external_id Report only on the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Send this or &#x60;managedUserId&#x60;, not both. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsSummary_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsSummary'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\PartnerAnalyticsSummaryResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function getPartnerAnalyticsSummary_0($partner_id, $start_date = null, $end_date = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getPartnerAnalyticsSummary_0'][0])
+    public function getPartnerAnalyticsSummary($partner_id, $start_date = null, $end_date = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getPartnerAnalyticsSummary'][0])
     {
-        list($response) = $this->getPartnerAnalyticsSummary_0WithHttpInfo($partner_id, $start_date, $end_date, $managed_user_id, $managed_user_external_id, $contentType);
+        list($response) = $this->getPartnerAnalyticsSummaryWithHttpInfo($partner_id, $start_date, $end_date, $managed_user_id, $managed_user_external_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation getPartnerAnalyticsSummary_0WithHttpInfo
+     * Operation getPartnerAnalyticsSummaryWithHttpInfo
      *
      * What was done with a partner&#39;s published widgets
      *
@@ -3010,15 +3010,15 @@ class PartnersApi
      * @param  string $end_date End of the period, not included, in the same forms. Default now. It must be after &#x60;startDate&#x60;, by at most 366 days. (optional)
      * @param  string $managed_user_id Report only on this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
      * @param  string $managed_user_external_id Report only on the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Send this or &#x60;managedUserId&#x60;, not both. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsSummary_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsSummary'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\PartnerAnalyticsSummaryResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getPartnerAnalyticsSummary_0WithHttpInfo($partner_id, $start_date = null, $end_date = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getPartnerAnalyticsSummary_0'][0])
+    public function getPartnerAnalyticsSummaryWithHttpInfo($partner_id, $start_date = null, $end_date = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getPartnerAnalyticsSummary'][0])
     {
-        $request = $this->getPartnerAnalyticsSummary_0Request($partner_id, $start_date, $end_date, $managed_user_id, $managed_user_external_id, $contentType);
+        $request = $this->getPartnerAnalyticsSummaryRequest($partner_id, $start_date, $end_date, $managed_user_id, $managed_user_external_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3340,7 +3340,7 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerAnalyticsSummary_0Async
+     * Operation getPartnerAnalyticsSummaryAsync
      *
      * What was done with a partner&#39;s published widgets
      *
@@ -3349,14 +3349,14 @@ class PartnersApi
      * @param  string $end_date End of the period, not included, in the same forms. Default now. It must be after &#x60;startDate&#x60;, by at most 366 days. (optional)
      * @param  string $managed_user_id Report only on this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
      * @param  string $managed_user_external_id Report only on the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Send this or &#x60;managedUserId&#x60;, not both. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsSummary_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsSummary'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPartnerAnalyticsSummary_0Async($partner_id, $start_date = null, $end_date = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getPartnerAnalyticsSummary_0'][0])
+    public function getPartnerAnalyticsSummaryAsync($partner_id, $start_date = null, $end_date = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getPartnerAnalyticsSummary'][0])
     {
-        return $this->getPartnerAnalyticsSummary_0AsyncWithHttpInfo($partner_id, $start_date, $end_date, $managed_user_id, $managed_user_external_id, $contentType)
+        return $this->getPartnerAnalyticsSummaryAsyncWithHttpInfo($partner_id, $start_date, $end_date, $managed_user_id, $managed_user_external_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3365,7 +3365,7 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerAnalyticsSummary_0AsyncWithHttpInfo
+     * Operation getPartnerAnalyticsSummaryAsyncWithHttpInfo
      *
      * What was done with a partner&#39;s published widgets
      *
@@ -3374,15 +3374,15 @@ class PartnersApi
      * @param  string $end_date End of the period, not included, in the same forms. Default now. It must be after &#x60;startDate&#x60;, by at most 366 days. (optional)
      * @param  string $managed_user_id Report only on this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
      * @param  string $managed_user_external_id Report only on the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Send this or &#x60;managedUserId&#x60;, not both. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsSummary_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsSummary'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPartnerAnalyticsSummary_0AsyncWithHttpInfo($partner_id, $start_date = null, $end_date = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getPartnerAnalyticsSummary_0'][0])
+    public function getPartnerAnalyticsSummaryAsyncWithHttpInfo($partner_id, $start_date = null, $end_date = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getPartnerAnalyticsSummary'][0])
     {
         $returnType = '\WidgeticApi\Model\PartnerAnalyticsSummaryResponse';
-        $request = $this->getPartnerAnalyticsSummary_0Request($partner_id, $start_date, $end_date, $managed_user_id, $managed_user_external_id, $contentType);
+        $request = $this->getPartnerAnalyticsSummaryRequest($partner_id, $start_date, $end_date, $managed_user_id, $managed_user_external_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3421,25 +3421,25 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'getPartnerAnalyticsSummary_0'
+     * Create request for operation 'getPartnerAnalyticsSummary'
      *
      * @param  string $partner_id The partner whose widgets to report on (required)
      * @param  string $start_date Start of the period, included. An ISO 8601 date (&#x60;2026-10-01&#x60;) or date-time with its offset (&#x60;2026-10-01T08:00:00Z&#x60;). Default 30 days before &#x60;endDate&#x60;. (optional)
      * @param  string $end_date End of the period, not included, in the same forms. Default now. It must be after &#x60;startDate&#x60;, by at most 366 days. (optional)
      * @param  string $managed_user_id Report only on this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
      * @param  string $managed_user_external_id Report only on the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Send this or &#x60;managedUserId&#x60;, not both. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsSummary_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsSummary'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getPartnerAnalyticsSummary_0Request($partner_id, $start_date = null, $end_date = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getPartnerAnalyticsSummary_0'][0])
+    public function getPartnerAnalyticsSummaryRequest($partner_id, $start_date = null, $end_date = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getPartnerAnalyticsSummary'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling getPartnerAnalyticsSummary_0'
+                'Missing the required parameter $partner_id when calling getPartnerAnalyticsSummary'
             );
         }
 
@@ -3447,7 +3447,7 @@ class PartnersApi
 
 
         if ($managed_user_external_id !== null && strlen($managed_user_external_id) > 255) {
-            throw new \InvalidArgumentException('invalid length for "$managed_user_external_id" when calling PartnersApi.getPartnerAnalyticsSummary_0, must be smaller than or equal to 255.');
+            throw new \InvalidArgumentException('invalid length for "$managed_user_external_id" when calling PartnersApi.getPartnerAnalyticsSummary, must be smaller than or equal to 255.');
         }
         
 
@@ -3564,7 +3564,7 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerAnalyticsTimeline_0
+     * Operation getPartnerAnalyticsTimeline
      *
      * What was done with a partner&#39;s widgets, day by day
      *
@@ -3573,20 +3573,20 @@ class PartnersApi
      * @param  string $end_date End of the period, not included, in the same forms. Default now. At most 366 days after &#x60;startDate&#x60;. (optional)
      * @param  string $managed_user_id Report only on this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
      * @param  string $managed_user_external_id Report only on the managed user you registered with this &#x60;externalId&#x60;. Send this or &#x60;managedUserId&#x60;, not both. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsTimeline_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsTimeline'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\PartnerAnalyticsTimelineResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function getPartnerAnalyticsTimeline_0($partner_id, $start_date = null, $end_date = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getPartnerAnalyticsTimeline_0'][0])
+    public function getPartnerAnalyticsTimeline($partner_id, $start_date = null, $end_date = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getPartnerAnalyticsTimeline'][0])
     {
-        list($response) = $this->getPartnerAnalyticsTimeline_0WithHttpInfo($partner_id, $start_date, $end_date, $managed_user_id, $managed_user_external_id, $contentType);
+        list($response) = $this->getPartnerAnalyticsTimelineWithHttpInfo($partner_id, $start_date, $end_date, $managed_user_id, $managed_user_external_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation getPartnerAnalyticsTimeline_0WithHttpInfo
+     * Operation getPartnerAnalyticsTimelineWithHttpInfo
      *
      * What was done with a partner&#39;s widgets, day by day
      *
@@ -3595,15 +3595,15 @@ class PartnersApi
      * @param  string $end_date End of the period, not included, in the same forms. Default now. At most 366 days after &#x60;startDate&#x60;. (optional)
      * @param  string $managed_user_id Report only on this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
      * @param  string $managed_user_external_id Report only on the managed user you registered with this &#x60;externalId&#x60;. Send this or &#x60;managedUserId&#x60;, not both. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsTimeline_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsTimeline'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\PartnerAnalyticsTimelineResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getPartnerAnalyticsTimeline_0WithHttpInfo($partner_id, $start_date = null, $end_date = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getPartnerAnalyticsTimeline_0'][0])
+    public function getPartnerAnalyticsTimelineWithHttpInfo($partner_id, $start_date = null, $end_date = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getPartnerAnalyticsTimeline'][0])
     {
-        $request = $this->getPartnerAnalyticsTimeline_0Request($partner_id, $start_date, $end_date, $managed_user_id, $managed_user_external_id, $contentType);
+        $request = $this->getPartnerAnalyticsTimelineRequest($partner_id, $start_date, $end_date, $managed_user_id, $managed_user_external_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3925,7 +3925,7 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerAnalyticsTimeline_0Async
+     * Operation getPartnerAnalyticsTimelineAsync
      *
      * What was done with a partner&#39;s widgets, day by day
      *
@@ -3934,14 +3934,14 @@ class PartnersApi
      * @param  string $end_date End of the period, not included, in the same forms. Default now. At most 366 days after &#x60;startDate&#x60;. (optional)
      * @param  string $managed_user_id Report only on this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
      * @param  string $managed_user_external_id Report only on the managed user you registered with this &#x60;externalId&#x60;. Send this or &#x60;managedUserId&#x60;, not both. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsTimeline_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsTimeline'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPartnerAnalyticsTimeline_0Async($partner_id, $start_date = null, $end_date = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getPartnerAnalyticsTimeline_0'][0])
+    public function getPartnerAnalyticsTimelineAsync($partner_id, $start_date = null, $end_date = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getPartnerAnalyticsTimeline'][0])
     {
-        return $this->getPartnerAnalyticsTimeline_0AsyncWithHttpInfo($partner_id, $start_date, $end_date, $managed_user_id, $managed_user_external_id, $contentType)
+        return $this->getPartnerAnalyticsTimelineAsyncWithHttpInfo($partner_id, $start_date, $end_date, $managed_user_id, $managed_user_external_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3950,7 +3950,7 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerAnalyticsTimeline_0AsyncWithHttpInfo
+     * Operation getPartnerAnalyticsTimelineAsyncWithHttpInfo
      *
      * What was done with a partner&#39;s widgets, day by day
      *
@@ -3959,15 +3959,15 @@ class PartnersApi
      * @param  string $end_date End of the period, not included, in the same forms. Default now. At most 366 days after &#x60;startDate&#x60;. (optional)
      * @param  string $managed_user_id Report only on this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
      * @param  string $managed_user_external_id Report only on the managed user you registered with this &#x60;externalId&#x60;. Send this or &#x60;managedUserId&#x60;, not both. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsTimeline_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsTimeline'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPartnerAnalyticsTimeline_0AsyncWithHttpInfo($partner_id, $start_date = null, $end_date = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getPartnerAnalyticsTimeline_0'][0])
+    public function getPartnerAnalyticsTimelineAsyncWithHttpInfo($partner_id, $start_date = null, $end_date = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getPartnerAnalyticsTimeline'][0])
     {
         $returnType = '\WidgeticApi\Model\PartnerAnalyticsTimelineResponse';
-        $request = $this->getPartnerAnalyticsTimeline_0Request($partner_id, $start_date, $end_date, $managed_user_id, $managed_user_external_id, $contentType);
+        $request = $this->getPartnerAnalyticsTimelineRequest($partner_id, $start_date, $end_date, $managed_user_id, $managed_user_external_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4006,25 +4006,25 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'getPartnerAnalyticsTimeline_0'
+     * Create request for operation 'getPartnerAnalyticsTimeline'
      *
      * @param  string $partner_id The partner whose widgets to report on (required)
      * @param  string $start_date Start of the period, included. An ISO 8601 date (&#x60;2026-10-01&#x60;) or date-time with its offset. Default 30 days before &#x60;endDate&#x60;. (optional)
      * @param  string $end_date End of the period, not included, in the same forms. Default now. At most 366 days after &#x60;startDate&#x60;. (optional)
      * @param  string $managed_user_id Report only on this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
      * @param  string $managed_user_external_id Report only on the managed user you registered with this &#x60;externalId&#x60;. Send this or &#x60;managedUserId&#x60;, not both. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsTimeline_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsTimeline'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getPartnerAnalyticsTimeline_0Request($partner_id, $start_date = null, $end_date = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getPartnerAnalyticsTimeline_0'][0])
+    public function getPartnerAnalyticsTimelineRequest($partner_id, $start_date = null, $end_date = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['getPartnerAnalyticsTimeline'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling getPartnerAnalyticsTimeline_0'
+                'Missing the required parameter $partner_id when calling getPartnerAnalyticsTimeline'
             );
         }
 
@@ -4032,7 +4032,7 @@ class PartnersApi
 
 
         if ($managed_user_external_id !== null && strlen($managed_user_external_id) > 255) {
-            throw new \InvalidArgumentException('invalid length for "$managed_user_external_id" when calling PartnersApi.getPartnerAnalyticsTimeline_0, must be smaller than or equal to 255.');
+            throw new \InvalidArgumentException('invalid length for "$managed_user_external_id" when calling PartnersApi.getPartnerAnalyticsTimeline, must be smaller than or equal to 255.');
         }
         
 
@@ -4149,7 +4149,7 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerAnalyticsTopWidgets_0
+     * Operation getPartnerAnalyticsTopWidgets
      *
      * Which widgets were viewed the most
      *
@@ -4159,20 +4159,20 @@ class PartnersApi
      * @param  string $managed_user_id Report only on this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
      * @param  string $managed_user_external_id Report only on the managed user you registered with this &#x60;externalId&#x60;. Send this or &#x60;managedUserId&#x60;, not both. (optional)
      * @param  int $limit How many widgets to list at most (optional, default to 10)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsTopWidgets_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsTopWidgets'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\PartnerAnalyticsTopWidgetsResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function getPartnerAnalyticsTopWidgets_0($partner_id, $start_date = null, $end_date = null, $managed_user_id = null, $managed_user_external_id = null, $limit = 10, string $contentType = self::contentTypes['getPartnerAnalyticsTopWidgets_0'][0])
+    public function getPartnerAnalyticsTopWidgets($partner_id, $start_date = null, $end_date = null, $managed_user_id = null, $managed_user_external_id = null, $limit = 10, string $contentType = self::contentTypes['getPartnerAnalyticsTopWidgets'][0])
     {
-        list($response) = $this->getPartnerAnalyticsTopWidgets_0WithHttpInfo($partner_id, $start_date, $end_date, $managed_user_id, $managed_user_external_id, $limit, $contentType);
+        list($response) = $this->getPartnerAnalyticsTopWidgetsWithHttpInfo($partner_id, $start_date, $end_date, $managed_user_id, $managed_user_external_id, $limit, $contentType);
         return $response;
     }
 
     /**
-     * Operation getPartnerAnalyticsTopWidgets_0WithHttpInfo
+     * Operation getPartnerAnalyticsTopWidgetsWithHttpInfo
      *
      * Which widgets were viewed the most
      *
@@ -4182,15 +4182,15 @@ class PartnersApi
      * @param  string $managed_user_id Report only on this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
      * @param  string $managed_user_external_id Report only on the managed user you registered with this &#x60;externalId&#x60;. Send this or &#x60;managedUserId&#x60;, not both. (optional)
      * @param  int $limit How many widgets to list at most (optional, default to 10)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsTopWidgets_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsTopWidgets'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\PartnerAnalyticsTopWidgetsResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getPartnerAnalyticsTopWidgets_0WithHttpInfo($partner_id, $start_date = null, $end_date = null, $managed_user_id = null, $managed_user_external_id = null, $limit = 10, string $contentType = self::contentTypes['getPartnerAnalyticsTopWidgets_0'][0])
+    public function getPartnerAnalyticsTopWidgetsWithHttpInfo($partner_id, $start_date = null, $end_date = null, $managed_user_id = null, $managed_user_external_id = null, $limit = 10, string $contentType = self::contentTypes['getPartnerAnalyticsTopWidgets'][0])
     {
-        $request = $this->getPartnerAnalyticsTopWidgets_0Request($partner_id, $start_date, $end_date, $managed_user_id, $managed_user_external_id, $limit, $contentType);
+        $request = $this->getPartnerAnalyticsTopWidgetsRequest($partner_id, $start_date, $end_date, $managed_user_id, $managed_user_external_id, $limit, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4512,7 +4512,7 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerAnalyticsTopWidgets_0Async
+     * Operation getPartnerAnalyticsTopWidgetsAsync
      *
      * Which widgets were viewed the most
      *
@@ -4522,14 +4522,14 @@ class PartnersApi
      * @param  string $managed_user_id Report only on this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
      * @param  string $managed_user_external_id Report only on the managed user you registered with this &#x60;externalId&#x60;. Send this or &#x60;managedUserId&#x60;, not both. (optional)
      * @param  int $limit How many widgets to list at most (optional, default to 10)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsTopWidgets_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsTopWidgets'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPartnerAnalyticsTopWidgets_0Async($partner_id, $start_date = null, $end_date = null, $managed_user_id = null, $managed_user_external_id = null, $limit = 10, string $contentType = self::contentTypes['getPartnerAnalyticsTopWidgets_0'][0])
+    public function getPartnerAnalyticsTopWidgetsAsync($partner_id, $start_date = null, $end_date = null, $managed_user_id = null, $managed_user_external_id = null, $limit = 10, string $contentType = self::contentTypes['getPartnerAnalyticsTopWidgets'][0])
     {
-        return $this->getPartnerAnalyticsTopWidgets_0AsyncWithHttpInfo($partner_id, $start_date, $end_date, $managed_user_id, $managed_user_external_id, $limit, $contentType)
+        return $this->getPartnerAnalyticsTopWidgetsAsyncWithHttpInfo($partner_id, $start_date, $end_date, $managed_user_id, $managed_user_external_id, $limit, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4538,7 +4538,7 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerAnalyticsTopWidgets_0AsyncWithHttpInfo
+     * Operation getPartnerAnalyticsTopWidgetsAsyncWithHttpInfo
      *
      * Which widgets were viewed the most
      *
@@ -4548,15 +4548,15 @@ class PartnersApi
      * @param  string $managed_user_id Report only on this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
      * @param  string $managed_user_external_id Report only on the managed user you registered with this &#x60;externalId&#x60;. Send this or &#x60;managedUserId&#x60;, not both. (optional)
      * @param  int $limit How many widgets to list at most (optional, default to 10)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsTopWidgets_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsTopWidgets'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPartnerAnalyticsTopWidgets_0AsyncWithHttpInfo($partner_id, $start_date = null, $end_date = null, $managed_user_id = null, $managed_user_external_id = null, $limit = 10, string $contentType = self::contentTypes['getPartnerAnalyticsTopWidgets_0'][0])
+    public function getPartnerAnalyticsTopWidgetsAsyncWithHttpInfo($partner_id, $start_date = null, $end_date = null, $managed_user_id = null, $managed_user_external_id = null, $limit = 10, string $contentType = self::contentTypes['getPartnerAnalyticsTopWidgets'][0])
     {
         $returnType = '\WidgeticApi\Model\PartnerAnalyticsTopWidgetsResponse';
-        $request = $this->getPartnerAnalyticsTopWidgets_0Request($partner_id, $start_date, $end_date, $managed_user_id, $managed_user_external_id, $limit, $contentType);
+        $request = $this->getPartnerAnalyticsTopWidgetsRequest($partner_id, $start_date, $end_date, $managed_user_id, $managed_user_external_id, $limit, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4595,7 +4595,7 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'getPartnerAnalyticsTopWidgets_0'
+     * Create request for operation 'getPartnerAnalyticsTopWidgets'
      *
      * @param  string $partner_id The partner whose widgets to report on (required)
      * @param  string $start_date Start of the period, included. An ISO 8601 date (&#x60;2026-10-01&#x60;) or date-time with its offset. Default 30 days before &#x60;endDate&#x60;. (optional)
@@ -4603,18 +4603,18 @@ class PartnersApi
      * @param  string $managed_user_id Report only on this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
      * @param  string $managed_user_external_id Report only on the managed user you registered with this &#x60;externalId&#x60;. Send this or &#x60;managedUserId&#x60;, not both. (optional)
      * @param  int $limit How many widgets to list at most (optional, default to 10)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsTopWidgets_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerAnalyticsTopWidgets'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getPartnerAnalyticsTopWidgets_0Request($partner_id, $start_date = null, $end_date = null, $managed_user_id = null, $managed_user_external_id = null, $limit = 10, string $contentType = self::contentTypes['getPartnerAnalyticsTopWidgets_0'][0])
+    public function getPartnerAnalyticsTopWidgetsRequest($partner_id, $start_date = null, $end_date = null, $managed_user_id = null, $managed_user_external_id = null, $limit = 10, string $contentType = self::contentTypes['getPartnerAnalyticsTopWidgets'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling getPartnerAnalyticsTopWidgets_0'
+                'Missing the required parameter $partner_id when calling getPartnerAnalyticsTopWidgets'
             );
         }
 
@@ -4622,14 +4622,14 @@ class PartnersApi
 
 
         if ($managed_user_external_id !== null && strlen($managed_user_external_id) > 255) {
-            throw new \InvalidArgumentException('invalid length for "$managed_user_external_id" when calling PartnersApi.getPartnerAnalyticsTopWidgets_0, must be smaller than or equal to 255.');
+            throw new \InvalidArgumentException('invalid length for "$managed_user_external_id" when calling PartnersApi.getPartnerAnalyticsTopWidgets, must be smaller than or equal to 255.');
         }
         
         if ($limit !== null && $limit > 50) {
-            throw new \InvalidArgumentException('invalid value for "$limit" when calling PartnersApi.getPartnerAnalyticsTopWidgets_0, must be smaller than or equal to 50.');
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling PartnersApi.getPartnerAnalyticsTopWidgets, must be smaller than or equal to 50.');
         }
         if ($limit !== null && $limit < 1) {
-            throw new \InvalidArgumentException('invalid value for "$limit" when calling PartnersApi.getPartnerAnalyticsTopWidgets_0, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling PartnersApi.getPartnerAnalyticsTopWidgets, must be bigger than or equal to 1.');
         }
         
 
@@ -4755,38 +4755,38 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerBillingOverview_0
+     * Operation getPartnerBillingOverview
      *
      * Get comprehensive partner billing overview
      *
      * @param  string $partner_id Partner ID (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerBillingOverview_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerBillingOverview'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\GetPartnerBillingOverview200Response
      */
-    public function getPartnerBillingOverview_0($partner_id, string $contentType = self::contentTypes['getPartnerBillingOverview_0'][0])
+    public function getPartnerBillingOverview($partner_id, string $contentType = self::contentTypes['getPartnerBillingOverview'][0])
     {
-        list($response) = $this->getPartnerBillingOverview_0WithHttpInfo($partner_id, $contentType);
+        list($response) = $this->getPartnerBillingOverviewWithHttpInfo($partner_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation getPartnerBillingOverview_0WithHttpInfo
+     * Operation getPartnerBillingOverviewWithHttpInfo
      *
      * Get comprehensive partner billing overview
      *
      * @param  string $partner_id Partner ID (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerBillingOverview_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerBillingOverview'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\GetPartnerBillingOverview200Response, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getPartnerBillingOverview_0WithHttpInfo($partner_id, string $contentType = self::contentTypes['getPartnerBillingOverview_0'][0])
+    public function getPartnerBillingOverviewWithHttpInfo($partner_id, string $contentType = self::contentTypes['getPartnerBillingOverview'][0])
     {
-        $request = $this->getPartnerBillingOverview_0Request($partner_id, $contentType);
+        $request = $this->getPartnerBillingOverviewRequest($partner_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4898,19 +4898,19 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerBillingOverview_0Async
+     * Operation getPartnerBillingOverviewAsync
      *
      * Get comprehensive partner billing overview
      *
      * @param  string $partner_id Partner ID (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerBillingOverview_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerBillingOverview'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPartnerBillingOverview_0Async($partner_id, string $contentType = self::contentTypes['getPartnerBillingOverview_0'][0])
+    public function getPartnerBillingOverviewAsync($partner_id, string $contentType = self::contentTypes['getPartnerBillingOverview'][0])
     {
-        return $this->getPartnerBillingOverview_0AsyncWithHttpInfo($partner_id, $contentType)
+        return $this->getPartnerBillingOverviewAsyncWithHttpInfo($partner_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4919,20 +4919,20 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerBillingOverview_0AsyncWithHttpInfo
+     * Operation getPartnerBillingOverviewAsyncWithHttpInfo
      *
      * Get comprehensive partner billing overview
      *
      * @param  string $partner_id Partner ID (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerBillingOverview_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerBillingOverview'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPartnerBillingOverview_0AsyncWithHttpInfo($partner_id, string $contentType = self::contentTypes['getPartnerBillingOverview_0'][0])
+    public function getPartnerBillingOverviewAsyncWithHttpInfo($partner_id, string $contentType = self::contentTypes['getPartnerBillingOverview'][0])
     {
         $returnType = '\WidgeticApi\Model\GetPartnerBillingOverview200Response';
-        $request = $this->getPartnerBillingOverview_0Request($partner_id, $contentType);
+        $request = $this->getPartnerBillingOverviewRequest($partner_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4971,21 +4971,21 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'getPartnerBillingOverview_0'
+     * Create request for operation 'getPartnerBillingOverview'
      *
      * @param  string $partner_id Partner ID (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerBillingOverview_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerBillingOverview'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getPartnerBillingOverview_0Request($partner_id, string $contentType = self::contentTypes['getPartnerBillingOverview_0'][0])
+    public function getPartnerBillingOverviewRequest($partner_id, string $contentType = self::contentTypes['getPartnerBillingOverview'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling getPartnerBillingOverview_0'
+                'Missing the required parameter $partner_id when calling getPartnerBillingOverview'
             );
         }
 
@@ -5067,38 +5067,38 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerContract_0
+     * Operation getPartnerContract
      *
      * Get a partner&#39;s contract
      *
      * @param  string $partner_id The partner whose contract to read (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerContract_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerContract'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\PartnerContractResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function getPartnerContract_0($partner_id, string $contentType = self::contentTypes['getPartnerContract_0'][0])
+    public function getPartnerContract($partner_id, string $contentType = self::contentTypes['getPartnerContract'][0])
     {
-        list($response) = $this->getPartnerContract_0WithHttpInfo($partner_id, $contentType);
+        list($response) = $this->getPartnerContractWithHttpInfo($partner_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation getPartnerContract_0WithHttpInfo
+     * Operation getPartnerContractWithHttpInfo
      *
      * Get a partner&#39;s contract
      *
      * @param  string $partner_id The partner whose contract to read (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerContract_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerContract'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\PartnerContractResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getPartnerContract_0WithHttpInfo($partner_id, string $contentType = self::contentTypes['getPartnerContract_0'][0])
+    public function getPartnerContractWithHttpInfo($partner_id, string $contentType = self::contentTypes['getPartnerContract'][0])
     {
-        $request = $this->getPartnerContract_0Request($partner_id, $contentType);
+        $request = $this->getPartnerContractRequest($partner_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5315,19 +5315,19 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerContract_0Async
+     * Operation getPartnerContractAsync
      *
      * Get a partner&#39;s contract
      *
      * @param  string $partner_id The partner whose contract to read (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerContract_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerContract'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPartnerContract_0Async($partner_id, string $contentType = self::contentTypes['getPartnerContract_0'][0])
+    public function getPartnerContractAsync($partner_id, string $contentType = self::contentTypes['getPartnerContract'][0])
     {
-        return $this->getPartnerContract_0AsyncWithHttpInfo($partner_id, $contentType)
+        return $this->getPartnerContractAsyncWithHttpInfo($partner_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5336,20 +5336,20 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerContract_0AsyncWithHttpInfo
+     * Operation getPartnerContractAsyncWithHttpInfo
      *
      * Get a partner&#39;s contract
      *
      * @param  string $partner_id The partner whose contract to read (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerContract_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerContract'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPartnerContract_0AsyncWithHttpInfo($partner_id, string $contentType = self::contentTypes['getPartnerContract_0'][0])
+    public function getPartnerContractAsyncWithHttpInfo($partner_id, string $contentType = self::contentTypes['getPartnerContract'][0])
     {
         $returnType = '\WidgeticApi\Model\PartnerContractResponse';
-        $request = $this->getPartnerContract_0Request($partner_id, $contentType);
+        $request = $this->getPartnerContractRequest($partner_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5388,21 +5388,21 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'getPartnerContract_0'
+     * Create request for operation 'getPartnerContract'
      *
      * @param  string $partner_id The partner whose contract to read (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerContract_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerContract'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getPartnerContract_0Request($partner_id, string $contentType = self::contentTypes['getPartnerContract_0'][0])
+    public function getPartnerContractRequest($partner_id, string $contentType = self::contentTypes['getPartnerContract'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling getPartnerContract_0'
+                'Missing the required parameter $partner_id when calling getPartnerContract'
             );
         }
 
@@ -5484,38 +5484,38 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerCreditBalance_0
+     * Operation getPartnerCreditBalance
      *
      * Get partner credit balance
      *
      * @param  string $partner_id Partner ID (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerCreditBalance_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerCreditBalance'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\AccountCreditBalanceResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function getPartnerCreditBalance_0($partner_id, string $contentType = self::contentTypes['getPartnerCreditBalance_0'][0])
+    public function getPartnerCreditBalance($partner_id, string $contentType = self::contentTypes['getPartnerCreditBalance'][0])
     {
-        list($response) = $this->getPartnerCreditBalance_0WithHttpInfo($partner_id, $contentType);
+        list($response) = $this->getPartnerCreditBalanceWithHttpInfo($partner_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation getPartnerCreditBalance_0WithHttpInfo
+     * Operation getPartnerCreditBalanceWithHttpInfo
      *
      * Get partner credit balance
      *
      * @param  string $partner_id Partner ID (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerCreditBalance_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerCreditBalance'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\AccountCreditBalanceResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getPartnerCreditBalance_0WithHttpInfo($partner_id, string $contentType = self::contentTypes['getPartnerCreditBalance_0'][0])
+    public function getPartnerCreditBalanceWithHttpInfo($partner_id, string $contentType = self::contentTypes['getPartnerCreditBalance'][0])
     {
-        $request = $this->getPartnerCreditBalance_0Request($partner_id, $contentType);
+        $request = $this->getPartnerCreditBalanceRequest($partner_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5732,19 +5732,19 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerCreditBalance_0Async
+     * Operation getPartnerCreditBalanceAsync
      *
      * Get partner credit balance
      *
      * @param  string $partner_id Partner ID (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerCreditBalance_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerCreditBalance'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPartnerCreditBalance_0Async($partner_id, string $contentType = self::contentTypes['getPartnerCreditBalance_0'][0])
+    public function getPartnerCreditBalanceAsync($partner_id, string $contentType = self::contentTypes['getPartnerCreditBalance'][0])
     {
-        return $this->getPartnerCreditBalance_0AsyncWithHttpInfo($partner_id, $contentType)
+        return $this->getPartnerCreditBalanceAsyncWithHttpInfo($partner_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5753,20 +5753,20 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerCreditBalance_0AsyncWithHttpInfo
+     * Operation getPartnerCreditBalanceAsyncWithHttpInfo
      *
      * Get partner credit balance
      *
      * @param  string $partner_id Partner ID (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerCreditBalance_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerCreditBalance'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPartnerCreditBalance_0AsyncWithHttpInfo($partner_id, string $contentType = self::contentTypes['getPartnerCreditBalance_0'][0])
+    public function getPartnerCreditBalanceAsyncWithHttpInfo($partner_id, string $contentType = self::contentTypes['getPartnerCreditBalance'][0])
     {
         $returnType = '\WidgeticApi\Model\AccountCreditBalanceResponse';
-        $request = $this->getPartnerCreditBalance_0Request($partner_id, $contentType);
+        $request = $this->getPartnerCreditBalanceRequest($partner_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5805,21 +5805,21 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'getPartnerCreditBalance_0'
+     * Create request for operation 'getPartnerCreditBalance'
      *
      * @param  string $partner_id Partner ID (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerCreditBalance_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerCreditBalance'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getPartnerCreditBalance_0Request($partner_id, string $contentType = self::contentTypes['getPartnerCreditBalance_0'][0])
+    public function getPartnerCreditBalanceRequest($partner_id, string $contentType = self::contentTypes['getPartnerCreditBalance'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling getPartnerCreditBalance_0'
+                'Missing the required parameter $partner_id when calling getPartnerCreditBalance'
             );
         }
 
@@ -5901,7 +5901,7 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerCreditTransactions_0
+     * Operation getPartnerCreditTransactions
      *
      * Get partner credit transaction history
      *
@@ -5909,20 +5909,20 @@ class PartnersApi
      * @param  int $limit Number of transactions to return (optional, default to 20)
      * @param  int $offset Number of transactions to skip (optional, default to 0)
      * @param  string $type Only entries of this type, for instance &#x60;debit&#x60; for the credits spent. The types are listed on &#x60;AccountCreditTransaction&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerCreditTransactions_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerCreditTransactions'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\GetPartnerCreditTransactions200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     * @return \WidgeticApi\Model\AccountCreditTransactionListResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function getPartnerCreditTransactions_0($partner_id, $limit = 20, $offset = 0, $type = null, string $contentType = self::contentTypes['getPartnerCreditTransactions_0'][0])
+    public function getPartnerCreditTransactions($partner_id, $limit = 20, $offset = 0, $type = null, string $contentType = self::contentTypes['getPartnerCreditTransactions'][0])
     {
-        list($response) = $this->getPartnerCreditTransactions_0WithHttpInfo($partner_id, $limit, $offset, $type, $contentType);
+        list($response) = $this->getPartnerCreditTransactionsWithHttpInfo($partner_id, $limit, $offset, $type, $contentType);
         return $response;
     }
 
     /**
-     * Operation getPartnerCreditTransactions_0WithHttpInfo
+     * Operation getPartnerCreditTransactionsWithHttpInfo
      *
      * Get partner credit transaction history
      *
@@ -5930,15 +5930,15 @@ class PartnersApi
      * @param  int $limit Number of transactions to return (optional, default to 20)
      * @param  int $offset Number of transactions to skip (optional, default to 0)
      * @param  string $type Only entries of this type, for instance &#x60;debit&#x60; for the credits spent. The types are listed on &#x60;AccountCreditTransaction&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerCreditTransactions_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerCreditTransactions'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\GetPartnerCreditTransactions200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \WidgeticApi\Model\AccountCreditTransactionListResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getPartnerCreditTransactions_0WithHttpInfo($partner_id, $limit = 20, $offset = 0, $type = null, string $contentType = self::contentTypes['getPartnerCreditTransactions_0'][0])
+    public function getPartnerCreditTransactionsWithHttpInfo($partner_id, $limit = 20, $offset = 0, $type = null, string $contentType = self::contentTypes['getPartnerCreditTransactions'][0])
     {
-        $request = $this->getPartnerCreditTransactions_0Request($partner_id, $limit, $offset, $type, $contentType);
+        $request = $this->getPartnerCreditTransactionsRequest($partner_id, $limit, $offset, $type, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5965,11 +5965,11 @@ class PartnersApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\WidgeticApi\Model\GetPartnerCreditTransactions200Response' === '\SplFileObject') {
+                    if ('\WidgeticApi\Model\AccountCreditTransactionListResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\GetPartnerCreditTransactions200Response' !== 'string') {
+                        if ('\WidgeticApi\Model\AccountCreditTransactionListResponse' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -5987,7 +5987,7 @@ class PartnersApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\GetPartnerCreditTransactions200Response', []),
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\AccountCreditTransactionListResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -6087,7 +6087,7 @@ class PartnersApi
                 );
             }
 
-            $returnType = '\WidgeticApi\Model\GetPartnerCreditTransactions200Response';
+            $returnType = '\WidgeticApi\Model\AccountCreditTransactionListResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -6120,7 +6120,7 @@ class PartnersApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\WidgeticApi\Model\GetPartnerCreditTransactions200Response',
+                        '\WidgeticApi\Model\AccountCreditTransactionListResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6155,7 +6155,7 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerCreditTransactions_0Async
+     * Operation getPartnerCreditTransactionsAsync
      *
      * Get partner credit transaction history
      *
@@ -6163,14 +6163,14 @@ class PartnersApi
      * @param  int $limit Number of transactions to return (optional, default to 20)
      * @param  int $offset Number of transactions to skip (optional, default to 0)
      * @param  string $type Only entries of this type, for instance &#x60;debit&#x60; for the credits spent. The types are listed on &#x60;AccountCreditTransaction&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerCreditTransactions_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerCreditTransactions'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPartnerCreditTransactions_0Async($partner_id, $limit = 20, $offset = 0, $type = null, string $contentType = self::contentTypes['getPartnerCreditTransactions_0'][0])
+    public function getPartnerCreditTransactionsAsync($partner_id, $limit = 20, $offset = 0, $type = null, string $contentType = self::contentTypes['getPartnerCreditTransactions'][0])
     {
-        return $this->getPartnerCreditTransactions_0AsyncWithHttpInfo($partner_id, $limit, $offset, $type, $contentType)
+        return $this->getPartnerCreditTransactionsAsyncWithHttpInfo($partner_id, $limit, $offset, $type, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6179,7 +6179,7 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerCreditTransactions_0AsyncWithHttpInfo
+     * Operation getPartnerCreditTransactionsAsyncWithHttpInfo
      *
      * Get partner credit transaction history
      *
@@ -6187,15 +6187,15 @@ class PartnersApi
      * @param  int $limit Number of transactions to return (optional, default to 20)
      * @param  int $offset Number of transactions to skip (optional, default to 0)
      * @param  string $type Only entries of this type, for instance &#x60;debit&#x60; for the credits spent. The types are listed on &#x60;AccountCreditTransaction&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerCreditTransactions_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerCreditTransactions'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPartnerCreditTransactions_0AsyncWithHttpInfo($partner_id, $limit = 20, $offset = 0, $type = null, string $contentType = self::contentTypes['getPartnerCreditTransactions_0'][0])
+    public function getPartnerCreditTransactionsAsyncWithHttpInfo($partner_id, $limit = 20, $offset = 0, $type = null, string $contentType = self::contentTypes['getPartnerCreditTransactions'][0])
     {
-        $returnType = '\WidgeticApi\Model\GetPartnerCreditTransactions200Response';
-        $request = $this->getPartnerCreditTransactions_0Request($partner_id, $limit, $offset, $type, $contentType);
+        $returnType = '\WidgeticApi\Model\AccountCreditTransactionListResponse';
+        $request = $this->getPartnerCreditTransactionsRequest($partner_id, $limit, $offset, $type, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6234,36 +6234,36 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'getPartnerCreditTransactions_0'
+     * Create request for operation 'getPartnerCreditTransactions'
      *
      * @param  string $partner_id Partner ID (required)
      * @param  int $limit Number of transactions to return (optional, default to 20)
      * @param  int $offset Number of transactions to skip (optional, default to 0)
      * @param  string $type Only entries of this type, for instance &#x60;debit&#x60; for the credits spent. The types are listed on &#x60;AccountCreditTransaction&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerCreditTransactions_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerCreditTransactions'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getPartnerCreditTransactions_0Request($partner_id, $limit = 20, $offset = 0, $type = null, string $contentType = self::contentTypes['getPartnerCreditTransactions_0'][0])
+    public function getPartnerCreditTransactionsRequest($partner_id, $limit = 20, $offset = 0, $type = null, string $contentType = self::contentTypes['getPartnerCreditTransactions'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling getPartnerCreditTransactions_0'
+                'Missing the required parameter $partner_id when calling getPartnerCreditTransactions'
             );
         }
 
         if ($limit !== null && $limit > 100) {
-            throw new \InvalidArgumentException('invalid value for "$limit" when calling PartnersApi.getPartnerCreditTransactions_0, must be smaller than or equal to 100.');
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling PartnersApi.getPartnerCreditTransactions, must be smaller than or equal to 100.');
         }
         if ($limit !== null && $limit < 1) {
-            throw new \InvalidArgumentException('invalid value for "$limit" when calling PartnersApi.getPartnerCreditTransactions_0, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling PartnersApi.getPartnerCreditTransactions, must be bigger than or equal to 1.');
         }
         
         if ($offset !== null && $offset < 0) {
-            throw new \InvalidArgumentException('invalid value for "$offset" when calling PartnersApi.getPartnerCreditTransactions_0, must be bigger than or equal to 0.');
+            throw new \InvalidArgumentException('invalid value for "$offset" when calling PartnersApi.getPartnerCreditTransactions, must be bigger than or equal to 0.');
         }
         
 
@@ -6372,38 +6372,38 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerDataDatabase_0
+     * Operation getPartnerDataDatabase
      *
      * See the Neon database a partner keeps the data of its compositions in
      *
      * @param  string $partner_id The partner whose database to read (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerDataDatabase_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerDataDatabase'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\PartnerDataDatabaseResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function getPartnerDataDatabase_0($partner_id, string $contentType = self::contentTypes['getPartnerDataDatabase_0'][0])
+    public function getPartnerDataDatabase($partner_id, string $contentType = self::contentTypes['getPartnerDataDatabase'][0])
     {
-        list($response) = $this->getPartnerDataDatabase_0WithHttpInfo($partner_id, $contentType);
+        list($response) = $this->getPartnerDataDatabaseWithHttpInfo($partner_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation getPartnerDataDatabase_0WithHttpInfo
+     * Operation getPartnerDataDatabaseWithHttpInfo
      *
      * See the Neon database a partner keeps the data of its compositions in
      *
      * @param  string $partner_id The partner whose database to read (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerDataDatabase_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerDataDatabase'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\PartnerDataDatabaseResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getPartnerDataDatabase_0WithHttpInfo($partner_id, string $contentType = self::contentTypes['getPartnerDataDatabase_0'][0])
+    public function getPartnerDataDatabaseWithHttpInfo($partner_id, string $contentType = self::contentTypes['getPartnerDataDatabase'][0])
     {
-        $request = $this->getPartnerDataDatabase_0Request($partner_id, $contentType);
+        $request = $this->getPartnerDataDatabaseRequest($partner_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -6655,19 +6655,19 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerDataDatabase_0Async
+     * Operation getPartnerDataDatabaseAsync
      *
      * See the Neon database a partner keeps the data of its compositions in
      *
      * @param  string $partner_id The partner whose database to read (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerDataDatabase_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerDataDatabase'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPartnerDataDatabase_0Async($partner_id, string $contentType = self::contentTypes['getPartnerDataDatabase_0'][0])
+    public function getPartnerDataDatabaseAsync($partner_id, string $contentType = self::contentTypes['getPartnerDataDatabase'][0])
     {
-        return $this->getPartnerDataDatabase_0AsyncWithHttpInfo($partner_id, $contentType)
+        return $this->getPartnerDataDatabaseAsyncWithHttpInfo($partner_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6676,20 +6676,20 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerDataDatabase_0AsyncWithHttpInfo
+     * Operation getPartnerDataDatabaseAsyncWithHttpInfo
      *
      * See the Neon database a partner keeps the data of its compositions in
      *
      * @param  string $partner_id The partner whose database to read (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerDataDatabase_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerDataDatabase'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPartnerDataDatabase_0AsyncWithHttpInfo($partner_id, string $contentType = self::contentTypes['getPartnerDataDatabase_0'][0])
+    public function getPartnerDataDatabaseAsyncWithHttpInfo($partner_id, string $contentType = self::contentTypes['getPartnerDataDatabase'][0])
     {
         $returnType = '\WidgeticApi\Model\PartnerDataDatabaseResponse';
-        $request = $this->getPartnerDataDatabase_0Request($partner_id, $contentType);
+        $request = $this->getPartnerDataDatabaseRequest($partner_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6728,21 +6728,21 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'getPartnerDataDatabase_0'
+     * Create request for operation 'getPartnerDataDatabase'
      *
      * @param  string $partner_id The partner whose database to read (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerDataDatabase_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerDataDatabase'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getPartnerDataDatabase_0Request($partner_id, string $contentType = self::contentTypes['getPartnerDataDatabase_0'][0])
+    public function getPartnerDataDatabaseRequest($partner_id, string $contentType = self::contentTypes['getPartnerDataDatabase'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling getPartnerDataDatabase_0'
+                'Missing the required parameter $partner_id when calling getPartnerDataDatabase'
             );
         }
 
@@ -6824,38 +6824,38 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerDesignDefaults_0
+     * Operation getPartnerDesignDefaults
      *
      * Read partner-wide design defaults
      *
      * @param  string $partner_id partner_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerDesignDefaults_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerDesignDefaults'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\GetPartnerDesignDefaults200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     * @return \WidgeticApi\Model\DesignDefaultsResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function getPartnerDesignDefaults_0($partner_id, string $contentType = self::contentTypes['getPartnerDesignDefaults_0'][0])
+    public function getPartnerDesignDefaults($partner_id, string $contentType = self::contentTypes['getPartnerDesignDefaults'][0])
     {
-        list($response) = $this->getPartnerDesignDefaults_0WithHttpInfo($partner_id, $contentType);
+        list($response) = $this->getPartnerDesignDefaultsWithHttpInfo($partner_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation getPartnerDesignDefaults_0WithHttpInfo
+     * Operation getPartnerDesignDefaultsWithHttpInfo
      *
      * Read partner-wide design defaults
      *
      * @param  string $partner_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerDesignDefaults_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerDesignDefaults'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\GetPartnerDesignDefaults200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \WidgeticApi\Model\DesignDefaultsResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getPartnerDesignDefaults_0WithHttpInfo($partner_id, string $contentType = self::contentTypes['getPartnerDesignDefaults_0'][0])
+    public function getPartnerDesignDefaultsWithHttpInfo($partner_id, string $contentType = self::contentTypes['getPartnerDesignDefaults'][0])
     {
-        $request = $this->getPartnerDesignDefaults_0Request($partner_id, $contentType);
+        $request = $this->getPartnerDesignDefaultsRequest($partner_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -6882,11 +6882,11 @@ class PartnersApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\WidgeticApi\Model\GetPartnerDesignDefaults200Response' === '\SplFileObject') {
+                    if ('\WidgeticApi\Model\DesignDefaultsResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\GetPartnerDesignDefaults200Response' !== 'string') {
+                        if ('\WidgeticApi\Model\DesignDefaultsResponse' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -6904,7 +6904,7 @@ class PartnersApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\GetPartnerDesignDefaults200Response', []),
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\DesignDefaultsResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -7004,7 +7004,7 @@ class PartnersApi
                 );
             }
 
-            $returnType = '\WidgeticApi\Model\GetPartnerDesignDefaults200Response';
+            $returnType = '\WidgeticApi\Model\DesignDefaultsResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -7037,7 +7037,7 @@ class PartnersApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\WidgeticApi\Model\GetPartnerDesignDefaults200Response',
+                        '\WidgeticApi\Model\DesignDefaultsResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7072,19 +7072,19 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerDesignDefaults_0Async
+     * Operation getPartnerDesignDefaultsAsync
      *
      * Read partner-wide design defaults
      *
      * @param  string $partner_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerDesignDefaults_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerDesignDefaults'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPartnerDesignDefaults_0Async($partner_id, string $contentType = self::contentTypes['getPartnerDesignDefaults_0'][0])
+    public function getPartnerDesignDefaultsAsync($partner_id, string $contentType = self::contentTypes['getPartnerDesignDefaults'][0])
     {
-        return $this->getPartnerDesignDefaults_0AsyncWithHttpInfo($partner_id, $contentType)
+        return $this->getPartnerDesignDefaultsAsyncWithHttpInfo($partner_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -7093,20 +7093,20 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerDesignDefaults_0AsyncWithHttpInfo
+     * Operation getPartnerDesignDefaultsAsyncWithHttpInfo
      *
      * Read partner-wide design defaults
      *
      * @param  string $partner_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerDesignDefaults_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerDesignDefaults'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPartnerDesignDefaults_0AsyncWithHttpInfo($partner_id, string $contentType = self::contentTypes['getPartnerDesignDefaults_0'][0])
+    public function getPartnerDesignDefaultsAsyncWithHttpInfo($partner_id, string $contentType = self::contentTypes['getPartnerDesignDefaults'][0])
     {
-        $returnType = '\WidgeticApi\Model\GetPartnerDesignDefaults200Response';
-        $request = $this->getPartnerDesignDefaults_0Request($partner_id, $contentType);
+        $returnType = '\WidgeticApi\Model\DesignDefaultsResponse';
+        $request = $this->getPartnerDesignDefaultsRequest($partner_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -7145,21 +7145,21 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'getPartnerDesignDefaults_0'
+     * Create request for operation 'getPartnerDesignDefaults'
      *
      * @param  string $partner_id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerDesignDefaults_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerDesignDefaults'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getPartnerDesignDefaults_0Request($partner_id, string $contentType = self::contentTypes['getPartnerDesignDefaults_0'][0])
+    public function getPartnerDesignDefaultsRequest($partner_id, string $contentType = self::contentTypes['getPartnerDesignDefaults'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling getPartnerDesignDefaults_0'
+                'Missing the required parameter $partner_id when calling getPartnerDesignDefaults'
             );
         }
 
@@ -7241,38 +7241,38 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerEntryContextSigning_0
+     * Operation getPartnerEntryContextSigning
      *
      * See how the context of your embeds is signed
      *
      * @param  string $partner_id The partner whose context signing to read (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerEntryContextSigning_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerEntryContextSigning'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\PartnerEntryContextSigningResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function getPartnerEntryContextSigning_0($partner_id, string $contentType = self::contentTypes['getPartnerEntryContextSigning_0'][0])
+    public function getPartnerEntryContextSigning($partner_id, string $contentType = self::contentTypes['getPartnerEntryContextSigning'][0])
     {
-        list($response) = $this->getPartnerEntryContextSigning_0WithHttpInfo($partner_id, $contentType);
+        list($response) = $this->getPartnerEntryContextSigningWithHttpInfo($partner_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation getPartnerEntryContextSigning_0WithHttpInfo
+     * Operation getPartnerEntryContextSigningWithHttpInfo
      *
      * See how the context of your embeds is signed
      *
      * @param  string $partner_id The partner whose context signing to read (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerEntryContextSigning_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerEntryContextSigning'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\PartnerEntryContextSigningResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getPartnerEntryContextSigning_0WithHttpInfo($partner_id, string $contentType = self::contentTypes['getPartnerEntryContextSigning_0'][0])
+    public function getPartnerEntryContextSigningWithHttpInfo($partner_id, string $contentType = self::contentTypes['getPartnerEntryContextSigning'][0])
     {
-        $request = $this->getPartnerEntryContextSigning_0Request($partner_id, $contentType);
+        $request = $this->getPartnerEntryContextSigningRequest($partner_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -7559,19 +7559,19 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerEntryContextSigning_0Async
+     * Operation getPartnerEntryContextSigningAsync
      *
      * See how the context of your embeds is signed
      *
      * @param  string $partner_id The partner whose context signing to read (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerEntryContextSigning_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerEntryContextSigning'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPartnerEntryContextSigning_0Async($partner_id, string $contentType = self::contentTypes['getPartnerEntryContextSigning_0'][0])
+    public function getPartnerEntryContextSigningAsync($partner_id, string $contentType = self::contentTypes['getPartnerEntryContextSigning'][0])
     {
-        return $this->getPartnerEntryContextSigning_0AsyncWithHttpInfo($partner_id, $contentType)
+        return $this->getPartnerEntryContextSigningAsyncWithHttpInfo($partner_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -7580,20 +7580,20 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerEntryContextSigning_0AsyncWithHttpInfo
+     * Operation getPartnerEntryContextSigningAsyncWithHttpInfo
      *
      * See how the context of your embeds is signed
      *
      * @param  string $partner_id The partner whose context signing to read (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerEntryContextSigning_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerEntryContextSigning'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPartnerEntryContextSigning_0AsyncWithHttpInfo($partner_id, string $contentType = self::contentTypes['getPartnerEntryContextSigning_0'][0])
+    public function getPartnerEntryContextSigningAsyncWithHttpInfo($partner_id, string $contentType = self::contentTypes['getPartnerEntryContextSigning'][0])
     {
         $returnType = '\WidgeticApi\Model\PartnerEntryContextSigningResponse';
-        $request = $this->getPartnerEntryContextSigning_0Request($partner_id, $contentType);
+        $request = $this->getPartnerEntryContextSigningRequest($partner_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -7632,21 +7632,21 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'getPartnerEntryContextSigning_0'
+     * Create request for operation 'getPartnerEntryContextSigning'
      *
      * @param  string $partner_id The partner whose context signing to read (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerEntryContextSigning_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerEntryContextSigning'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getPartnerEntryContextSigning_0Request($partner_id, string $contentType = self::contentTypes['getPartnerEntryContextSigning_0'][0])
+    public function getPartnerEntryContextSigningRequest($partner_id, string $contentType = self::contentTypes['getPartnerEntryContextSigning'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling getPartnerEntryContextSigning_0'
+                'Missing the required parameter $partner_id when calling getPartnerEntryContextSigning'
             );
         }
 
@@ -7728,38 +7728,38 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerNotificationSettings_0
+     * Operation getPartnerNotificationSettings
      *
      * Where your notifications go
      *
      * @param  string $partner_id The partner whose notification settings to read (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerNotificationSettings_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerNotificationSettings'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\PartnerNotificationSettingsResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function getPartnerNotificationSettings_0($partner_id, string $contentType = self::contentTypes['getPartnerNotificationSettings_0'][0])
+    public function getPartnerNotificationSettings($partner_id, string $contentType = self::contentTypes['getPartnerNotificationSettings'][0])
     {
-        list($response) = $this->getPartnerNotificationSettings_0WithHttpInfo($partner_id, $contentType);
+        list($response) = $this->getPartnerNotificationSettingsWithHttpInfo($partner_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation getPartnerNotificationSettings_0WithHttpInfo
+     * Operation getPartnerNotificationSettingsWithHttpInfo
      *
      * Where your notifications go
      *
      * @param  string $partner_id The partner whose notification settings to read (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerNotificationSettings_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerNotificationSettings'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\PartnerNotificationSettingsResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getPartnerNotificationSettings_0WithHttpInfo($partner_id, string $contentType = self::contentTypes['getPartnerNotificationSettings_0'][0])
+    public function getPartnerNotificationSettingsWithHttpInfo($partner_id, string $contentType = self::contentTypes['getPartnerNotificationSettings'][0])
     {
-        $request = $this->getPartnerNotificationSettings_0Request($partner_id, $contentType);
+        $request = $this->getPartnerNotificationSettingsRequest($partner_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -8011,19 +8011,19 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerNotificationSettings_0Async
+     * Operation getPartnerNotificationSettingsAsync
      *
      * Where your notifications go
      *
      * @param  string $partner_id The partner whose notification settings to read (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerNotificationSettings_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerNotificationSettings'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPartnerNotificationSettings_0Async($partner_id, string $contentType = self::contentTypes['getPartnerNotificationSettings_0'][0])
+    public function getPartnerNotificationSettingsAsync($partner_id, string $contentType = self::contentTypes['getPartnerNotificationSettings'][0])
     {
-        return $this->getPartnerNotificationSettings_0AsyncWithHttpInfo($partner_id, $contentType)
+        return $this->getPartnerNotificationSettingsAsyncWithHttpInfo($partner_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -8032,20 +8032,20 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerNotificationSettings_0AsyncWithHttpInfo
+     * Operation getPartnerNotificationSettingsAsyncWithHttpInfo
      *
      * Where your notifications go
      *
      * @param  string $partner_id The partner whose notification settings to read (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerNotificationSettings_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerNotificationSettings'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPartnerNotificationSettings_0AsyncWithHttpInfo($partner_id, string $contentType = self::contentTypes['getPartnerNotificationSettings_0'][0])
+    public function getPartnerNotificationSettingsAsyncWithHttpInfo($partner_id, string $contentType = self::contentTypes['getPartnerNotificationSettings'][0])
     {
         $returnType = '\WidgeticApi\Model\PartnerNotificationSettingsResponse';
-        $request = $this->getPartnerNotificationSettings_0Request($partner_id, $contentType);
+        $request = $this->getPartnerNotificationSettingsRequest($partner_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -8084,21 +8084,21 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'getPartnerNotificationSettings_0'
+     * Create request for operation 'getPartnerNotificationSettings'
      *
      * @param  string $partner_id The partner whose notification settings to read (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerNotificationSettings_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerNotificationSettings'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getPartnerNotificationSettings_0Request($partner_id, string $contentType = self::contentTypes['getPartnerNotificationSettings_0'][0])
+    public function getPartnerNotificationSettingsRequest($partner_id, string $contentType = self::contentTypes['getPartnerNotificationSettings'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling getPartnerNotificationSettings_0'
+                'Missing the required parameter $partner_id when calling getPartnerNotificationSettings'
             );
         }
 
@@ -8180,38 +8180,38 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerStorageDestination_0
+     * Operation getPartnerStorageDestination
      *
      * Get where a partner&#39;s uploaded files are stored
      *
      * @param  string $partner_id The partner whose storage destination to read (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerStorageDestination_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerStorageDestination'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\PartnerStorageDestinationResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function getPartnerStorageDestination_0($partner_id, string $contentType = self::contentTypes['getPartnerStorageDestination_0'][0])
+    public function getPartnerStorageDestination($partner_id, string $contentType = self::contentTypes['getPartnerStorageDestination'][0])
     {
-        list($response) = $this->getPartnerStorageDestination_0WithHttpInfo($partner_id, $contentType);
+        list($response) = $this->getPartnerStorageDestinationWithHttpInfo($partner_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation getPartnerStorageDestination_0WithHttpInfo
+     * Operation getPartnerStorageDestinationWithHttpInfo
      *
      * Get where a partner&#39;s uploaded files are stored
      *
      * @param  string $partner_id The partner whose storage destination to read (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerStorageDestination_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerStorageDestination'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\PartnerStorageDestinationResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getPartnerStorageDestination_0WithHttpInfo($partner_id, string $contentType = self::contentTypes['getPartnerStorageDestination_0'][0])
+    public function getPartnerStorageDestinationWithHttpInfo($partner_id, string $contentType = self::contentTypes['getPartnerStorageDestination'][0])
     {
-        $request = $this->getPartnerStorageDestination_0Request($partner_id, $contentType);
+        $request = $this->getPartnerStorageDestinationRequest($partner_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -8428,19 +8428,19 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerStorageDestination_0Async
+     * Operation getPartnerStorageDestinationAsync
      *
      * Get where a partner&#39;s uploaded files are stored
      *
      * @param  string $partner_id The partner whose storage destination to read (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerStorageDestination_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerStorageDestination'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPartnerStorageDestination_0Async($partner_id, string $contentType = self::contentTypes['getPartnerStorageDestination_0'][0])
+    public function getPartnerStorageDestinationAsync($partner_id, string $contentType = self::contentTypes['getPartnerStorageDestination'][0])
     {
-        return $this->getPartnerStorageDestination_0AsyncWithHttpInfo($partner_id, $contentType)
+        return $this->getPartnerStorageDestinationAsyncWithHttpInfo($partner_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -8449,20 +8449,20 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerStorageDestination_0AsyncWithHttpInfo
+     * Operation getPartnerStorageDestinationAsyncWithHttpInfo
      *
      * Get where a partner&#39;s uploaded files are stored
      *
      * @param  string $partner_id The partner whose storage destination to read (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerStorageDestination_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerStorageDestination'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPartnerStorageDestination_0AsyncWithHttpInfo($partner_id, string $contentType = self::contentTypes['getPartnerStorageDestination_0'][0])
+    public function getPartnerStorageDestinationAsyncWithHttpInfo($partner_id, string $contentType = self::contentTypes['getPartnerStorageDestination'][0])
     {
         $returnType = '\WidgeticApi\Model\PartnerStorageDestinationResponse';
-        $request = $this->getPartnerStorageDestination_0Request($partner_id, $contentType);
+        $request = $this->getPartnerStorageDestinationRequest($partner_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -8501,21 +8501,21 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'getPartnerStorageDestination_0'
+     * Create request for operation 'getPartnerStorageDestination'
      *
      * @param  string $partner_id The partner whose storage destination to read (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerStorageDestination_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerStorageDestination'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getPartnerStorageDestination_0Request($partner_id, string $contentType = self::contentTypes['getPartnerStorageDestination_0'][0])
+    public function getPartnerStorageDestinationRequest($partner_id, string $contentType = self::contentTypes['getPartnerStorageDestination'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling getPartnerStorageDestination_0'
+                'Missing the required parameter $partner_id when calling getPartnerStorageDestination'
             );
         }
 
@@ -8597,42 +8597,42 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerStorageUsage_0
+     * Operation getPartnerStorageUsage
      *
      * What a partner&#39;s customers store
      *
      * @param  string $partner_id The partner whose storage to report on (required)
      * @param  int $limit How many managed users to list at most (optional, default to 50)
      * @param  int $offset How many managed users to skip (optional, default to 0)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerStorageUsage_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerStorageUsage'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\PartnerStorageUsageResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function getPartnerStorageUsage_0($partner_id, $limit = 50, $offset = 0, string $contentType = self::contentTypes['getPartnerStorageUsage_0'][0])
+    public function getPartnerStorageUsage($partner_id, $limit = 50, $offset = 0, string $contentType = self::contentTypes['getPartnerStorageUsage'][0])
     {
-        list($response) = $this->getPartnerStorageUsage_0WithHttpInfo($partner_id, $limit, $offset, $contentType);
+        list($response) = $this->getPartnerStorageUsageWithHttpInfo($partner_id, $limit, $offset, $contentType);
         return $response;
     }
 
     /**
-     * Operation getPartnerStorageUsage_0WithHttpInfo
+     * Operation getPartnerStorageUsageWithHttpInfo
      *
      * What a partner&#39;s customers store
      *
      * @param  string $partner_id The partner whose storage to report on (required)
      * @param  int $limit How many managed users to list at most (optional, default to 50)
      * @param  int $offset How many managed users to skip (optional, default to 0)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerStorageUsage_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerStorageUsage'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\PartnerStorageUsageResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getPartnerStorageUsage_0WithHttpInfo($partner_id, $limit = 50, $offset = 0, string $contentType = self::contentTypes['getPartnerStorageUsage_0'][0])
+    public function getPartnerStorageUsageWithHttpInfo($partner_id, $limit = 50, $offset = 0, string $contentType = self::contentTypes['getPartnerStorageUsage'][0])
     {
-        $request = $this->getPartnerStorageUsage_0Request($partner_id, $limit, $offset, $contentType);
+        $request = $this->getPartnerStorageUsageRequest($partner_id, $limit, $offset, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -8954,21 +8954,21 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerStorageUsage_0Async
+     * Operation getPartnerStorageUsageAsync
      *
      * What a partner&#39;s customers store
      *
      * @param  string $partner_id The partner whose storage to report on (required)
      * @param  int $limit How many managed users to list at most (optional, default to 50)
      * @param  int $offset How many managed users to skip (optional, default to 0)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerStorageUsage_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerStorageUsage'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPartnerStorageUsage_0Async($partner_id, $limit = 50, $offset = 0, string $contentType = self::contentTypes['getPartnerStorageUsage_0'][0])
+    public function getPartnerStorageUsageAsync($partner_id, $limit = 50, $offset = 0, string $contentType = self::contentTypes['getPartnerStorageUsage'][0])
     {
-        return $this->getPartnerStorageUsage_0AsyncWithHttpInfo($partner_id, $limit, $offset, $contentType)
+        return $this->getPartnerStorageUsageAsyncWithHttpInfo($partner_id, $limit, $offset, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -8977,22 +8977,22 @@ class PartnersApi
     }
 
     /**
-     * Operation getPartnerStorageUsage_0AsyncWithHttpInfo
+     * Operation getPartnerStorageUsageAsyncWithHttpInfo
      *
      * What a partner&#39;s customers store
      *
      * @param  string $partner_id The partner whose storage to report on (required)
      * @param  int $limit How many managed users to list at most (optional, default to 50)
      * @param  int $offset How many managed users to skip (optional, default to 0)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerStorageUsage_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerStorageUsage'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPartnerStorageUsage_0AsyncWithHttpInfo($partner_id, $limit = 50, $offset = 0, string $contentType = self::contentTypes['getPartnerStorageUsage_0'][0])
+    public function getPartnerStorageUsageAsyncWithHttpInfo($partner_id, $limit = 50, $offset = 0, string $contentType = self::contentTypes['getPartnerStorageUsage'][0])
     {
         $returnType = '\WidgeticApi\Model\PartnerStorageUsageResponse';
-        $request = $this->getPartnerStorageUsage_0Request($partner_id, $limit, $offset, $contentType);
+        $request = $this->getPartnerStorageUsageRequest($partner_id, $limit, $offset, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -9031,38 +9031,38 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'getPartnerStorageUsage_0'
+     * Create request for operation 'getPartnerStorageUsage'
      *
      * @param  string $partner_id The partner whose storage to report on (required)
      * @param  int $limit How many managed users to list at most (optional, default to 50)
      * @param  int $offset How many managed users to skip (optional, default to 0)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerStorageUsage_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerStorageUsage'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getPartnerStorageUsage_0Request($partner_id, $limit = 50, $offset = 0, string $contentType = self::contentTypes['getPartnerStorageUsage_0'][0])
+    public function getPartnerStorageUsageRequest($partner_id, $limit = 50, $offset = 0, string $contentType = self::contentTypes['getPartnerStorageUsage'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling getPartnerStorageUsage_0'
+                'Missing the required parameter $partner_id when calling getPartnerStorageUsage'
             );
         }
 
         if ($limit !== null && $limit > 100) {
-            throw new \InvalidArgumentException('invalid value for "$limit" when calling PartnersApi.getPartnerStorageUsage_0, must be smaller than or equal to 100.');
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling PartnersApi.getPartnerStorageUsage, must be smaller than or equal to 100.');
         }
         if ($limit !== null && $limit < 1) {
-            throw new \InvalidArgumentException('invalid value for "$limit" when calling PartnersApi.getPartnerStorageUsage_0, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling PartnersApi.getPartnerStorageUsage, must be bigger than or equal to 1.');
         }
         
         if ($offset !== null && $offset > 100000) {
-            throw new \InvalidArgumentException('invalid value for "$offset" when calling PartnersApi.getPartnerStorageUsage_0, must be smaller than or equal to 100000.');
+            throw new \InvalidArgumentException('invalid value for "$offset" when calling PartnersApi.getPartnerStorageUsage, must be smaller than or equal to 100000.');
         }
         if ($offset !== null && $offset < 0) {
-            throw new \InvalidArgumentException('invalid value for "$offset" when calling PartnersApi.getPartnerStorageUsage_0, must be bigger than or equal to 0.');
+            throw new \InvalidArgumentException('invalid value for "$offset" when calling PartnersApi.getPartnerStorageUsage, must be bigger than or equal to 0.');
         }
         
 
@@ -9161,40 +9161,40 @@ class PartnersApi
     }
 
     /**
-     * Operation listPartnerNotificationDeliveries_0
+     * Operation listPartnerNotificationDeliveries
      *
      * How your notifications reached you
      *
      * @param  string $partner_id The partner whose deliveries to list (required)
      * @param  int $limit How many deliveries to list at most (optional, default to 100)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerNotificationDeliveries_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerNotificationDeliveries'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\PartnerNotificationDeliveryLogResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function listPartnerNotificationDeliveries_0($partner_id, $limit = 100, string $contentType = self::contentTypes['listPartnerNotificationDeliveries_0'][0])
+    public function listPartnerNotificationDeliveries($partner_id, $limit = 100, string $contentType = self::contentTypes['listPartnerNotificationDeliveries'][0])
     {
-        list($response) = $this->listPartnerNotificationDeliveries_0WithHttpInfo($partner_id, $limit, $contentType);
+        list($response) = $this->listPartnerNotificationDeliveriesWithHttpInfo($partner_id, $limit, $contentType);
         return $response;
     }
 
     /**
-     * Operation listPartnerNotificationDeliveries_0WithHttpInfo
+     * Operation listPartnerNotificationDeliveriesWithHttpInfo
      *
      * How your notifications reached you
      *
      * @param  string $partner_id The partner whose deliveries to list (required)
      * @param  int $limit How many deliveries to list at most (optional, default to 100)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerNotificationDeliveries_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerNotificationDeliveries'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\PartnerNotificationDeliveryLogResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listPartnerNotificationDeliveries_0WithHttpInfo($partner_id, $limit = 100, string $contentType = self::contentTypes['listPartnerNotificationDeliveries_0'][0])
+    public function listPartnerNotificationDeliveriesWithHttpInfo($partner_id, $limit = 100, string $contentType = self::contentTypes['listPartnerNotificationDeliveries'][0])
     {
-        $request = $this->listPartnerNotificationDeliveries_0Request($partner_id, $limit, $contentType);
+        $request = $this->listPartnerNotificationDeliveriesRequest($partner_id, $limit, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -9446,20 +9446,20 @@ class PartnersApi
     }
 
     /**
-     * Operation listPartnerNotificationDeliveries_0Async
+     * Operation listPartnerNotificationDeliveriesAsync
      *
      * How your notifications reached you
      *
      * @param  string $partner_id The partner whose deliveries to list (required)
      * @param  int $limit How many deliveries to list at most (optional, default to 100)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerNotificationDeliveries_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerNotificationDeliveries'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listPartnerNotificationDeliveries_0Async($partner_id, $limit = 100, string $contentType = self::contentTypes['listPartnerNotificationDeliveries_0'][0])
+    public function listPartnerNotificationDeliveriesAsync($partner_id, $limit = 100, string $contentType = self::contentTypes['listPartnerNotificationDeliveries'][0])
     {
-        return $this->listPartnerNotificationDeliveries_0AsyncWithHttpInfo($partner_id, $limit, $contentType)
+        return $this->listPartnerNotificationDeliveriesAsyncWithHttpInfo($partner_id, $limit, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -9468,21 +9468,21 @@ class PartnersApi
     }
 
     /**
-     * Operation listPartnerNotificationDeliveries_0AsyncWithHttpInfo
+     * Operation listPartnerNotificationDeliveriesAsyncWithHttpInfo
      *
      * How your notifications reached you
      *
      * @param  string $partner_id The partner whose deliveries to list (required)
      * @param  int $limit How many deliveries to list at most (optional, default to 100)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerNotificationDeliveries_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerNotificationDeliveries'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listPartnerNotificationDeliveries_0AsyncWithHttpInfo($partner_id, $limit = 100, string $contentType = self::contentTypes['listPartnerNotificationDeliveries_0'][0])
+    public function listPartnerNotificationDeliveriesAsyncWithHttpInfo($partner_id, $limit = 100, string $contentType = self::contentTypes['listPartnerNotificationDeliveries'][0])
     {
         $returnType = '\WidgeticApi\Model\PartnerNotificationDeliveryLogResponse';
-        $request = $this->listPartnerNotificationDeliveries_0Request($partner_id, $limit, $contentType);
+        $request = $this->listPartnerNotificationDeliveriesRequest($partner_id, $limit, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -9521,30 +9521,30 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'listPartnerNotificationDeliveries_0'
+     * Create request for operation 'listPartnerNotificationDeliveries'
      *
      * @param  string $partner_id The partner whose deliveries to list (required)
      * @param  int $limit How many deliveries to list at most (optional, default to 100)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerNotificationDeliveries_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerNotificationDeliveries'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listPartnerNotificationDeliveries_0Request($partner_id, $limit = 100, string $contentType = self::contentTypes['listPartnerNotificationDeliveries_0'][0])
+    public function listPartnerNotificationDeliveriesRequest($partner_id, $limit = 100, string $contentType = self::contentTypes['listPartnerNotificationDeliveries'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling listPartnerNotificationDeliveries_0'
+                'Missing the required parameter $partner_id when calling listPartnerNotificationDeliveries'
             );
         }
 
         if ($limit !== null && $limit > 200) {
-            throw new \InvalidArgumentException('invalid value for "$limit" when calling PartnersApi.listPartnerNotificationDeliveries_0, must be smaller than or equal to 200.');
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling PartnersApi.listPartnerNotificationDeliveries, must be smaller than or equal to 200.');
         }
         if ($limit !== null && $limit < 1) {
-            throw new \InvalidArgumentException('invalid value for "$limit" when calling PartnersApi.listPartnerNotificationDeliveries_0, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling PartnersApi.listPartnerNotificationDeliveries, must be bigger than or equal to 1.');
         }
         
 
@@ -9634,42 +9634,42 @@ class PartnersApi
     }
 
     /**
-     * Operation listPartnerNotifications_0
+     * Operation listPartnerNotifications
      *
      * What your partner account was told
      *
      * @param  string $partner_id The partner whose notifications to list (required)
      * @param  int $limit How many notifications to list at most (optional, default to 20)
      * @param  \DateTime $before Only the notifications made before this moment. Give the &#x60;nextBefore&#x60; of the previous page. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerNotifications_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerNotifications'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\PartnerNotificationPageResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function listPartnerNotifications_0($partner_id, $limit = 20, $before = null, string $contentType = self::contentTypes['listPartnerNotifications_0'][0])
+    public function listPartnerNotifications($partner_id, $limit = 20, $before = null, string $contentType = self::contentTypes['listPartnerNotifications'][0])
     {
-        list($response) = $this->listPartnerNotifications_0WithHttpInfo($partner_id, $limit, $before, $contentType);
+        list($response) = $this->listPartnerNotificationsWithHttpInfo($partner_id, $limit, $before, $contentType);
         return $response;
     }
 
     /**
-     * Operation listPartnerNotifications_0WithHttpInfo
+     * Operation listPartnerNotificationsWithHttpInfo
      *
      * What your partner account was told
      *
      * @param  string $partner_id The partner whose notifications to list (required)
      * @param  int $limit How many notifications to list at most (optional, default to 20)
      * @param  \DateTime $before Only the notifications made before this moment. Give the &#x60;nextBefore&#x60; of the previous page. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerNotifications_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerNotifications'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\PartnerNotificationPageResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listPartnerNotifications_0WithHttpInfo($partner_id, $limit = 20, $before = null, string $contentType = self::contentTypes['listPartnerNotifications_0'][0])
+    public function listPartnerNotificationsWithHttpInfo($partner_id, $limit = 20, $before = null, string $contentType = self::contentTypes['listPartnerNotifications'][0])
     {
-        $request = $this->listPartnerNotifications_0Request($partner_id, $limit, $before, $contentType);
+        $request = $this->listPartnerNotificationsRequest($partner_id, $limit, $before, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -9921,21 +9921,21 @@ class PartnersApi
     }
 
     /**
-     * Operation listPartnerNotifications_0Async
+     * Operation listPartnerNotificationsAsync
      *
      * What your partner account was told
      *
      * @param  string $partner_id The partner whose notifications to list (required)
      * @param  int $limit How many notifications to list at most (optional, default to 20)
      * @param  \DateTime $before Only the notifications made before this moment. Give the &#x60;nextBefore&#x60; of the previous page. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerNotifications_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerNotifications'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listPartnerNotifications_0Async($partner_id, $limit = 20, $before = null, string $contentType = self::contentTypes['listPartnerNotifications_0'][0])
+    public function listPartnerNotificationsAsync($partner_id, $limit = 20, $before = null, string $contentType = self::contentTypes['listPartnerNotifications'][0])
     {
-        return $this->listPartnerNotifications_0AsyncWithHttpInfo($partner_id, $limit, $before, $contentType)
+        return $this->listPartnerNotificationsAsyncWithHttpInfo($partner_id, $limit, $before, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -9944,22 +9944,22 @@ class PartnersApi
     }
 
     /**
-     * Operation listPartnerNotifications_0AsyncWithHttpInfo
+     * Operation listPartnerNotificationsAsyncWithHttpInfo
      *
      * What your partner account was told
      *
      * @param  string $partner_id The partner whose notifications to list (required)
      * @param  int $limit How many notifications to list at most (optional, default to 20)
      * @param  \DateTime $before Only the notifications made before this moment. Give the &#x60;nextBefore&#x60; of the previous page. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerNotifications_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerNotifications'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listPartnerNotifications_0AsyncWithHttpInfo($partner_id, $limit = 20, $before = null, string $contentType = self::contentTypes['listPartnerNotifications_0'][0])
+    public function listPartnerNotificationsAsyncWithHttpInfo($partner_id, $limit = 20, $before = null, string $contentType = self::contentTypes['listPartnerNotifications'][0])
     {
         $returnType = '\WidgeticApi\Model\PartnerNotificationPageResponse';
-        $request = $this->listPartnerNotifications_0Request($partner_id, $limit, $before, $contentType);
+        $request = $this->listPartnerNotificationsRequest($partner_id, $limit, $before, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -9998,31 +9998,31 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'listPartnerNotifications_0'
+     * Create request for operation 'listPartnerNotifications'
      *
      * @param  string $partner_id The partner whose notifications to list (required)
      * @param  int $limit How many notifications to list at most (optional, default to 20)
      * @param  \DateTime $before Only the notifications made before this moment. Give the &#x60;nextBefore&#x60; of the previous page. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerNotifications_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerNotifications'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listPartnerNotifications_0Request($partner_id, $limit = 20, $before = null, string $contentType = self::contentTypes['listPartnerNotifications_0'][0])
+    public function listPartnerNotificationsRequest($partner_id, $limit = 20, $before = null, string $contentType = self::contentTypes['listPartnerNotifications'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling listPartnerNotifications_0'
+                'Missing the required parameter $partner_id when calling listPartnerNotifications'
             );
         }
 
         if ($limit !== null && $limit > 100) {
-            throw new \InvalidArgumentException('invalid value for "$limit" when calling PartnersApi.listPartnerNotifications_0, must be smaller than or equal to 100.');
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling PartnersApi.listPartnerNotifications, must be smaller than or equal to 100.');
         }
         if ($limit !== null && $limit < 1) {
-            throw new \InvalidArgumentException('invalid value for "$limit" when calling PartnersApi.listPartnerNotifications_0, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling PartnersApi.listPartnerNotifications, must be bigger than or equal to 1.');
         }
         
 
@@ -10122,38 +10122,38 @@ class PartnersApi
     }
 
     /**
-     * Operation listPartnerPresets_0
+     * Operation listPartnerPresets
      *
      * List the widgets a partner offers as presets
      *
      * @param  string $partner_id The partner whose presets to list (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerPresets_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerPresets'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\ListPartnerPresets200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function listPartnerPresets_0($partner_id, string $contentType = self::contentTypes['listPartnerPresets_0'][0])
+    public function listPartnerPresets($partner_id, string $contentType = self::contentTypes['listPartnerPresets'][0])
     {
-        list($response) = $this->listPartnerPresets_0WithHttpInfo($partner_id, $contentType);
+        list($response) = $this->listPartnerPresetsWithHttpInfo($partner_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation listPartnerPresets_0WithHttpInfo
+     * Operation listPartnerPresetsWithHttpInfo
      *
      * List the widgets a partner offers as presets
      *
      * @param  string $partner_id The partner whose presets to list (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerPresets_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerPresets'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\ListPartnerPresets200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listPartnerPresets_0WithHttpInfo($partner_id, string $contentType = self::contentTypes['listPartnerPresets_0'][0])
+    public function listPartnerPresetsWithHttpInfo($partner_id, string $contentType = self::contentTypes['listPartnerPresets'][0])
     {
-        $request = $this->listPartnerPresets_0Request($partner_id, $contentType);
+        $request = $this->listPartnerPresetsRequest($partner_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -10405,19 +10405,19 @@ class PartnersApi
     }
 
     /**
-     * Operation listPartnerPresets_0Async
+     * Operation listPartnerPresetsAsync
      *
      * List the widgets a partner offers as presets
      *
      * @param  string $partner_id The partner whose presets to list (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerPresets_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerPresets'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listPartnerPresets_0Async($partner_id, string $contentType = self::contentTypes['listPartnerPresets_0'][0])
+    public function listPartnerPresetsAsync($partner_id, string $contentType = self::contentTypes['listPartnerPresets'][0])
     {
-        return $this->listPartnerPresets_0AsyncWithHttpInfo($partner_id, $contentType)
+        return $this->listPartnerPresetsAsyncWithHttpInfo($partner_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -10426,20 +10426,20 @@ class PartnersApi
     }
 
     /**
-     * Operation listPartnerPresets_0AsyncWithHttpInfo
+     * Operation listPartnerPresetsAsyncWithHttpInfo
      *
      * List the widgets a partner offers as presets
      *
      * @param  string $partner_id The partner whose presets to list (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerPresets_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerPresets'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listPartnerPresets_0AsyncWithHttpInfo($partner_id, string $contentType = self::contentTypes['listPartnerPresets_0'][0])
+    public function listPartnerPresetsAsyncWithHttpInfo($partner_id, string $contentType = self::contentTypes['listPartnerPresets'][0])
     {
         $returnType = '\WidgeticApi\Model\ListPartnerPresets200Response';
-        $request = $this->listPartnerPresets_0Request($partner_id, $contentType);
+        $request = $this->listPartnerPresetsRequest($partner_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -10478,21 +10478,21 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'listPartnerPresets_0'
+     * Create request for operation 'listPartnerPresets'
      *
      * @param  string $partner_id The partner whose presets to list (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerPresets_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerPresets'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listPartnerPresets_0Request($partner_id, string $contentType = self::contentTypes['listPartnerPresets_0'][0])
+    public function listPartnerPresetsRequest($partner_id, string $contentType = self::contentTypes['listPartnerPresets'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling listPartnerPresets_0'
+                'Missing the required parameter $partner_id when calling listPartnerPresets'
             );
         }
 
@@ -10574,38 +10574,38 @@ class PartnersApi
     }
 
     /**
-     * Operation listPartnerWorkflowPresets_0
+     * Operation listPartnerWorkflowPresets
      *
      * List the workflows a partner offers as places to start
      *
      * @param  string $partner_id The partner whose starting points to list (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerWorkflowPresets_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerWorkflowPresets'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\ListPartnerWorkflowPresets200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function listPartnerWorkflowPresets_0($partner_id, string $contentType = self::contentTypes['listPartnerWorkflowPresets_0'][0])
+    public function listPartnerWorkflowPresets($partner_id, string $contentType = self::contentTypes['listPartnerWorkflowPresets'][0])
     {
-        list($response) = $this->listPartnerWorkflowPresets_0WithHttpInfo($partner_id, $contentType);
+        list($response) = $this->listPartnerWorkflowPresetsWithHttpInfo($partner_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation listPartnerWorkflowPresets_0WithHttpInfo
+     * Operation listPartnerWorkflowPresetsWithHttpInfo
      *
      * List the workflows a partner offers as places to start
      *
      * @param  string $partner_id The partner whose starting points to list (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerWorkflowPresets_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerWorkflowPresets'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\ListPartnerWorkflowPresets200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listPartnerWorkflowPresets_0WithHttpInfo($partner_id, string $contentType = self::contentTypes['listPartnerWorkflowPresets_0'][0])
+    public function listPartnerWorkflowPresetsWithHttpInfo($partner_id, string $contentType = self::contentTypes['listPartnerWorkflowPresets'][0])
     {
-        $request = $this->listPartnerWorkflowPresets_0Request($partner_id, $contentType);
+        $request = $this->listPartnerWorkflowPresetsRequest($partner_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -10927,19 +10927,19 @@ class PartnersApi
     }
 
     /**
-     * Operation listPartnerWorkflowPresets_0Async
+     * Operation listPartnerWorkflowPresetsAsync
      *
      * List the workflows a partner offers as places to start
      *
      * @param  string $partner_id The partner whose starting points to list (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerWorkflowPresets_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerWorkflowPresets'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listPartnerWorkflowPresets_0Async($partner_id, string $contentType = self::contentTypes['listPartnerWorkflowPresets_0'][0])
+    public function listPartnerWorkflowPresetsAsync($partner_id, string $contentType = self::contentTypes['listPartnerWorkflowPresets'][0])
     {
-        return $this->listPartnerWorkflowPresets_0AsyncWithHttpInfo($partner_id, $contentType)
+        return $this->listPartnerWorkflowPresetsAsyncWithHttpInfo($partner_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -10948,20 +10948,20 @@ class PartnersApi
     }
 
     /**
-     * Operation listPartnerWorkflowPresets_0AsyncWithHttpInfo
+     * Operation listPartnerWorkflowPresetsAsyncWithHttpInfo
      *
      * List the workflows a partner offers as places to start
      *
      * @param  string $partner_id The partner whose starting points to list (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerWorkflowPresets_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerWorkflowPresets'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listPartnerWorkflowPresets_0AsyncWithHttpInfo($partner_id, string $contentType = self::contentTypes['listPartnerWorkflowPresets_0'][0])
+    public function listPartnerWorkflowPresetsAsyncWithHttpInfo($partner_id, string $contentType = self::contentTypes['listPartnerWorkflowPresets'][0])
     {
         $returnType = '\WidgeticApi\Model\ListPartnerWorkflowPresets200Response';
-        $request = $this->listPartnerWorkflowPresets_0Request($partner_id, $contentType);
+        $request = $this->listPartnerWorkflowPresetsRequest($partner_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -11000,21 +11000,21 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'listPartnerWorkflowPresets_0'
+     * Create request for operation 'listPartnerWorkflowPresets'
      *
      * @param  string $partner_id The partner whose starting points to list (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerWorkflowPresets_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerWorkflowPresets'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listPartnerWorkflowPresets_0Request($partner_id, string $contentType = self::contentTypes['listPartnerWorkflowPresets_0'][0])
+    public function listPartnerWorkflowPresetsRequest($partner_id, string $contentType = self::contentTypes['listPartnerWorkflowPresets'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling listPartnerWorkflowPresets_0'
+                'Missing the required parameter $partner_id when calling listPartnerWorkflowPresets'
             );
         }
 
@@ -11096,42 +11096,42 @@ class PartnersApi
     }
 
     /**
-     * Operation removePartnerAdapterConnection_0
+     * Operation removePartnerAdapterConnection
      *
      * Remove an adapter key from a partner
      *
      * @param  string $partner_id The partner that keeps the key (required)
      * @param  string $adapter_id The adapter the key is for (required)
      * @param  string $credential_key The key&#39;s name within the adapter (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerAdapterConnection_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerAdapterConnection'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\RemoveUserAdapterConnection200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     * @return \WidgeticApi\Model\AdapterConnectionRemovalResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function removePartnerAdapterConnection_0($partner_id, $adapter_id, $credential_key, string $contentType = self::contentTypes['removePartnerAdapterConnection_0'][0])
+    public function removePartnerAdapterConnection($partner_id, $adapter_id, $credential_key, string $contentType = self::contentTypes['removePartnerAdapterConnection'][0])
     {
-        list($response) = $this->removePartnerAdapterConnection_0WithHttpInfo($partner_id, $adapter_id, $credential_key, $contentType);
+        list($response) = $this->removePartnerAdapterConnectionWithHttpInfo($partner_id, $adapter_id, $credential_key, $contentType);
         return $response;
     }
 
     /**
-     * Operation removePartnerAdapterConnection_0WithHttpInfo
+     * Operation removePartnerAdapterConnectionWithHttpInfo
      *
      * Remove an adapter key from a partner
      *
      * @param  string $partner_id The partner that keeps the key (required)
      * @param  string $adapter_id The adapter the key is for (required)
      * @param  string $credential_key The key&#39;s name within the adapter (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerAdapterConnection_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerAdapterConnection'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\RemoveUserAdapterConnection200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \WidgeticApi\Model\AdapterConnectionRemovalResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function removePartnerAdapterConnection_0WithHttpInfo($partner_id, $adapter_id, $credential_key, string $contentType = self::contentTypes['removePartnerAdapterConnection_0'][0])
+    public function removePartnerAdapterConnectionWithHttpInfo($partner_id, $adapter_id, $credential_key, string $contentType = self::contentTypes['removePartnerAdapterConnection'][0])
     {
-        $request = $this->removePartnerAdapterConnection_0Request($partner_id, $adapter_id, $credential_key, $contentType);
+        $request = $this->removePartnerAdapterConnectionRequest($partner_id, $adapter_id, $credential_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -11158,11 +11158,11 @@ class PartnersApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\WidgeticApi\Model\RemoveUserAdapterConnection200Response' === '\SplFileObject') {
+                    if ('\WidgeticApi\Model\AdapterConnectionRemovalResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\RemoveUserAdapterConnection200Response' !== 'string') {
+                        if ('\WidgeticApi\Model\AdapterConnectionRemovalResponse' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -11180,7 +11180,7 @@ class PartnersApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\RemoveUserAdapterConnection200Response', []),
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\AdapterConnectionRemovalResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -11334,7 +11334,7 @@ class PartnersApi
                 );
             }
 
-            $returnType = '\WidgeticApi\Model\RemoveUserAdapterConnection200Response';
+            $returnType = '\WidgeticApi\Model\AdapterConnectionRemovalResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -11367,7 +11367,7 @@ class PartnersApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\WidgeticApi\Model\RemoveUserAdapterConnection200Response',
+                        '\WidgeticApi\Model\AdapterConnectionRemovalResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -11418,21 +11418,21 @@ class PartnersApi
     }
 
     /**
-     * Operation removePartnerAdapterConnection_0Async
+     * Operation removePartnerAdapterConnectionAsync
      *
      * Remove an adapter key from a partner
      *
      * @param  string $partner_id The partner that keeps the key (required)
      * @param  string $adapter_id The adapter the key is for (required)
      * @param  string $credential_key The key&#39;s name within the adapter (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerAdapterConnection_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerAdapterConnection'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function removePartnerAdapterConnection_0Async($partner_id, $adapter_id, $credential_key, string $contentType = self::contentTypes['removePartnerAdapterConnection_0'][0])
+    public function removePartnerAdapterConnectionAsync($partner_id, $adapter_id, $credential_key, string $contentType = self::contentTypes['removePartnerAdapterConnection'][0])
     {
-        return $this->removePartnerAdapterConnection_0AsyncWithHttpInfo($partner_id, $adapter_id, $credential_key, $contentType)
+        return $this->removePartnerAdapterConnectionAsyncWithHttpInfo($partner_id, $adapter_id, $credential_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -11441,22 +11441,22 @@ class PartnersApi
     }
 
     /**
-     * Operation removePartnerAdapterConnection_0AsyncWithHttpInfo
+     * Operation removePartnerAdapterConnectionAsyncWithHttpInfo
      *
      * Remove an adapter key from a partner
      *
      * @param  string $partner_id The partner that keeps the key (required)
      * @param  string $adapter_id The adapter the key is for (required)
      * @param  string $credential_key The key&#39;s name within the adapter (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerAdapterConnection_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerAdapterConnection'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function removePartnerAdapterConnection_0AsyncWithHttpInfo($partner_id, $adapter_id, $credential_key, string $contentType = self::contentTypes['removePartnerAdapterConnection_0'][0])
+    public function removePartnerAdapterConnectionAsyncWithHttpInfo($partner_id, $adapter_id, $credential_key, string $contentType = self::contentTypes['removePartnerAdapterConnection'][0])
     {
-        $returnType = '\WidgeticApi\Model\RemoveUserAdapterConnection200Response';
-        $request = $this->removePartnerAdapterConnection_0Request($partner_id, $adapter_id, $credential_key, $contentType);
+        $returnType = '\WidgeticApi\Model\AdapterConnectionRemovalResponse';
+        $request = $this->removePartnerAdapterConnectionRequest($partner_id, $adapter_id, $credential_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -11495,44 +11495,44 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'removePartnerAdapterConnection_0'
+     * Create request for operation 'removePartnerAdapterConnection'
      *
      * @param  string $partner_id The partner that keeps the key (required)
      * @param  string $adapter_id The adapter the key is for (required)
      * @param  string $credential_key The key&#39;s name within the adapter (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerAdapterConnection_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerAdapterConnection'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function removePartnerAdapterConnection_0Request($partner_id, $adapter_id, $credential_key, string $contentType = self::contentTypes['removePartnerAdapterConnection_0'][0])
+    public function removePartnerAdapterConnectionRequest($partner_id, $adapter_id, $credential_key, string $contentType = self::contentTypes['removePartnerAdapterConnection'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling removePartnerAdapterConnection_0'
+                'Missing the required parameter $partner_id when calling removePartnerAdapterConnection'
             );
         }
 
         // verify the required parameter 'adapter_id' is set
         if ($adapter_id === null || (is_array($adapter_id) && count($adapter_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $adapter_id when calling removePartnerAdapterConnection_0'
+                'Missing the required parameter $adapter_id when calling removePartnerAdapterConnection'
             );
         }
         if (strlen($adapter_id) > 40) {
-            throw new \InvalidArgumentException('invalid length for "$adapter_id" when calling PartnersApi.removePartnerAdapterConnection_0, must be smaller than or equal to 40.');
+            throw new \InvalidArgumentException('invalid length for "$adapter_id" when calling PartnersApi.removePartnerAdapterConnection, must be smaller than or equal to 40.');
         }
         
         // verify the required parameter 'credential_key' is set
         if ($credential_key === null || (is_array($credential_key) && count($credential_key) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $credential_key when calling removePartnerAdapterConnection_0'
+                'Missing the required parameter $credential_key when calling removePartnerAdapterConnection'
             );
         }
         if (strlen($credential_key) > 40) {
-            throw new \InvalidArgumentException('invalid length for "$credential_key" when calling PartnersApi.removePartnerAdapterConnection_0, must be smaller than or equal to 40.');
+            throw new \InvalidArgumentException('invalid length for "$credential_key" when calling PartnersApi.removePartnerAdapterConnection, must be smaller than or equal to 40.');
         }
         
 
@@ -11629,38 +11629,38 @@ class PartnersApi
     }
 
     /**
-     * Operation removePartnerDataDatabase_0
+     * Operation removePartnerDataDatabase
      *
      * Stop keeping the data of a partner&#39;s compositions in its own database
      *
      * @param  string $partner_id The partner whose database to remove (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerDataDatabase_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerDataDatabase'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\PartnerDataDatabaseRemovalResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function removePartnerDataDatabase_0($partner_id, string $contentType = self::contentTypes['removePartnerDataDatabase_0'][0])
+    public function removePartnerDataDatabase($partner_id, string $contentType = self::contentTypes['removePartnerDataDatabase'][0])
     {
-        list($response) = $this->removePartnerDataDatabase_0WithHttpInfo($partner_id, $contentType);
+        list($response) = $this->removePartnerDataDatabaseWithHttpInfo($partner_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation removePartnerDataDatabase_0WithHttpInfo
+     * Operation removePartnerDataDatabaseWithHttpInfo
      *
      * Stop keeping the data of a partner&#39;s compositions in its own database
      *
      * @param  string $partner_id The partner whose database to remove (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerDataDatabase_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerDataDatabase'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\PartnerDataDatabaseRemovalResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function removePartnerDataDatabase_0WithHttpInfo($partner_id, string $contentType = self::contentTypes['removePartnerDataDatabase_0'][0])
+    public function removePartnerDataDatabaseWithHttpInfo($partner_id, string $contentType = self::contentTypes['removePartnerDataDatabase'][0])
     {
-        $request = $this->removePartnerDataDatabase_0Request($partner_id, $contentType);
+        $request = $this->removePartnerDataDatabaseRequest($partner_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -11947,19 +11947,19 @@ class PartnersApi
     }
 
     /**
-     * Operation removePartnerDataDatabase_0Async
+     * Operation removePartnerDataDatabaseAsync
      *
      * Stop keeping the data of a partner&#39;s compositions in its own database
      *
      * @param  string $partner_id The partner whose database to remove (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerDataDatabase_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerDataDatabase'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function removePartnerDataDatabase_0Async($partner_id, string $contentType = self::contentTypes['removePartnerDataDatabase_0'][0])
+    public function removePartnerDataDatabaseAsync($partner_id, string $contentType = self::contentTypes['removePartnerDataDatabase'][0])
     {
-        return $this->removePartnerDataDatabase_0AsyncWithHttpInfo($partner_id, $contentType)
+        return $this->removePartnerDataDatabaseAsyncWithHttpInfo($partner_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -11968,20 +11968,20 @@ class PartnersApi
     }
 
     /**
-     * Operation removePartnerDataDatabase_0AsyncWithHttpInfo
+     * Operation removePartnerDataDatabaseAsyncWithHttpInfo
      *
      * Stop keeping the data of a partner&#39;s compositions in its own database
      *
      * @param  string $partner_id The partner whose database to remove (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerDataDatabase_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerDataDatabase'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function removePartnerDataDatabase_0AsyncWithHttpInfo($partner_id, string $contentType = self::contentTypes['removePartnerDataDatabase_0'][0])
+    public function removePartnerDataDatabaseAsyncWithHttpInfo($partner_id, string $contentType = self::contentTypes['removePartnerDataDatabase'][0])
     {
         $returnType = '\WidgeticApi\Model\PartnerDataDatabaseRemovalResponse';
-        $request = $this->removePartnerDataDatabase_0Request($partner_id, $contentType);
+        $request = $this->removePartnerDataDatabaseRequest($partner_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -12020,21 +12020,21 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'removePartnerDataDatabase_0'
+     * Create request for operation 'removePartnerDataDatabase'
      *
      * @param  string $partner_id The partner whose database to remove (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerDataDatabase_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerDataDatabase'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function removePartnerDataDatabase_0Request($partner_id, string $contentType = self::contentTypes['removePartnerDataDatabase_0'][0])
+    public function removePartnerDataDatabaseRequest($partner_id, string $contentType = self::contentTypes['removePartnerDataDatabase'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling removePartnerDataDatabase_0'
+                'Missing the required parameter $partner_id when calling removePartnerDataDatabase'
             );
         }
 
@@ -12116,40 +12116,40 @@ class PartnersApi
     }
 
     /**
-     * Operation removePartnerPreset_0
+     * Operation removePartnerPreset
      *
      * Take a widget off the partner&#39;s presets
      *
      * @param  string $partner_id The partner whose preset to remove (required)
      * @param  string $key The key of the preset to remove (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerPreset_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerPreset'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\PartnerPresetRemovalResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function removePartnerPreset_0($partner_id, $key, string $contentType = self::contentTypes['removePartnerPreset_0'][0])
+    public function removePartnerPreset($partner_id, $key, string $contentType = self::contentTypes['removePartnerPreset'][0])
     {
-        list($response) = $this->removePartnerPreset_0WithHttpInfo($partner_id, $key, $contentType);
+        list($response) = $this->removePartnerPresetWithHttpInfo($partner_id, $key, $contentType);
         return $response;
     }
 
     /**
-     * Operation removePartnerPreset_0WithHttpInfo
+     * Operation removePartnerPresetWithHttpInfo
      *
      * Take a widget off the partner&#39;s presets
      *
      * @param  string $partner_id The partner whose preset to remove (required)
      * @param  string $key The key of the preset to remove (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerPreset_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerPreset'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\PartnerPresetRemovalResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function removePartnerPreset_0WithHttpInfo($partner_id, $key, string $contentType = self::contentTypes['removePartnerPreset_0'][0])
+    public function removePartnerPresetWithHttpInfo($partner_id, $key, string $contentType = self::contentTypes['removePartnerPreset'][0])
     {
-        $request = $this->removePartnerPreset_0Request($partner_id, $key, $contentType);
+        $request = $this->removePartnerPresetRequest($partner_id, $key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -12401,20 +12401,20 @@ class PartnersApi
     }
 
     /**
-     * Operation removePartnerPreset_0Async
+     * Operation removePartnerPresetAsync
      *
      * Take a widget off the partner&#39;s presets
      *
      * @param  string $partner_id The partner whose preset to remove (required)
      * @param  string $key The key of the preset to remove (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerPreset_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerPreset'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function removePartnerPreset_0Async($partner_id, $key, string $contentType = self::contentTypes['removePartnerPreset_0'][0])
+    public function removePartnerPresetAsync($partner_id, $key, string $contentType = self::contentTypes['removePartnerPreset'][0])
     {
-        return $this->removePartnerPreset_0AsyncWithHttpInfo($partner_id, $key, $contentType)
+        return $this->removePartnerPresetAsyncWithHttpInfo($partner_id, $key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -12423,21 +12423,21 @@ class PartnersApi
     }
 
     /**
-     * Operation removePartnerPreset_0AsyncWithHttpInfo
+     * Operation removePartnerPresetAsyncWithHttpInfo
      *
      * Take a widget off the partner&#39;s presets
      *
      * @param  string $partner_id The partner whose preset to remove (required)
      * @param  string $key The key of the preset to remove (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerPreset_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerPreset'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function removePartnerPreset_0AsyncWithHttpInfo($partner_id, $key, string $contentType = self::contentTypes['removePartnerPreset_0'][0])
+    public function removePartnerPresetAsyncWithHttpInfo($partner_id, $key, string $contentType = self::contentTypes['removePartnerPreset'][0])
     {
         $returnType = '\WidgeticApi\Model\PartnerPresetRemovalResponse';
-        $request = $this->removePartnerPreset_0Request($partner_id, $key, $contentType);
+        $request = $this->removePartnerPresetRequest($partner_id, $key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -12476,33 +12476,33 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'removePartnerPreset_0'
+     * Create request for operation 'removePartnerPreset'
      *
      * @param  string $partner_id The partner whose preset to remove (required)
      * @param  string $key The key of the preset to remove (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerPreset_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerPreset'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function removePartnerPreset_0Request($partner_id, $key, string $contentType = self::contentTypes['removePartnerPreset_0'][0])
+    public function removePartnerPresetRequest($partner_id, $key, string $contentType = self::contentTypes['removePartnerPreset'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling removePartnerPreset_0'
+                'Missing the required parameter $partner_id when calling removePartnerPreset'
             );
         }
 
         // verify the required parameter 'key' is set
         if ($key === null || (is_array($key) && count($key) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $key when calling removePartnerPreset_0'
+                'Missing the required parameter $key when calling removePartnerPreset'
             );
         }
         if (!preg_match("/^[a-z0-9][a-z0-9_-]{0,63}$/", $key)) {
-            throw new \InvalidArgumentException("invalid value for \"key\" when calling PartnersApi.removePartnerPreset_0, must conform to the pattern /^[a-z0-9][a-z0-9_-]{0,63}$/.");
+            throw new \InvalidArgumentException("invalid value for \"key\" when calling PartnersApi.removePartnerPreset, must conform to the pattern /^[a-z0-9][a-z0-9_-]{0,63}$/.");
         }
         
 
@@ -12591,38 +12591,38 @@ class PartnersApi
     }
 
     /**
-     * Operation removePartnerStorageDestination_0
+     * Operation removePartnerStorageDestination
      *
      * Stop storing a partner&#39;s uploaded files in its own bucket
      *
      * @param  string $partner_id The partner whose storage destination to remove (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerStorageDestination_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerStorageDestination'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\PartnerStorageRemovalResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function removePartnerStorageDestination_0($partner_id, string $contentType = self::contentTypes['removePartnerStorageDestination_0'][0])
+    public function removePartnerStorageDestination($partner_id, string $contentType = self::contentTypes['removePartnerStorageDestination'][0])
     {
-        list($response) = $this->removePartnerStorageDestination_0WithHttpInfo($partner_id, $contentType);
+        list($response) = $this->removePartnerStorageDestinationWithHttpInfo($partner_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation removePartnerStorageDestination_0WithHttpInfo
+     * Operation removePartnerStorageDestinationWithHttpInfo
      *
      * Stop storing a partner&#39;s uploaded files in its own bucket
      *
      * @param  string $partner_id The partner whose storage destination to remove (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerStorageDestination_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerStorageDestination'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\PartnerStorageRemovalResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function removePartnerStorageDestination_0WithHttpInfo($partner_id, string $contentType = self::contentTypes['removePartnerStorageDestination_0'][0])
+    public function removePartnerStorageDestinationWithHttpInfo($partner_id, string $contentType = self::contentTypes['removePartnerStorageDestination'][0])
     {
-        $request = $this->removePartnerStorageDestination_0Request($partner_id, $contentType);
+        $request = $this->removePartnerStorageDestinationRequest($partner_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -12839,19 +12839,19 @@ class PartnersApi
     }
 
     /**
-     * Operation removePartnerStorageDestination_0Async
+     * Operation removePartnerStorageDestinationAsync
      *
      * Stop storing a partner&#39;s uploaded files in its own bucket
      *
      * @param  string $partner_id The partner whose storage destination to remove (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerStorageDestination_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerStorageDestination'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function removePartnerStorageDestination_0Async($partner_id, string $contentType = self::contentTypes['removePartnerStorageDestination_0'][0])
+    public function removePartnerStorageDestinationAsync($partner_id, string $contentType = self::contentTypes['removePartnerStorageDestination'][0])
     {
-        return $this->removePartnerStorageDestination_0AsyncWithHttpInfo($partner_id, $contentType)
+        return $this->removePartnerStorageDestinationAsyncWithHttpInfo($partner_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -12860,20 +12860,20 @@ class PartnersApi
     }
 
     /**
-     * Operation removePartnerStorageDestination_0AsyncWithHttpInfo
+     * Operation removePartnerStorageDestinationAsyncWithHttpInfo
      *
      * Stop storing a partner&#39;s uploaded files in its own bucket
      *
      * @param  string $partner_id The partner whose storage destination to remove (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerStorageDestination_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerStorageDestination'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function removePartnerStorageDestination_0AsyncWithHttpInfo($partner_id, string $contentType = self::contentTypes['removePartnerStorageDestination_0'][0])
+    public function removePartnerStorageDestinationAsyncWithHttpInfo($partner_id, string $contentType = self::contentTypes['removePartnerStorageDestination'][0])
     {
         $returnType = '\WidgeticApi\Model\PartnerStorageRemovalResponse';
-        $request = $this->removePartnerStorageDestination_0Request($partner_id, $contentType);
+        $request = $this->removePartnerStorageDestinationRequest($partner_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -12912,21 +12912,21 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'removePartnerStorageDestination_0'
+     * Create request for operation 'removePartnerStorageDestination'
      *
      * @param  string $partner_id The partner whose storage destination to remove (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerStorageDestination_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerStorageDestination'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function removePartnerStorageDestination_0Request($partner_id, string $contentType = self::contentTypes['removePartnerStorageDestination_0'][0])
+    public function removePartnerStorageDestinationRequest($partner_id, string $contentType = self::contentTypes['removePartnerStorageDestination'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling removePartnerStorageDestination_0'
+                'Missing the required parameter $partner_id when calling removePartnerStorageDestination'
             );
         }
 
@@ -13008,40 +13008,40 @@ class PartnersApi
     }
 
     /**
-     * Operation removePartnerWorkflowPreset_0
+     * Operation removePartnerWorkflowPreset
      *
      * Stop offering a workflow as a place to start
      *
      * @param  string $partner_id The partner whose starting point to remove (required)
      * @param  string $key The key of the starting point to remove (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerWorkflowPreset_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerWorkflowPreset'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\RemovePartnerWorkflowPreset200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function removePartnerWorkflowPreset_0($partner_id, $key, string $contentType = self::contentTypes['removePartnerWorkflowPreset_0'][0])
+    public function removePartnerWorkflowPreset($partner_id, $key, string $contentType = self::contentTypes['removePartnerWorkflowPreset'][0])
     {
-        list($response) = $this->removePartnerWorkflowPreset_0WithHttpInfo($partner_id, $key, $contentType);
+        list($response) = $this->removePartnerWorkflowPresetWithHttpInfo($partner_id, $key, $contentType);
         return $response;
     }
 
     /**
-     * Operation removePartnerWorkflowPreset_0WithHttpInfo
+     * Operation removePartnerWorkflowPresetWithHttpInfo
      *
      * Stop offering a workflow as a place to start
      *
      * @param  string $partner_id The partner whose starting point to remove (required)
      * @param  string $key The key of the starting point to remove (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerWorkflowPreset_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerWorkflowPreset'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\RemovePartnerWorkflowPreset200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function removePartnerWorkflowPreset_0WithHttpInfo($partner_id, $key, string $contentType = self::contentTypes['removePartnerWorkflowPreset_0'][0])
+    public function removePartnerWorkflowPresetWithHttpInfo($partner_id, $key, string $contentType = self::contentTypes['removePartnerWorkflowPreset'][0])
     {
-        $request = $this->removePartnerWorkflowPreset_0Request($partner_id, $key, $contentType);
+        $request = $this->removePartnerWorkflowPresetRequest($partner_id, $key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -13363,20 +13363,20 @@ class PartnersApi
     }
 
     /**
-     * Operation removePartnerWorkflowPreset_0Async
+     * Operation removePartnerWorkflowPresetAsync
      *
      * Stop offering a workflow as a place to start
      *
      * @param  string $partner_id The partner whose starting point to remove (required)
      * @param  string $key The key of the starting point to remove (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerWorkflowPreset_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerWorkflowPreset'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function removePartnerWorkflowPreset_0Async($partner_id, $key, string $contentType = self::contentTypes['removePartnerWorkflowPreset_0'][0])
+    public function removePartnerWorkflowPresetAsync($partner_id, $key, string $contentType = self::contentTypes['removePartnerWorkflowPreset'][0])
     {
-        return $this->removePartnerWorkflowPreset_0AsyncWithHttpInfo($partner_id, $key, $contentType)
+        return $this->removePartnerWorkflowPresetAsyncWithHttpInfo($partner_id, $key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -13385,21 +13385,21 @@ class PartnersApi
     }
 
     /**
-     * Operation removePartnerWorkflowPreset_0AsyncWithHttpInfo
+     * Operation removePartnerWorkflowPresetAsyncWithHttpInfo
      *
      * Stop offering a workflow as a place to start
      *
      * @param  string $partner_id The partner whose starting point to remove (required)
      * @param  string $key The key of the starting point to remove (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerWorkflowPreset_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerWorkflowPreset'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function removePartnerWorkflowPreset_0AsyncWithHttpInfo($partner_id, $key, string $contentType = self::contentTypes['removePartnerWorkflowPreset_0'][0])
+    public function removePartnerWorkflowPresetAsyncWithHttpInfo($partner_id, $key, string $contentType = self::contentTypes['removePartnerWorkflowPreset'][0])
     {
         $returnType = '\WidgeticApi\Model\RemovePartnerWorkflowPreset200Response';
-        $request = $this->removePartnerWorkflowPreset_0Request($partner_id, $key, $contentType);
+        $request = $this->removePartnerWorkflowPresetRequest($partner_id, $key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -13438,33 +13438,33 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'removePartnerWorkflowPreset_0'
+     * Create request for operation 'removePartnerWorkflowPreset'
      *
      * @param  string $partner_id The partner whose starting point to remove (required)
      * @param  string $key The key of the starting point to remove (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerWorkflowPreset_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerWorkflowPreset'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function removePartnerWorkflowPreset_0Request($partner_id, $key, string $contentType = self::contentTypes['removePartnerWorkflowPreset_0'][0])
+    public function removePartnerWorkflowPresetRequest($partner_id, $key, string $contentType = self::contentTypes['removePartnerWorkflowPreset'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling removePartnerWorkflowPreset_0'
+                'Missing the required parameter $partner_id when calling removePartnerWorkflowPreset'
             );
         }
 
         // verify the required parameter 'key' is set
         if ($key === null || (is_array($key) && count($key) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $key when calling removePartnerWorkflowPreset_0'
+                'Missing the required parameter $key when calling removePartnerWorkflowPreset'
             );
         }
         if (!preg_match("/^[a-z0-9][a-z0-9_-]{0,63}$/", $key)) {
-            throw new \InvalidArgumentException("invalid value for \"key\" when calling PartnersApi.removePartnerWorkflowPreset_0, must conform to the pattern /^[a-z0-9][a-z0-9_-]{0,63}$/.");
+            throw new \InvalidArgumentException("invalid value for \"key\" when calling PartnersApi.removePartnerWorkflowPreset, must conform to the pattern /^[a-z0-9][a-z0-9_-]{0,63}$/.");
         }
         
 
@@ -13553,42 +13553,42 @@ class PartnersApi
     }
 
     /**
-     * Operation replayPartnerNotificationDelivery_0
+     * Operation replayPartnerNotificationDelivery
      *
      * Send a webhook delivery again
      *
      * @param  string $partner_id The partner whose delivery to replay (required)
      * @param  string $delivery_id The delivery to send again (must be a webhook delivery of this partner) (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['replayPartnerNotificationDelivery_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['replayPartnerNotificationDelivery'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\PartnerNotificationDeliveryResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function replayPartnerNotificationDelivery_0($partner_id, $delivery_id, $idempotency_key, string $contentType = self::contentTypes['replayPartnerNotificationDelivery_0'][0])
+    public function replayPartnerNotificationDelivery($partner_id, $delivery_id, $idempotency_key, string $contentType = self::contentTypes['replayPartnerNotificationDelivery'][0])
     {
-        list($response) = $this->replayPartnerNotificationDelivery_0WithHttpInfo($partner_id, $delivery_id, $idempotency_key, $contentType);
+        list($response) = $this->replayPartnerNotificationDeliveryWithHttpInfo($partner_id, $delivery_id, $idempotency_key, $contentType);
         return $response;
     }
 
     /**
-     * Operation replayPartnerNotificationDelivery_0WithHttpInfo
+     * Operation replayPartnerNotificationDeliveryWithHttpInfo
      *
      * Send a webhook delivery again
      *
      * @param  string $partner_id The partner whose delivery to replay (required)
      * @param  string $delivery_id The delivery to send again (must be a webhook delivery of this partner) (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['replayPartnerNotificationDelivery_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['replayPartnerNotificationDelivery'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\PartnerNotificationDeliveryResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function replayPartnerNotificationDelivery_0WithHttpInfo($partner_id, $delivery_id, $idempotency_key, string $contentType = self::contentTypes['replayPartnerNotificationDelivery_0'][0])
+    public function replayPartnerNotificationDeliveryWithHttpInfo($partner_id, $delivery_id, $idempotency_key, string $contentType = self::contentTypes['replayPartnerNotificationDelivery'][0])
     {
-        $request = $this->replayPartnerNotificationDelivery_0Request($partner_id, $delivery_id, $idempotency_key, $contentType);
+        $request = $this->replayPartnerNotificationDeliveryRequest($partner_id, $delivery_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -13875,21 +13875,21 @@ class PartnersApi
     }
 
     /**
-     * Operation replayPartnerNotificationDelivery_0Async
+     * Operation replayPartnerNotificationDeliveryAsync
      *
      * Send a webhook delivery again
      *
      * @param  string $partner_id The partner whose delivery to replay (required)
      * @param  string $delivery_id The delivery to send again (must be a webhook delivery of this partner) (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['replayPartnerNotificationDelivery_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['replayPartnerNotificationDelivery'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function replayPartnerNotificationDelivery_0Async($partner_id, $delivery_id, $idempotency_key, string $contentType = self::contentTypes['replayPartnerNotificationDelivery_0'][0])
+    public function replayPartnerNotificationDeliveryAsync($partner_id, $delivery_id, $idempotency_key, string $contentType = self::contentTypes['replayPartnerNotificationDelivery'][0])
     {
-        return $this->replayPartnerNotificationDelivery_0AsyncWithHttpInfo($partner_id, $delivery_id, $idempotency_key, $contentType)
+        return $this->replayPartnerNotificationDeliveryAsyncWithHttpInfo($partner_id, $delivery_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -13898,22 +13898,22 @@ class PartnersApi
     }
 
     /**
-     * Operation replayPartnerNotificationDelivery_0AsyncWithHttpInfo
+     * Operation replayPartnerNotificationDeliveryAsyncWithHttpInfo
      *
      * Send a webhook delivery again
      *
      * @param  string $partner_id The partner whose delivery to replay (required)
      * @param  string $delivery_id The delivery to send again (must be a webhook delivery of this partner) (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['replayPartnerNotificationDelivery_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['replayPartnerNotificationDelivery'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function replayPartnerNotificationDelivery_0AsyncWithHttpInfo($partner_id, $delivery_id, $idempotency_key, string $contentType = self::contentTypes['replayPartnerNotificationDelivery_0'][0])
+    public function replayPartnerNotificationDeliveryAsyncWithHttpInfo($partner_id, $delivery_id, $idempotency_key, string $contentType = self::contentTypes['replayPartnerNotificationDelivery'][0])
     {
         $returnType = '\WidgeticApi\Model\PartnerNotificationDeliveryResponse';
-        $request = $this->replayPartnerNotificationDelivery_0Request($partner_id, $delivery_id, $idempotency_key, $contentType);
+        $request = $this->replayPartnerNotificationDeliveryRequest($partner_id, $delivery_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -13952,47 +13952,47 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'replayPartnerNotificationDelivery_0'
+     * Create request for operation 'replayPartnerNotificationDelivery'
      *
      * @param  string $partner_id The partner whose delivery to replay (required)
      * @param  string $delivery_id The delivery to send again (must be a webhook delivery of this partner) (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['replayPartnerNotificationDelivery_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['replayPartnerNotificationDelivery'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function replayPartnerNotificationDelivery_0Request($partner_id, $delivery_id, $idempotency_key, string $contentType = self::contentTypes['replayPartnerNotificationDelivery_0'][0])
+    public function replayPartnerNotificationDeliveryRequest($partner_id, $delivery_id, $idempotency_key, string $contentType = self::contentTypes['replayPartnerNotificationDelivery'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling replayPartnerNotificationDelivery_0'
+                'Missing the required parameter $partner_id when calling replayPartnerNotificationDelivery'
             );
         }
 
         // verify the required parameter 'delivery_id' is set
         if ($delivery_id === null || (is_array($delivery_id) && count($delivery_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $delivery_id when calling replayPartnerNotificationDelivery_0'
+                'Missing the required parameter $delivery_id when calling replayPartnerNotificationDelivery'
             );
         }
 
         // verify the required parameter 'idempotency_key' is set
         if ($idempotency_key === null || (is_array($idempotency_key) && count($idempotency_key) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $idempotency_key when calling replayPartnerNotificationDelivery_0'
+                'Missing the required parameter $idempotency_key when calling replayPartnerNotificationDelivery'
             );
         }
         if (strlen($idempotency_key) > 50) {
-            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PartnersApi.replayPartnerNotificationDelivery_0, must be smaller than or equal to 50.');
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PartnersApi.replayPartnerNotificationDelivery, must be smaller than or equal to 50.');
         }
         if (strlen($idempotency_key) < 8) {
-            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PartnersApi.replayPartnerNotificationDelivery_0, must be bigger than or equal to 8.');
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PartnersApi.replayPartnerNotificationDelivery, must be bigger than or equal to 8.');
         }
         if (!preg_match("/^[a-zA-Z0-9_-]{8,50}$/", $idempotency_key)) {
-            throw new \InvalidArgumentException("invalid value for \"idempotency_key\" when calling PartnersApi.replayPartnerNotificationDelivery_0, must conform to the pattern /^[a-zA-Z0-9_-]{8,50}$/.");
+            throw new \InvalidArgumentException("invalid value for \"idempotency_key\" when calling PartnersApi.replayPartnerNotificationDelivery, must conform to the pattern /^[a-zA-Z0-9_-]{8,50}$/.");
         }
         
 
@@ -14085,40 +14085,40 @@ class PartnersApi
     }
 
     /**
-     * Operation rotatePartnerEntryContextSecret_0
+     * Operation rotatePartnerEntryContextSecret
      *
      * Make a secret to sign the context of your embeds
      *
      * @param  string $partner_id The partner whose secret to make (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['rotatePartnerEntryContextSecret_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['rotatePartnerEntryContextSecret'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\PartnerEntryContextSecretResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function rotatePartnerEntryContextSecret_0($partner_id, $idempotency_key, string $contentType = self::contentTypes['rotatePartnerEntryContextSecret_0'][0])
+    public function rotatePartnerEntryContextSecret($partner_id, $idempotency_key, string $contentType = self::contentTypes['rotatePartnerEntryContextSecret'][0])
     {
-        list($response) = $this->rotatePartnerEntryContextSecret_0WithHttpInfo($partner_id, $idempotency_key, $contentType);
+        list($response) = $this->rotatePartnerEntryContextSecretWithHttpInfo($partner_id, $idempotency_key, $contentType);
         return $response;
     }
 
     /**
-     * Operation rotatePartnerEntryContextSecret_0WithHttpInfo
+     * Operation rotatePartnerEntryContextSecretWithHttpInfo
      *
      * Make a secret to sign the context of your embeds
      *
      * @param  string $partner_id The partner whose secret to make (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['rotatePartnerEntryContextSecret_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['rotatePartnerEntryContextSecret'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\PartnerEntryContextSecretResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function rotatePartnerEntryContextSecret_0WithHttpInfo($partner_id, $idempotency_key, string $contentType = self::contentTypes['rotatePartnerEntryContextSecret_0'][0])
+    public function rotatePartnerEntryContextSecretWithHttpInfo($partner_id, $idempotency_key, string $contentType = self::contentTypes['rotatePartnerEntryContextSecret'][0])
     {
-        $request = $this->rotatePartnerEntryContextSecret_0Request($partner_id, $idempotency_key, $contentType);
+        $request = $this->rotatePartnerEntryContextSecretRequest($partner_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -14440,20 +14440,20 @@ class PartnersApi
     }
 
     /**
-     * Operation rotatePartnerEntryContextSecret_0Async
+     * Operation rotatePartnerEntryContextSecretAsync
      *
      * Make a secret to sign the context of your embeds
      *
      * @param  string $partner_id The partner whose secret to make (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['rotatePartnerEntryContextSecret_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['rotatePartnerEntryContextSecret'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function rotatePartnerEntryContextSecret_0Async($partner_id, $idempotency_key, string $contentType = self::contentTypes['rotatePartnerEntryContextSecret_0'][0])
+    public function rotatePartnerEntryContextSecretAsync($partner_id, $idempotency_key, string $contentType = self::contentTypes['rotatePartnerEntryContextSecret'][0])
     {
-        return $this->rotatePartnerEntryContextSecret_0AsyncWithHttpInfo($partner_id, $idempotency_key, $contentType)
+        return $this->rotatePartnerEntryContextSecretAsyncWithHttpInfo($partner_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -14462,21 +14462,21 @@ class PartnersApi
     }
 
     /**
-     * Operation rotatePartnerEntryContextSecret_0AsyncWithHttpInfo
+     * Operation rotatePartnerEntryContextSecretAsyncWithHttpInfo
      *
      * Make a secret to sign the context of your embeds
      *
      * @param  string $partner_id The partner whose secret to make (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['rotatePartnerEntryContextSecret_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['rotatePartnerEntryContextSecret'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function rotatePartnerEntryContextSecret_0AsyncWithHttpInfo($partner_id, $idempotency_key, string $contentType = self::contentTypes['rotatePartnerEntryContextSecret_0'][0])
+    public function rotatePartnerEntryContextSecretAsyncWithHttpInfo($partner_id, $idempotency_key, string $contentType = self::contentTypes['rotatePartnerEntryContextSecret'][0])
     {
         $returnType = '\WidgeticApi\Model\PartnerEntryContextSecretResponse';
-        $request = $this->rotatePartnerEntryContextSecret_0Request($partner_id, $idempotency_key, $contentType);
+        $request = $this->rotatePartnerEntryContextSecretRequest($partner_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -14515,39 +14515,39 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'rotatePartnerEntryContextSecret_0'
+     * Create request for operation 'rotatePartnerEntryContextSecret'
      *
      * @param  string $partner_id The partner whose secret to make (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['rotatePartnerEntryContextSecret_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['rotatePartnerEntryContextSecret'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function rotatePartnerEntryContextSecret_0Request($partner_id, $idempotency_key, string $contentType = self::contentTypes['rotatePartnerEntryContextSecret_0'][0])
+    public function rotatePartnerEntryContextSecretRequest($partner_id, $idempotency_key, string $contentType = self::contentTypes['rotatePartnerEntryContextSecret'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling rotatePartnerEntryContextSecret_0'
+                'Missing the required parameter $partner_id when calling rotatePartnerEntryContextSecret'
             );
         }
 
         // verify the required parameter 'idempotency_key' is set
         if ($idempotency_key === null || (is_array($idempotency_key) && count($idempotency_key) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $idempotency_key when calling rotatePartnerEntryContextSecret_0'
+                'Missing the required parameter $idempotency_key when calling rotatePartnerEntryContextSecret'
             );
         }
         if (strlen($idempotency_key) > 50) {
-            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PartnersApi.rotatePartnerEntryContextSecret_0, must be smaller than or equal to 50.');
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PartnersApi.rotatePartnerEntryContextSecret, must be smaller than or equal to 50.');
         }
         if (strlen($idempotency_key) < 8) {
-            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PartnersApi.rotatePartnerEntryContextSecret_0, must be bigger than or equal to 8.');
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PartnersApi.rotatePartnerEntryContextSecret, must be bigger than or equal to 8.');
         }
         if (!preg_match("/^[a-zA-Z0-9_-]{8,50}$/", $idempotency_key)) {
-            throw new \InvalidArgumentException("invalid value for \"idempotency_key\" when calling PartnersApi.rotatePartnerEntryContextSecret_0, must conform to the pattern /^[a-zA-Z0-9_-]{8,50}$/.");
+            throw new \InvalidArgumentException("invalid value for \"idempotency_key\" when calling PartnersApi.rotatePartnerEntryContextSecret, must conform to the pattern /^[a-zA-Z0-9_-]{8,50}$/.");
         }
         
 
@@ -14632,40 +14632,40 @@ class PartnersApi
     }
 
     /**
-     * Operation rotatePartnerWebhookSecret_0
+     * Operation rotatePartnerWebhookSecret
      *
      * Make a new secret for your webhook
      *
      * @param  string $partner_id The partner whose webhook secret to replace (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['rotatePartnerWebhookSecret_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['rotatePartnerWebhookSecret'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\PartnerNotificationSettingsChangeResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function rotatePartnerWebhookSecret_0($partner_id, $idempotency_key, string $contentType = self::contentTypes['rotatePartnerWebhookSecret_0'][0])
+    public function rotatePartnerWebhookSecret($partner_id, $idempotency_key, string $contentType = self::contentTypes['rotatePartnerWebhookSecret'][0])
     {
-        list($response) = $this->rotatePartnerWebhookSecret_0WithHttpInfo($partner_id, $idempotency_key, $contentType);
+        list($response) = $this->rotatePartnerWebhookSecretWithHttpInfo($partner_id, $idempotency_key, $contentType);
         return $response;
     }
 
     /**
-     * Operation rotatePartnerWebhookSecret_0WithHttpInfo
+     * Operation rotatePartnerWebhookSecretWithHttpInfo
      *
      * Make a new secret for your webhook
      *
      * @param  string $partner_id The partner whose webhook secret to replace (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['rotatePartnerWebhookSecret_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['rotatePartnerWebhookSecret'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\PartnerNotificationSettingsChangeResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function rotatePartnerWebhookSecret_0WithHttpInfo($partner_id, $idempotency_key, string $contentType = self::contentTypes['rotatePartnerWebhookSecret_0'][0])
+    public function rotatePartnerWebhookSecretWithHttpInfo($partner_id, $idempotency_key, string $contentType = self::contentTypes['rotatePartnerWebhookSecret'][0])
     {
-        $request = $this->rotatePartnerWebhookSecret_0Request($partner_id, $idempotency_key, $contentType);
+        $request = $this->rotatePartnerWebhookSecretRequest($partner_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -14987,20 +14987,20 @@ class PartnersApi
     }
 
     /**
-     * Operation rotatePartnerWebhookSecret_0Async
+     * Operation rotatePartnerWebhookSecretAsync
      *
      * Make a new secret for your webhook
      *
      * @param  string $partner_id The partner whose webhook secret to replace (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['rotatePartnerWebhookSecret_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['rotatePartnerWebhookSecret'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function rotatePartnerWebhookSecret_0Async($partner_id, $idempotency_key, string $contentType = self::contentTypes['rotatePartnerWebhookSecret_0'][0])
+    public function rotatePartnerWebhookSecretAsync($partner_id, $idempotency_key, string $contentType = self::contentTypes['rotatePartnerWebhookSecret'][0])
     {
-        return $this->rotatePartnerWebhookSecret_0AsyncWithHttpInfo($partner_id, $idempotency_key, $contentType)
+        return $this->rotatePartnerWebhookSecretAsyncWithHttpInfo($partner_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -15009,21 +15009,21 @@ class PartnersApi
     }
 
     /**
-     * Operation rotatePartnerWebhookSecret_0AsyncWithHttpInfo
+     * Operation rotatePartnerWebhookSecretAsyncWithHttpInfo
      *
      * Make a new secret for your webhook
      *
      * @param  string $partner_id The partner whose webhook secret to replace (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['rotatePartnerWebhookSecret_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['rotatePartnerWebhookSecret'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function rotatePartnerWebhookSecret_0AsyncWithHttpInfo($partner_id, $idempotency_key, string $contentType = self::contentTypes['rotatePartnerWebhookSecret_0'][0])
+    public function rotatePartnerWebhookSecretAsyncWithHttpInfo($partner_id, $idempotency_key, string $contentType = self::contentTypes['rotatePartnerWebhookSecret'][0])
     {
         $returnType = '\WidgeticApi\Model\PartnerNotificationSettingsChangeResponse';
-        $request = $this->rotatePartnerWebhookSecret_0Request($partner_id, $idempotency_key, $contentType);
+        $request = $this->rotatePartnerWebhookSecretRequest($partner_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -15062,39 +15062,39 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'rotatePartnerWebhookSecret_0'
+     * Create request for operation 'rotatePartnerWebhookSecret'
      *
      * @param  string $partner_id The partner whose webhook secret to replace (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['rotatePartnerWebhookSecret_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['rotatePartnerWebhookSecret'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function rotatePartnerWebhookSecret_0Request($partner_id, $idempotency_key, string $contentType = self::contentTypes['rotatePartnerWebhookSecret_0'][0])
+    public function rotatePartnerWebhookSecretRequest($partner_id, $idempotency_key, string $contentType = self::contentTypes['rotatePartnerWebhookSecret'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling rotatePartnerWebhookSecret_0'
+                'Missing the required parameter $partner_id when calling rotatePartnerWebhookSecret'
             );
         }
 
         // verify the required parameter 'idempotency_key' is set
         if ($idempotency_key === null || (is_array($idempotency_key) && count($idempotency_key) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $idempotency_key when calling rotatePartnerWebhookSecret_0'
+                'Missing the required parameter $idempotency_key when calling rotatePartnerWebhookSecret'
             );
         }
         if (strlen($idempotency_key) > 50) {
-            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PartnersApi.rotatePartnerWebhookSecret_0, must be smaller than or equal to 50.');
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PartnersApi.rotatePartnerWebhookSecret, must be smaller than or equal to 50.');
         }
         if (strlen($idempotency_key) < 8) {
-            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PartnersApi.rotatePartnerWebhookSecret_0, must be bigger than or equal to 8.');
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PartnersApi.rotatePartnerWebhookSecret, must be bigger than or equal to 8.');
         }
         if (!preg_match("/^[a-zA-Z0-9_-]{8,50}$/", $idempotency_key)) {
-            throw new \InvalidArgumentException("invalid value for \"idempotency_key\" when calling PartnersApi.rotatePartnerWebhookSecret_0, must conform to the pattern /^[a-zA-Z0-9_-]{8,50}$/.");
+            throw new \InvalidArgumentException("invalid value for \"idempotency_key\" when calling PartnersApi.rotatePartnerWebhookSecret, must conform to the pattern /^[a-zA-Z0-9_-]{8,50}$/.");
         }
         
 
@@ -15179,42 +15179,42 @@ class PartnersApi
     }
 
     /**
-     * Operation sendPartnerNotificationTestEvent_0
+     * Operation sendPartnerNotificationTestEvent
      *
      * Send a test event to your webhook
      *
      * @param  string $partner_id The partner whose webhook to try (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\PartnerNotificationTestEventRequest $partner_notification_test_event_request partner_notification_test_event_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['sendPartnerNotificationTestEvent_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['sendPartnerNotificationTestEvent'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\PartnerNotificationTestEventResultResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function sendPartnerNotificationTestEvent_0($partner_id, $idempotency_key, $partner_notification_test_event_request, string $contentType = self::contentTypes['sendPartnerNotificationTestEvent_0'][0])
+    public function sendPartnerNotificationTestEvent($partner_id, $idempotency_key, $partner_notification_test_event_request, string $contentType = self::contentTypes['sendPartnerNotificationTestEvent'][0])
     {
-        list($response) = $this->sendPartnerNotificationTestEvent_0WithHttpInfo($partner_id, $idempotency_key, $partner_notification_test_event_request, $contentType);
+        list($response) = $this->sendPartnerNotificationTestEventWithHttpInfo($partner_id, $idempotency_key, $partner_notification_test_event_request, $contentType);
         return $response;
     }
 
     /**
-     * Operation sendPartnerNotificationTestEvent_0WithHttpInfo
+     * Operation sendPartnerNotificationTestEventWithHttpInfo
      *
      * Send a test event to your webhook
      *
      * @param  string $partner_id The partner whose webhook to try (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\PartnerNotificationTestEventRequest $partner_notification_test_event_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['sendPartnerNotificationTestEvent_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['sendPartnerNotificationTestEvent'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\PartnerNotificationTestEventResultResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function sendPartnerNotificationTestEvent_0WithHttpInfo($partner_id, $idempotency_key, $partner_notification_test_event_request, string $contentType = self::contentTypes['sendPartnerNotificationTestEvent_0'][0])
+    public function sendPartnerNotificationTestEventWithHttpInfo($partner_id, $idempotency_key, $partner_notification_test_event_request, string $contentType = self::contentTypes['sendPartnerNotificationTestEvent'][0])
     {
-        $request = $this->sendPartnerNotificationTestEvent_0Request($partner_id, $idempotency_key, $partner_notification_test_event_request, $contentType);
+        $request = $this->sendPartnerNotificationTestEventRequest($partner_id, $idempotency_key, $partner_notification_test_event_request, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -15536,21 +15536,21 @@ class PartnersApi
     }
 
     /**
-     * Operation sendPartnerNotificationTestEvent_0Async
+     * Operation sendPartnerNotificationTestEventAsync
      *
      * Send a test event to your webhook
      *
      * @param  string $partner_id The partner whose webhook to try (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\PartnerNotificationTestEventRequest $partner_notification_test_event_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['sendPartnerNotificationTestEvent_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['sendPartnerNotificationTestEvent'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function sendPartnerNotificationTestEvent_0Async($partner_id, $idempotency_key, $partner_notification_test_event_request, string $contentType = self::contentTypes['sendPartnerNotificationTestEvent_0'][0])
+    public function sendPartnerNotificationTestEventAsync($partner_id, $idempotency_key, $partner_notification_test_event_request, string $contentType = self::contentTypes['sendPartnerNotificationTestEvent'][0])
     {
-        return $this->sendPartnerNotificationTestEvent_0AsyncWithHttpInfo($partner_id, $idempotency_key, $partner_notification_test_event_request, $contentType)
+        return $this->sendPartnerNotificationTestEventAsyncWithHttpInfo($partner_id, $idempotency_key, $partner_notification_test_event_request, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -15559,22 +15559,22 @@ class PartnersApi
     }
 
     /**
-     * Operation sendPartnerNotificationTestEvent_0AsyncWithHttpInfo
+     * Operation sendPartnerNotificationTestEventAsyncWithHttpInfo
      *
      * Send a test event to your webhook
      *
      * @param  string $partner_id The partner whose webhook to try (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\PartnerNotificationTestEventRequest $partner_notification_test_event_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['sendPartnerNotificationTestEvent_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['sendPartnerNotificationTestEvent'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function sendPartnerNotificationTestEvent_0AsyncWithHttpInfo($partner_id, $idempotency_key, $partner_notification_test_event_request, string $contentType = self::contentTypes['sendPartnerNotificationTestEvent_0'][0])
+    public function sendPartnerNotificationTestEventAsyncWithHttpInfo($partner_id, $idempotency_key, $partner_notification_test_event_request, string $contentType = self::contentTypes['sendPartnerNotificationTestEvent'][0])
     {
         $returnType = '\WidgeticApi\Model\PartnerNotificationTestEventResultResponse';
-        $request = $this->sendPartnerNotificationTestEvent_0Request($partner_id, $idempotency_key, $partner_notification_test_event_request, $contentType);
+        $request = $this->sendPartnerNotificationTestEventRequest($partner_id, $idempotency_key, $partner_notification_test_event_request, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -15613,46 +15613,46 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'sendPartnerNotificationTestEvent_0'
+     * Create request for operation 'sendPartnerNotificationTestEvent'
      *
      * @param  string $partner_id The partner whose webhook to try (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\PartnerNotificationTestEventRequest $partner_notification_test_event_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['sendPartnerNotificationTestEvent_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['sendPartnerNotificationTestEvent'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function sendPartnerNotificationTestEvent_0Request($partner_id, $idempotency_key, $partner_notification_test_event_request, string $contentType = self::contentTypes['sendPartnerNotificationTestEvent_0'][0])
+    public function sendPartnerNotificationTestEventRequest($partner_id, $idempotency_key, $partner_notification_test_event_request, string $contentType = self::contentTypes['sendPartnerNotificationTestEvent'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling sendPartnerNotificationTestEvent_0'
+                'Missing the required parameter $partner_id when calling sendPartnerNotificationTestEvent'
             );
         }
 
         // verify the required parameter 'idempotency_key' is set
         if ($idempotency_key === null || (is_array($idempotency_key) && count($idempotency_key) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $idempotency_key when calling sendPartnerNotificationTestEvent_0'
+                'Missing the required parameter $idempotency_key when calling sendPartnerNotificationTestEvent'
             );
         }
         if (strlen($idempotency_key) > 50) {
-            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PartnersApi.sendPartnerNotificationTestEvent_0, must be smaller than or equal to 50.');
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PartnersApi.sendPartnerNotificationTestEvent, must be smaller than or equal to 50.');
         }
         if (strlen($idempotency_key) < 8) {
-            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PartnersApi.sendPartnerNotificationTestEvent_0, must be bigger than or equal to 8.');
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PartnersApi.sendPartnerNotificationTestEvent, must be bigger than or equal to 8.');
         }
         if (!preg_match("/^[a-zA-Z0-9_-]{8,50}$/", $idempotency_key)) {
-            throw new \InvalidArgumentException("invalid value for \"idempotency_key\" when calling PartnersApi.sendPartnerNotificationTestEvent_0, must conform to the pattern /^[a-zA-Z0-9_-]{8,50}$/.");
+            throw new \InvalidArgumentException("invalid value for \"idempotency_key\" when calling PartnersApi.sendPartnerNotificationTestEvent, must conform to the pattern /^[a-zA-Z0-9_-]{8,50}$/.");
         }
         
         // verify the required parameter 'partner_notification_test_event_request' is set
         if ($partner_notification_test_event_request === null || (is_array($partner_notification_test_event_request) && count($partner_notification_test_event_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_notification_test_event_request when calling sendPartnerNotificationTestEvent_0'
+                'Missing the required parameter $partner_notification_test_event_request when calling sendPartnerNotificationTestEvent'
             );
         }
 
@@ -15745,7 +15745,7 @@ class PartnersApi
     }
 
     /**
-     * Operation setPartnerAdapterConnection_0
+     * Operation setPartnerAdapterConnection
      *
      * Connect an adapter key to a partner
      *
@@ -15753,20 +15753,20 @@ class PartnersApi
      * @param  string $adapter_id The adapter the key is for (required)
      * @param  string $credential_key The key&#39;s name within the adapter (required)
      * @param  \WidgeticApi\Model\SetAdapterConnectionRequest $set_adapter_connection_request set_adapter_connection_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerAdapterConnection_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerAdapterConnection'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\SetUserAdapterConnection200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     * @return \WidgeticApi\Model\AdapterConnectionResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function setPartnerAdapterConnection_0($partner_id, $adapter_id, $credential_key, $set_adapter_connection_request, string $contentType = self::contentTypes['setPartnerAdapterConnection_0'][0])
+    public function setPartnerAdapterConnection($partner_id, $adapter_id, $credential_key, $set_adapter_connection_request, string $contentType = self::contentTypes['setPartnerAdapterConnection'][0])
     {
-        list($response) = $this->setPartnerAdapterConnection_0WithHttpInfo($partner_id, $adapter_id, $credential_key, $set_adapter_connection_request, $contentType);
+        list($response) = $this->setPartnerAdapterConnectionWithHttpInfo($partner_id, $adapter_id, $credential_key, $set_adapter_connection_request, $contentType);
         return $response;
     }
 
     /**
-     * Operation setPartnerAdapterConnection_0WithHttpInfo
+     * Operation setPartnerAdapterConnectionWithHttpInfo
      *
      * Connect an adapter key to a partner
      *
@@ -15774,15 +15774,15 @@ class PartnersApi
      * @param  string $adapter_id The adapter the key is for (required)
      * @param  string $credential_key The key&#39;s name within the adapter (required)
      * @param  \WidgeticApi\Model\SetAdapterConnectionRequest $set_adapter_connection_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerAdapterConnection_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerAdapterConnection'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\SetUserAdapterConnection200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \WidgeticApi\Model\AdapterConnectionResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function setPartnerAdapterConnection_0WithHttpInfo($partner_id, $adapter_id, $credential_key, $set_adapter_connection_request, string $contentType = self::contentTypes['setPartnerAdapterConnection_0'][0])
+    public function setPartnerAdapterConnectionWithHttpInfo($partner_id, $adapter_id, $credential_key, $set_adapter_connection_request, string $contentType = self::contentTypes['setPartnerAdapterConnection'][0])
     {
-        $request = $this->setPartnerAdapterConnection_0Request($partner_id, $adapter_id, $credential_key, $set_adapter_connection_request, $contentType);
+        $request = $this->setPartnerAdapterConnectionRequest($partner_id, $adapter_id, $credential_key, $set_adapter_connection_request, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -15809,11 +15809,11 @@ class PartnersApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\WidgeticApi\Model\SetUserAdapterConnection200Response' === '\SplFileObject') {
+                    if ('\WidgeticApi\Model\AdapterConnectionResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\SetUserAdapterConnection200Response' !== 'string') {
+                        if ('\WidgeticApi\Model\AdapterConnectionResponse' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -15831,7 +15831,7 @@ class PartnersApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\SetUserAdapterConnection200Response', []),
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\AdapterConnectionResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -16039,7 +16039,7 @@ class PartnersApi
                 );
             }
 
-            $returnType = '\WidgeticApi\Model\SetUserAdapterConnection200Response';
+            $returnType = '\WidgeticApi\Model\AdapterConnectionResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -16072,7 +16072,7 @@ class PartnersApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\WidgeticApi\Model\SetUserAdapterConnection200Response',
+                        '\WidgeticApi\Model\AdapterConnectionResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -16139,7 +16139,7 @@ class PartnersApi
     }
 
     /**
-     * Operation setPartnerAdapterConnection_0Async
+     * Operation setPartnerAdapterConnectionAsync
      *
      * Connect an adapter key to a partner
      *
@@ -16147,14 +16147,14 @@ class PartnersApi
      * @param  string $adapter_id The adapter the key is for (required)
      * @param  string $credential_key The key&#39;s name within the adapter (required)
      * @param  \WidgeticApi\Model\SetAdapterConnectionRequest $set_adapter_connection_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerAdapterConnection_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerAdapterConnection'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function setPartnerAdapterConnection_0Async($partner_id, $adapter_id, $credential_key, $set_adapter_connection_request, string $contentType = self::contentTypes['setPartnerAdapterConnection_0'][0])
+    public function setPartnerAdapterConnectionAsync($partner_id, $adapter_id, $credential_key, $set_adapter_connection_request, string $contentType = self::contentTypes['setPartnerAdapterConnection'][0])
     {
-        return $this->setPartnerAdapterConnection_0AsyncWithHttpInfo($partner_id, $adapter_id, $credential_key, $set_adapter_connection_request, $contentType)
+        return $this->setPartnerAdapterConnectionAsyncWithHttpInfo($partner_id, $adapter_id, $credential_key, $set_adapter_connection_request, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -16163,7 +16163,7 @@ class PartnersApi
     }
 
     /**
-     * Operation setPartnerAdapterConnection_0AsyncWithHttpInfo
+     * Operation setPartnerAdapterConnectionAsyncWithHttpInfo
      *
      * Connect an adapter key to a partner
      *
@@ -16171,15 +16171,15 @@ class PartnersApi
      * @param  string $adapter_id The adapter the key is for (required)
      * @param  string $credential_key The key&#39;s name within the adapter (required)
      * @param  \WidgeticApi\Model\SetAdapterConnectionRequest $set_adapter_connection_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerAdapterConnection_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerAdapterConnection'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function setPartnerAdapterConnection_0AsyncWithHttpInfo($partner_id, $adapter_id, $credential_key, $set_adapter_connection_request, string $contentType = self::contentTypes['setPartnerAdapterConnection_0'][0])
+    public function setPartnerAdapterConnectionAsyncWithHttpInfo($partner_id, $adapter_id, $credential_key, $set_adapter_connection_request, string $contentType = self::contentTypes['setPartnerAdapterConnection'][0])
     {
-        $returnType = '\WidgeticApi\Model\SetUserAdapterConnection200Response';
-        $request = $this->setPartnerAdapterConnection_0Request($partner_id, $adapter_id, $credential_key, $set_adapter_connection_request, $contentType);
+        $returnType = '\WidgeticApi\Model\AdapterConnectionResponse';
+        $request = $this->setPartnerAdapterConnectionRequest($partner_id, $adapter_id, $credential_key, $set_adapter_connection_request, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -16218,51 +16218,51 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'setPartnerAdapterConnection_0'
+     * Create request for operation 'setPartnerAdapterConnection'
      *
      * @param  string $partner_id The partner that keeps the key (required)
      * @param  string $adapter_id The adapter the key is for (required)
      * @param  string $credential_key The key&#39;s name within the adapter (required)
      * @param  \WidgeticApi\Model\SetAdapterConnectionRequest $set_adapter_connection_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerAdapterConnection_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerAdapterConnection'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function setPartnerAdapterConnection_0Request($partner_id, $adapter_id, $credential_key, $set_adapter_connection_request, string $contentType = self::contentTypes['setPartnerAdapterConnection_0'][0])
+    public function setPartnerAdapterConnectionRequest($partner_id, $adapter_id, $credential_key, $set_adapter_connection_request, string $contentType = self::contentTypes['setPartnerAdapterConnection'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling setPartnerAdapterConnection_0'
+                'Missing the required parameter $partner_id when calling setPartnerAdapterConnection'
             );
         }
 
         // verify the required parameter 'adapter_id' is set
         if ($adapter_id === null || (is_array($adapter_id) && count($adapter_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $adapter_id when calling setPartnerAdapterConnection_0'
+                'Missing the required parameter $adapter_id when calling setPartnerAdapterConnection'
             );
         }
         if (strlen($adapter_id) > 40) {
-            throw new \InvalidArgumentException('invalid length for "$adapter_id" when calling PartnersApi.setPartnerAdapterConnection_0, must be smaller than or equal to 40.');
+            throw new \InvalidArgumentException('invalid length for "$adapter_id" when calling PartnersApi.setPartnerAdapterConnection, must be smaller than or equal to 40.');
         }
         
         // verify the required parameter 'credential_key' is set
         if ($credential_key === null || (is_array($credential_key) && count($credential_key) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $credential_key when calling setPartnerAdapterConnection_0'
+                'Missing the required parameter $credential_key when calling setPartnerAdapterConnection'
             );
         }
         if (strlen($credential_key) > 40) {
-            throw new \InvalidArgumentException('invalid length for "$credential_key" when calling PartnersApi.setPartnerAdapterConnection_0, must be smaller than or equal to 40.');
+            throw new \InvalidArgumentException('invalid length for "$credential_key" when calling PartnersApi.setPartnerAdapterConnection, must be smaller than or equal to 40.');
         }
         
         // verify the required parameter 'set_adapter_connection_request' is set
         if ($set_adapter_connection_request === null || (is_array($set_adapter_connection_request) && count($set_adapter_connection_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $set_adapter_connection_request when calling setPartnerAdapterConnection_0'
+                'Missing the required parameter $set_adapter_connection_request when calling setPartnerAdapterConnection'
             );
         }
 
@@ -16367,40 +16367,40 @@ class PartnersApi
     }
 
     /**
-     * Operation setPartnerDataDatabase_0
+     * Operation setPartnerDataDatabase
      *
      * Keep the data of a partner&#39;s compositions in a Neon database of its own
      *
      * @param  string $partner_id The partner whose database to set (required)
      * @param  \WidgeticApi\Model\SetPartnerDataDatabaseRequest $set_partner_data_database_request set_partner_data_database_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerDataDatabase_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerDataDatabase'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\PartnerDataDatabaseResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function setPartnerDataDatabase_0($partner_id, $set_partner_data_database_request, string $contentType = self::contentTypes['setPartnerDataDatabase_0'][0])
+    public function setPartnerDataDatabase($partner_id, $set_partner_data_database_request, string $contentType = self::contentTypes['setPartnerDataDatabase'][0])
     {
-        list($response) = $this->setPartnerDataDatabase_0WithHttpInfo($partner_id, $set_partner_data_database_request, $contentType);
+        list($response) = $this->setPartnerDataDatabaseWithHttpInfo($partner_id, $set_partner_data_database_request, $contentType);
         return $response;
     }
 
     /**
-     * Operation setPartnerDataDatabase_0WithHttpInfo
+     * Operation setPartnerDataDatabaseWithHttpInfo
      *
      * Keep the data of a partner&#39;s compositions in a Neon database of its own
      *
      * @param  string $partner_id The partner whose database to set (required)
      * @param  \WidgeticApi\Model\SetPartnerDataDatabaseRequest $set_partner_data_database_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerDataDatabase_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerDataDatabase'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\PartnerDataDatabaseResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function setPartnerDataDatabase_0WithHttpInfo($partner_id, $set_partner_data_database_request, string $contentType = self::contentTypes['setPartnerDataDatabase_0'][0])
+    public function setPartnerDataDatabaseWithHttpInfo($partner_id, $set_partner_data_database_request, string $contentType = self::contentTypes['setPartnerDataDatabase'][0])
     {
-        $request = $this->setPartnerDataDatabase_0Request($partner_id, $set_partner_data_database_request, $contentType);
+        $request = $this->setPartnerDataDatabaseRequest($partner_id, $set_partner_data_database_request, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -16792,20 +16792,20 @@ class PartnersApi
     }
 
     /**
-     * Operation setPartnerDataDatabase_0Async
+     * Operation setPartnerDataDatabaseAsync
      *
      * Keep the data of a partner&#39;s compositions in a Neon database of its own
      *
      * @param  string $partner_id The partner whose database to set (required)
      * @param  \WidgeticApi\Model\SetPartnerDataDatabaseRequest $set_partner_data_database_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerDataDatabase_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerDataDatabase'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function setPartnerDataDatabase_0Async($partner_id, $set_partner_data_database_request, string $contentType = self::contentTypes['setPartnerDataDatabase_0'][0])
+    public function setPartnerDataDatabaseAsync($partner_id, $set_partner_data_database_request, string $contentType = self::contentTypes['setPartnerDataDatabase'][0])
     {
-        return $this->setPartnerDataDatabase_0AsyncWithHttpInfo($partner_id, $set_partner_data_database_request, $contentType)
+        return $this->setPartnerDataDatabaseAsyncWithHttpInfo($partner_id, $set_partner_data_database_request, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -16814,21 +16814,21 @@ class PartnersApi
     }
 
     /**
-     * Operation setPartnerDataDatabase_0AsyncWithHttpInfo
+     * Operation setPartnerDataDatabaseAsyncWithHttpInfo
      *
      * Keep the data of a partner&#39;s compositions in a Neon database of its own
      *
      * @param  string $partner_id The partner whose database to set (required)
      * @param  \WidgeticApi\Model\SetPartnerDataDatabaseRequest $set_partner_data_database_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerDataDatabase_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerDataDatabase'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function setPartnerDataDatabase_0AsyncWithHttpInfo($partner_id, $set_partner_data_database_request, string $contentType = self::contentTypes['setPartnerDataDatabase_0'][0])
+    public function setPartnerDataDatabaseAsyncWithHttpInfo($partner_id, $set_partner_data_database_request, string $contentType = self::contentTypes['setPartnerDataDatabase'][0])
     {
         $returnType = '\WidgeticApi\Model\PartnerDataDatabaseResponse';
-        $request = $this->setPartnerDataDatabase_0Request($partner_id, $set_partner_data_database_request, $contentType);
+        $request = $this->setPartnerDataDatabaseRequest($partner_id, $set_partner_data_database_request, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -16867,29 +16867,29 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'setPartnerDataDatabase_0'
+     * Create request for operation 'setPartnerDataDatabase'
      *
      * @param  string $partner_id The partner whose database to set (required)
      * @param  \WidgeticApi\Model\SetPartnerDataDatabaseRequest $set_partner_data_database_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerDataDatabase_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerDataDatabase'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function setPartnerDataDatabase_0Request($partner_id, $set_partner_data_database_request, string $contentType = self::contentTypes['setPartnerDataDatabase_0'][0])
+    public function setPartnerDataDatabaseRequest($partner_id, $set_partner_data_database_request, string $contentType = self::contentTypes['setPartnerDataDatabase'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling setPartnerDataDatabase_0'
+                'Missing the required parameter $partner_id when calling setPartnerDataDatabase'
             );
         }
 
         // verify the required parameter 'set_partner_data_database_request' is set
         if ($set_partner_data_database_request === null || (is_array($set_partner_data_database_request) && count($set_partner_data_database_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $set_partner_data_database_request when calling setPartnerDataDatabase_0'
+                'Missing the required parameter $set_partner_data_database_request when calling setPartnerDataDatabase'
             );
         }
 
@@ -16978,40 +16978,40 @@ class PartnersApi
     }
 
     /**
-     * Operation setPartnerDesignDefaults_0
+     * Operation setPartnerDesignDefaults
      *
      * Set or clear partner-wide design defaults
      *
      * @param  string $partner_id partner_id (required)
      * @param  \WidgeticApi\Model\SetPartnerDesignDefaultsRequest $set_partner_design_defaults_request set_partner_design_defaults_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerDesignDefaults_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerDesignDefaults'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\GetPartnerDesignDefaults200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     * @return \WidgeticApi\Model\DesignDefaultsResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function setPartnerDesignDefaults_0($partner_id, $set_partner_design_defaults_request, string $contentType = self::contentTypes['setPartnerDesignDefaults_0'][0])
+    public function setPartnerDesignDefaults($partner_id, $set_partner_design_defaults_request, string $contentType = self::contentTypes['setPartnerDesignDefaults'][0])
     {
-        list($response) = $this->setPartnerDesignDefaults_0WithHttpInfo($partner_id, $set_partner_design_defaults_request, $contentType);
+        list($response) = $this->setPartnerDesignDefaultsWithHttpInfo($partner_id, $set_partner_design_defaults_request, $contentType);
         return $response;
     }
 
     /**
-     * Operation setPartnerDesignDefaults_0WithHttpInfo
+     * Operation setPartnerDesignDefaultsWithHttpInfo
      *
      * Set or clear partner-wide design defaults
      *
      * @param  string $partner_id (required)
      * @param  \WidgeticApi\Model\SetPartnerDesignDefaultsRequest $set_partner_design_defaults_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerDesignDefaults_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerDesignDefaults'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\GetPartnerDesignDefaults200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \WidgeticApi\Model\DesignDefaultsResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function setPartnerDesignDefaults_0WithHttpInfo($partner_id, $set_partner_design_defaults_request, string $contentType = self::contentTypes['setPartnerDesignDefaults_0'][0])
+    public function setPartnerDesignDefaultsWithHttpInfo($partner_id, $set_partner_design_defaults_request, string $contentType = self::contentTypes['setPartnerDesignDefaults'][0])
     {
-        $request = $this->setPartnerDesignDefaults_0Request($partner_id, $set_partner_design_defaults_request, $contentType);
+        $request = $this->setPartnerDesignDefaultsRequest($partner_id, $set_partner_design_defaults_request, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -17038,11 +17038,11 @@ class PartnersApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\WidgeticApi\Model\GetPartnerDesignDefaults200Response' === '\SplFileObject') {
+                    if ('\WidgeticApi\Model\DesignDefaultsResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\GetPartnerDesignDefaults200Response' !== 'string') {
+                        if ('\WidgeticApi\Model\DesignDefaultsResponse' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -17060,7 +17060,7 @@ class PartnersApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\GetPartnerDesignDefaults200Response', []),
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\DesignDefaultsResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -17187,7 +17187,7 @@ class PartnersApi
                 );
             }
 
-            $returnType = '\WidgeticApi\Model\GetPartnerDesignDefaults200Response';
+            $returnType = '\WidgeticApi\Model\DesignDefaultsResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -17220,7 +17220,7 @@ class PartnersApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\WidgeticApi\Model\GetPartnerDesignDefaults200Response',
+                        '\WidgeticApi\Model\DesignDefaultsResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -17263,20 +17263,20 @@ class PartnersApi
     }
 
     /**
-     * Operation setPartnerDesignDefaults_0Async
+     * Operation setPartnerDesignDefaultsAsync
      *
      * Set or clear partner-wide design defaults
      *
      * @param  string $partner_id (required)
      * @param  \WidgeticApi\Model\SetPartnerDesignDefaultsRequest $set_partner_design_defaults_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerDesignDefaults_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerDesignDefaults'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function setPartnerDesignDefaults_0Async($partner_id, $set_partner_design_defaults_request, string $contentType = self::contentTypes['setPartnerDesignDefaults_0'][0])
+    public function setPartnerDesignDefaultsAsync($partner_id, $set_partner_design_defaults_request, string $contentType = self::contentTypes['setPartnerDesignDefaults'][0])
     {
-        return $this->setPartnerDesignDefaults_0AsyncWithHttpInfo($partner_id, $set_partner_design_defaults_request, $contentType)
+        return $this->setPartnerDesignDefaultsAsyncWithHttpInfo($partner_id, $set_partner_design_defaults_request, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -17285,21 +17285,21 @@ class PartnersApi
     }
 
     /**
-     * Operation setPartnerDesignDefaults_0AsyncWithHttpInfo
+     * Operation setPartnerDesignDefaultsAsyncWithHttpInfo
      *
      * Set or clear partner-wide design defaults
      *
      * @param  string $partner_id (required)
      * @param  \WidgeticApi\Model\SetPartnerDesignDefaultsRequest $set_partner_design_defaults_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerDesignDefaults_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerDesignDefaults'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function setPartnerDesignDefaults_0AsyncWithHttpInfo($partner_id, $set_partner_design_defaults_request, string $contentType = self::contentTypes['setPartnerDesignDefaults_0'][0])
+    public function setPartnerDesignDefaultsAsyncWithHttpInfo($partner_id, $set_partner_design_defaults_request, string $contentType = self::contentTypes['setPartnerDesignDefaults'][0])
     {
-        $returnType = '\WidgeticApi\Model\GetPartnerDesignDefaults200Response';
-        $request = $this->setPartnerDesignDefaults_0Request($partner_id, $set_partner_design_defaults_request, $contentType);
+        $returnType = '\WidgeticApi\Model\DesignDefaultsResponse';
+        $request = $this->setPartnerDesignDefaultsRequest($partner_id, $set_partner_design_defaults_request, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -17338,29 +17338,29 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'setPartnerDesignDefaults_0'
+     * Create request for operation 'setPartnerDesignDefaults'
      *
      * @param  string $partner_id (required)
      * @param  \WidgeticApi\Model\SetPartnerDesignDefaultsRequest $set_partner_design_defaults_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerDesignDefaults_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerDesignDefaults'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function setPartnerDesignDefaults_0Request($partner_id, $set_partner_design_defaults_request, string $contentType = self::contentTypes['setPartnerDesignDefaults_0'][0])
+    public function setPartnerDesignDefaultsRequest($partner_id, $set_partner_design_defaults_request, string $contentType = self::contentTypes['setPartnerDesignDefaults'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling setPartnerDesignDefaults_0'
+                'Missing the required parameter $partner_id when calling setPartnerDesignDefaults'
             );
         }
 
         // verify the required parameter 'set_partner_design_defaults_request' is set
         if ($set_partner_design_defaults_request === null || (is_array($set_partner_design_defaults_request) && count($set_partner_design_defaults_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $set_partner_design_defaults_request when calling setPartnerDesignDefaults_0'
+                'Missing the required parameter $set_partner_design_defaults_request when calling setPartnerDesignDefaults'
             );
         }
 
@@ -17449,42 +17449,42 @@ class PartnersApi
     }
 
     /**
-     * Operation setPartnerPreset_0
+     * Operation setPartnerPreset
      *
      * Make a widget a preset, or replace a preset
      *
      * @param  string $partner_id The partner whose preset to set (required)
      * @param  string $key The name your code uses for the preset (required)
      * @param  \WidgeticApi\Model\SetPartnerPresetRequest $set_partner_preset_request set_partner_preset_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerPreset_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerPreset'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\PartnerPresetResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function setPartnerPreset_0($partner_id, $key, $set_partner_preset_request, string $contentType = self::contentTypes['setPartnerPreset_0'][0])
+    public function setPartnerPreset($partner_id, $key, $set_partner_preset_request, string $contentType = self::contentTypes['setPartnerPreset'][0])
     {
-        list($response) = $this->setPartnerPreset_0WithHttpInfo($partner_id, $key, $set_partner_preset_request, $contentType);
+        list($response) = $this->setPartnerPresetWithHttpInfo($partner_id, $key, $set_partner_preset_request, $contentType);
         return $response;
     }
 
     /**
-     * Operation setPartnerPreset_0WithHttpInfo
+     * Operation setPartnerPresetWithHttpInfo
      *
      * Make a widget a preset, or replace a preset
      *
      * @param  string $partner_id The partner whose preset to set (required)
      * @param  string $key The name your code uses for the preset (required)
      * @param  \WidgeticApi\Model\SetPartnerPresetRequest $set_partner_preset_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerPreset_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerPreset'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\PartnerPresetResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function setPartnerPreset_0WithHttpInfo($partner_id, $key, $set_partner_preset_request, string $contentType = self::contentTypes['setPartnerPreset_0'][0])
+    public function setPartnerPresetWithHttpInfo($partner_id, $key, $set_partner_preset_request, string $contentType = self::contentTypes['setPartnerPreset'][0])
     {
-        $request = $this->setPartnerPreset_0Request($partner_id, $key, $set_partner_preset_request, $contentType);
+        $request = $this->setPartnerPresetRequest($partner_id, $key, $set_partner_preset_request, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -17771,21 +17771,21 @@ class PartnersApi
     }
 
     /**
-     * Operation setPartnerPreset_0Async
+     * Operation setPartnerPresetAsync
      *
      * Make a widget a preset, or replace a preset
      *
      * @param  string $partner_id The partner whose preset to set (required)
      * @param  string $key The name your code uses for the preset (required)
      * @param  \WidgeticApi\Model\SetPartnerPresetRequest $set_partner_preset_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerPreset_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerPreset'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function setPartnerPreset_0Async($partner_id, $key, $set_partner_preset_request, string $contentType = self::contentTypes['setPartnerPreset_0'][0])
+    public function setPartnerPresetAsync($partner_id, $key, $set_partner_preset_request, string $contentType = self::contentTypes['setPartnerPreset'][0])
     {
-        return $this->setPartnerPreset_0AsyncWithHttpInfo($partner_id, $key, $set_partner_preset_request, $contentType)
+        return $this->setPartnerPresetAsyncWithHttpInfo($partner_id, $key, $set_partner_preset_request, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -17794,22 +17794,22 @@ class PartnersApi
     }
 
     /**
-     * Operation setPartnerPreset_0AsyncWithHttpInfo
+     * Operation setPartnerPresetAsyncWithHttpInfo
      *
      * Make a widget a preset, or replace a preset
      *
      * @param  string $partner_id The partner whose preset to set (required)
      * @param  string $key The name your code uses for the preset (required)
      * @param  \WidgeticApi\Model\SetPartnerPresetRequest $set_partner_preset_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerPreset_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerPreset'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function setPartnerPreset_0AsyncWithHttpInfo($partner_id, $key, $set_partner_preset_request, string $contentType = self::contentTypes['setPartnerPreset_0'][0])
+    public function setPartnerPresetAsyncWithHttpInfo($partner_id, $key, $set_partner_preset_request, string $contentType = self::contentTypes['setPartnerPreset'][0])
     {
         $returnType = '\WidgeticApi\Model\PartnerPresetResponse';
-        $request = $this->setPartnerPreset_0Request($partner_id, $key, $set_partner_preset_request, $contentType);
+        $request = $this->setPartnerPresetRequest($partner_id, $key, $set_partner_preset_request, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -17848,40 +17848,40 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'setPartnerPreset_0'
+     * Create request for operation 'setPartnerPreset'
      *
      * @param  string $partner_id The partner whose preset to set (required)
      * @param  string $key The name your code uses for the preset (required)
      * @param  \WidgeticApi\Model\SetPartnerPresetRequest $set_partner_preset_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerPreset_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerPreset'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function setPartnerPreset_0Request($partner_id, $key, $set_partner_preset_request, string $contentType = self::contentTypes['setPartnerPreset_0'][0])
+    public function setPartnerPresetRequest($partner_id, $key, $set_partner_preset_request, string $contentType = self::contentTypes['setPartnerPreset'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling setPartnerPreset_0'
+                'Missing the required parameter $partner_id when calling setPartnerPreset'
             );
         }
 
         // verify the required parameter 'key' is set
         if ($key === null || (is_array($key) && count($key) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $key when calling setPartnerPreset_0'
+                'Missing the required parameter $key when calling setPartnerPreset'
             );
         }
         if (!preg_match("/^[a-z0-9][a-z0-9_-]{0,63}$/", $key)) {
-            throw new \InvalidArgumentException("invalid value for \"key\" when calling PartnersApi.setPartnerPreset_0, must conform to the pattern /^[a-z0-9][a-z0-9_-]{0,63}$/.");
+            throw new \InvalidArgumentException("invalid value for \"key\" when calling PartnersApi.setPartnerPreset, must conform to the pattern /^[a-z0-9][a-z0-9_-]{0,63}$/.");
         }
         
         // verify the required parameter 'set_partner_preset_request' is set
         if ($set_partner_preset_request === null || (is_array($set_partner_preset_request) && count($set_partner_preset_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $set_partner_preset_request when calling setPartnerPreset_0'
+                'Missing the required parameter $set_partner_preset_request when calling setPartnerPreset'
             );
         }
 
@@ -17978,40 +17978,40 @@ class PartnersApi
     }
 
     /**
-     * Operation setPartnerStorageDestination_0
+     * Operation setPartnerStorageDestination
      *
      * Set where a partner&#39;s uploaded files are stored
      *
      * @param  string $partner_id The partner whose storage destination to set (required)
      * @param  \WidgeticApi\Model\SetPartnerStorageDestinationRequest $set_partner_storage_destination_request set_partner_storage_destination_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerStorageDestination_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerStorageDestination'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\PartnerStorageDestinationResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function setPartnerStorageDestination_0($partner_id, $set_partner_storage_destination_request, string $contentType = self::contentTypes['setPartnerStorageDestination_0'][0])
+    public function setPartnerStorageDestination($partner_id, $set_partner_storage_destination_request, string $contentType = self::contentTypes['setPartnerStorageDestination'][0])
     {
-        list($response) = $this->setPartnerStorageDestination_0WithHttpInfo($partner_id, $set_partner_storage_destination_request, $contentType);
+        list($response) = $this->setPartnerStorageDestinationWithHttpInfo($partner_id, $set_partner_storage_destination_request, $contentType);
         return $response;
     }
 
     /**
-     * Operation setPartnerStorageDestination_0WithHttpInfo
+     * Operation setPartnerStorageDestinationWithHttpInfo
      *
      * Set where a partner&#39;s uploaded files are stored
      *
      * @param  string $partner_id The partner whose storage destination to set (required)
      * @param  \WidgeticApi\Model\SetPartnerStorageDestinationRequest $set_partner_storage_destination_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerStorageDestination_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerStorageDestination'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\PartnerStorageDestinationResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function setPartnerStorageDestination_0WithHttpInfo($partner_id, $set_partner_storage_destination_request, string $contentType = self::contentTypes['setPartnerStorageDestination_0'][0])
+    public function setPartnerStorageDestinationWithHttpInfo($partner_id, $set_partner_storage_destination_request, string $contentType = self::contentTypes['setPartnerStorageDestination'][0])
     {
-        $request = $this->setPartnerStorageDestination_0Request($partner_id, $set_partner_storage_destination_request, $contentType);
+        $request = $this->setPartnerStorageDestinationRequest($partner_id, $set_partner_storage_destination_request, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -18368,20 +18368,20 @@ class PartnersApi
     }
 
     /**
-     * Operation setPartnerStorageDestination_0Async
+     * Operation setPartnerStorageDestinationAsync
      *
      * Set where a partner&#39;s uploaded files are stored
      *
      * @param  string $partner_id The partner whose storage destination to set (required)
      * @param  \WidgeticApi\Model\SetPartnerStorageDestinationRequest $set_partner_storage_destination_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerStorageDestination_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerStorageDestination'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function setPartnerStorageDestination_0Async($partner_id, $set_partner_storage_destination_request, string $contentType = self::contentTypes['setPartnerStorageDestination_0'][0])
+    public function setPartnerStorageDestinationAsync($partner_id, $set_partner_storage_destination_request, string $contentType = self::contentTypes['setPartnerStorageDestination'][0])
     {
-        return $this->setPartnerStorageDestination_0AsyncWithHttpInfo($partner_id, $set_partner_storage_destination_request, $contentType)
+        return $this->setPartnerStorageDestinationAsyncWithHttpInfo($partner_id, $set_partner_storage_destination_request, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -18390,21 +18390,21 @@ class PartnersApi
     }
 
     /**
-     * Operation setPartnerStorageDestination_0AsyncWithHttpInfo
+     * Operation setPartnerStorageDestinationAsyncWithHttpInfo
      *
      * Set where a partner&#39;s uploaded files are stored
      *
      * @param  string $partner_id The partner whose storage destination to set (required)
      * @param  \WidgeticApi\Model\SetPartnerStorageDestinationRequest $set_partner_storage_destination_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerStorageDestination_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerStorageDestination'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function setPartnerStorageDestination_0AsyncWithHttpInfo($partner_id, $set_partner_storage_destination_request, string $contentType = self::contentTypes['setPartnerStorageDestination_0'][0])
+    public function setPartnerStorageDestinationAsyncWithHttpInfo($partner_id, $set_partner_storage_destination_request, string $contentType = self::contentTypes['setPartnerStorageDestination'][0])
     {
         $returnType = '\WidgeticApi\Model\PartnerStorageDestinationResponse';
-        $request = $this->setPartnerStorageDestination_0Request($partner_id, $set_partner_storage_destination_request, $contentType);
+        $request = $this->setPartnerStorageDestinationRequest($partner_id, $set_partner_storage_destination_request, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -18443,29 +18443,29 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'setPartnerStorageDestination_0'
+     * Create request for operation 'setPartnerStorageDestination'
      *
      * @param  string $partner_id The partner whose storage destination to set (required)
      * @param  \WidgeticApi\Model\SetPartnerStorageDestinationRequest $set_partner_storage_destination_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerStorageDestination_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerStorageDestination'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function setPartnerStorageDestination_0Request($partner_id, $set_partner_storage_destination_request, string $contentType = self::contentTypes['setPartnerStorageDestination_0'][0])
+    public function setPartnerStorageDestinationRequest($partner_id, $set_partner_storage_destination_request, string $contentType = self::contentTypes['setPartnerStorageDestination'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling setPartnerStorageDestination_0'
+                'Missing the required parameter $partner_id when calling setPartnerStorageDestination'
             );
         }
 
         // verify the required parameter 'set_partner_storage_destination_request' is set
         if ($set_partner_storage_destination_request === null || (is_array($set_partner_storage_destination_request) && count($set_partner_storage_destination_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $set_partner_storage_destination_request when calling setPartnerStorageDestination_0'
+                'Missing the required parameter $set_partner_storage_destination_request when calling setPartnerStorageDestination'
             );
         }
 
@@ -18554,42 +18554,42 @@ class PartnersApi
     }
 
     /**
-     * Operation setPartnerWorkflowPreset_0
+     * Operation setPartnerWorkflowPreset
      *
      * Offer a workflow as a place to start, or replace what a key offers
      *
      * @param  string $partner_id The partner whose starting point to set (required)
      * @param  string $key The name your code and the picker use for the starting point (required)
      * @param  \WidgeticApi\Model\OfferWorkflowPresetRequest $offer_workflow_preset_request offer_workflow_preset_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerWorkflowPreset_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerWorkflowPreset'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\SetPartnerWorkflowPreset200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function setPartnerWorkflowPreset_0($partner_id, $key, $offer_workflow_preset_request, string $contentType = self::contentTypes['setPartnerWorkflowPreset_0'][0])
+    public function setPartnerWorkflowPreset($partner_id, $key, $offer_workflow_preset_request, string $contentType = self::contentTypes['setPartnerWorkflowPreset'][0])
     {
-        list($response) = $this->setPartnerWorkflowPreset_0WithHttpInfo($partner_id, $key, $offer_workflow_preset_request, $contentType);
+        list($response) = $this->setPartnerWorkflowPresetWithHttpInfo($partner_id, $key, $offer_workflow_preset_request, $contentType);
         return $response;
     }
 
     /**
-     * Operation setPartnerWorkflowPreset_0WithHttpInfo
+     * Operation setPartnerWorkflowPresetWithHttpInfo
      *
      * Offer a workflow as a place to start, or replace what a key offers
      *
      * @param  string $partner_id The partner whose starting point to set (required)
      * @param  string $key The name your code and the picker use for the starting point (required)
      * @param  \WidgeticApi\Model\OfferWorkflowPresetRequest $offer_workflow_preset_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerWorkflowPreset_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerWorkflowPreset'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\SetPartnerWorkflowPreset200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function setPartnerWorkflowPreset_0WithHttpInfo($partner_id, $key, $offer_workflow_preset_request, string $contentType = self::contentTypes['setPartnerWorkflowPreset_0'][0])
+    public function setPartnerWorkflowPresetWithHttpInfo($partner_id, $key, $offer_workflow_preset_request, string $contentType = self::contentTypes['setPartnerWorkflowPreset'][0])
     {
-        $request = $this->setPartnerWorkflowPreset_0Request($partner_id, $key, $offer_workflow_preset_request, $contentType);
+        $request = $this->setPartnerWorkflowPresetRequest($partner_id, $key, $offer_workflow_preset_request, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -18946,21 +18946,21 @@ class PartnersApi
     }
 
     /**
-     * Operation setPartnerWorkflowPreset_0Async
+     * Operation setPartnerWorkflowPresetAsync
      *
      * Offer a workflow as a place to start, or replace what a key offers
      *
      * @param  string $partner_id The partner whose starting point to set (required)
      * @param  string $key The name your code and the picker use for the starting point (required)
      * @param  \WidgeticApi\Model\OfferWorkflowPresetRequest $offer_workflow_preset_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerWorkflowPreset_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerWorkflowPreset'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function setPartnerWorkflowPreset_0Async($partner_id, $key, $offer_workflow_preset_request, string $contentType = self::contentTypes['setPartnerWorkflowPreset_0'][0])
+    public function setPartnerWorkflowPresetAsync($partner_id, $key, $offer_workflow_preset_request, string $contentType = self::contentTypes['setPartnerWorkflowPreset'][0])
     {
-        return $this->setPartnerWorkflowPreset_0AsyncWithHttpInfo($partner_id, $key, $offer_workflow_preset_request, $contentType)
+        return $this->setPartnerWorkflowPresetAsyncWithHttpInfo($partner_id, $key, $offer_workflow_preset_request, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -18969,22 +18969,22 @@ class PartnersApi
     }
 
     /**
-     * Operation setPartnerWorkflowPreset_0AsyncWithHttpInfo
+     * Operation setPartnerWorkflowPresetAsyncWithHttpInfo
      *
      * Offer a workflow as a place to start, or replace what a key offers
      *
      * @param  string $partner_id The partner whose starting point to set (required)
      * @param  string $key The name your code and the picker use for the starting point (required)
      * @param  \WidgeticApi\Model\OfferWorkflowPresetRequest $offer_workflow_preset_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerWorkflowPreset_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerWorkflowPreset'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function setPartnerWorkflowPreset_0AsyncWithHttpInfo($partner_id, $key, $offer_workflow_preset_request, string $contentType = self::contentTypes['setPartnerWorkflowPreset_0'][0])
+    public function setPartnerWorkflowPresetAsyncWithHttpInfo($partner_id, $key, $offer_workflow_preset_request, string $contentType = self::contentTypes['setPartnerWorkflowPreset'][0])
     {
         $returnType = '\WidgeticApi\Model\SetPartnerWorkflowPreset200Response';
-        $request = $this->setPartnerWorkflowPreset_0Request($partner_id, $key, $offer_workflow_preset_request, $contentType);
+        $request = $this->setPartnerWorkflowPresetRequest($partner_id, $key, $offer_workflow_preset_request, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -19023,40 +19023,40 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'setPartnerWorkflowPreset_0'
+     * Create request for operation 'setPartnerWorkflowPreset'
      *
      * @param  string $partner_id The partner whose starting point to set (required)
      * @param  string $key The name your code and the picker use for the starting point (required)
      * @param  \WidgeticApi\Model\OfferWorkflowPresetRequest $offer_workflow_preset_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerWorkflowPreset_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerWorkflowPreset'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function setPartnerWorkflowPreset_0Request($partner_id, $key, $offer_workflow_preset_request, string $contentType = self::contentTypes['setPartnerWorkflowPreset_0'][0])
+    public function setPartnerWorkflowPresetRequest($partner_id, $key, $offer_workflow_preset_request, string $contentType = self::contentTypes['setPartnerWorkflowPreset'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling setPartnerWorkflowPreset_0'
+                'Missing the required parameter $partner_id when calling setPartnerWorkflowPreset'
             );
         }
 
         // verify the required parameter 'key' is set
         if ($key === null || (is_array($key) && count($key) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $key when calling setPartnerWorkflowPreset_0'
+                'Missing the required parameter $key when calling setPartnerWorkflowPreset'
             );
         }
         if (!preg_match("/^[a-z0-9][a-z0-9_-]{0,63}$/", $key)) {
-            throw new \InvalidArgumentException("invalid value for \"key\" when calling PartnersApi.setPartnerWorkflowPreset_0, must conform to the pattern /^[a-z0-9][a-z0-9_-]{0,63}$/.");
+            throw new \InvalidArgumentException("invalid value for \"key\" when calling PartnersApi.setPartnerWorkflowPreset, must conform to the pattern /^[a-z0-9][a-z0-9_-]{0,63}$/.");
         }
         
         // verify the required parameter 'offer_workflow_preset_request' is set
         if ($offer_workflow_preset_request === null || (is_array($offer_workflow_preset_request) && count($offer_workflow_preset_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $offer_workflow_preset_request when calling setPartnerWorkflowPreset_0'
+                'Missing the required parameter $offer_workflow_preset_request when calling setPartnerWorkflowPreset'
             );
         }
 
@@ -19153,42 +19153,42 @@ class PartnersApi
     }
 
     /**
-     * Operation updatePartnerEntryContextSigning_0
+     * Operation updatePartnerEntryContextSigning
      *
      * Require a signed context, or stop requiring it
      *
      * @param  string $partner_id The partner whose context signing to change (required)
      * @param  \WidgeticApi\Model\UpdatePartnerEntryContextSigningRequest $update_partner_entry_context_signing_request update_partner_entry_context_signing_request (required)
      * @param  string $idempotency_key Optional: without it the call is carried out every time it is sent. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updatePartnerEntryContextSigning_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updatePartnerEntryContextSigning'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\PartnerEntryContextSigningResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function updatePartnerEntryContextSigning_0($partner_id, $update_partner_entry_context_signing_request, $idempotency_key = null, string $contentType = self::contentTypes['updatePartnerEntryContextSigning_0'][0])
+    public function updatePartnerEntryContextSigning($partner_id, $update_partner_entry_context_signing_request, $idempotency_key = null, string $contentType = self::contentTypes['updatePartnerEntryContextSigning'][0])
     {
-        list($response) = $this->updatePartnerEntryContextSigning_0WithHttpInfo($partner_id, $update_partner_entry_context_signing_request, $idempotency_key, $contentType);
+        list($response) = $this->updatePartnerEntryContextSigningWithHttpInfo($partner_id, $update_partner_entry_context_signing_request, $idempotency_key, $contentType);
         return $response;
     }
 
     /**
-     * Operation updatePartnerEntryContextSigning_0WithHttpInfo
+     * Operation updatePartnerEntryContextSigningWithHttpInfo
      *
      * Require a signed context, or stop requiring it
      *
      * @param  string $partner_id The partner whose context signing to change (required)
      * @param  \WidgeticApi\Model\UpdatePartnerEntryContextSigningRequest $update_partner_entry_context_signing_request (required)
      * @param  string $idempotency_key Optional: without it the call is carried out every time it is sent. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updatePartnerEntryContextSigning_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updatePartnerEntryContextSigning'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\PartnerEntryContextSigningResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updatePartnerEntryContextSigning_0WithHttpInfo($partner_id, $update_partner_entry_context_signing_request, $idempotency_key = null, string $contentType = self::contentTypes['updatePartnerEntryContextSigning_0'][0])
+    public function updatePartnerEntryContextSigningWithHttpInfo($partner_id, $update_partner_entry_context_signing_request, $idempotency_key = null, string $contentType = self::contentTypes['updatePartnerEntryContextSigning'][0])
     {
-        $request = $this->updatePartnerEntryContextSigning_0Request($partner_id, $update_partner_entry_context_signing_request, $idempotency_key, $contentType);
+        $request = $this->updatePartnerEntryContextSigningRequest($partner_id, $update_partner_entry_context_signing_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -19545,21 +19545,21 @@ class PartnersApi
     }
 
     /**
-     * Operation updatePartnerEntryContextSigning_0Async
+     * Operation updatePartnerEntryContextSigningAsync
      *
      * Require a signed context, or stop requiring it
      *
      * @param  string $partner_id The partner whose context signing to change (required)
      * @param  \WidgeticApi\Model\UpdatePartnerEntryContextSigningRequest $update_partner_entry_context_signing_request (required)
      * @param  string $idempotency_key Optional: without it the call is carried out every time it is sent. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updatePartnerEntryContextSigning_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updatePartnerEntryContextSigning'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updatePartnerEntryContextSigning_0Async($partner_id, $update_partner_entry_context_signing_request, $idempotency_key = null, string $contentType = self::contentTypes['updatePartnerEntryContextSigning_0'][0])
+    public function updatePartnerEntryContextSigningAsync($partner_id, $update_partner_entry_context_signing_request, $idempotency_key = null, string $contentType = self::contentTypes['updatePartnerEntryContextSigning'][0])
     {
-        return $this->updatePartnerEntryContextSigning_0AsyncWithHttpInfo($partner_id, $update_partner_entry_context_signing_request, $idempotency_key, $contentType)
+        return $this->updatePartnerEntryContextSigningAsyncWithHttpInfo($partner_id, $update_partner_entry_context_signing_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -19568,22 +19568,22 @@ class PartnersApi
     }
 
     /**
-     * Operation updatePartnerEntryContextSigning_0AsyncWithHttpInfo
+     * Operation updatePartnerEntryContextSigningAsyncWithHttpInfo
      *
      * Require a signed context, or stop requiring it
      *
      * @param  string $partner_id The partner whose context signing to change (required)
      * @param  \WidgeticApi\Model\UpdatePartnerEntryContextSigningRequest $update_partner_entry_context_signing_request (required)
      * @param  string $idempotency_key Optional: without it the call is carried out every time it is sent. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updatePartnerEntryContextSigning_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updatePartnerEntryContextSigning'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updatePartnerEntryContextSigning_0AsyncWithHttpInfo($partner_id, $update_partner_entry_context_signing_request, $idempotency_key = null, string $contentType = self::contentTypes['updatePartnerEntryContextSigning_0'][0])
+    public function updatePartnerEntryContextSigningAsyncWithHttpInfo($partner_id, $update_partner_entry_context_signing_request, $idempotency_key = null, string $contentType = self::contentTypes['updatePartnerEntryContextSigning'][0])
     {
         $returnType = '\WidgeticApi\Model\PartnerEntryContextSigningResponse';
-        $request = $this->updatePartnerEntryContextSigning_0Request($partner_id, $update_partner_entry_context_signing_request, $idempotency_key, $contentType);
+        $request = $this->updatePartnerEntryContextSigningRequest($partner_id, $update_partner_entry_context_signing_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -19622,41 +19622,41 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'updatePartnerEntryContextSigning_0'
+     * Create request for operation 'updatePartnerEntryContextSigning'
      *
      * @param  string $partner_id The partner whose context signing to change (required)
      * @param  \WidgeticApi\Model\UpdatePartnerEntryContextSigningRequest $update_partner_entry_context_signing_request (required)
      * @param  string $idempotency_key Optional: without it the call is carried out every time it is sent. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updatePartnerEntryContextSigning_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updatePartnerEntryContextSigning'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updatePartnerEntryContextSigning_0Request($partner_id, $update_partner_entry_context_signing_request, $idempotency_key = null, string $contentType = self::contentTypes['updatePartnerEntryContextSigning_0'][0])
+    public function updatePartnerEntryContextSigningRequest($partner_id, $update_partner_entry_context_signing_request, $idempotency_key = null, string $contentType = self::contentTypes['updatePartnerEntryContextSigning'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling updatePartnerEntryContextSigning_0'
+                'Missing the required parameter $partner_id when calling updatePartnerEntryContextSigning'
             );
         }
 
         // verify the required parameter 'update_partner_entry_context_signing_request' is set
         if ($update_partner_entry_context_signing_request === null || (is_array($update_partner_entry_context_signing_request) && count($update_partner_entry_context_signing_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $update_partner_entry_context_signing_request when calling updatePartnerEntryContextSigning_0'
+                'Missing the required parameter $update_partner_entry_context_signing_request when calling updatePartnerEntryContextSigning'
             );
         }
 
         if ($idempotency_key !== null && strlen($idempotency_key) > 50) {
-            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PartnersApi.updatePartnerEntryContextSigning_0, must be smaller than or equal to 50.');
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PartnersApi.updatePartnerEntryContextSigning, must be smaller than or equal to 50.');
         }
         if ($idempotency_key !== null && strlen($idempotency_key) < 8) {
-            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PartnersApi.updatePartnerEntryContextSigning_0, must be bigger than or equal to 8.');
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PartnersApi.updatePartnerEntryContextSigning, must be bigger than or equal to 8.');
         }
         if ($idempotency_key !== null && !preg_match("/^[a-zA-Z0-9_-]{8,50}$/", $idempotency_key)) {
-            throw new \InvalidArgumentException("invalid value for \"idempotency_key\" when calling PartnersApi.updatePartnerEntryContextSigning_0, must conform to the pattern /^[a-zA-Z0-9_-]{8,50}$/.");
+            throw new \InvalidArgumentException("invalid value for \"idempotency_key\" when calling PartnersApi.updatePartnerEntryContextSigning, must conform to the pattern /^[a-zA-Z0-9_-]{8,50}$/.");
         }
         
 
@@ -19748,42 +19748,42 @@ class PartnersApi
     }
 
     /**
-     * Operation updatePartnerNotificationSettings_0
+     * Operation updatePartnerNotificationSettings
      *
      * Choose where your notifications go
      *
      * @param  string $partner_id The partner whose notification settings to change (required)
      * @param  \WidgeticApi\Model\UpdatePartnerNotificationSettingsRequest $update_partner_notification_settings_request update_partner_notification_settings_request (required)
      * @param  string $idempotency_key Optional: without it the call is carried out every time it is sent. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updatePartnerNotificationSettings_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updatePartnerNotificationSettings'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\PartnerNotificationSettingsChangeResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function updatePartnerNotificationSettings_0($partner_id, $update_partner_notification_settings_request, $idempotency_key = null, string $contentType = self::contentTypes['updatePartnerNotificationSettings_0'][0])
+    public function updatePartnerNotificationSettings($partner_id, $update_partner_notification_settings_request, $idempotency_key = null, string $contentType = self::contentTypes['updatePartnerNotificationSettings'][0])
     {
-        list($response) = $this->updatePartnerNotificationSettings_0WithHttpInfo($partner_id, $update_partner_notification_settings_request, $idempotency_key, $contentType);
+        list($response) = $this->updatePartnerNotificationSettingsWithHttpInfo($partner_id, $update_partner_notification_settings_request, $idempotency_key, $contentType);
         return $response;
     }
 
     /**
-     * Operation updatePartnerNotificationSettings_0WithHttpInfo
+     * Operation updatePartnerNotificationSettingsWithHttpInfo
      *
      * Choose where your notifications go
      *
      * @param  string $partner_id The partner whose notification settings to change (required)
      * @param  \WidgeticApi\Model\UpdatePartnerNotificationSettingsRequest $update_partner_notification_settings_request (required)
      * @param  string $idempotency_key Optional: without it the call is carried out every time it is sent. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updatePartnerNotificationSettings_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updatePartnerNotificationSettings'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\PartnerNotificationSettingsChangeResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updatePartnerNotificationSettings_0WithHttpInfo($partner_id, $update_partner_notification_settings_request, $idempotency_key = null, string $contentType = self::contentTypes['updatePartnerNotificationSettings_0'][0])
+    public function updatePartnerNotificationSettingsWithHttpInfo($partner_id, $update_partner_notification_settings_request, $idempotency_key = null, string $contentType = self::contentTypes['updatePartnerNotificationSettings'][0])
     {
-        $request = $this->updatePartnerNotificationSettings_0Request($partner_id, $update_partner_notification_settings_request, $idempotency_key, $contentType);
+        $request = $this->updatePartnerNotificationSettingsRequest($partner_id, $update_partner_notification_settings_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -20105,21 +20105,21 @@ class PartnersApi
     }
 
     /**
-     * Operation updatePartnerNotificationSettings_0Async
+     * Operation updatePartnerNotificationSettingsAsync
      *
      * Choose where your notifications go
      *
      * @param  string $partner_id The partner whose notification settings to change (required)
      * @param  \WidgeticApi\Model\UpdatePartnerNotificationSettingsRequest $update_partner_notification_settings_request (required)
      * @param  string $idempotency_key Optional: without it the call is carried out every time it is sent. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updatePartnerNotificationSettings_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updatePartnerNotificationSettings'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updatePartnerNotificationSettings_0Async($partner_id, $update_partner_notification_settings_request, $idempotency_key = null, string $contentType = self::contentTypes['updatePartnerNotificationSettings_0'][0])
+    public function updatePartnerNotificationSettingsAsync($partner_id, $update_partner_notification_settings_request, $idempotency_key = null, string $contentType = self::contentTypes['updatePartnerNotificationSettings'][0])
     {
-        return $this->updatePartnerNotificationSettings_0AsyncWithHttpInfo($partner_id, $update_partner_notification_settings_request, $idempotency_key, $contentType)
+        return $this->updatePartnerNotificationSettingsAsyncWithHttpInfo($partner_id, $update_partner_notification_settings_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -20128,22 +20128,22 @@ class PartnersApi
     }
 
     /**
-     * Operation updatePartnerNotificationSettings_0AsyncWithHttpInfo
+     * Operation updatePartnerNotificationSettingsAsyncWithHttpInfo
      *
      * Choose where your notifications go
      *
      * @param  string $partner_id The partner whose notification settings to change (required)
      * @param  \WidgeticApi\Model\UpdatePartnerNotificationSettingsRequest $update_partner_notification_settings_request (required)
      * @param  string $idempotency_key Optional: without it the call is carried out every time it is sent. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updatePartnerNotificationSettings_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updatePartnerNotificationSettings'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updatePartnerNotificationSettings_0AsyncWithHttpInfo($partner_id, $update_partner_notification_settings_request, $idempotency_key = null, string $contentType = self::contentTypes['updatePartnerNotificationSettings_0'][0])
+    public function updatePartnerNotificationSettingsAsyncWithHttpInfo($partner_id, $update_partner_notification_settings_request, $idempotency_key = null, string $contentType = self::contentTypes['updatePartnerNotificationSettings'][0])
     {
         $returnType = '\WidgeticApi\Model\PartnerNotificationSettingsChangeResponse';
-        $request = $this->updatePartnerNotificationSettings_0Request($partner_id, $update_partner_notification_settings_request, $idempotency_key, $contentType);
+        $request = $this->updatePartnerNotificationSettingsRequest($partner_id, $update_partner_notification_settings_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -20182,41 +20182,41 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'updatePartnerNotificationSettings_0'
+     * Create request for operation 'updatePartnerNotificationSettings'
      *
      * @param  string $partner_id The partner whose notification settings to change (required)
      * @param  \WidgeticApi\Model\UpdatePartnerNotificationSettingsRequest $update_partner_notification_settings_request (required)
      * @param  string $idempotency_key Optional: without it the call is carried out every time it is sent. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updatePartnerNotificationSettings_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updatePartnerNotificationSettings'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updatePartnerNotificationSettings_0Request($partner_id, $update_partner_notification_settings_request, $idempotency_key = null, string $contentType = self::contentTypes['updatePartnerNotificationSettings_0'][0])
+    public function updatePartnerNotificationSettingsRequest($partner_id, $update_partner_notification_settings_request, $idempotency_key = null, string $contentType = self::contentTypes['updatePartnerNotificationSettings'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling updatePartnerNotificationSettings_0'
+                'Missing the required parameter $partner_id when calling updatePartnerNotificationSettings'
             );
         }
 
         // verify the required parameter 'update_partner_notification_settings_request' is set
         if ($update_partner_notification_settings_request === null || (is_array($update_partner_notification_settings_request) && count($update_partner_notification_settings_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $update_partner_notification_settings_request when calling updatePartnerNotificationSettings_0'
+                'Missing the required parameter $update_partner_notification_settings_request when calling updatePartnerNotificationSettings'
             );
         }
 
         if ($idempotency_key !== null && strlen($idempotency_key) > 50) {
-            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PartnersApi.updatePartnerNotificationSettings_0, must be smaller than or equal to 50.');
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PartnersApi.updatePartnerNotificationSettings, must be smaller than or equal to 50.');
         }
         if ($idempotency_key !== null && strlen($idempotency_key) < 8) {
-            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PartnersApi.updatePartnerNotificationSettings_0, must be bigger than or equal to 8.');
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PartnersApi.updatePartnerNotificationSettings, must be bigger than or equal to 8.');
         }
         if ($idempotency_key !== null && !preg_match("/^[a-zA-Z0-9_-]{8,50}$/", $idempotency_key)) {
-            throw new \InvalidArgumentException("invalid value for \"idempotency_key\" when calling PartnersApi.updatePartnerNotificationSettings_0, must conform to the pattern /^[a-zA-Z0-9_-]{8,50}$/.");
+            throw new \InvalidArgumentException("invalid value for \"idempotency_key\" when calling PartnersApi.updatePartnerNotificationSettings, must conform to the pattern /^[a-zA-Z0-9_-]{8,50}$/.");
         }
         
 
@@ -20308,38 +20308,38 @@ class PartnersApi
     }
 
     /**
-     * Operation verifyPartnerDataDatabase_0
+     * Operation verifyPartnerDataDatabase
      *
      * Check that a partner&#39;s own database still works
      *
      * @param  string $partner_id The partner whose database to check (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['verifyPartnerDataDatabase_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['verifyPartnerDataDatabase'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\PartnerDataDatabaseResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function verifyPartnerDataDatabase_0($partner_id, string $contentType = self::contentTypes['verifyPartnerDataDatabase_0'][0])
+    public function verifyPartnerDataDatabase($partner_id, string $contentType = self::contentTypes['verifyPartnerDataDatabase'][0])
     {
-        list($response) = $this->verifyPartnerDataDatabase_0WithHttpInfo($partner_id, $contentType);
+        list($response) = $this->verifyPartnerDataDatabaseWithHttpInfo($partner_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation verifyPartnerDataDatabase_0WithHttpInfo
+     * Operation verifyPartnerDataDatabaseWithHttpInfo
      *
      * Check that a partner&#39;s own database still works
      *
      * @param  string $partner_id The partner whose database to check (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['verifyPartnerDataDatabase_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['verifyPartnerDataDatabase'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\PartnerDataDatabaseResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function verifyPartnerDataDatabase_0WithHttpInfo($partner_id, string $contentType = self::contentTypes['verifyPartnerDataDatabase_0'][0])
+    public function verifyPartnerDataDatabaseWithHttpInfo($partner_id, string $contentType = self::contentTypes['verifyPartnerDataDatabase'][0])
     {
-        $request = $this->verifyPartnerDataDatabase_0Request($partner_id, $contentType);
+        $request = $this->verifyPartnerDataDatabaseRequest($partner_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -20661,19 +20661,19 @@ class PartnersApi
     }
 
     /**
-     * Operation verifyPartnerDataDatabase_0Async
+     * Operation verifyPartnerDataDatabaseAsync
      *
      * Check that a partner&#39;s own database still works
      *
      * @param  string $partner_id The partner whose database to check (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['verifyPartnerDataDatabase_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['verifyPartnerDataDatabase'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function verifyPartnerDataDatabase_0Async($partner_id, string $contentType = self::contentTypes['verifyPartnerDataDatabase_0'][0])
+    public function verifyPartnerDataDatabaseAsync($partner_id, string $contentType = self::contentTypes['verifyPartnerDataDatabase'][0])
     {
-        return $this->verifyPartnerDataDatabase_0AsyncWithHttpInfo($partner_id, $contentType)
+        return $this->verifyPartnerDataDatabaseAsyncWithHttpInfo($partner_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -20682,20 +20682,20 @@ class PartnersApi
     }
 
     /**
-     * Operation verifyPartnerDataDatabase_0AsyncWithHttpInfo
+     * Operation verifyPartnerDataDatabaseAsyncWithHttpInfo
      *
      * Check that a partner&#39;s own database still works
      *
      * @param  string $partner_id The partner whose database to check (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['verifyPartnerDataDatabase_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['verifyPartnerDataDatabase'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function verifyPartnerDataDatabase_0AsyncWithHttpInfo($partner_id, string $contentType = self::contentTypes['verifyPartnerDataDatabase_0'][0])
+    public function verifyPartnerDataDatabaseAsyncWithHttpInfo($partner_id, string $contentType = self::contentTypes['verifyPartnerDataDatabase'][0])
     {
         $returnType = '\WidgeticApi\Model\PartnerDataDatabaseResponse';
-        $request = $this->verifyPartnerDataDatabase_0Request($partner_id, $contentType);
+        $request = $this->verifyPartnerDataDatabaseRequest($partner_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -20734,21 +20734,21 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'verifyPartnerDataDatabase_0'
+     * Create request for operation 'verifyPartnerDataDatabase'
      *
      * @param  string $partner_id The partner whose database to check (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['verifyPartnerDataDatabase_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['verifyPartnerDataDatabase'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function verifyPartnerDataDatabase_0Request($partner_id, string $contentType = self::contentTypes['verifyPartnerDataDatabase_0'][0])
+    public function verifyPartnerDataDatabaseRequest($partner_id, string $contentType = self::contentTypes['verifyPartnerDataDatabase'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling verifyPartnerDataDatabase_0'
+                'Missing the required parameter $partner_id when calling verifyPartnerDataDatabase'
             );
         }
 
@@ -20830,38 +20830,38 @@ class PartnersApi
     }
 
     /**
-     * Operation verifyPartnerStorageDestination_0
+     * Operation verifyPartnerStorageDestination
      *
      * Check that a partner&#39;s storage destination still works
      *
      * @param  string $partner_id The partner whose storage destination to check (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['verifyPartnerStorageDestination_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['verifyPartnerStorageDestination'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\PartnerStorageDestinationResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function verifyPartnerStorageDestination_0($partner_id, string $contentType = self::contentTypes['verifyPartnerStorageDestination_0'][0])
+    public function verifyPartnerStorageDestination($partner_id, string $contentType = self::contentTypes['verifyPartnerStorageDestination'][0])
     {
-        list($response) = $this->verifyPartnerStorageDestination_0WithHttpInfo($partner_id, $contentType);
+        list($response) = $this->verifyPartnerStorageDestinationWithHttpInfo($partner_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation verifyPartnerStorageDestination_0WithHttpInfo
+     * Operation verifyPartnerStorageDestinationWithHttpInfo
      *
      * Check that a partner&#39;s storage destination still works
      *
      * @param  string $partner_id The partner whose storage destination to check (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['verifyPartnerStorageDestination_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['verifyPartnerStorageDestination'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\PartnerStorageDestinationResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function verifyPartnerStorageDestination_0WithHttpInfo($partner_id, string $contentType = self::contentTypes['verifyPartnerStorageDestination_0'][0])
+    public function verifyPartnerStorageDestinationWithHttpInfo($partner_id, string $contentType = self::contentTypes['verifyPartnerStorageDestination'][0])
     {
-        $request = $this->verifyPartnerStorageDestination_0Request($partner_id, $contentType);
+        $request = $this->verifyPartnerStorageDestinationRequest($partner_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -21183,19 +21183,19 @@ class PartnersApi
     }
 
     /**
-     * Operation verifyPartnerStorageDestination_0Async
+     * Operation verifyPartnerStorageDestinationAsync
      *
      * Check that a partner&#39;s storage destination still works
      *
      * @param  string $partner_id The partner whose storage destination to check (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['verifyPartnerStorageDestination_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['verifyPartnerStorageDestination'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function verifyPartnerStorageDestination_0Async($partner_id, string $contentType = self::contentTypes['verifyPartnerStorageDestination_0'][0])
+    public function verifyPartnerStorageDestinationAsync($partner_id, string $contentType = self::contentTypes['verifyPartnerStorageDestination'][0])
     {
-        return $this->verifyPartnerStorageDestination_0AsyncWithHttpInfo($partner_id, $contentType)
+        return $this->verifyPartnerStorageDestinationAsyncWithHttpInfo($partner_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -21204,20 +21204,20 @@ class PartnersApi
     }
 
     /**
-     * Operation verifyPartnerStorageDestination_0AsyncWithHttpInfo
+     * Operation verifyPartnerStorageDestinationAsyncWithHttpInfo
      *
      * Check that a partner&#39;s storage destination still works
      *
      * @param  string $partner_id The partner whose storage destination to check (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['verifyPartnerStorageDestination_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['verifyPartnerStorageDestination'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function verifyPartnerStorageDestination_0AsyncWithHttpInfo($partner_id, string $contentType = self::contentTypes['verifyPartnerStorageDestination_0'][0])
+    public function verifyPartnerStorageDestinationAsyncWithHttpInfo($partner_id, string $contentType = self::contentTypes['verifyPartnerStorageDestination'][0])
     {
         $returnType = '\WidgeticApi\Model\PartnerStorageDestinationResponse';
-        $request = $this->verifyPartnerStorageDestination_0Request($partner_id, $contentType);
+        $request = $this->verifyPartnerStorageDestinationRequest($partner_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -21256,21 +21256,21 @@ class PartnersApi
     }
 
     /**
-     * Create request for operation 'verifyPartnerStorageDestination_0'
+     * Create request for operation 'verifyPartnerStorageDestination'
      *
      * @param  string $partner_id The partner whose storage destination to check (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['verifyPartnerStorageDestination_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['verifyPartnerStorageDestination'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function verifyPartnerStorageDestination_0Request($partner_id, string $contentType = self::contentTypes['verifyPartnerStorageDestination_0'][0])
+    public function verifyPartnerStorageDestinationRequest($partner_id, string $contentType = self::contentTypes['verifyPartnerStorageDestination'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling verifyPartnerStorageDestination_0'
+                'Missing the required parameter $partner_id when calling verifyPartnerStorageDestination'
             );
         }
 

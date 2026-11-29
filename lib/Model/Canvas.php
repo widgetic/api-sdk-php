@@ -64,7 +64,8 @@ class Canvas implements ModelInterface, ArrayAccess, \JsonSerializable
         'primary_widget_id' => 'string',
         'managed_user_id' => 'string',
         'created_at' => '\DateTime',
-        'updated_at' => '\DateTime'
+        'updated_at' => '\DateTime',
+        'active_operation' => '\WidgeticApi\Model\CanvasActiveOperation'
     ];
 
     /**
@@ -82,7 +83,8 @@ class Canvas implements ModelInterface, ArrayAccess, \JsonSerializable
         'primary_widget_id' => 'uuid',
         'managed_user_id' => 'uuid',
         'created_at' => 'date-time',
-        'updated_at' => 'date-time'
+        'updated_at' => 'date-time',
+        'active_operation' => null
     ];
 
     /**
@@ -98,7 +100,8 @@ class Canvas implements ModelInterface, ArrayAccess, \JsonSerializable
         'primary_widget_id' => true,
         'managed_user_id' => true,
         'created_at' => false,
-        'updated_at' => false
+        'updated_at' => false,
+        'active_operation' => false
     ];
 
     /**
@@ -194,7 +197,8 @@ class Canvas implements ModelInterface, ArrayAccess, \JsonSerializable
         'primary_widget_id' => 'primaryWidgetId',
         'managed_user_id' => 'managedUserId',
         'created_at' => 'createdAt',
-        'updated_at' => 'updatedAt'
+        'updated_at' => 'updatedAt',
+        'active_operation' => 'activeOperation'
     ];
 
     /**
@@ -210,7 +214,8 @@ class Canvas implements ModelInterface, ArrayAccess, \JsonSerializable
         'primary_widget_id' => 'setPrimaryWidgetId',
         'managed_user_id' => 'setManagedUserId',
         'created_at' => 'setCreatedAt',
-        'updated_at' => 'setUpdatedAt'
+        'updated_at' => 'setUpdatedAt',
+        'active_operation' => 'setActiveOperation'
     ];
 
     /**
@@ -226,7 +231,8 @@ class Canvas implements ModelInterface, ArrayAccess, \JsonSerializable
         'primary_widget_id' => 'getPrimaryWidgetId',
         'managed_user_id' => 'getManagedUserId',
         'created_at' => 'getCreatedAt',
-        'updated_at' => 'getUpdatedAt'
+        'updated_at' => 'getUpdatedAt',
+        'active_operation' => 'getActiveOperation'
     ];
 
     /**
@@ -294,6 +300,7 @@ class Canvas implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('managed_user_id', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
         $this->setIfExists('updated_at', $data ?? [], null);
+        $this->setIfExists('active_operation', $data ?? [], null);
     }
 
     /**
@@ -576,6 +583,33 @@ class Canvas implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable updated_at cannot be null');
         }
         $this->container['updated_at'] = $updated_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets active_operation
+     *
+     * @return \WidgeticApi\Model\CanvasActiveOperation|null
+     */
+    public function getActiveOperation()
+    {
+        return $this->container['active_operation'];
+    }
+
+    /**
+     * Sets active_operation
+     *
+     * @param \WidgeticApi\Model\CanvasActiveOperation|null $active_operation active_operation
+     *
+     * @return self
+     */
+    public function setActiveOperation($active_operation)
+    {
+        if (is_null($active_operation)) {
+            throw new \InvalidArgumentException('non-nullable active_operation cannot be null');
+        }
+        $this->container['active_operation'] = $active_operation;
 
         return $this;
     }

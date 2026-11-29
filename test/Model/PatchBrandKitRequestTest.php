@@ -98,6 +98,15 @@ class PatchBrandKitRequestTest extends TestCase
     }
 
     /**
+     * Test attribute "text_styles"
+     */
+    public function testPropertyTextStyles()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "spacing"
      */
     public function testPropertySpacing()

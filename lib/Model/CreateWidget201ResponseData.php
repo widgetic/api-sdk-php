@@ -69,11 +69,14 @@ class CreateWidget201ResponseData implements ModelInterface, ArrayAccess, \JsonS
         'created_at' => '\DateTime',
         'updated_at' => '\DateTime',
         'js_path' => 'string',
+        'thumbnail_svg' => 'string',
         'canvas_id' => 'string',
         'repo_id' => 'string',
         'database_id' => 'string',
         'version' => 'float',
         'last_commit_sha' => 'string',
+        'has_unpublished_changes' => 'bool',
+        'published_at' => '\DateTime',
         'organization_id' => 'string',
         'project_folder' => 'string',
         'workspace_type' => 'string',
@@ -101,11 +104,14 @@ class CreateWidget201ResponseData implements ModelInterface, ArrayAccess, \JsonS
         'created_at' => 'date-time',
         'updated_at' => 'date-time',
         'js_path' => null,
+        'thumbnail_svg' => null,
         'canvas_id' => 'uuid',
         'repo_id' => null,
         'database_id' => null,
         'version' => 'float',
         'last_commit_sha' => null,
+        'has_unpublished_changes' => null,
+        'published_at' => 'date-time',
         'organization_id' => 'uuid',
         'project_folder' => null,
         'workspace_type' => null,
@@ -131,11 +137,14 @@ class CreateWidget201ResponseData implements ModelInterface, ArrayAccess, \JsonS
         'created_at' => false,
         'updated_at' => false,
         'js_path' => true,
+        'thumbnail_svg' => true,
         'canvas_id' => true,
         'repo_id' => true,
         'database_id' => true,
         'version' => true,
         'last_commit_sha' => true,
+        'has_unpublished_changes' => false,
+        'published_at' => true,
         'organization_id' => true,
         'project_folder' => true,
         'workspace_type' => true,
@@ -241,11 +250,14 @@ class CreateWidget201ResponseData implements ModelInterface, ArrayAccess, \JsonS
         'created_at' => 'createdAt',
         'updated_at' => 'updatedAt',
         'js_path' => 'jsPath',
+        'thumbnail_svg' => 'thumbnailSvg',
         'canvas_id' => 'canvasId',
         'repo_id' => 'repoId',
         'database_id' => 'databaseId',
         'version' => 'version',
         'last_commit_sha' => 'lastCommitSha',
+        'has_unpublished_changes' => 'hasUnpublishedChanges',
+        'published_at' => 'publishedAt',
         'organization_id' => 'organizationId',
         'project_folder' => 'projectFolder',
         'workspace_type' => 'workspaceType',
@@ -271,11 +283,14 @@ class CreateWidget201ResponseData implements ModelInterface, ArrayAccess, \JsonS
         'created_at' => 'setCreatedAt',
         'updated_at' => 'setUpdatedAt',
         'js_path' => 'setJsPath',
+        'thumbnail_svg' => 'setThumbnailSvg',
         'canvas_id' => 'setCanvasId',
         'repo_id' => 'setRepoId',
         'database_id' => 'setDatabaseId',
         'version' => 'setVersion',
         'last_commit_sha' => 'setLastCommitSha',
+        'has_unpublished_changes' => 'setHasUnpublishedChanges',
+        'published_at' => 'setPublishedAt',
         'organization_id' => 'setOrganizationId',
         'project_folder' => 'setProjectFolder',
         'workspace_type' => 'setWorkspaceType',
@@ -301,11 +316,14 @@ class CreateWidget201ResponseData implements ModelInterface, ArrayAccess, \JsonS
         'created_at' => 'getCreatedAt',
         'updated_at' => 'getUpdatedAt',
         'js_path' => 'getJsPath',
+        'thumbnail_svg' => 'getThumbnailSvg',
         'canvas_id' => 'getCanvasId',
         'repo_id' => 'getRepoId',
         'database_id' => 'getDatabaseId',
         'version' => 'getVersion',
         'last_commit_sha' => 'getLastCommitSha',
+        'has_unpublished_changes' => 'getHasUnpublishedChanges',
+        'published_at' => 'getPublishedAt',
         'organization_id' => 'getOrganizationId',
         'project_folder' => 'getProjectFolder',
         'workspace_type' => 'getWorkspaceType',
@@ -397,11 +415,14 @@ class CreateWidget201ResponseData implements ModelInterface, ArrayAccess, \JsonS
         $this->setIfExists('created_at', $data ?? [], null);
         $this->setIfExists('updated_at', $data ?? [], null);
         $this->setIfExists('js_path', $data ?? [], null);
+        $this->setIfExists('thumbnail_svg', $data ?? [], null);
         $this->setIfExists('canvas_id', $data ?? [], null);
         $this->setIfExists('repo_id', $data ?? [], null);
         $this->setIfExists('database_id', $data ?? [], null);
         $this->setIfExists('version', $data ?? [], null);
         $this->setIfExists('last_commit_sha', $data ?? [], null);
+        $this->setIfExists('has_unpublished_changes', $data ?? [], null);
+        $this->setIfExists('published_at', $data ?? [], null);
         $this->setIfExists('organization_id', $data ?? [], null);
         $this->setIfExists('project_folder', $data ?? [], null);
         $this->setIfExists('workspace_type', $data ?? [], null);
@@ -435,6 +456,10 @@ class CreateWidget201ResponseData implements ModelInterface, ArrayAccess, \JsonS
     public function listInvalidProperties()
     {
         $invalidProperties = [];
+
+        if (!is_null($this->container['thumbnail_svg']) && (mb_strlen($this->container['thumbnail_svg']) > 1200)) {
+            $invalidProperties[] = "invalid value for 'thumbnail_svg', the character length must be smaller than or equal to 1200.";
+        }
 
         $allowedValues = $this->getWorkspaceTypeAllowableValues();
         if (!is_null($this->container['workspace_type']) && !in_array($this->container['workspace_type'], $allowedValues, true)) {
@@ -806,6 +831,44 @@ class CreateWidget201ResponseData implements ModelInterface, ArrayAccess, \JsonS
     }
 
     /**
+     * Gets thumbnail_svg
+     *
+     * @return string|null
+     */
+    public function getThumbnailSvg()
+    {
+        return $this->container['thumbnail_svg'];
+    }
+
+    /**
+     * Sets thumbnail_svg
+     *
+     * @param string|null $thumbnail_svg A small line drawing of the widget, as an SVG on a 32 x 32 canvas (a few flat shapes only, drawn in currentColor, no script, style, text, link or image). Show it as a mask, 32 pixels wide, in the middle of the standard grey tile, in the darker grey. Null until one is drawn.
+     *
+     * @return self
+     */
+    public function setThumbnailSvg($thumbnail_svg)
+    {
+        if (is_null($thumbnail_svg)) {
+            array_push($this->openAPINullablesSetToNull, 'thumbnail_svg');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('thumbnail_svg', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($thumbnail_svg) && (mb_strlen($thumbnail_svg) > 1200)) {
+            throw new \InvalidArgumentException('invalid length for $thumbnail_svg when calling CreateWidget201ResponseData., must be smaller than or equal to 1200.');
+        }
+
+        $this->container['thumbnail_svg'] = $thumbnail_svg;
+
+        return $this;
+    }
+
+    /**
      * Gets canvas_id
      *
      * @return string|null
@@ -971,6 +1034,67 @@ class CreateWidget201ResponseData implements ModelInterface, ArrayAccess, \JsonS
             }
         }
         $this->container['last_commit_sha'] = $last_commit_sha;
+
+        return $this;
+    }
+
+    /**
+     * Gets has_unpublished_changes
+     *
+     * @return bool|null
+     */
+    public function getHasUnpublishedChanges()
+    {
+        return $this->container['has_unpublished_changes'];
+    }
+
+    /**
+     * Sets has_unpublished_changes
+     *
+     * @param bool|null $has_unpublished_changes True when the widget was published at least once and the latest saved commit differs from the published commit. Never-published drafts are false.
+     *
+     * @return self
+     */
+    public function setHasUnpublishedChanges($has_unpublished_changes)
+    {
+        if (is_null($has_unpublished_changes)) {
+            throw new \InvalidArgumentException('non-nullable has_unpublished_changes cannot be null');
+        }
+        $this->container['has_unpublished_changes'] = $has_unpublished_changes;
+
+        return $this;
+    }
+
+    /**
+     * Gets published_at
+     *
+     * @return \DateTime|null
+     */
+    public function getPublishedAt()
+    {
+        return $this->container['published_at'];
+    }
+
+    /**
+     * Sets published_at
+     *
+     * @param \DateTime|null $published_at ISO timestamp of the last publish, or null when the widget was never published.
+     *
+     * @return self
+     */
+    public function setPublishedAt($published_at)
+    {
+        if (is_null($published_at)) {
+            array_push($this->openAPINullablesSetToNull, 'published_at');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('published_at', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['published_at'] = $published_at;
 
         return $this;
     }

@@ -35,7 +35,7 @@ use \WidgeticApi\ObjectSerializer;
  * WorkflowDetailAllOfLastEditedBy Class Doc Comment
  *
  * @category Class
- * @description Who made the latest change to a workflow of an organization workspace (a team), so that a teammate who opens it can be told \&quot;Anna changed this at 14:32\&quot;. &#x60;null&#x60; when nobody can be named (a change made before this was recorded). Left out for a workflow of a personal workspace, and whenever it cannot be read just now. A save that someone else got ahead of says it in &#x60;details&#x60; of its 409.
+ * @description Who made the latest change to a workflow of a team workspace, so that a teammate who opens it can be told \&quot;Anna changed this at 14:32\&quot;. &#x60;null&#x60; when nobody can be named (a change made before this was recorded). Left out for a workflow made for one of your managed users, and whenever it cannot be read just now. A save that someone else got ahead of says it in &#x60;details&#x60; of its 409.
  * @package  WidgeticApi
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

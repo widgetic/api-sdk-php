@@ -640,7 +640,7 @@ class BrandKitView implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets warnings
      *
-     * @param string[]|null $warnings Things worth fixing in the saved colors, such as a text color that is hard to read on the background. The kit is saved either way.
+     * @param string[]|null $warnings Things worth fixing in the saved kit, such as a text color that is hard to read on the background, or fonts by role that are not used because the kit has text styles. The kit is saved either way.
      *
      * @return self
      */

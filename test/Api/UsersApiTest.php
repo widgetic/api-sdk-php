@@ -72,156 +72,108 @@ class UsersApiTest extends TestCase
     }
 
     /**
-     * Test case for addPersonalWorkspaceDomain_0
-     *
-     * Allow a website to show your widgets.
-     *
-     */
-    public function testAddPersonalWorkspaceDomain0()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for confirmUserAdapterConnection_0
+     * Test case for confirmUserAdapterConnection
      *
      * Confirm an adapter address with the code that was emailed to it.
      *
      */
-    public function testConfirmUserAdapterConnection0()
+    public function testConfirmUserAdapterConnection()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for createUserApiKey_0
+     * Test case for createUserApiKey
      *
      * Create an API key.
      *
      */
-    public function testCreateUserApiKey0()
+    public function testCreateUserApiKey()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for deletePersonalWorkspaceDomain_0
-     *
-     * Stop allowing a website to show your widgets.
-     *
-     */
-    public function testDeletePersonalWorkspaceDomain0()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for deleteUserApiKey_0
+     * Test case for deleteUserApiKey
      *
      * Delete an API key.
      *
      */
-    public function testDeleteUserApiKey0()
+    public function testDeleteUserApiKey()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getPersonalWorkspaceDomains_0
-     *
-     * List the websites allowed to show your widgets.
-     *
-     */
-    public function testGetPersonalWorkspaceDomains0()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for getUserAdapterConnections_0
+     * Test case for getUserAdapterConnections
      *
      * See which adapter keys an account has connected.
      *
      */
-    public function testGetUserAdapterConnections0()
+    public function testGetUserAdapterConnections()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getUserApiKeyUsageLogs_0
+     * Test case for getUserApiKeyUsageLogs
      *
      * Read what an API key was used for.
      *
      */
-    public function testGetUserApiKeyUsageLogs0()
+    public function testGetUserApiKeyUsageLogs()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getUserApiKeys_0
+     * Test case for getUserApiKeys
      *
      * List the API keys of an account.
      *
      */
-    public function testGetUserApiKeys0()
+    public function testGetUserApiKeys()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for removeUserAdapterConnection_0
+     * Test case for removeUserAdapterConnection
      *
      * Remove an adapter key from an account.
      *
      */
-    public function testRemoveUserAdapterConnection0()
+    public function testRemoveUserAdapterConnection()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for setUserAdapterConnection_0
+     * Test case for setUserAdapterConnection
      *
      * Connect an adapter key to an account.
      *
      */
-    public function testSetUserAdapterConnection0()
+    public function testSetUserAdapterConnection()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for updatePersonalWorkspaceDomain_0
-     *
-     * Change a website on your list.
-     *
-     */
-    public function testUpdatePersonalWorkspaceDomain0()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for updateUserApiKey_0
+     * Test case for updateUserApiKey
      *
      * Rename an API key, or switch it off or on.
      *
      */
-    public function testUpdateUserApiKey0()
+    public function testUpdateUserApiKey()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

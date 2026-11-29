@@ -61,7 +61,8 @@ class ValidateToken200ResponseData implements ModelInterface, ArrayAccess, \Json
         'token_type' => 'string',
         'scopes' => 'string[]',
         'user_id' => 'string',
-        'expires_at' => '\DateTime'
+        'expires_at' => '\DateTime',
+        'workspace' => '\WidgeticApi\Model\ValidateToken200ResponseDataWorkspace'
     ];
 
     /**
@@ -76,7 +77,8 @@ class ValidateToken200ResponseData implements ModelInterface, ArrayAccess, \Json
         'token_type' => null,
         'scopes' => null,
         'user_id' => null,
-        'expires_at' => 'date-time'
+        'expires_at' => 'date-time',
+        'workspace' => null
     ];
 
     /**
@@ -89,7 +91,8 @@ class ValidateToken200ResponseData implements ModelInterface, ArrayAccess, \Json
         'token_type' => false,
         'scopes' => false,
         'user_id' => false,
-        'expires_at' => false
+        'expires_at' => false,
+        'workspace' => true
     ];
 
     /**
@@ -182,7 +185,8 @@ class ValidateToken200ResponseData implements ModelInterface, ArrayAccess, \Json
         'token_type' => 'tokenType',
         'scopes' => 'scopes',
         'user_id' => 'userId',
-        'expires_at' => 'expiresAt'
+        'expires_at' => 'expiresAt',
+        'workspace' => 'workspace'
     ];
 
     /**
@@ -195,7 +199,8 @@ class ValidateToken200ResponseData implements ModelInterface, ArrayAccess, \Json
         'token_type' => 'setTokenType',
         'scopes' => 'setScopes',
         'user_id' => 'setUserId',
-        'expires_at' => 'setExpiresAt'
+        'expires_at' => 'setExpiresAt',
+        'workspace' => 'setWorkspace'
     ];
 
     /**
@@ -208,7 +213,8 @@ class ValidateToken200ResponseData implements ModelInterface, ArrayAccess, \Json
         'token_type' => 'getTokenType',
         'scopes' => 'getScopes',
         'user_id' => 'getUserId',
-        'expires_at' => 'getExpiresAt'
+        'expires_at' => 'getExpiresAt',
+        'workspace' => 'getWorkspace'
     ];
 
     /**
@@ -290,6 +296,7 @@ class ValidateToken200ResponseData implements ModelInterface, ArrayAccess, \Json
         $this->setIfExists('scopes', $data ?? [], null);
         $this->setIfExists('user_id', $data ?? [], null);
         $this->setIfExists('expires_at', $data ?? [], null);
+        $this->setIfExists('workspace', $data ?? [], null);
     }
 
     /**
@@ -484,6 +491,40 @@ class ValidateToken200ResponseData implements ModelInterface, ArrayAccess, \Json
             throw new \InvalidArgumentException('non-nullable expires_at cannot be null');
         }
         $this->container['expires_at'] = $expires_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets workspace
+     *
+     * @return \WidgeticApi\Model\ValidateToken200ResponseDataWorkspace|null
+     */
+    public function getWorkspace()
+    {
+        return $this->container['workspace'];
+    }
+
+    /**
+     * Sets workspace
+     *
+     * @param \WidgeticApi\Model\ValidateToken200ResponseDataWorkspace|null $workspace workspace
+     *
+     * @return self
+     */
+    public function setWorkspace($workspace)
+    {
+        if (is_null($workspace)) {
+            array_push($this->openAPINullablesSetToNull, 'workspace');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('workspace', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['workspace'] = $workspace;
 
         return $this;
     }

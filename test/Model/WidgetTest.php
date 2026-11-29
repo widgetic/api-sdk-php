@@ -188,6 +188,15 @@ class WidgetTest extends TestCase
     }
 
     /**
+     * Test attribute "thumbnail_svg"
+     */
+    public function testPropertyThumbnailSvg()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "canvas_id"
      */
     public function testPropertyCanvasId()
@@ -227,6 +236,24 @@ class WidgetTest extends TestCase
      * Test attribute "last_commit_sha"
      */
     public function testPropertyLastCommitSha()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "has_unpublished_changes"
+     */
+    public function testPropertyHasUnpublishedChanges()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "published_at"
+     */
+    public function testPropertyPublishedAt()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

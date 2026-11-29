@@ -72,12 +72,12 @@ class OperationsApiTest extends TestCase
     }
 
     /**
-     * Test case for operationsIdGet_0
+     * Test case for getOperation
      *
      * Get operation status.
      *
      */
-    public function testOperationsIdGet0()
+    public function testGetOperation()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

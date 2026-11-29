@@ -71,10 +71,10 @@ class EntitlementsApi
 
     /** @var string[] $contentTypes **/
     public const contentTypes = [
-        'getManagedUserEntitlements_0' => [
+        'getManagedUserEntitlements' => [
             'application/json',
         ],
-        'getPartnerEntitlements_0' => [
+        'getPartnerEntitlements' => [
             'application/json',
         ],
     ];
@@ -126,7 +126,7 @@ class EntitlementsApi
     }
 
     /**
-     * Operation getManagedUserEntitlements_0
+     * Operation getManagedUserEntitlements
      *
      * Get managed user entitlements
      *
@@ -134,20 +134,20 @@ class EntitlementsApi
      * @param  bool $include_expired Include expired entitlements in results (optional)
      * @param  string $feature Filter by specific feature (optional)
      * @param  string $source Filter by entitlement source (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserEntitlements_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserEntitlements'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\GetManagedUserEntitlementsResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function getManagedUserEntitlements_0($managed_user_id, $include_expired = null, $feature = null, $source = null, string $contentType = self::contentTypes['getManagedUserEntitlements_0'][0])
+    public function getManagedUserEntitlements($managed_user_id, $include_expired = null, $feature = null, $source = null, string $contentType = self::contentTypes['getManagedUserEntitlements'][0])
     {
-        list($response) = $this->getManagedUserEntitlements_0WithHttpInfo($managed_user_id, $include_expired, $feature, $source, $contentType);
+        list($response) = $this->getManagedUserEntitlementsWithHttpInfo($managed_user_id, $include_expired, $feature, $source, $contentType);
         return $response;
     }
 
     /**
-     * Operation getManagedUserEntitlements_0WithHttpInfo
+     * Operation getManagedUserEntitlementsWithHttpInfo
      *
      * Get managed user entitlements
      *
@@ -155,15 +155,15 @@ class EntitlementsApi
      * @param  bool $include_expired Include expired entitlements in results (optional)
      * @param  string $feature Filter by specific feature (optional)
      * @param  string $source Filter by entitlement source (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserEntitlements_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserEntitlements'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\GetManagedUserEntitlementsResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getManagedUserEntitlements_0WithHttpInfo($managed_user_id, $include_expired = null, $feature = null, $source = null, string $contentType = self::contentTypes['getManagedUserEntitlements_0'][0])
+    public function getManagedUserEntitlementsWithHttpInfo($managed_user_id, $include_expired = null, $feature = null, $source = null, string $contentType = self::contentTypes['getManagedUserEntitlements'][0])
     {
-        $request = $this->getManagedUserEntitlements_0Request($managed_user_id, $include_expired, $feature, $source, $contentType);
+        $request = $this->getManagedUserEntitlementsRequest($managed_user_id, $include_expired, $feature, $source, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -345,7 +345,7 @@ class EntitlementsApi
     }
 
     /**
-     * Operation getManagedUserEntitlements_0Async
+     * Operation getManagedUserEntitlementsAsync
      *
      * Get managed user entitlements
      *
@@ -353,14 +353,14 @@ class EntitlementsApi
      * @param  bool $include_expired Include expired entitlements in results (optional)
      * @param  string $feature Filter by specific feature (optional)
      * @param  string $source Filter by entitlement source (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserEntitlements_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserEntitlements'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getManagedUserEntitlements_0Async($managed_user_id, $include_expired = null, $feature = null, $source = null, string $contentType = self::contentTypes['getManagedUserEntitlements_0'][0])
+    public function getManagedUserEntitlementsAsync($managed_user_id, $include_expired = null, $feature = null, $source = null, string $contentType = self::contentTypes['getManagedUserEntitlements'][0])
     {
-        return $this->getManagedUserEntitlements_0AsyncWithHttpInfo($managed_user_id, $include_expired, $feature, $source, $contentType)
+        return $this->getManagedUserEntitlementsAsyncWithHttpInfo($managed_user_id, $include_expired, $feature, $source, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -369,7 +369,7 @@ class EntitlementsApi
     }
 
     /**
-     * Operation getManagedUserEntitlements_0AsyncWithHttpInfo
+     * Operation getManagedUserEntitlementsAsyncWithHttpInfo
      *
      * Get managed user entitlements
      *
@@ -377,15 +377,15 @@ class EntitlementsApi
      * @param  bool $include_expired Include expired entitlements in results (optional)
      * @param  string $feature Filter by specific feature (optional)
      * @param  string $source Filter by entitlement source (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserEntitlements_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserEntitlements'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getManagedUserEntitlements_0AsyncWithHttpInfo($managed_user_id, $include_expired = null, $feature = null, $source = null, string $contentType = self::contentTypes['getManagedUserEntitlements_0'][0])
+    public function getManagedUserEntitlementsAsyncWithHttpInfo($managed_user_id, $include_expired = null, $feature = null, $source = null, string $contentType = self::contentTypes['getManagedUserEntitlements'][0])
     {
         $returnType = '\WidgeticApi\Model\GetManagedUserEntitlementsResponse';
-        $request = $this->getManagedUserEntitlements_0Request($managed_user_id, $include_expired, $feature, $source, $contentType);
+        $request = $this->getManagedUserEntitlementsRequest($managed_user_id, $include_expired, $feature, $source, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -424,24 +424,24 @@ class EntitlementsApi
     }
 
     /**
-     * Create request for operation 'getManagedUserEntitlements_0'
+     * Create request for operation 'getManagedUserEntitlements'
      *
      * @param  string $managed_user_id Managed user ID (required)
      * @param  bool $include_expired Include expired entitlements in results (optional)
      * @param  string $feature Filter by specific feature (optional)
      * @param  string $source Filter by entitlement source (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserEntitlements_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUserEntitlements'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getManagedUserEntitlements_0Request($managed_user_id, $include_expired = null, $feature = null, $source = null, string $contentType = self::contentTypes['getManagedUserEntitlements_0'][0])
+    public function getManagedUserEntitlementsRequest($managed_user_id, $include_expired = null, $feature = null, $source = null, string $contentType = self::contentTypes['getManagedUserEntitlements'][0])
     {
 
         // verify the required parameter 'managed_user_id' is set
         if ($managed_user_id === null || (is_array($managed_user_id) && count($managed_user_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $managed_user_id when calling getManagedUserEntitlements_0'
+                'Missing the required parameter $managed_user_id when calling getManagedUserEntitlements'
             );
         }
 
@@ -553,7 +553,7 @@ class EntitlementsApi
     }
 
     /**
-     * Operation getPartnerEntitlements_0
+     * Operation getPartnerEntitlements
      *
      * Get partner entitlements
      *
@@ -561,20 +561,20 @@ class EntitlementsApi
      * @param  bool $include_expired Include expired entitlements in results (optional)
      * @param  string $feature Filter by specific feature (optional)
      * @param  string $source Filter by entitlement source (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerEntitlements_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerEntitlements'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\GetPartnerEntitlementsResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function getPartnerEntitlements_0($partner_id, $include_expired = null, $feature = null, $source = null, string $contentType = self::contentTypes['getPartnerEntitlements_0'][0])
+    public function getPartnerEntitlements($partner_id, $include_expired = null, $feature = null, $source = null, string $contentType = self::contentTypes['getPartnerEntitlements'][0])
     {
-        list($response) = $this->getPartnerEntitlements_0WithHttpInfo($partner_id, $include_expired, $feature, $source, $contentType);
+        list($response) = $this->getPartnerEntitlementsWithHttpInfo($partner_id, $include_expired, $feature, $source, $contentType);
         return $response;
     }
 
     /**
-     * Operation getPartnerEntitlements_0WithHttpInfo
+     * Operation getPartnerEntitlementsWithHttpInfo
      *
      * Get partner entitlements
      *
@@ -582,15 +582,15 @@ class EntitlementsApi
      * @param  bool $include_expired Include expired entitlements in results (optional)
      * @param  string $feature Filter by specific feature (optional)
      * @param  string $source Filter by entitlement source (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerEntitlements_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerEntitlements'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\GetPartnerEntitlementsResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getPartnerEntitlements_0WithHttpInfo($partner_id, $include_expired = null, $feature = null, $source = null, string $contentType = self::contentTypes['getPartnerEntitlements_0'][0])
+    public function getPartnerEntitlementsWithHttpInfo($partner_id, $include_expired = null, $feature = null, $source = null, string $contentType = self::contentTypes['getPartnerEntitlements'][0])
     {
-        $request = $this->getPartnerEntitlements_0Request($partner_id, $include_expired, $feature, $source, $contentType);
+        $request = $this->getPartnerEntitlementsRequest($partner_id, $include_expired, $feature, $source, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -772,7 +772,7 @@ class EntitlementsApi
     }
 
     /**
-     * Operation getPartnerEntitlements_0Async
+     * Operation getPartnerEntitlementsAsync
      *
      * Get partner entitlements
      *
@@ -780,14 +780,14 @@ class EntitlementsApi
      * @param  bool $include_expired Include expired entitlements in results (optional)
      * @param  string $feature Filter by specific feature (optional)
      * @param  string $source Filter by entitlement source (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerEntitlements_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerEntitlements'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPartnerEntitlements_0Async($partner_id, $include_expired = null, $feature = null, $source = null, string $contentType = self::contentTypes['getPartnerEntitlements_0'][0])
+    public function getPartnerEntitlementsAsync($partner_id, $include_expired = null, $feature = null, $source = null, string $contentType = self::contentTypes['getPartnerEntitlements'][0])
     {
-        return $this->getPartnerEntitlements_0AsyncWithHttpInfo($partner_id, $include_expired, $feature, $source, $contentType)
+        return $this->getPartnerEntitlementsAsyncWithHttpInfo($partner_id, $include_expired, $feature, $source, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -796,7 +796,7 @@ class EntitlementsApi
     }
 
     /**
-     * Operation getPartnerEntitlements_0AsyncWithHttpInfo
+     * Operation getPartnerEntitlementsAsyncWithHttpInfo
      *
      * Get partner entitlements
      *
@@ -804,15 +804,15 @@ class EntitlementsApi
      * @param  bool $include_expired Include expired entitlements in results (optional)
      * @param  string $feature Filter by specific feature (optional)
      * @param  string $source Filter by entitlement source (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerEntitlements_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerEntitlements'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPartnerEntitlements_0AsyncWithHttpInfo($partner_id, $include_expired = null, $feature = null, $source = null, string $contentType = self::contentTypes['getPartnerEntitlements_0'][0])
+    public function getPartnerEntitlementsAsyncWithHttpInfo($partner_id, $include_expired = null, $feature = null, $source = null, string $contentType = self::contentTypes['getPartnerEntitlements'][0])
     {
         $returnType = '\WidgeticApi\Model\GetPartnerEntitlementsResponse';
-        $request = $this->getPartnerEntitlements_0Request($partner_id, $include_expired, $feature, $source, $contentType);
+        $request = $this->getPartnerEntitlementsRequest($partner_id, $include_expired, $feature, $source, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -851,24 +851,24 @@ class EntitlementsApi
     }
 
     /**
-     * Create request for operation 'getPartnerEntitlements_0'
+     * Create request for operation 'getPartnerEntitlements'
      *
      * @param  string $partner_id Partner ID (required)
      * @param  bool $include_expired Include expired entitlements in results (optional)
      * @param  string $feature Filter by specific feature (optional)
      * @param  string $source Filter by entitlement source (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerEntitlements_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPartnerEntitlements'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getPartnerEntitlements_0Request($partner_id, $include_expired = null, $feature = null, $source = null, string $contentType = self::contentTypes['getPartnerEntitlements_0'][0])
+    public function getPartnerEntitlementsRequest($partner_id, $include_expired = null, $feature = null, $source = null, string $contentType = self::contentTypes['getPartnerEntitlements'][0])
     {
 
         // verify the required parameter 'partner_id' is set
         if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling getPartnerEntitlements_0'
+                'Missing the required parameter $partner_id when calling getPartnerEntitlements'
             );
         }
 

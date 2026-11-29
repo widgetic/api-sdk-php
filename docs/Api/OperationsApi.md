@@ -4,13 +4,13 @@ All URIs are relative to https://api.widgetic.com/v1, except if the operation de
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**operationsIdGet_0()**](OperationsApi.md#operationsIdGet_0) | **GET** /operations/{id} | Get operation status |
+| [**getOperation()**](OperationsApi.md#getOperation) | **GET** /operations/{id} | Get operation status |
 
 
-## `operationsIdGet_0()`
+## `getOperation()`
 
 ```php
-operationsIdGet_0($id): \WidgeticApi\Model\OperationsIdGetResponse
+getOperation($id): \WidgeticApi\Model\GetOperationResponse
 ```
 
 Get operation status
@@ -37,10 +37,10 @@ $apiInstance = new WidgeticApi\Api\OperationsApi(
 $id = 'id_example'; // string | Operation identifier returned when the job was created.
 
 try {
-    $result = $apiInstance->operationsIdGet_0($id);
+    $result = $apiInstance->getOperation($id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling OperationsApi->operationsIdGet_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling OperationsApi->getOperation: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -52,7 +52,7 @@ try {
 
 ### Return type
 
-[**\WidgeticApi\Model\OperationsIdGetResponse**](../Model/OperationsIdGetResponse.md)
+[**\WidgeticApi\Model\GetOperationResponse**](../Model/GetOperationResponse.md)
 
 ### Authorization
 

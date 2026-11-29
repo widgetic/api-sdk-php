@@ -72,48 +72,48 @@ class WidgetsApiTest extends TestCase
     }
 
     /**
-     * Test case for createCompositionFromWidget_0
+     * Test case for createCompositionFromWidget
      *
      * Create a composition for a widget in one call.
      *
      */
-    public function testCreateCompositionFromWidget0()
+    public function testCreateCompositionFromWidget()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for createWidget_0
+     * Test case for createWidget
      *
      * Create Widget.
      *
      */
-    public function testCreateWidget0()
+    public function testCreateWidget()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getWidgetsBatch_0
-     *
-     * Get Widgets Batch.
-     *
-     */
-    public function testGetWidgetsBatch0()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for getWidgets_0
+     * Test case for getWidgets
      *
      * List Widgets.
      *
      */
-    public function testGetWidgets0()
+    public function testGetWidgets()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for getWidgetsBatch
+     *
+     * Get Widgets Batch.
+     *
+     */
+    public function testGetWidgetsBatch()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

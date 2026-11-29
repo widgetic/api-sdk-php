@@ -204,4 +204,13 @@ class UploadTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "library_folder_path"
+     */
+    public function testPropertyLibraryFolderPath()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

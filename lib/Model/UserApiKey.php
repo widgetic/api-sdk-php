@@ -65,6 +65,7 @@ class UserApiKey implements ModelInterface, ArrayAccess, \JsonSerializable
         'expires_at' => '\DateTime',
         'last_used_at' => '\DateTime',
         'is_active' => 'bool',
+        'organization_id' => 'string',
         'scopes' => '\WidgeticApi\Model\ApiKeyScope[]',
         'preset' => 'string'
     ];
@@ -84,6 +85,7 @@ class UserApiKey implements ModelInterface, ArrayAccess, \JsonSerializable
         'expires_at' => 'date-time',
         'last_used_at' => 'date-time',
         'is_active' => null,
+        'organization_id' => 'uuid',
         'scopes' => null,
         'preset' => null
     ];
@@ -101,6 +103,7 @@ class UserApiKey implements ModelInterface, ArrayAccess, \JsonSerializable
         'expires_at' => true,
         'last_used_at' => true,
         'is_active' => false,
+        'organization_id' => false,
         'scopes' => false,
         'preset' => false
     ];
@@ -198,6 +201,7 @@ class UserApiKey implements ModelInterface, ArrayAccess, \JsonSerializable
         'expires_at' => 'expiresAt',
         'last_used_at' => 'lastUsedAt',
         'is_active' => 'isActive',
+        'organization_id' => 'organizationId',
         'scopes' => 'scopes',
         'preset' => 'preset'
     ];
@@ -215,6 +219,7 @@ class UserApiKey implements ModelInterface, ArrayAccess, \JsonSerializable
         'expires_at' => 'setExpiresAt',
         'last_used_at' => 'setLastUsedAt',
         'is_active' => 'setIsActive',
+        'organization_id' => 'setOrganizationId',
         'scopes' => 'setScopes',
         'preset' => 'setPreset'
     ];
@@ -232,6 +237,7 @@ class UserApiKey implements ModelInterface, ArrayAccess, \JsonSerializable
         'expires_at' => 'getExpiresAt',
         'last_used_at' => 'getLastUsedAt',
         'is_active' => 'getIsActive',
+        'organization_id' => 'getOrganizationId',
         'scopes' => 'getScopes',
         'preset' => 'getPreset'
     ];
@@ -319,6 +325,7 @@ class UserApiKey implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('expires_at', $data ?? [], null);
         $this->setIfExists('last_used_at', $data ?? [], null);
         $this->setIfExists('is_active', $data ?? [], null);
+        $this->setIfExists('organization_id', $data ?? [], null);
         $this->setIfExists('scopes', $data ?? [], null);
         $this->setIfExists('preset', $data ?? [], null);
     }
@@ -594,6 +601,33 @@ class UserApiKey implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable is_active cannot be null');
         }
         $this->container['is_active'] = $is_active;
+
+        return $this;
+    }
+
+    /**
+     * Gets organization_id
+     *
+     * @return string|null
+     */
+    public function getOrganizationId()
+    {
+        return $this->container['organization_id'];
+    }
+
+    /**
+     * Sets organization_id
+     *
+     * @param string|null $organization_id Only on a key a customer made before workspace keys replaced them: the workspace it was made for. The key works in that workspace and nowhere else, whichever workspace its owner is signed in to on widgetic.com. Absent for a key of a partner or staff account, which are the only personal keys made now
+     *
+     * @return self
+     */
+    public function setOrganizationId($organization_id)
+    {
+        if (is_null($organization_id)) {
+            throw new \InvalidArgumentException('non-nullable organization_id cannot be null');
+        }
+        $this->container['organization_id'] = $organization_id;
 
         return $this;
     }

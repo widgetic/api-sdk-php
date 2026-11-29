@@ -72,60 +72,60 @@ class CanvasesApiTest extends TestCase
     }
 
     /**
-     * Test case for createCanvas_0
+     * Test case for createCanvas
      *
      * Create Canvas.
      *
      */
-    public function testCreateCanvas0()
+    public function testCreateCanvas()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for deleteCanvas_0
+     * Test case for deleteCanvas
      *
      * Delete Canvas.
      *
      */
-    public function testDeleteCanvas0()
+    public function testDeleteCanvas()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getAllCanvases_0
+     * Test case for getAllCanvases
      *
      * Get All Canvases.
      *
      */
-    public function testGetAllCanvases0()
+    public function testGetAllCanvases()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getCanvas_0
+     * Test case for getCanvas
      *
      * Get Canvas.
      *
      */
-    public function testGetCanvas0()
+    public function testGetCanvas()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for updateCanvas_0
+     * Test case for updateCanvas
      *
      * Update Canvas.
      *
      */
-    public function testUpdateCanvas0()
+    public function testUpdateCanvas()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

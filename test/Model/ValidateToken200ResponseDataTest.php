@@ -123,4 +123,13 @@ class ValidateToken200ResponseDataTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "workspace"
+     */
+    public function testPropertyWorkspace()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

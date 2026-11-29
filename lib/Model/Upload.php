@@ -71,7 +71,8 @@ class Upload implements ModelInterface, ArrayAccess, \JsonSerializable
         'widget_id' => 'string',
         'conversation_id' => 'string',
         'managed_user_id' => 'string',
-        'purpose' => 'string'
+        'purpose' => 'string',
+        'library_folder_path' => 'string'
     ];
 
     /**
@@ -95,7 +96,8 @@ class Upload implements ModelInterface, ArrayAccess, \JsonSerializable
         'widget_id' => 'uuid',
         'conversation_id' => 'uuid',
         'managed_user_id' => 'uuid',
-        'purpose' => null
+        'purpose' => null,
+        'library_folder_path' => null
     ];
 
     /**
@@ -117,7 +119,8 @@ class Upload implements ModelInterface, ArrayAccess, \JsonSerializable
         'widget_id' => true,
         'conversation_id' => true,
         'managed_user_id' => true,
-        'purpose' => true
+        'purpose' => true,
+        'library_folder_path' => true
     ];
 
     /**
@@ -219,7 +222,8 @@ class Upload implements ModelInterface, ArrayAccess, \JsonSerializable
         'widget_id' => 'widget_id',
         'conversation_id' => 'conversation_id',
         'managed_user_id' => 'managed_user_id',
-        'purpose' => 'purpose'
+        'purpose' => 'purpose',
+        'library_folder_path' => 'library_folder_path'
     ];
 
     /**
@@ -241,7 +245,8 @@ class Upload implements ModelInterface, ArrayAccess, \JsonSerializable
         'widget_id' => 'setWidgetId',
         'conversation_id' => 'setConversationId',
         'managed_user_id' => 'setManagedUserId',
-        'purpose' => 'setPurpose'
+        'purpose' => 'setPurpose',
+        'library_folder_path' => 'setLibraryFolderPath'
     ];
 
     /**
@@ -263,7 +268,8 @@ class Upload implements ModelInterface, ArrayAccess, \JsonSerializable
         'widget_id' => 'getWidgetId',
         'conversation_id' => 'getConversationId',
         'managed_user_id' => 'getManagedUserId',
-        'purpose' => 'getPurpose'
+        'purpose' => 'getPurpose',
+        'library_folder_path' => 'getLibraryFolderPath'
     ];
 
     /**
@@ -394,6 +400,7 @@ class Upload implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('conversation_id', $data ?? [], null);
         $this->setIfExists('managed_user_id', $data ?? [], null);
         $this->setIfExists('purpose', $data ?? [], null);
+        $this->setIfExists('library_folder_path', $data ?? [], null);
     }
 
     /**
@@ -874,7 +881,7 @@ class Upload implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets managed_user_id
      *
-     * @param string|null $managed_user_id The managed user the file was uploaded for, or null when it is the account's own. List one managed user's files with the `managed_user_id` or `managed_user_external_id` query parameter of `uploadsGet`.
+     * @param string|null $managed_user_id The managed user the file was uploaded for, or null when it is the account's own. List one managed user's files with the `managed_user_id` or `managed_user_external_id` query parameter of `listUploads`.
      *
      * @return self
      */
@@ -935,6 +942,40 @@ class Upload implements ModelInterface, ArrayAccess, \JsonSerializable
             );
         }
         $this->container['purpose'] = $purpose;
+
+        return $this;
+    }
+
+    /**
+     * Gets library_folder_path
+     *
+     * @return string|null
+     */
+    public function getLibraryFolderPath()
+    {
+        return $this->container['library_folder_path'];
+    }
+
+    /**
+     * Sets library_folder_path
+     *
+     * @param string|null $library_folder_path The Media Library folder the file belongs to when it is part of the brand kit (for example `Brand kit/Fonts/Inter` or `Brand kit/Logos`), or null for every other file
+     *
+     * @return self
+     */
+    public function setLibraryFolderPath($library_folder_path)
+    {
+        if (is_null($library_folder_path)) {
+            array_push($this->openAPINullablesSetToNull, 'library_folder_path');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('library_folder_path', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['library_folder_path'] = $library_folder_path;
 
         return $this;
     }

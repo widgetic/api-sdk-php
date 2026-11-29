@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  * PartnerBillingOverviewOperationalCreditsTest Class Doc Comment
  *
  * @category    Class
- * @description The partner&#39;s credits: what the account that pays for the partner (its administrator&#39;s) holds, and the newest entries of that account&#39;s ledger. A partner with no administrator reads 0 and an empty list.
+ * @description The partner&#39;s credits: what the partner&#39;s workspace holds in the account that pays for the partner (its administrator&#39;s), and the newest entries of that workspace&#39;s ledger. A partner with no administrator reads 0 and an empty list.
  * @package     WidgeticApi
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech

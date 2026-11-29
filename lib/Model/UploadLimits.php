@@ -338,7 +338,7 @@ class UploadLimits implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets multipart_max_bytes
      *
-     * @param int|null $multipart_max_bytes The largest file `uploadsPost` takes in one request, in bytes. The same for every account.
+     * @param int|null $multipart_max_bytes The largest file `uploadFile` takes in one request, in bytes. The same for every account.
      *
      * @return self
      */
@@ -365,7 +365,7 @@ class UploadLimits implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets multipart_mime_types
      *
-     * @param string[]|null $multipart_mime_types The file types `uploadsPost` takes for media (`content-property` uploads)
+     * @param string[]|null $multipart_mime_types The file types `uploadFile` takes for media (`content-property` uploads)
      *
      * @return self
      */
@@ -392,7 +392,7 @@ class UploadLimits implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets tus_enabled
      *
-     * @param bool|null $tus_enabled Whether resumable uploads are switched on. They need a signed-in session; an API key uses `uploadsPost`.
+     * @param bool|null $tus_enabled Whether resumable uploads are switched on. They need a signed-in session; an API key uses `uploadFile`.
      *
      * @return self
      */

@@ -72,492 +72,492 @@ class PartnersApiTest extends TestCase
     }
 
     /**
-     * Test case for confirmPartnerAdapterConnection_0
+     * Test case for confirmPartnerAdapterConnection
      *
      * Confirm a partner's adapter address with the code that was emailed to it.
      *
      */
-    public function testConfirmPartnerAdapterConnection0()
+    public function testConfirmPartnerAdapterConnection()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for createPartnerExtraCreditsInvoice_0
+     * Test case for createPartnerExtraCreditsInvoice
      *
      * Buy extra credits for a partner.
      *
      */
-    public function testCreatePartnerExtraCreditsInvoice0()
+    public function testCreatePartnerExtraCreditsInvoice()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getMyPartners_0
+     * Test case for getMyPartners
      *
      * Find the partner you administer.
      *
      */
-    public function testGetMyPartners0()
+    public function testGetMyPartners()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getPartnerAdapterConnections_0
+     * Test case for getPartnerAdapterConnections
      *
      * See which adapter keys a partner has connected.
      *
      */
-    public function testGetPartnerAdapterConnections0()
+    public function testGetPartnerAdapterConnections()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getPartnerAnalyticsByManagedUser_0
+     * Test case for getPartnerAnalyticsByManagedUser
      *
      * What each managed user's widgets did.
      *
      */
-    public function testGetPartnerAnalyticsByManagedUser0()
+    public function testGetPartnerAnalyticsByManagedUser()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getPartnerAnalyticsSummary_0
+     * Test case for getPartnerAnalyticsSummary
      *
      * What was done with a partner's published widgets.
      *
      */
-    public function testGetPartnerAnalyticsSummary0()
+    public function testGetPartnerAnalyticsSummary()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getPartnerAnalyticsTimeline_0
+     * Test case for getPartnerAnalyticsTimeline
      *
      * What was done with a partner's widgets, day by day.
      *
      */
-    public function testGetPartnerAnalyticsTimeline0()
+    public function testGetPartnerAnalyticsTimeline()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getPartnerAnalyticsTopWidgets_0
+     * Test case for getPartnerAnalyticsTopWidgets
      *
      * Which widgets were viewed the most.
      *
      */
-    public function testGetPartnerAnalyticsTopWidgets0()
+    public function testGetPartnerAnalyticsTopWidgets()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getPartnerBillingOverview_0
+     * Test case for getPartnerBillingOverview
      *
      * Get comprehensive partner billing overview.
      *
      */
-    public function testGetPartnerBillingOverview0()
+    public function testGetPartnerBillingOverview()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getPartnerContract_0
+     * Test case for getPartnerContract
      *
      * Get a partner's contract.
      *
      */
-    public function testGetPartnerContract0()
+    public function testGetPartnerContract()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getPartnerCreditBalance_0
+     * Test case for getPartnerCreditBalance
      *
      * Get partner credit balance.
      *
      */
-    public function testGetPartnerCreditBalance0()
+    public function testGetPartnerCreditBalance()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getPartnerCreditTransactions_0
+     * Test case for getPartnerCreditTransactions
      *
      * Get partner credit transaction history.
      *
      */
-    public function testGetPartnerCreditTransactions0()
+    public function testGetPartnerCreditTransactions()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getPartnerDataDatabase_0
+     * Test case for getPartnerDataDatabase
      *
      * See the Neon database a partner keeps the data of its compositions in.
      *
      */
-    public function testGetPartnerDataDatabase0()
+    public function testGetPartnerDataDatabase()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getPartnerDesignDefaults_0
+     * Test case for getPartnerDesignDefaults
      *
      * Read partner-wide design defaults.
      *
      */
-    public function testGetPartnerDesignDefaults0()
+    public function testGetPartnerDesignDefaults()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getPartnerEntryContextSigning_0
+     * Test case for getPartnerEntryContextSigning
      *
      * See how the context of your embeds is signed.
      *
      */
-    public function testGetPartnerEntryContextSigning0()
+    public function testGetPartnerEntryContextSigning()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getPartnerNotificationSettings_0
+     * Test case for getPartnerNotificationSettings
      *
      * Where your notifications go.
      *
      */
-    public function testGetPartnerNotificationSettings0()
+    public function testGetPartnerNotificationSettings()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getPartnerStorageDestination_0
+     * Test case for getPartnerStorageDestination
      *
      * Get where a partner's uploaded files are stored.
      *
      */
-    public function testGetPartnerStorageDestination0()
+    public function testGetPartnerStorageDestination()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getPartnerStorageUsage_0
+     * Test case for getPartnerStorageUsage
      *
      * What a partner's customers store.
      *
      */
-    public function testGetPartnerStorageUsage0()
+    public function testGetPartnerStorageUsage()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for listPartnerNotificationDeliveries_0
+     * Test case for listPartnerNotificationDeliveries
      *
      * How your notifications reached you.
      *
      */
-    public function testListPartnerNotificationDeliveries0()
+    public function testListPartnerNotificationDeliveries()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for listPartnerNotifications_0
+     * Test case for listPartnerNotifications
      *
      * What your partner account was told.
      *
      */
-    public function testListPartnerNotifications0()
+    public function testListPartnerNotifications()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for listPartnerPresets_0
+     * Test case for listPartnerPresets
      *
      * List the widgets a partner offers as presets.
      *
      */
-    public function testListPartnerPresets0()
+    public function testListPartnerPresets()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for listPartnerWorkflowPresets_0
+     * Test case for listPartnerWorkflowPresets
      *
      * List the workflows a partner offers as places to start.
      *
      */
-    public function testListPartnerWorkflowPresets0()
+    public function testListPartnerWorkflowPresets()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for removePartnerAdapterConnection_0
+     * Test case for removePartnerAdapterConnection
      *
      * Remove an adapter key from a partner.
      *
      */
-    public function testRemovePartnerAdapterConnection0()
+    public function testRemovePartnerAdapterConnection()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for removePartnerDataDatabase_0
+     * Test case for removePartnerDataDatabase
      *
      * Stop keeping the data of a partner's compositions in its own database.
      *
      */
-    public function testRemovePartnerDataDatabase0()
+    public function testRemovePartnerDataDatabase()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for removePartnerPreset_0
+     * Test case for removePartnerPreset
      *
      * Take a widget off the partner's presets.
      *
      */
-    public function testRemovePartnerPreset0()
+    public function testRemovePartnerPreset()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for removePartnerStorageDestination_0
+     * Test case for removePartnerStorageDestination
      *
      * Stop storing a partner's uploaded files in its own bucket.
      *
      */
-    public function testRemovePartnerStorageDestination0()
+    public function testRemovePartnerStorageDestination()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for removePartnerWorkflowPreset_0
+     * Test case for removePartnerWorkflowPreset
      *
      * Stop offering a workflow as a place to start.
      *
      */
-    public function testRemovePartnerWorkflowPreset0()
+    public function testRemovePartnerWorkflowPreset()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for replayPartnerNotificationDelivery_0
+     * Test case for replayPartnerNotificationDelivery
      *
      * Send a webhook delivery again.
      *
      */
-    public function testReplayPartnerNotificationDelivery0()
+    public function testReplayPartnerNotificationDelivery()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for rotatePartnerEntryContextSecret_0
+     * Test case for rotatePartnerEntryContextSecret
      *
      * Make a secret to sign the context of your embeds.
      *
      */
-    public function testRotatePartnerEntryContextSecret0()
+    public function testRotatePartnerEntryContextSecret()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for rotatePartnerWebhookSecret_0
+     * Test case for rotatePartnerWebhookSecret
      *
      * Make a new secret for your webhook.
      *
      */
-    public function testRotatePartnerWebhookSecret0()
+    public function testRotatePartnerWebhookSecret()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for sendPartnerNotificationTestEvent_0
+     * Test case for sendPartnerNotificationTestEvent
      *
      * Send a test event to your webhook.
      *
      */
-    public function testSendPartnerNotificationTestEvent0()
+    public function testSendPartnerNotificationTestEvent()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for setPartnerAdapterConnection_0
+     * Test case for setPartnerAdapterConnection
      *
      * Connect an adapter key to a partner.
      *
      */
-    public function testSetPartnerAdapterConnection0()
+    public function testSetPartnerAdapterConnection()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for setPartnerDataDatabase_0
+     * Test case for setPartnerDataDatabase
      *
      * Keep the data of a partner's compositions in a Neon database of its own.
      *
      */
-    public function testSetPartnerDataDatabase0()
+    public function testSetPartnerDataDatabase()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for setPartnerDesignDefaults_0
+     * Test case for setPartnerDesignDefaults
      *
      * Set or clear partner-wide design defaults.
      *
      */
-    public function testSetPartnerDesignDefaults0()
+    public function testSetPartnerDesignDefaults()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for setPartnerPreset_0
+     * Test case for setPartnerPreset
      *
      * Make a widget a preset, or replace a preset.
      *
      */
-    public function testSetPartnerPreset0()
+    public function testSetPartnerPreset()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for setPartnerStorageDestination_0
+     * Test case for setPartnerStorageDestination
      *
      * Set where a partner's uploaded files are stored.
      *
      */
-    public function testSetPartnerStorageDestination0()
+    public function testSetPartnerStorageDestination()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for setPartnerWorkflowPreset_0
+     * Test case for setPartnerWorkflowPreset
      *
      * Offer a workflow as a place to start, or replace what a key offers.
      *
      */
-    public function testSetPartnerWorkflowPreset0()
+    public function testSetPartnerWorkflowPreset()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for updatePartnerEntryContextSigning_0
+     * Test case for updatePartnerEntryContextSigning
      *
      * Require a signed context, or stop requiring it.
      *
      */
-    public function testUpdatePartnerEntryContextSigning0()
+    public function testUpdatePartnerEntryContextSigning()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for updatePartnerNotificationSettings_0
+     * Test case for updatePartnerNotificationSettings
      *
      * Choose where your notifications go.
      *
      */
-    public function testUpdatePartnerNotificationSettings0()
+    public function testUpdatePartnerNotificationSettings()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for verifyPartnerDataDatabase_0
+     * Test case for verifyPartnerDataDatabase
      *
      * Check that a partner's own database still works.
      *
      */
-    public function testVerifyPartnerDataDatabase0()
+    public function testVerifyPartnerDataDatabase()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for verifyPartnerStorageDestination_0
+     * Test case for verifyPartnerStorageDestination
      *
      * Check that a partner's storage destination still works.
      *
      */
-    public function testVerifyPartnerStorageDestination0()
+    public function testVerifyPartnerStorageDestination()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

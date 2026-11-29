@@ -71,7 +71,7 @@ class OperationsApi
 
     /** @var string[] $contentTypes **/
     public const contentTypes = [
-        'operationsIdGet_0' => [
+        'getOperation' => [
             'application/json',
         ],
     ];
@@ -123,38 +123,38 @@ class OperationsApi
     }
 
     /**
-     * Operation operationsIdGet_0
+     * Operation getOperation
      *
      * Get operation status
      *
      * @param  string $id Operation identifier returned when the job was created. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsIdGet_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getOperation'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\OperationsIdGetResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     * @return \WidgeticApi\Model\GetOperationResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function operationsIdGet_0($id, string $contentType = self::contentTypes['operationsIdGet_0'][0])
+    public function getOperation($id, string $contentType = self::contentTypes['getOperation'][0])
     {
-        list($response) = $this->operationsIdGet_0WithHttpInfo($id, $contentType);
+        list($response) = $this->getOperationWithHttpInfo($id, $contentType);
         return $response;
     }
 
     /**
-     * Operation operationsIdGet_0WithHttpInfo
+     * Operation getOperationWithHttpInfo
      *
      * Get operation status
      *
      * @param  string $id Operation identifier returned when the job was created. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsIdGet_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getOperation'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\OperationsIdGetResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \WidgeticApi\Model\GetOperationResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function operationsIdGet_0WithHttpInfo($id, string $contentType = self::contentTypes['operationsIdGet_0'][0])
+    public function getOperationWithHttpInfo($id, string $contentType = self::contentTypes['getOperation'][0])
     {
-        $request = $this->operationsIdGet_0Request($id, $contentType);
+        $request = $this->getOperationRequest($id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -181,11 +181,11 @@ class OperationsApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\WidgeticApi\Model\OperationsIdGetResponse' === '\SplFileObject') {
+                    if ('\WidgeticApi\Model\GetOperationResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\OperationsIdGetResponse' !== 'string') {
+                        if ('\WidgeticApi\Model\GetOperationResponse' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -203,7 +203,7 @@ class OperationsApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\OperationsIdGetResponse', []),
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\GetOperationResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -276,7 +276,7 @@ class OperationsApi
                 );
             }
 
-            $returnType = '\WidgeticApi\Model\OperationsIdGetResponse';
+            $returnType = '\WidgeticApi\Model\GetOperationResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -309,7 +309,7 @@ class OperationsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\WidgeticApi\Model\OperationsIdGetResponse',
+                        '\WidgeticApi\Model\GetOperationResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -336,19 +336,19 @@ class OperationsApi
     }
 
     /**
-     * Operation operationsIdGet_0Async
+     * Operation getOperationAsync
      *
      * Get operation status
      *
      * @param  string $id Operation identifier returned when the job was created. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsIdGet_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getOperation'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function operationsIdGet_0Async($id, string $contentType = self::contentTypes['operationsIdGet_0'][0])
+    public function getOperationAsync($id, string $contentType = self::contentTypes['getOperation'][0])
     {
-        return $this->operationsIdGet_0AsyncWithHttpInfo($id, $contentType)
+        return $this->getOperationAsyncWithHttpInfo($id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -357,20 +357,20 @@ class OperationsApi
     }
 
     /**
-     * Operation operationsIdGet_0AsyncWithHttpInfo
+     * Operation getOperationAsyncWithHttpInfo
      *
      * Get operation status
      *
      * @param  string $id Operation identifier returned when the job was created. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsIdGet_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getOperation'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function operationsIdGet_0AsyncWithHttpInfo($id, string $contentType = self::contentTypes['operationsIdGet_0'][0])
+    public function getOperationAsyncWithHttpInfo($id, string $contentType = self::contentTypes['getOperation'][0])
     {
-        $returnType = '\WidgeticApi\Model\OperationsIdGetResponse';
-        $request = $this->operationsIdGet_0Request($id, $contentType);
+        $returnType = '\WidgeticApi\Model\GetOperationResponse';
+        $request = $this->getOperationRequest($id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -409,21 +409,21 @@ class OperationsApi
     }
 
     /**
-     * Create request for operation 'operationsIdGet_0'
+     * Create request for operation 'getOperation'
      *
      * @param  string $id Operation identifier returned when the job was created. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsIdGet_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getOperation'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function operationsIdGet_0Request($id, string $contentType = self::contentTypes['operationsIdGet_0'][0])
+    public function getOperationRequest($id, string $contentType = self::contentTypes['getOperation'][0])
     {
 
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $id when calling operationsIdGet_0'
+                'Missing the required parameter $id when calling getOperation'
             );
         }
 

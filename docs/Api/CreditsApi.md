@@ -4,19 +4,19 @@ All URIs are relative to https://api.widgetic.com/v1, except if the operation de
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**getUserCreditBalance_0()**](CreditsApi.md#getUserCreditBalance_0) | **GET** /credits/user/{userId}/balance | Get an account&#39;s credit balance |
-| [**getUserCreditTransactions_0()**](CreditsApi.md#getUserCreditTransactions_0) | **GET** /credits/user/{userId}/transactions | List an account&#39;s credit ledger |
+| [**getUserCreditBalance()**](CreditsApi.md#getUserCreditBalance) | **GET** /credits/user/{userId}/balance | Get an account&#39;s credit balance |
+| [**getUserCreditTransactions()**](CreditsApi.md#getUserCreditTransactions) | **GET** /credits/user/{userId}/transactions | List an account&#39;s credit ledger |
 
 
-## `getUserCreditBalance_0()`
+## `getUserCreditBalance()`
 
 ```php
-getUserCreditBalance_0($user_id): \WidgeticApi\Model\AccountCreditBalanceResponse
+getUserCreditBalance($user_id): \WidgeticApi\Model\AccountCreditBalanceResponse
 ```
 
 Get an account's credit balance
 
-Returns the credits an account holds: the balance, and how much of it is reserved by operations that are still running.  An account reads its own balance; with a partner's API key, that is the account of the person who administers the partner. Widgetic administrators can read any account's. An account that has never held credits reads a balance of 0. `getPartnerCreditBalance` reads this same balance by partner id.
+Returns the credits an account holds in the workspace the request acts in: the balance, and how much of it is reserved by operations that are still running. A credential that belongs to a team acts in that team, a person signed in on widgetic.com acts in the workspace they last switched to, and any other credential acts in the person's default workspace (the oldest workspace they own, and for the person who administers a partner, the partner's own workspace).  An account reads its own balance; with a partner's API key, that is the account of the person who administers the partner. Widgetic administrators can read any account's, and read all of it (the credits of every workspace of that account together). An account that has never held credits reads a balance of 0. `getPartnerCreditBalance` reads the balance of the partner's workspace by partner id.
 
 ### Example
 
@@ -38,10 +38,10 @@ $apiInstance = new WidgeticApi\Api\CreditsApi(
 $user_id = 'user_id_example'; // string | The account whose balance to read
 
 try {
-    $result = $apiInstance->getUserCreditBalance_0($user_id);
+    $result = $apiInstance->getUserCreditBalance($user_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CreditsApi->getUserCreditBalance_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CreditsApi->getUserCreditBalance: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -68,15 +68,15 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getUserCreditTransactions_0()`
+## `getUserCreditTransactions()`
 
 ```php
-getUserCreditTransactions_0($user_id, $transaction_type, $limit, $offset): \WidgeticApi\Model\GetPartnerCreditTransactions200Response
+getUserCreditTransactions($user_id, $transaction_type, $limit, $offset): \WidgeticApi\Model\AccountCreditTransactionListResponse
 ```
 
 List an account's credit ledger
 
-Lists the entries of an account's credit ledger, newest first. This is also how an account's usage is read: every operation that spends credits is a `debit` entry, so summing the `debit` entries over a period gives the credits consumed in it, and the other types give what was added.  An account reads its own ledger; with a partner's API key, that is the account of the person who administers the partner. Widgetic administrators can read any account's. `getPartnerCreditTransactions` reads this same ledger by partner id.  The page is always bounded: `limit` defaults to 100 and is capped at 500, `offset` defaults to 0.
+Lists the entries of an account's credit ledger in the workspace the request acts in, newest first: the entries a team's allowance and spending wrote when it is a team's workspace, the rest when it is the person's own. A credential that belongs to a team acts in that team, a person signed in on widgetic.com acts in the workspace they last switched to, and any other credential acts in the person's own workspace. This is also how an account's usage is read: every operation that spends credits is a `debit` entry, so summing the `debit` entries over a period gives the credits consumed in it in that workspace, and the other types give what was added to it.  An account reads its own ledger; with a partner's API key, that is the account of the person who administers the partner. Widgetic administrators can read any account's, and read all of it (the entries of every workspace of that account together). `getPartnerCreditTransactions` reads the whole ledger of that account by partner id.  The page is always bounded: `limit` defaults to 100 and is capped at 500, `offset` defaults to 0.
 
 ### Example
 
@@ -101,10 +101,10 @@ $limit = 100; // int | Maximum number of entries to return
 $offset = 0; // int | Number of entries to skip
 
 try {
-    $result = $apiInstance->getUserCreditTransactions_0($user_id, $transaction_type, $limit, $offset);
+    $result = $apiInstance->getUserCreditTransactions($user_id, $transaction_type, $limit, $offset);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling CreditsApi->getUserCreditTransactions_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling CreditsApi->getUserCreditTransactions: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -119,7 +119,7 @@ try {
 
 ### Return type
 
-[**\WidgeticApi\Model\GetPartnerCreditTransactions200Response**](../Model/GetPartnerCreditTransactions200Response.md)
+[**\WidgeticApi\Model\AccountCreditTransactionListResponse**](../Model/AccountCreditTransactionListResponse.md)
 
 ### Authorization
 

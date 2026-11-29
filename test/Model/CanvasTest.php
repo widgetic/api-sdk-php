@@ -150,4 +150,13 @@ class CanvasTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "active_operation"
+     */
+    public function testPropertyActiveOperation()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

@@ -71,7 +71,7 @@ class TokensApi
 
     /** @var string[] $contentTypes **/
     public const contentTypes = [
-        'validateToken_0' => [
+        'validateToken' => [
             'application/json',
         ],
     ];
@@ -123,36 +123,36 @@ class TokensApi
     }
 
     /**
-     * Operation validateToken_0
+     * Operation validateToken
      *
      * Validate current authentication token
      *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['validateToken_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['validateToken'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\ValidateToken200Response|\WidgeticApi\Model\ErrorResponse
      */
-    public function validateToken_0(string $contentType = self::contentTypes['validateToken_0'][0])
+    public function validateToken(string $contentType = self::contentTypes['validateToken'][0])
     {
-        list($response) = $this->validateToken_0WithHttpInfo($contentType);
+        list($response) = $this->validateTokenWithHttpInfo($contentType);
         return $response;
     }
 
     /**
-     * Operation validateToken_0WithHttpInfo
+     * Operation validateTokenWithHttpInfo
      *
      * Validate current authentication token
      *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['validateToken_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['validateToken'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\ValidateToken200Response|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function validateToken_0WithHttpInfo(string $contentType = self::contentTypes['validateToken_0'][0])
+    public function validateTokenWithHttpInfo(string $contentType = self::contentTypes['validateToken'][0])
     {
-        $request = $this->validateToken_0Request($contentType);
+        $request = $this->validateTokenRequest($contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -299,18 +299,18 @@ class TokensApi
     }
 
     /**
-     * Operation validateToken_0Async
+     * Operation validateTokenAsync
      *
      * Validate current authentication token
      *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['validateToken_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['validateToken'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function validateToken_0Async(string $contentType = self::contentTypes['validateToken_0'][0])
+    public function validateTokenAsync(string $contentType = self::contentTypes['validateToken'][0])
     {
-        return $this->validateToken_0AsyncWithHttpInfo($contentType)
+        return $this->validateTokenAsyncWithHttpInfo($contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -319,19 +319,19 @@ class TokensApi
     }
 
     /**
-     * Operation validateToken_0AsyncWithHttpInfo
+     * Operation validateTokenAsyncWithHttpInfo
      *
      * Validate current authentication token
      *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['validateToken_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['validateToken'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function validateToken_0AsyncWithHttpInfo(string $contentType = self::contentTypes['validateToken_0'][0])
+    public function validateTokenAsyncWithHttpInfo(string $contentType = self::contentTypes['validateToken'][0])
     {
         $returnType = '\WidgeticApi\Model\ValidateToken200Response';
-        $request = $this->validateToken_0Request($contentType);
+        $request = $this->validateTokenRequest($contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -370,14 +370,14 @@ class TokensApi
     }
 
     /**
-     * Create request for operation 'validateToken_0'
+     * Create request for operation 'validateToken'
      *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['validateToken_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['validateToken'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function validateToken_0Request(string $contentType = self::contentTypes['validateToken_0'][0])
+    public function validateTokenRequest(string $contentType = self::contentTypes['validateToken'][0])
     {
 
 

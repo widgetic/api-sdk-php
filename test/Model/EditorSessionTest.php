@@ -116,6 +116,15 @@ class EditorSessionTest extends TestCase
     }
 
     /**
+     * Test attribute "workspace_id"
+     */
+    public function testPropertyWorkspaceId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "surfaces"
      */
     public function testPropertySurfaces()

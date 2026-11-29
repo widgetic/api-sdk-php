@@ -4,22 +4,23 @@ All URIs are relative to https://api.widgetic.com/v1, except if the operation de
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**callPublicCompositionAdapter_0()**](PublicEmbedApi.md#callPublicCompositionAdapter_0) | **POST** /embed/compositions/{compositionId}/adapters/{adapterId}/{operation} | Call a gateway operation of an adapter a published widget uses |
-| [**createPublicCompositionEntry_0()**](PublicEmbedApi.md#createPublicCompositionEntry_0) | **POST** /embed/compositions/{compositionId}/entries/{table} | Append a visitor entry through the gateway |
-| [**getPublicCompositionEmbed_0()**](PublicEmbedApi.md#getPublicCompositionEmbed_0) | **GET** /embed/compositions/{compositionId} | Resolve a composition UUID to a published widget URL |
-| [**getPublicCompositionIframe_0()**](PublicEmbedApi.md#getPublicCompositionIframe_0) | **GET** /embed/compositions/{compositionId}/frame | Embed a published composition with its saved values |
-| [**getPublicWorkflowFrame_0()**](PublicEmbedApi.md#getPublicWorkflowFrame_0) | **GET** /embed/workflows/{workflowId}/frame | Show a published Workflow in a page of its own |
-| [**getPublicWorkflowVersion_0()**](PublicEmbedApi.md#getPublicWorkflowVersion_0) | **GET** /embed/workflows/{workflowId}/versions/{versionId} | Read one published version of a Workflow |
-| [**getPublicWorkflow_0()**](PublicEmbedApi.md#getPublicWorkflow_0) | **GET** /embed/workflows/{workflowId} | Read the published Workflow of an embed |
-| [**postPublicCompositionEmbedStatus_0()**](PublicEmbedApi.md#postPublicCompositionEmbedStatus_0) | **POST** /embed/compositions/status | Batch-check whether compositions are currently served for embed |
-| [**reportPublicWorkflowEvents_0()**](PublicEmbedApi.md#reportPublicWorkflowEvents_0) | **POST** /embed/workflows/{workflowId}/events | Report what visitors did in a Workflow, as counts |
-| [**uploadPublicCompositionAdapterFile_0()**](PublicEmbedApi.md#uploadPublicCompositionAdapterFile_0) | **PUT** /embed/compositions/{compositionId}/adapters/upload/files/{ticket} | Send the file a visitor chose through the upload adapter of a published widget |
+| [**callPublicCompositionAdapter()**](PublicEmbedApi.md#callPublicCompositionAdapter) | **POST** /embed/compositions/{compositionId}/adapters/{adapterId}/{operation} | Call a gateway operation of an adapter a published widget uses |
+| [**clearPublicCompositionEntries()**](PublicEmbedApi.md#clearPublicCompositionEntries) | **DELETE** /embed/compositions/{compositionId}/entries/{table} | Reset one table of a composition |
+| [**createPublicCompositionEntry()**](PublicEmbedApi.md#createPublicCompositionEntry) | **POST** /embed/compositions/{compositionId}/entries/{table} | Append a visitor entry through the gateway |
+| [**getPublicCompositionEmbed()**](PublicEmbedApi.md#getPublicCompositionEmbed) | **GET** /embed/compositions/{compositionId} | Resolve a composition UUID to a published widget URL |
+| [**getPublicCompositionIframe()**](PublicEmbedApi.md#getPublicCompositionIframe) | **GET** /embed/compositions/{compositionId}/frame | Embed a published composition with its saved values |
+| [**getPublicWorkflow()**](PublicEmbedApi.md#getPublicWorkflow) | **GET** /embed/workflows/{workflowId} | Read the published Workflow of an embed |
+| [**getPublicWorkflowFrame()**](PublicEmbedApi.md#getPublicWorkflowFrame) | **GET** /embed/workflows/{workflowId}/frame | Show a published Workflow in a page of its own |
+| [**getPublicWorkflowVersion()**](PublicEmbedApi.md#getPublicWorkflowVersion) | **GET** /embed/workflows/{workflowId}/versions/{versionId} | Read one published version of a Workflow |
+| [**postPublicCompositionEmbedStatus()**](PublicEmbedApi.md#postPublicCompositionEmbedStatus) | **POST** /embed/compositions/status | Batch-check whether compositions are currently served for embed |
+| [**reportPublicWorkflowEvents()**](PublicEmbedApi.md#reportPublicWorkflowEvents) | **POST** /embed/workflows/{workflowId}/events | Report what visitors did in a Workflow, as counts |
+| [**uploadPublicCompositionAdapterFile()**](PublicEmbedApi.md#uploadPublicCompositionAdapterFile) | **PUT** /embed/compositions/{compositionId}/adapters/upload/files/{ticket} | Send the file a visitor chose through the upload adapter of a published widget |
 
 
-## `callPublicCompositionAdapter_0()`
+## `callPublicCompositionAdapter()`
 
 ```php
-callPublicCompositionAdapter_0($composition_id, $adapter_id, $operation, $public_adapter_call_request): \WidgeticApi\Model\PublicAdapterCallResult
+callPublicCompositionAdapter($composition_id, $adapter_id, $operation, $public_adapter_call_request): \WidgeticApi\Model\PublicAdapterCallResult
 ```
 ### URI(s):
 - https://api.widgetic.com The public embed routes are served at the root of the API host, not under /v1.
@@ -50,10 +51,10 @@ $variables = [
 ];
 
 try {
-    $result = $apiInstance->callPublicCompositionAdapter_0($composition_id, $adapter_id, $operation, $public_adapter_call_request, $hostIndex, $variables);
+    $result = $apiInstance->callPublicCompositionAdapter($composition_id, $adapter_id, $operation, $public_adapter_call_request, $hostIndex, $variables);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PublicEmbedApi->callPublicCompositionAdapter_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PublicEmbedApi->callPublicCompositionAdapter: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -85,10 +86,77 @@ No authorization required
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `createPublicCompositionEntry_0()`
+## `clearPublicCompositionEntries()`
 
 ```php
-createPublicCompositionEntry_0($composition_id, $table, $public_composition_entry_request, $x_widgetic_write_token, $x_widgetic_visitor_id): \WidgeticApi\Model\PublicCompositionEntryCreated
+clearPublicCompositionEntries($composition_id, $table, $x_widgetic_write_token): \WidgeticApi\Model\SuccessResponse
+```
+### URI(s):
+- https://api.widgetic.com The public embed routes are served at the root of the API host, not under /v1.
+Reset one table of a composition
+
+Removes every row of one table. The caller must send the composition write token (`X-Widgetic-Write-Token`), the same token a widget receives as `entries.writeToken`. No owner session. A permitted Origin is required, the same rule as appending a row.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+
+$apiInstance = new WidgeticApi\Api\PublicEmbedApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client()
+);
+$composition_id = 'composition_id_example'; // string
+$table = 'table_example'; // string
+$x_widgetic_write_token = 'x_widgetic_write_token_example'; // string
+
+$hostIndex = 0;
+$variables = [
+];
+
+try {
+    $result = $apiInstance->clearPublicCompositionEntries($composition_id, $table, $x_widgetic_write_token, $hostIndex, $variables);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling PublicEmbedApi->clearPublicCompositionEntries: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **composition_id** | **string**|  | |
+| **table** | **string**|  | |
+| **x_widgetic_write_token** | **string**|  | |
+| hostIndex | null|int | Host index. Defaults to null. If null, then the library will use $this->hostIndex instead | [optional] |
+| variables | array | Associative array of variables to pass to the host. Defaults to empty array. | [optional] |
+
+### Return type
+
+[**\WidgeticApi\Model\SuccessResponse**](../Model/SuccessResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `createPublicCompositionEntry()`
+
+```php
+createPublicCompositionEntry($composition_id, $table, $public_composition_entry_request, $x_widgetic_write_token, $x_widgetic_visitor_id): \WidgeticApi\Model\PublicCompositionEntryCreated
 ```
 ### URI(s):
 - https://api.widgetic.com The public embed routes are served at the root of the API host, not under /v1.
@@ -120,10 +188,10 @@ $variables = [
 ];
 
 try {
-    $result = $apiInstance->createPublicCompositionEntry_0($composition_id, $table, $public_composition_entry_request, $x_widgetic_write_token, $x_widgetic_visitor_id, $hostIndex, $variables);
+    $result = $apiInstance->createPublicCompositionEntry($composition_id, $table, $public_composition_entry_request, $x_widgetic_write_token, $x_widgetic_visitor_id, $hostIndex, $variables);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PublicEmbedApi->createPublicCompositionEntry_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PublicEmbedApi->createPublicCompositionEntry: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -156,10 +224,10 @@ No authorization required
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getPublicCompositionEmbed_0()`
+## `getPublicCompositionEmbed()`
 
 ```php
-getPublicCompositionEmbed_0($composition_id): \WidgeticApi\Model\GetPublicCompositionEmbed200Response
+getPublicCompositionEmbed($composition_id): \WidgeticApi\Model\GetPublicCompositionEmbed200Response
 ```
 ### URI(s):
 - https://api.widgetic.com The public embed routes are served at the root of the API host, not under /v1.
@@ -187,10 +255,10 @@ $variables = [
 ];
 
 try {
-    $result = $apiInstance->getPublicCompositionEmbed_0($composition_id, $hostIndex, $variables);
+    $result = $apiInstance->getPublicCompositionEmbed($composition_id, $hostIndex, $variables);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PublicEmbedApi->getPublicCompositionEmbed_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PublicEmbedApi->getPublicCompositionEmbed: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -219,10 +287,10 @@ No authorization required
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getPublicCompositionIframe_0()`
+## `getPublicCompositionIframe()`
 
 ```php
-getPublicCompositionIframe_0($composition_id): string
+getPublicCompositionIframe($composition_id): string
 ```
 ### URI(s):
 - https://api.widgetic.com The public embed routes are served at the root of the API host, not under /v1.
@@ -250,10 +318,10 @@ $variables = [
 ];
 
 try {
-    $result = $apiInstance->getPublicCompositionIframe_0($composition_id, $hostIndex, $variables);
+    $result = $apiInstance->getPublicCompositionIframe($composition_id, $hostIndex, $variables);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PublicEmbedApi->getPublicCompositionIframe_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PublicEmbedApi->getPublicCompositionIframe: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -282,16 +350,16 @@ No authorization required
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getPublicWorkflowFrame_0()`
+## `getPublicWorkflow()`
 
 ```php
-getPublicWorkflowFrame_0($workflow_id): string
+getPublicWorkflow($workflow_id): \WidgeticApi\Model\PublicWorkflowResponse
 ```
 ### URI(s):
 - https://api.widgetic.com The public embed routes are served at the root of the API host, not under /v1.
-Show a published Workflow in a page of its own
+Read the published Workflow of an embed
 
-A page that runs a published workflow, for a place that can only be given an address or an iframe: a chat messenger, a link page, a site builder, a blog that follows oEmbed. No API key, no SDK to add. The page holds the Embed SDK and the same tag a website carries (`<widgetic workflow-id composition-id>`), so a visitor moves from one composition to the next in place, by the same rules, exactly as on a website. A paused workflow shows its first composition alone, as its embeds do. **What the frame can count.** Only what happens inside it: entries, a widget's goals and actions, and waits. The page events a website can send to a workflow (`widgetic:workflow-event`) are events of the page around the embed, and they do not cross an iframe, so a connection that waits for one never fires from a frame. A workflow that is a draft, is archived, or does not exist, and one whose owner is not being served, answers 404 with a short page that gives no reason. If the owner of the workflow's first composition listed the websites it may appear on, the page is sent with `Content-Security-Policy: frame-ancestors` naming those websites (and Widgetic's own), so a browser refuses to show it inside any other website. Opening the address directly still works. An owner who listed nothing is not restricted. The page links its oEmbed card, so a site that follows oEmbed turns the address of the frame into an embed. **Address.** `https://api.widgetic.com/embed/workflows/{workflowId}/frame`: the root of the API host, NOT under `/v1`. A client generated from this description for `https://api.widgetic.com/v1` must be given the base address `https://api.widgetic.com` for the calls of the `Public Embed` tag.
+Public read of a workflow for the embed that carries `workflow-id`. No API key. The answer is the live version (its graph, the composition a new visitor starts on, the time zone, the languages its compositions can be shown in, and the token that lets the browser report counts), or `status: paused` with nothing else, in which case the embed shows only its first composition. A workflow that is a draft, archived or unknown answers 404, and the embed then behaves as a plain embed of its `composition-id`. So does a workflow whose owner is not being served (a plan that lapsed, a partner whose agreement is not in force): the answer is the one the compositions of that owner give. **Address.** `https://api.widgetic.com/embed/workflows/{workflowId}`: the root of the API host, NOT under `/v1`. A client generated from this description for `https://api.widgetic.com/v1` must be given the base address `https://api.widgetic.com` for the calls of the `Public Embed` tag. The answer may be reused for a few seconds (`Cache-Control: public, max-age=15`), so a publish or a pause reaches visitors within moments. The graph is readable by anyone who has the workflow's id: its rules run in the visitor's browser, so a rule must never hold a secret.
 
 ### Example
 
@@ -313,10 +381,73 @@ $variables = [
 ];
 
 try {
-    $result = $apiInstance->getPublicWorkflowFrame_0($workflow_id, $hostIndex, $variables);
+    $result = $apiInstance->getPublicWorkflow($workflow_id, $hostIndex, $variables);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PublicEmbedApi->getPublicWorkflowFrame_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PublicEmbedApi->getPublicWorkflow: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **workflow_id** | **string**|  | |
+| hostIndex | null|int | Host index. Defaults to null. If null, then the library will use $this->hostIndex instead | [optional] |
+| variables | array | Associative array of variables to pass to the host. Defaults to empty array. | [optional] |
+
+### Return type
+
+[**\WidgeticApi\Model\PublicWorkflowResponse**](../Model/PublicWorkflowResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getPublicWorkflowFrame()`
+
+```php
+getPublicWorkflowFrame($workflow_id): string
+```
+### URI(s):
+- https://api.widgetic.com The public embed routes are served at the root of the API host, not under /v1.
+Show a published Workflow in a page of its own
+
+A page that runs a published workflow, for a place that can only be given an address or an iframe: a chat messenger, a link page, a site builder, a blog that follows oEmbed. No API key, no SDK to add. The page holds the Embed SDK and the same tag a website carries (`<widgetic workflow-id composition-id>`), so a visitor moves from one composition to the next in place, by the same rules, exactly as on a website. A paused workflow shows its first composition alone, as its embeds do. **What the frame can count.** Only what happens inside it: entries, a widget's goals and actions, and waits. The page events a website can send to a workflow (`widgetic:workflow-event`) are events of the page around the embed, and they do not cross an iframe, so a connection that waits for one never fires from a frame. A workflow that is a draft, is archived, or does not exist, and one whose owner is not being served, answers 404 with a short page that gives no reason. If the owner of the workflow's first composition listed the websites it may appear on, the page is sent with `Content-Security-Policy: frame-ancestors` naming those websites (and Widgetic's own, and the website where the partner the owner administers integrates Widgetic, with its subdomains), so a browser refuses to show it inside any other website. Opening the address directly still works. An owner who listed nothing is not restricted. The page links its oEmbed card, so a site that follows oEmbed turns the address of the frame into an embed. **Address.** `https://api.widgetic.com/embed/workflows/{workflowId}/frame`: the root of the API host, NOT under `/v1`. A client generated from this description for `https://api.widgetic.com/v1` must be given the base address `https://api.widgetic.com` for the calls of the `Public Embed` tag.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+
+$apiInstance = new WidgeticApi\Api\PublicEmbedApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client()
+);
+$workflow_id = 'workflow_id_example'; // string
+
+$hostIndex = 0;
+$variables = [
+];
+
+try {
+    $result = $apiInstance->getPublicWorkflowFrame($workflow_id, $hostIndex, $variables);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling PublicEmbedApi->getPublicWorkflowFrame: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -345,10 +476,10 @@ No authorization required
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getPublicWorkflowVersion_0()`
+## `getPublicWorkflowVersion()`
 
 ```php
-getPublicWorkflowVersion_0($workflow_id, $version_id): \WidgeticApi\Model\GetPublicWorkflow200Response
+getPublicWorkflowVersion($workflow_id, $version_id): \WidgeticApi\Model\PublicWorkflowResponse
 ```
 ### URI(s):
 - https://api.widgetic.com The public embed routes are served at the root of the API host, not under /v1.
@@ -377,10 +508,10 @@ $variables = [
 ];
 
 try {
-    $result = $apiInstance->getPublicWorkflowVersion_0($workflow_id, $version_id, $hostIndex, $variables);
+    $result = $apiInstance->getPublicWorkflowVersion($workflow_id, $version_id, $hostIndex, $variables);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PublicEmbedApi->getPublicWorkflowVersion_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PublicEmbedApi->getPublicWorkflowVersion: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -395,7 +526,7 @@ try {
 
 ### Return type
 
-[**\WidgeticApi\Model\GetPublicWorkflow200Response**](../Model/GetPublicWorkflow200Response.md)
+[**\WidgeticApi\Model\PublicWorkflowResponse**](../Model/PublicWorkflowResponse.md)
 
 ### Authorization
 
@@ -410,73 +541,10 @@ No authorization required
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getPublicWorkflow_0()`
+## `postPublicCompositionEmbedStatus()`
 
 ```php
-getPublicWorkflow_0($workflow_id): \WidgeticApi\Model\GetPublicWorkflow200Response
-```
-### URI(s):
-- https://api.widgetic.com The public embed routes are served at the root of the API host, not under /v1.
-Read the published Workflow of an embed
-
-Public read of a workflow for the embed that carries `workflow-id`. No API key. The answer is the live version (its graph, the composition a new visitor starts on, the time zone, the languages its compositions can be shown in, and the token that lets the browser report counts), or `status: paused` with nothing else, in which case the embed shows only its first composition. A workflow that is a draft, archived or unknown answers 404, and the embed then behaves as a plain embed of its `composition-id`. So does a workflow whose owner is not being served (a plan that lapsed, a partner whose agreement is not in force): the answer is the one the compositions of that owner give. **Address.** `https://api.widgetic.com/embed/workflows/{workflowId}`: the root of the API host, NOT under `/v1`. A client generated from this description for `https://api.widgetic.com/v1` must be given the base address `https://api.widgetic.com` for the calls of the `Public Embed` tag. The answer may be reused for a few seconds (`Cache-Control: public, max-age=15`), so a publish or a pause reaches visitors within moments. The graph is readable by anyone who has the workflow's id: its rules run in the visitor's browser, so a rule must never hold a secret.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-
-$apiInstance = new WidgeticApi\Api\PublicEmbedApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
-);
-$workflow_id = 'workflow_id_example'; // string
-
-$hostIndex = 0;
-$variables = [
-];
-
-try {
-    $result = $apiInstance->getPublicWorkflow_0($workflow_id, $hostIndex, $variables);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling PublicEmbedApi->getPublicWorkflow_0: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **workflow_id** | **string**|  | |
-| hostIndex | null|int | Host index. Defaults to null. If null, then the library will use $this->hostIndex instead | [optional] |
-| variables | array | Associative array of variables to pass to the host. Defaults to empty array. | [optional] |
-
-### Return type
-
-[**\WidgeticApi\Model\GetPublicWorkflow200Response**](../Model/GetPublicWorkflow200Response.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
-## `postPublicCompositionEmbedStatus_0()`
-
-```php
-postPublicCompositionEmbedStatus_0($post_public_composition_embed_status_request): \WidgeticApi\Model\PostPublicCompositionEmbedStatus200Response
+postPublicCompositionEmbedStatus($post_public_composition_embed_status_request): \WidgeticApi\Model\PostPublicCompositionEmbedStatus200Response
 ```
 ### URI(s):
 - https://api.widgetic.com The public embed routes are served at the root of the API host, not under /v1.
@@ -504,10 +572,10 @@ $variables = [
 ];
 
 try {
-    $result = $apiInstance->postPublicCompositionEmbedStatus_0($post_public_composition_embed_status_request, $hostIndex, $variables);
+    $result = $apiInstance->postPublicCompositionEmbedStatus($post_public_composition_embed_status_request, $hostIndex, $variables);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PublicEmbedApi->postPublicCompositionEmbedStatus_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PublicEmbedApi->postPublicCompositionEmbedStatus: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -536,10 +604,10 @@ No authorization required
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `reportPublicWorkflowEvents_0()`
+## `reportPublicWorkflowEvents()`
 
 ```php
-reportPublicWorkflowEvents_0($workflow_id, $public_workflow_events_request): \WidgeticApi\Model\ReportPublicWorkflowEvents200Response
+reportPublicWorkflowEvents($workflow_id, $public_workflow_events_request): \WidgeticApi\Model\ReportPublicWorkflowEvents200Response
 ```
 ### URI(s):
 - https://api.widgetic.com The public embed routes are served at the root of the API host, not under /v1.
@@ -568,10 +636,10 @@ $variables = [
 ];
 
 try {
-    $result = $apiInstance->reportPublicWorkflowEvents_0($workflow_id, $public_workflow_events_request, $hostIndex, $variables);
+    $result = $apiInstance->reportPublicWorkflowEvents($workflow_id, $public_workflow_events_request, $hostIndex, $variables);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PublicEmbedApi->reportPublicWorkflowEvents_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PublicEmbedApi->reportPublicWorkflowEvents: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -601,10 +669,10 @@ No authorization required
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `uploadPublicCompositionAdapterFile_0()`
+## `uploadPublicCompositionAdapterFile()`
 
 ```php
-uploadPublicCompositionAdapterFile_0($composition_id, $ticket, $body): \WidgeticApi\Model\PublicAdapterFileResult
+uploadPublicCompositionAdapterFile($composition_id, $ticket, $body): \WidgeticApi\Model\PublicAdapterFileResult
 ```
 ### URI(s):
 - https://api.widgetic.com The public embed routes are served at the root of the API host, not under /v1.
@@ -634,10 +702,10 @@ $variables = [
 ];
 
 try {
-    $result = $apiInstance->uploadPublicCompositionAdapterFile_0($composition_id, $ticket, $body, $hostIndex, $variables);
+    $result = $apiInstance->uploadPublicCompositionAdapterFile($composition_id, $ticket, $body, $hostIndex, $variables);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling PublicEmbedApi->uploadPublicCompositionAdapterFile_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PublicEmbedApi->uploadPublicCompositionAdapterFile: ', $e->getMessage(), PHP_EOL;
 }
 ```
 

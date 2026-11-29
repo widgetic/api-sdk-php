@@ -72,204 +72,216 @@ class ManagedUsersApiTest extends TestCase
     }
 
     /**
-     * Test case for copyPresetForManagedUser_0
+     * Test case for copyPresetForManagedUser
      *
      * Give a managed user a copy of one of your presets.
      *
      */
-    public function testCopyPresetForManagedUser0()
+    public function testCopyPresetForManagedUser()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for createCompositionFromPreset_0
+     * Test case for createCompositionFromPreset
      *
      * Create a composition from one of your presets in one call.
      *
      */
-    public function testCreateCompositionFromPreset0()
+    public function testCreateCompositionFromPreset()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for createManagedUserEditorSession_0
-     *
-     * Create an editor session for a managed user.
-     *
-     */
-    public function testCreateManagedUserEditorSession0()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for createManagedUser_0
+     * Test case for createManagedUser
      *
      * Create Managed User.
      *
      */
-    public function testCreateManagedUser0()
+    public function testCreateManagedUser()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for deleteManagedUser_0
+     * Test case for createManagedUserEditorSession
+     *
+     * Create an editor session for a managed user.
+     *
+     */
+    public function testCreateManagedUserEditorSession()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for deleteManagedUser
      *
      * Delete Managed User.
      *
      */
-    public function testDeleteManagedUser0()
+    public function testDeleteManagedUser()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getAllManagedUsers_0
+     * Test case for getAllManagedUsers
      *
      * Get Managed Users.
      *
      */
-    public function testGetAllManagedUsers0()
+    public function testGetAllManagedUsers()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getManagedUserById_0
+     * Test case for getManagedUserById
      *
      * Get Managed User By ID.
      *
      */
-    public function testGetManagedUserById0()
+    public function testGetManagedUserById()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getManagedUserDesignDefaults_0
+     * Test case for getManagedUserDesignDefaults
      *
      * Read design defaults for one managed user.
      *
      */
-    public function testGetManagedUserDesignDefaults0()
+    public function testGetManagedUserDesignDefaults()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getManagedUserLimits_0
+     * Test case for getManagedUserLimits
      *
      * Read monthly credit cap and usage for one managed user.
      *
      */
-    public function testGetManagedUserLimits0()
+    public function testGetManagedUserLimits()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getManagedUserStorageUsage_0
+     * Test case for getManagedUserStorageUsage
      *
      * Storage used by one managed user's uploads.
      *
      */
-    public function testGetManagedUserStorageUsage0()
+    public function testGetManagedUserStorageUsage()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getManagedUserUsage_0
+     * Test case for getManagedUserUsage
      *
      * What a managed user's editor sessions spent.
      *
      */
-    public function testGetManagedUserUsage0()
+    public function testGetManagedUserUsage()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for getManagedUsersByManagerId_0
+     * Test case for getManagedUsersByManagerId
      *
      * Get Managed Users By Manager.
      *
      */
-    public function testGetManagedUsersByManagerId0()
+    public function testGetManagedUsersByManagerId()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for revokeManagedUserEditorSession_0
+     * Test case for listManagedUserEntries
+     *
+     * List entries across a managed user's compositions.
+     *
+     */
+    public function testListManagedUserEntries()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for revokeManagedUserEditorSession
      *
      * End one editor session of a managed user.
      *
      */
-    public function testRevokeManagedUserEditorSession0()
+    public function testRevokeManagedUserEditorSession()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for revokeManagedUserEditorSessions_0
+     * Test case for revokeManagedUserEditorSessions
      *
      * End every editor session of a managed user.
      *
      */
-    public function testRevokeManagedUserEditorSessions0()
+    public function testRevokeManagedUserEditorSessions()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for setManagedUserDesignDefaults_0
+     * Test case for setManagedUserDesignDefaults
      *
      * Set or clear design defaults for one managed user.
      *
      */
-    public function testSetManagedUserDesignDefaults0()
+    public function testSetManagedUserDesignDefaults()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for setManagedUserLimits_0
+     * Test case for setManagedUserLimits
      *
      * Set or clear the monthly credit cap for one managed user.
      *
      */
-    public function testSetManagedUserLimits0()
+    public function testSetManagedUserLimits()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for updateManagedUser_0
+     * Test case for updateManagedUser
      *
      * Update Managed User.
      *
      */
-    public function testUpdateManagedUser0()
+    public function testUpdateManagedUser()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

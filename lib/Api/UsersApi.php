@@ -71,43 +71,31 @@ class UsersApi
 
     /** @var string[] $contentTypes **/
     public const contentTypes = [
-        'addPersonalWorkspaceDomain_0' => [
+        'confirmUserAdapterConnection' => [
             'application/json',
         ],
-        'confirmUserAdapterConnection_0' => [
+        'createUserApiKey' => [
             'application/json',
         ],
-        'createUserApiKey_0' => [
+        'deleteUserApiKey' => [
             'application/json',
         ],
-        'deletePersonalWorkspaceDomain_0' => [
+        'getUserAdapterConnections' => [
             'application/json',
         ],
-        'deleteUserApiKey_0' => [
+        'getUserApiKeyUsageLogs' => [
             'application/json',
         ],
-        'getPersonalWorkspaceDomains_0' => [
+        'getUserApiKeys' => [
             'application/json',
         ],
-        'getUserAdapterConnections_0' => [
+        'removeUserAdapterConnection' => [
             'application/json',
         ],
-        'getUserApiKeyUsageLogs_0' => [
+        'setUserAdapterConnection' => [
             'application/json',
         ],
-        'getUserApiKeys_0' => [
-            'application/json',
-        ],
-        'removeUserAdapterConnection_0' => [
-            'application/json',
-        ],
-        'setUserAdapterConnection_0' => [
-            'application/json',
-        ],
-        'updatePersonalWorkspaceDomain_0' => [
-            'application/json',
-        ],
-        'updateUserApiKey_0' => [
+        'updateUserApiKey' => [
             'application/json',
         ],
     ];
@@ -159,513 +147,7 @@ class UsersApi
     }
 
     /**
-     * Operation addPersonalWorkspaceDomain_0
-     *
-     * Allow a website to show your widgets
-     *
-     * @param  string $id The account the list belongs to. For your own, your own user id (required)
-     * @param  \WidgeticApi\Model\AddDomainRequest $add_domain_request add_domain_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['addPersonalWorkspaceDomain_0'] to see the possible values for this operation
-     *
-     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\PersonalWorkspaceDomainResultResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
-     */
-    public function addPersonalWorkspaceDomain_0($id, $add_domain_request, string $contentType = self::contentTypes['addPersonalWorkspaceDomain_0'][0])
-    {
-        list($response) = $this->addPersonalWorkspaceDomain_0WithHttpInfo($id, $add_domain_request, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation addPersonalWorkspaceDomain_0WithHttpInfo
-     *
-     * Allow a website to show your widgets
-     *
-     * @param  string $id The account the list belongs to. For your own, your own user id (required)
-     * @param  \WidgeticApi\Model\AddDomainRequest $add_domain_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['addPersonalWorkspaceDomain_0'] to see the possible values for this operation
-     *
-     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\PersonalWorkspaceDomainResultResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
-     */
-    public function addPersonalWorkspaceDomain_0WithHttpInfo($id, $add_domain_request, string $contentType = self::contentTypes['addPersonalWorkspaceDomain_0'][0])
-    {
-        $request = $this->addPersonalWorkspaceDomain_0Request($id, $add_domain_request, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 201:
-                    if ('\WidgeticApi\Model\PersonalWorkspaceDomainResultResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\PersonalWorkspaceDomainResultResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\PersonalWorkspaceDomainResultResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 400:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 401:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 403:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 404:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 409:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-            }
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            $returnType = '\WidgeticApi\Model\PersonalWorkspaceDomainResultResponse';
-            if ($returnType === '\SplFileObject') {
-                $content = $response->getBody(); //stream goes to serializer
-            } else {
-                $content = (string) $response->getBody();
-                if ($returnType !== 'string') {
-                    try {
-                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                    } catch (\JsonException $exception) {
-                        throw new ApiException(
-                            sprintf(
-                                'Error JSON decoding server response (%s)',
-                                $request->getUri()
-                            ),
-                            $statusCode,
-                            $response->getHeaders(),
-                            $content
-                        );
-                    }
-                }
-            }
-
-            return [
-                ObjectSerializer::deserialize($content, $returnType, []),
-                $response->getStatusCode(),
-                $response->getHeaders()
-            ];
-
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 201:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\PersonalWorkspaceDomainResultResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 400:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 401:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 403:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 404:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 409:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-            }
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation addPersonalWorkspaceDomain_0Async
-     *
-     * Allow a website to show your widgets
-     *
-     * @param  string $id The account the list belongs to. For your own, your own user id (required)
-     * @param  \WidgeticApi\Model\AddDomainRequest $add_domain_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['addPersonalWorkspaceDomain_0'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function addPersonalWorkspaceDomain_0Async($id, $add_domain_request, string $contentType = self::contentTypes['addPersonalWorkspaceDomain_0'][0])
-    {
-        return $this->addPersonalWorkspaceDomain_0AsyncWithHttpInfo($id, $add_domain_request, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation addPersonalWorkspaceDomain_0AsyncWithHttpInfo
-     *
-     * Allow a website to show your widgets
-     *
-     * @param  string $id The account the list belongs to. For your own, your own user id (required)
-     * @param  \WidgeticApi\Model\AddDomainRequest $add_domain_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['addPersonalWorkspaceDomain_0'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function addPersonalWorkspaceDomain_0AsyncWithHttpInfo($id, $add_domain_request, string $contentType = self::contentTypes['addPersonalWorkspaceDomain_0'][0])
-    {
-        $returnType = '\WidgeticApi\Model\PersonalWorkspaceDomainResultResponse';
-        $request = $this->addPersonalWorkspaceDomain_0Request($id, $add_domain_request, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'addPersonalWorkspaceDomain_0'
-     *
-     * @param  string $id The account the list belongs to. For your own, your own user id (required)
-     * @param  \WidgeticApi\Model\AddDomainRequest $add_domain_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['addPersonalWorkspaceDomain_0'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function addPersonalWorkspaceDomain_0Request($id, $add_domain_request, string $contentType = self::contentTypes['addPersonalWorkspaceDomain_0'][0])
-    {
-
-        // verify the required parameter 'id' is set
-        if ($id === null || (is_array($id) && count($id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $id when calling addPersonalWorkspaceDomain_0'
-            );
-        }
-
-        // verify the required parameter 'add_domain_request' is set
-        if ($add_domain_request === null || (is_array($add_domain_request) && count($add_domain_request) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $add_domain_request when calling addPersonalWorkspaceDomain_0'
-            );
-        }
-
-
-        $resourcePath = '/users/{id}/workspace/domains';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-
-        // path params
-        if ($id !== null) {
-            $resourcePath = str_replace(
-                '{' . 'id' . '}',
-                ObjectSerializer::toPathValue($id),
-                $resourcePath
-            );
-        }
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (isset($add_domain_request)) {
-            if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($add_domain_request));
-            } else {
-                $httpBody = $add_domain_request;
-            }
-        } elseif (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-        // this endpoint requires Bearer (JWT) authentication (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation confirmUserAdapterConnection_0
+     * Operation confirmUserAdapterConnection
      *
      * Confirm an adapter address with the code that was emailed to it
      *
@@ -673,20 +155,20 @@ class UsersApi
      * @param  string $adapter_id The adapter the address is for (required)
      * @param  string $credential_key The credential&#39;s name within the adapter (required)
      * @param  \WidgeticApi\Model\ConfirmAdapterConnectionRequest $confirm_adapter_connection_request confirm_adapter_connection_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['confirmUserAdapterConnection_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['confirmUserAdapterConnection'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\SetUserAdapterConnection200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     * @return \WidgeticApi\Model\AdapterConnectionResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function confirmUserAdapterConnection_0($user_id, $adapter_id, $credential_key, $confirm_adapter_connection_request, string $contentType = self::contentTypes['confirmUserAdapterConnection_0'][0])
+    public function confirmUserAdapterConnection($user_id, $adapter_id, $credential_key, $confirm_adapter_connection_request, string $contentType = self::contentTypes['confirmUserAdapterConnection'][0])
     {
-        list($response) = $this->confirmUserAdapterConnection_0WithHttpInfo($user_id, $adapter_id, $credential_key, $confirm_adapter_connection_request, $contentType);
+        list($response) = $this->confirmUserAdapterConnectionWithHttpInfo($user_id, $adapter_id, $credential_key, $confirm_adapter_connection_request, $contentType);
         return $response;
     }
 
     /**
-     * Operation confirmUserAdapterConnection_0WithHttpInfo
+     * Operation confirmUserAdapterConnectionWithHttpInfo
      *
      * Confirm an adapter address with the code that was emailed to it
      *
@@ -694,15 +176,15 @@ class UsersApi
      * @param  string $adapter_id The adapter the address is for (required)
      * @param  string $credential_key The credential&#39;s name within the adapter (required)
      * @param  \WidgeticApi\Model\ConfirmAdapterConnectionRequest $confirm_adapter_connection_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['confirmUserAdapterConnection_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['confirmUserAdapterConnection'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\SetUserAdapterConnection200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \WidgeticApi\Model\AdapterConnectionResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function confirmUserAdapterConnection_0WithHttpInfo($user_id, $adapter_id, $credential_key, $confirm_adapter_connection_request, string $contentType = self::contentTypes['confirmUserAdapterConnection_0'][0])
+    public function confirmUserAdapterConnectionWithHttpInfo($user_id, $adapter_id, $credential_key, $confirm_adapter_connection_request, string $contentType = self::contentTypes['confirmUserAdapterConnection'][0])
     {
-        $request = $this->confirmUserAdapterConnection_0Request($user_id, $adapter_id, $credential_key, $confirm_adapter_connection_request, $contentType);
+        $request = $this->confirmUserAdapterConnectionRequest($user_id, $adapter_id, $credential_key, $confirm_adapter_connection_request, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -729,11 +211,11 @@ class UsersApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\WidgeticApi\Model\SetUserAdapterConnection200Response' === '\SplFileObject') {
+                    if ('\WidgeticApi\Model\AdapterConnectionResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\SetUserAdapterConnection200Response' !== 'string') {
+                        if ('\WidgeticApi\Model\AdapterConnectionResponse' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -751,7 +233,7 @@ class UsersApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\SetUserAdapterConnection200Response', []),
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\AdapterConnectionResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -986,7 +468,7 @@ class UsersApi
                 );
             }
 
-            $returnType = '\WidgeticApi\Model\SetUserAdapterConnection200Response';
+            $returnType = '\WidgeticApi\Model\AdapterConnectionResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -1019,7 +501,7 @@ class UsersApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\WidgeticApi\Model\SetUserAdapterConnection200Response',
+                        '\WidgeticApi\Model\AdapterConnectionResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1094,7 +576,7 @@ class UsersApi
     }
 
     /**
-     * Operation confirmUserAdapterConnection_0Async
+     * Operation confirmUserAdapterConnectionAsync
      *
      * Confirm an adapter address with the code that was emailed to it
      *
@@ -1102,14 +584,14 @@ class UsersApi
      * @param  string $adapter_id The adapter the address is for (required)
      * @param  string $credential_key The credential&#39;s name within the adapter (required)
      * @param  \WidgeticApi\Model\ConfirmAdapterConnectionRequest $confirm_adapter_connection_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['confirmUserAdapterConnection_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['confirmUserAdapterConnection'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function confirmUserAdapterConnection_0Async($user_id, $adapter_id, $credential_key, $confirm_adapter_connection_request, string $contentType = self::contentTypes['confirmUserAdapterConnection_0'][0])
+    public function confirmUserAdapterConnectionAsync($user_id, $adapter_id, $credential_key, $confirm_adapter_connection_request, string $contentType = self::contentTypes['confirmUserAdapterConnection'][0])
     {
-        return $this->confirmUserAdapterConnection_0AsyncWithHttpInfo($user_id, $adapter_id, $credential_key, $confirm_adapter_connection_request, $contentType)
+        return $this->confirmUserAdapterConnectionAsyncWithHttpInfo($user_id, $adapter_id, $credential_key, $confirm_adapter_connection_request, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1118,7 +600,7 @@ class UsersApi
     }
 
     /**
-     * Operation confirmUserAdapterConnection_0AsyncWithHttpInfo
+     * Operation confirmUserAdapterConnectionAsyncWithHttpInfo
      *
      * Confirm an adapter address with the code that was emailed to it
      *
@@ -1126,15 +608,15 @@ class UsersApi
      * @param  string $adapter_id The adapter the address is for (required)
      * @param  string $credential_key The credential&#39;s name within the adapter (required)
      * @param  \WidgeticApi\Model\ConfirmAdapterConnectionRequest $confirm_adapter_connection_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['confirmUserAdapterConnection_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['confirmUserAdapterConnection'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function confirmUserAdapterConnection_0AsyncWithHttpInfo($user_id, $adapter_id, $credential_key, $confirm_adapter_connection_request, string $contentType = self::contentTypes['confirmUserAdapterConnection_0'][0])
+    public function confirmUserAdapterConnectionAsyncWithHttpInfo($user_id, $adapter_id, $credential_key, $confirm_adapter_connection_request, string $contentType = self::contentTypes['confirmUserAdapterConnection'][0])
     {
-        $returnType = '\WidgeticApi\Model\SetUserAdapterConnection200Response';
-        $request = $this->confirmUserAdapterConnection_0Request($user_id, $adapter_id, $credential_key, $confirm_adapter_connection_request, $contentType);
+        $returnType = '\WidgeticApi\Model\AdapterConnectionResponse';
+        $request = $this->confirmUserAdapterConnectionRequest($user_id, $adapter_id, $credential_key, $confirm_adapter_connection_request, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1173,51 +655,51 @@ class UsersApi
     }
 
     /**
-     * Create request for operation 'confirmUserAdapterConnection_0'
+     * Create request for operation 'confirmUserAdapterConnection'
      *
      * @param  string $user_id The account that keeps the address. For your own, your own user id (required)
      * @param  string $adapter_id The adapter the address is for (required)
      * @param  string $credential_key The credential&#39;s name within the adapter (required)
      * @param  \WidgeticApi\Model\ConfirmAdapterConnectionRequest $confirm_adapter_connection_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['confirmUserAdapterConnection_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['confirmUserAdapterConnection'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function confirmUserAdapterConnection_0Request($user_id, $adapter_id, $credential_key, $confirm_adapter_connection_request, string $contentType = self::contentTypes['confirmUserAdapterConnection_0'][0])
+    public function confirmUserAdapterConnectionRequest($user_id, $adapter_id, $credential_key, $confirm_adapter_connection_request, string $contentType = self::contentTypes['confirmUserAdapterConnection'][0])
     {
 
         // verify the required parameter 'user_id' is set
         if ($user_id === null || (is_array($user_id) && count($user_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $user_id when calling confirmUserAdapterConnection_0'
+                'Missing the required parameter $user_id when calling confirmUserAdapterConnection'
             );
         }
 
         // verify the required parameter 'adapter_id' is set
         if ($adapter_id === null || (is_array($adapter_id) && count($adapter_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $adapter_id when calling confirmUserAdapterConnection_0'
+                'Missing the required parameter $adapter_id when calling confirmUserAdapterConnection'
             );
         }
         if (strlen($adapter_id) > 40) {
-            throw new \InvalidArgumentException('invalid length for "$adapter_id" when calling UsersApi.confirmUserAdapterConnection_0, must be smaller than or equal to 40.');
+            throw new \InvalidArgumentException('invalid length for "$adapter_id" when calling UsersApi.confirmUserAdapterConnection, must be smaller than or equal to 40.');
         }
         
         // verify the required parameter 'credential_key' is set
         if ($credential_key === null || (is_array($credential_key) && count($credential_key) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $credential_key when calling confirmUserAdapterConnection_0'
+                'Missing the required parameter $credential_key when calling confirmUserAdapterConnection'
             );
         }
         if (strlen($credential_key) > 40) {
-            throw new \InvalidArgumentException('invalid length for "$credential_key" when calling UsersApi.confirmUserAdapterConnection_0, must be smaller than or equal to 40.');
+            throw new \InvalidArgumentException('invalid length for "$credential_key" when calling UsersApi.confirmUserAdapterConnection, must be smaller than or equal to 40.');
         }
         
         // verify the required parameter 'confirm_adapter_connection_request' is set
         if ($confirm_adapter_connection_request === null || (is_array($confirm_adapter_connection_request) && count($confirm_adapter_connection_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $confirm_adapter_connection_request when calling confirmUserAdapterConnection_0'
+                'Missing the required parameter $confirm_adapter_connection_request when calling confirmUserAdapterConnection'
             );
         }
 
@@ -1322,42 +804,42 @@ class UsersApi
     }
 
     /**
-     * Operation createUserApiKey_0
+     * Operation createUserApiKey
      *
      * Create an API key
      *
      * @param  string $id The account the key is for. For your own, your own user id (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\CreateUserApiKeyRequest $create_user_api_key_request create_user_api_key_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createUserApiKey_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createUserApiKey'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\CreatedUserApiKeyResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function createUserApiKey_0($id, $idempotency_key, $create_user_api_key_request, string $contentType = self::contentTypes['createUserApiKey_0'][0])
+    public function createUserApiKey($id, $idempotency_key, $create_user_api_key_request, string $contentType = self::contentTypes['createUserApiKey'][0])
     {
-        list($response) = $this->createUserApiKey_0WithHttpInfo($id, $idempotency_key, $create_user_api_key_request, $contentType);
+        list($response) = $this->createUserApiKeyWithHttpInfo($id, $idempotency_key, $create_user_api_key_request, $contentType);
         return $response;
     }
 
     /**
-     * Operation createUserApiKey_0WithHttpInfo
+     * Operation createUserApiKeyWithHttpInfo
      *
      * Create an API key
      *
      * @param  string $id The account the key is for. For your own, your own user id (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\CreateUserApiKeyRequest $create_user_api_key_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createUserApiKey_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createUserApiKey'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\CreatedUserApiKeyResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createUserApiKey_0WithHttpInfo($id, $idempotency_key, $create_user_api_key_request, string $contentType = self::contentTypes['createUserApiKey_0'][0])
+    public function createUserApiKeyWithHttpInfo($id, $idempotency_key, $create_user_api_key_request, string $contentType = self::contentTypes['createUserApiKey'][0])
     {
-        $request = $this->createUserApiKey_0Request($id, $idempotency_key, $create_user_api_key_request, $contentType);
+        $request = $this->createUserApiKeyRequest($id, $idempotency_key, $create_user_api_key_request, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1644,21 +1126,21 @@ class UsersApi
     }
 
     /**
-     * Operation createUserApiKey_0Async
+     * Operation createUserApiKeyAsync
      *
      * Create an API key
      *
      * @param  string $id The account the key is for. For your own, your own user id (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\CreateUserApiKeyRequest $create_user_api_key_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createUserApiKey_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createUserApiKey'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createUserApiKey_0Async($id, $idempotency_key, $create_user_api_key_request, string $contentType = self::contentTypes['createUserApiKey_0'][0])
+    public function createUserApiKeyAsync($id, $idempotency_key, $create_user_api_key_request, string $contentType = self::contentTypes['createUserApiKey'][0])
     {
-        return $this->createUserApiKey_0AsyncWithHttpInfo($id, $idempotency_key, $create_user_api_key_request, $contentType)
+        return $this->createUserApiKeyAsyncWithHttpInfo($id, $idempotency_key, $create_user_api_key_request, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1667,22 +1149,22 @@ class UsersApi
     }
 
     /**
-     * Operation createUserApiKey_0AsyncWithHttpInfo
+     * Operation createUserApiKeyAsyncWithHttpInfo
      *
      * Create an API key
      *
      * @param  string $id The account the key is for. For your own, your own user id (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\CreateUserApiKeyRequest $create_user_api_key_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createUserApiKey_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createUserApiKey'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createUserApiKey_0AsyncWithHttpInfo($id, $idempotency_key, $create_user_api_key_request, string $contentType = self::contentTypes['createUserApiKey_0'][0])
+    public function createUserApiKeyAsyncWithHttpInfo($id, $idempotency_key, $create_user_api_key_request, string $contentType = self::contentTypes['createUserApiKey'][0])
     {
         $returnType = '\WidgeticApi\Model\CreatedUserApiKeyResponse';
-        $request = $this->createUserApiKey_0Request($id, $idempotency_key, $create_user_api_key_request, $contentType);
+        $request = $this->createUserApiKeyRequest($id, $idempotency_key, $create_user_api_key_request, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1721,46 +1203,46 @@ class UsersApi
     }
 
     /**
-     * Create request for operation 'createUserApiKey_0'
+     * Create request for operation 'createUserApiKey'
      *
      * @param  string $id The account the key is for. For your own, your own user id (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\CreateUserApiKeyRequest $create_user_api_key_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createUserApiKey_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createUserApiKey'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createUserApiKey_0Request($id, $idempotency_key, $create_user_api_key_request, string $contentType = self::contentTypes['createUserApiKey_0'][0])
+    public function createUserApiKeyRequest($id, $idempotency_key, $create_user_api_key_request, string $contentType = self::contentTypes['createUserApiKey'][0])
     {
 
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $id when calling createUserApiKey_0'
+                'Missing the required parameter $id when calling createUserApiKey'
             );
         }
 
         // verify the required parameter 'idempotency_key' is set
         if ($idempotency_key === null || (is_array($idempotency_key) && count($idempotency_key) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $idempotency_key when calling createUserApiKey_0'
+                'Missing the required parameter $idempotency_key when calling createUserApiKey'
             );
         }
         if (strlen($idempotency_key) > 50) {
-            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling UsersApi.createUserApiKey_0, must be smaller than or equal to 50.');
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling UsersApi.createUserApiKey, must be smaller than or equal to 50.');
         }
         if (strlen($idempotency_key) < 8) {
-            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling UsersApi.createUserApiKey_0, must be bigger than or equal to 8.');
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling UsersApi.createUserApiKey, must be bigger than or equal to 8.');
         }
         if (!preg_match("/^[a-zA-Z0-9_-]{8,50}$/", $idempotency_key)) {
-            throw new \InvalidArgumentException("invalid value for \"idempotency_key\" when calling UsersApi.createUserApiKey_0, must conform to the pattern /^[a-zA-Z0-9_-]{8,50}$/.");
+            throw new \InvalidArgumentException("invalid value for \"idempotency_key\" when calling UsersApi.createUserApiKey, must conform to the pattern /^[a-zA-Z0-9_-]{8,50}$/.");
         }
         
         // verify the required parameter 'create_user_api_key_request' is set
         if ($create_user_api_key_request === null || (is_array($create_user_api_key_request) && count($create_user_api_key_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $create_user_api_key_request when calling createUserApiKey_0'
+                'Missing the required parameter $create_user_api_key_request when calling createUserApiKey'
             );
         }
 
@@ -1853,477 +1335,40 @@ class UsersApi
     }
 
     /**
-     * Operation deletePersonalWorkspaceDomain_0
-     *
-     * Stop allowing a website to show your widgets
-     *
-     * @param  string $id The account the list belongs to. For your own, your own user id (required)
-     * @param  string $domain_id The &#x60;id&#x60; of the entry, as the list shows it (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deletePersonalWorkspaceDomain_0'] to see the possible values for this operation
-     *
-     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\DeletePersonalWorkspaceDomainResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
-     */
-    public function deletePersonalWorkspaceDomain_0($id, $domain_id, string $contentType = self::contentTypes['deletePersonalWorkspaceDomain_0'][0])
-    {
-        list($response) = $this->deletePersonalWorkspaceDomain_0WithHttpInfo($id, $domain_id, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation deletePersonalWorkspaceDomain_0WithHttpInfo
-     *
-     * Stop allowing a website to show your widgets
-     *
-     * @param  string $id The account the list belongs to. For your own, your own user id (required)
-     * @param  string $domain_id The &#x60;id&#x60; of the entry, as the list shows it (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deletePersonalWorkspaceDomain_0'] to see the possible values for this operation
-     *
-     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\DeletePersonalWorkspaceDomainResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
-     */
-    public function deletePersonalWorkspaceDomain_0WithHttpInfo($id, $domain_id, string $contentType = self::contentTypes['deletePersonalWorkspaceDomain_0'][0])
-    {
-        $request = $this->deletePersonalWorkspaceDomain_0Request($id, $domain_id, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 200:
-                    if ('\WidgeticApi\Model\DeletePersonalWorkspaceDomainResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\DeletePersonalWorkspaceDomainResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\DeletePersonalWorkspaceDomainResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 401:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 403:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 404:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-            }
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            $returnType = '\WidgeticApi\Model\DeletePersonalWorkspaceDomainResponse';
-            if ($returnType === '\SplFileObject') {
-                $content = $response->getBody(); //stream goes to serializer
-            } else {
-                $content = (string) $response->getBody();
-                if ($returnType !== 'string') {
-                    try {
-                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                    } catch (\JsonException $exception) {
-                        throw new ApiException(
-                            sprintf(
-                                'Error JSON decoding server response (%s)',
-                                $request->getUri()
-                            ),
-                            $statusCode,
-                            $response->getHeaders(),
-                            $content
-                        );
-                    }
-                }
-            }
-
-            return [
-                ObjectSerializer::deserialize($content, $returnType, []),
-                $response->getStatusCode(),
-                $response->getHeaders()
-            ];
-
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\DeletePersonalWorkspaceDomainResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 401:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 403:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 404:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-            }
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation deletePersonalWorkspaceDomain_0Async
-     *
-     * Stop allowing a website to show your widgets
-     *
-     * @param  string $id The account the list belongs to. For your own, your own user id (required)
-     * @param  string $domain_id The &#x60;id&#x60; of the entry, as the list shows it (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deletePersonalWorkspaceDomain_0'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function deletePersonalWorkspaceDomain_0Async($id, $domain_id, string $contentType = self::contentTypes['deletePersonalWorkspaceDomain_0'][0])
-    {
-        return $this->deletePersonalWorkspaceDomain_0AsyncWithHttpInfo($id, $domain_id, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation deletePersonalWorkspaceDomain_0AsyncWithHttpInfo
-     *
-     * Stop allowing a website to show your widgets
-     *
-     * @param  string $id The account the list belongs to. For your own, your own user id (required)
-     * @param  string $domain_id The &#x60;id&#x60; of the entry, as the list shows it (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deletePersonalWorkspaceDomain_0'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function deletePersonalWorkspaceDomain_0AsyncWithHttpInfo($id, $domain_id, string $contentType = self::contentTypes['deletePersonalWorkspaceDomain_0'][0])
-    {
-        $returnType = '\WidgeticApi\Model\DeletePersonalWorkspaceDomainResponse';
-        $request = $this->deletePersonalWorkspaceDomain_0Request($id, $domain_id, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'deletePersonalWorkspaceDomain_0'
-     *
-     * @param  string $id The account the list belongs to. For your own, your own user id (required)
-     * @param  string $domain_id The &#x60;id&#x60; of the entry, as the list shows it (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deletePersonalWorkspaceDomain_0'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function deletePersonalWorkspaceDomain_0Request($id, $domain_id, string $contentType = self::contentTypes['deletePersonalWorkspaceDomain_0'][0])
-    {
-
-        // verify the required parameter 'id' is set
-        if ($id === null || (is_array($id) && count($id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $id when calling deletePersonalWorkspaceDomain_0'
-            );
-        }
-
-        // verify the required parameter 'domain_id' is set
-        if ($domain_id === null || (is_array($domain_id) && count($domain_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $domain_id when calling deletePersonalWorkspaceDomain_0'
-            );
-        }
-
-
-        $resourcePath = '/users/{id}/workspace/domains/{domainId}';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-
-        // path params
-        if ($id !== null) {
-            $resourcePath = str_replace(
-                '{' . 'id' . '}',
-                ObjectSerializer::toPathValue($id),
-                $resourcePath
-            );
-        }
-        // path params
-        if ($domain_id !== null) {
-            $resourcePath = str_replace(
-                '{' . 'domainId' . '}',
-                ObjectSerializer::toPathValue($domain_id),
-                $resourcePath
-            );
-        }
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-        // this endpoint requires Bearer (JWT) authentication (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'DELETE',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation deleteUserApiKey_0
+     * Operation deleteUserApiKey
      *
      * Delete an API key
      *
      * @param  string $id The account the key belongs to (required)
      * @param  string $key_id The &#x60;keyId&#x60; of the key, as the list shows it (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteUserApiKey_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteUserApiKey'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\DeleteUserApiKeyResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function deleteUserApiKey_0($id, $key_id, string $contentType = self::contentTypes['deleteUserApiKey_0'][0])
+    public function deleteUserApiKey($id, $key_id, string $contentType = self::contentTypes['deleteUserApiKey'][0])
     {
-        list($response) = $this->deleteUserApiKey_0WithHttpInfo($id, $key_id, $contentType);
+        list($response) = $this->deleteUserApiKeyWithHttpInfo($id, $key_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation deleteUserApiKey_0WithHttpInfo
+     * Operation deleteUserApiKeyWithHttpInfo
      *
      * Delete an API key
      *
      * @param  string $id The account the key belongs to (required)
      * @param  string $key_id The &#x60;keyId&#x60; of the key, as the list shows it (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteUserApiKey_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteUserApiKey'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\DeleteUserApiKeyResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function deleteUserApiKey_0WithHttpInfo($id, $key_id, string $contentType = self::contentTypes['deleteUserApiKey_0'][0])
+    public function deleteUserApiKeyWithHttpInfo($id, $key_id, string $contentType = self::contentTypes['deleteUserApiKey'][0])
     {
-        $request = $this->deleteUserApiKey_0Request($id, $key_id, $contentType);
+        $request = $this->deleteUserApiKeyRequest($id, $key_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2540,20 +1585,20 @@ class UsersApi
     }
 
     /**
-     * Operation deleteUserApiKey_0Async
+     * Operation deleteUserApiKeyAsync
      *
      * Delete an API key
      *
      * @param  string $id The account the key belongs to (required)
      * @param  string $key_id The &#x60;keyId&#x60; of the key, as the list shows it (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteUserApiKey_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteUserApiKey'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function deleteUserApiKey_0Async($id, $key_id, string $contentType = self::contentTypes['deleteUserApiKey_0'][0])
+    public function deleteUserApiKeyAsync($id, $key_id, string $contentType = self::contentTypes['deleteUserApiKey'][0])
     {
-        return $this->deleteUserApiKey_0AsyncWithHttpInfo($id, $key_id, $contentType)
+        return $this->deleteUserApiKeyAsyncWithHttpInfo($id, $key_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2562,21 +1607,21 @@ class UsersApi
     }
 
     /**
-     * Operation deleteUserApiKey_0AsyncWithHttpInfo
+     * Operation deleteUserApiKeyAsyncWithHttpInfo
      *
      * Delete an API key
      *
      * @param  string $id The account the key belongs to (required)
      * @param  string $key_id The &#x60;keyId&#x60; of the key, as the list shows it (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteUserApiKey_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteUserApiKey'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function deleteUserApiKey_0AsyncWithHttpInfo($id, $key_id, string $contentType = self::contentTypes['deleteUserApiKey_0'][0])
+    public function deleteUserApiKeyAsyncWithHttpInfo($id, $key_id, string $contentType = self::contentTypes['deleteUserApiKey'][0])
     {
         $returnType = '\WidgeticApi\Model\DeleteUserApiKeyResponse';
-        $request = $this->deleteUserApiKey_0Request($id, $key_id, $contentType);
+        $request = $this->deleteUserApiKeyRequest($id, $key_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2615,29 +1660,29 @@ class UsersApi
     }
 
     /**
-     * Create request for operation 'deleteUserApiKey_0'
+     * Create request for operation 'deleteUserApiKey'
      *
      * @param  string $id The account the key belongs to (required)
      * @param  string $key_id The &#x60;keyId&#x60; of the key, as the list shows it (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteUserApiKey_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteUserApiKey'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function deleteUserApiKey_0Request($id, $key_id, string $contentType = self::contentTypes['deleteUserApiKey_0'][0])
+    public function deleteUserApiKeyRequest($id, $key_id, string $contentType = self::contentTypes['deleteUserApiKey'][0])
     {
 
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $id when calling deleteUserApiKey_0'
+                'Missing the required parameter $id when calling deleteUserApiKey'
             );
         }
 
         // verify the required parameter 'key_id' is set
         if ($key_id === null || (is_array($key_id) && count($key_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $key_id when calling deleteUserApiKey_0'
+                'Missing the required parameter $key_id when calling deleteUserApiKey'
             );
         }
 
@@ -2727,38 +1772,38 @@ class UsersApi
     }
 
     /**
-     * Operation getPersonalWorkspaceDomains_0
+     * Operation getUserAdapterConnections
      *
-     * List the websites allowed to show your widgets
+     * See which adapter keys an account has connected
      *
-     * @param  string $id The account the list belongs to. For your own, your own user id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPersonalWorkspaceDomains_0'] to see the possible values for this operation
+     * @param  string $user_id The account whose adapter keys to list. For your own, your own user id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserAdapterConnections'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\GetPersonalWorkspaceDomains200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     * @return \WidgeticApi\Model\AdapterConnectionListResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function getPersonalWorkspaceDomains_0($id, string $contentType = self::contentTypes['getPersonalWorkspaceDomains_0'][0])
+    public function getUserAdapterConnections($user_id, string $contentType = self::contentTypes['getUserAdapterConnections'][0])
     {
-        list($response) = $this->getPersonalWorkspaceDomains_0WithHttpInfo($id, $contentType);
+        list($response) = $this->getUserAdapterConnectionsWithHttpInfo($user_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation getPersonalWorkspaceDomains_0WithHttpInfo
+     * Operation getUserAdapterConnectionsWithHttpInfo
      *
-     * List the websites allowed to show your widgets
+     * See which adapter keys an account has connected
      *
-     * @param  string $id The account the list belongs to. For your own, your own user id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPersonalWorkspaceDomains_0'] to see the possible values for this operation
+     * @param  string $user_id The account whose adapter keys to list. For your own, your own user id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserAdapterConnections'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\GetPersonalWorkspaceDomains200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \WidgeticApi\Model\AdapterConnectionListResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getPersonalWorkspaceDomains_0WithHttpInfo($id, string $contentType = self::contentTypes['getPersonalWorkspaceDomains_0'][0])
+    public function getUserAdapterConnectionsWithHttpInfo($user_id, string $contentType = self::contentTypes['getUserAdapterConnections'][0])
     {
-        $request = $this->getPersonalWorkspaceDomains_0Request($id, $contentType);
+        $request = $this->getUserAdapterConnectionsRequest($user_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2785,11 +1830,11 @@ class UsersApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\WidgeticApi\Model\GetPersonalWorkspaceDomains200Response' === '\SplFileObject') {
+                    if ('\WidgeticApi\Model\AdapterConnectionListResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\GetPersonalWorkspaceDomains200Response' !== 'string') {
+                        if ('\WidgeticApi\Model\AdapterConnectionListResponse' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -2807,424 +1852,7 @@ class UsersApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\GetPersonalWorkspaceDomains200Response', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 401:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 403:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 404:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-            }
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            $returnType = '\WidgeticApi\Model\GetPersonalWorkspaceDomains200Response';
-            if ($returnType === '\SplFileObject') {
-                $content = $response->getBody(); //stream goes to serializer
-            } else {
-                $content = (string) $response->getBody();
-                if ($returnType !== 'string') {
-                    try {
-                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                    } catch (\JsonException $exception) {
-                        throw new ApiException(
-                            sprintf(
-                                'Error JSON decoding server response (%s)',
-                                $request->getUri()
-                            ),
-                            $statusCode,
-                            $response->getHeaders(),
-                            $content
-                        );
-                    }
-                }
-            }
-
-            return [
-                ObjectSerializer::deserialize($content, $returnType, []),
-                $response->getStatusCode(),
-                $response->getHeaders()
-            ];
-
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\GetPersonalWorkspaceDomains200Response',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 401:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 403:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 404:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-            }
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation getPersonalWorkspaceDomains_0Async
-     *
-     * List the websites allowed to show your widgets
-     *
-     * @param  string $id The account the list belongs to. For your own, your own user id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPersonalWorkspaceDomains_0'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function getPersonalWorkspaceDomains_0Async($id, string $contentType = self::contentTypes['getPersonalWorkspaceDomains_0'][0])
-    {
-        return $this->getPersonalWorkspaceDomains_0AsyncWithHttpInfo($id, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation getPersonalWorkspaceDomains_0AsyncWithHttpInfo
-     *
-     * List the websites allowed to show your widgets
-     *
-     * @param  string $id The account the list belongs to. For your own, your own user id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPersonalWorkspaceDomains_0'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function getPersonalWorkspaceDomains_0AsyncWithHttpInfo($id, string $contentType = self::contentTypes['getPersonalWorkspaceDomains_0'][0])
-    {
-        $returnType = '\WidgeticApi\Model\GetPersonalWorkspaceDomains200Response';
-        $request = $this->getPersonalWorkspaceDomains_0Request($id, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'getPersonalWorkspaceDomains_0'
-     *
-     * @param  string $id The account the list belongs to. For your own, your own user id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPersonalWorkspaceDomains_0'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function getPersonalWorkspaceDomains_0Request($id, string $contentType = self::contentTypes['getPersonalWorkspaceDomains_0'][0])
-    {
-
-        // verify the required parameter 'id' is set
-        if ($id === null || (is_array($id) && count($id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $id when calling getPersonalWorkspaceDomains_0'
-            );
-        }
-
-
-        $resourcePath = '/users/{id}/workspace/domains';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-
-        // path params
-        if ($id !== null) {
-            $resourcePath = str_replace(
-                '{' . 'id' . '}',
-                ObjectSerializer::toPathValue($id),
-                $resourcePath
-            );
-        }
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-        // this endpoint requires Bearer (JWT) authentication (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation getUserAdapterConnections_0
-     *
-     * See which adapter keys an account has connected
-     *
-     * @param  string $user_id The account whose adapter keys to list. For your own, your own user id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserAdapterConnections_0'] to see the possible values for this operation
-     *
-     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\GetUserAdapterConnections200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
-     */
-    public function getUserAdapterConnections_0($user_id, string $contentType = self::contentTypes['getUserAdapterConnections_0'][0])
-    {
-        list($response) = $this->getUserAdapterConnections_0WithHttpInfo($user_id, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation getUserAdapterConnections_0WithHttpInfo
-     *
-     * See which adapter keys an account has connected
-     *
-     * @param  string $user_id The account whose adapter keys to list. For your own, your own user id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserAdapterConnections_0'] to see the possible values for this operation
-     *
-     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\GetUserAdapterConnections200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
-     */
-    public function getUserAdapterConnections_0WithHttpInfo($user_id, string $contentType = self::contentTypes['getUserAdapterConnections_0'][0])
-    {
-        $request = $this->getUserAdapterConnections_0Request($user_id, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 200:
-                    if ('\WidgeticApi\Model\GetUserAdapterConnections200Response' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\GetUserAdapterConnections200Response' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\GetUserAdapterConnections200Response', []),
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\AdapterConnectionListResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -3378,7 +2006,7 @@ class UsersApi
                 );
             }
 
-            $returnType = '\WidgeticApi\Model\GetUserAdapterConnections200Response';
+            $returnType = '\WidgeticApi\Model\AdapterConnectionListResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -3411,7 +2039,7 @@ class UsersApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\WidgeticApi\Model\GetUserAdapterConnections200Response',
+                        '\WidgeticApi\Model\AdapterConnectionListResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3462,19 +2090,19 @@ class UsersApi
     }
 
     /**
-     * Operation getUserAdapterConnections_0Async
+     * Operation getUserAdapterConnectionsAsync
      *
      * See which adapter keys an account has connected
      *
      * @param  string $user_id The account whose adapter keys to list. For your own, your own user id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserAdapterConnections_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserAdapterConnections'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getUserAdapterConnections_0Async($user_id, string $contentType = self::contentTypes['getUserAdapterConnections_0'][0])
+    public function getUserAdapterConnectionsAsync($user_id, string $contentType = self::contentTypes['getUserAdapterConnections'][0])
     {
-        return $this->getUserAdapterConnections_0AsyncWithHttpInfo($user_id, $contentType)
+        return $this->getUserAdapterConnectionsAsyncWithHttpInfo($user_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3483,20 +2111,20 @@ class UsersApi
     }
 
     /**
-     * Operation getUserAdapterConnections_0AsyncWithHttpInfo
+     * Operation getUserAdapterConnectionsAsyncWithHttpInfo
      *
      * See which adapter keys an account has connected
      *
      * @param  string $user_id The account whose adapter keys to list. For your own, your own user id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserAdapterConnections_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserAdapterConnections'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getUserAdapterConnections_0AsyncWithHttpInfo($user_id, string $contentType = self::contentTypes['getUserAdapterConnections_0'][0])
+    public function getUserAdapterConnectionsAsyncWithHttpInfo($user_id, string $contentType = self::contentTypes['getUserAdapterConnections'][0])
     {
-        $returnType = '\WidgeticApi\Model\GetUserAdapterConnections200Response';
-        $request = $this->getUserAdapterConnections_0Request($user_id, $contentType);
+        $returnType = '\WidgeticApi\Model\AdapterConnectionListResponse';
+        $request = $this->getUserAdapterConnectionsRequest($user_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3535,21 +2163,21 @@ class UsersApi
     }
 
     /**
-     * Create request for operation 'getUserAdapterConnections_0'
+     * Create request for operation 'getUserAdapterConnections'
      *
      * @param  string $user_id The account whose adapter keys to list. For your own, your own user id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserAdapterConnections_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserAdapterConnections'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getUserAdapterConnections_0Request($user_id, string $contentType = self::contentTypes['getUserAdapterConnections_0'][0])
+    public function getUserAdapterConnectionsRequest($user_id, string $contentType = self::contentTypes['getUserAdapterConnections'][0])
     {
 
         // verify the required parameter 'user_id' is set
         if ($user_id === null || (is_array($user_id) && count($user_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $user_id when calling getUserAdapterConnections_0'
+                'Missing the required parameter $user_id when calling getUserAdapterConnections'
             );
         }
 
@@ -3631,42 +2259,42 @@ class UsersApi
     }
 
     /**
-     * Operation getUserApiKeyUsageLogs_0
+     * Operation getUserApiKeyUsageLogs
      *
      * Read what an API key was used for
      *
      * @param  string $id The account the key belongs to (required)
      * @param  string $key_id The &#x60;keyId&#x60; of the key, as the list shows it (required)
      * @param  int $limit How many calls to return, newest first (optional, default to 500)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserApiKeyUsageLogs_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserApiKeyUsageLogs'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\GetUserApiKeyUsageLogsResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function getUserApiKeyUsageLogs_0($id, $key_id, $limit = 500, string $contentType = self::contentTypes['getUserApiKeyUsageLogs_0'][0])
+    public function getUserApiKeyUsageLogs($id, $key_id, $limit = 500, string $contentType = self::contentTypes['getUserApiKeyUsageLogs'][0])
     {
-        list($response) = $this->getUserApiKeyUsageLogs_0WithHttpInfo($id, $key_id, $limit, $contentType);
+        list($response) = $this->getUserApiKeyUsageLogsWithHttpInfo($id, $key_id, $limit, $contentType);
         return $response;
     }
 
     /**
-     * Operation getUserApiKeyUsageLogs_0WithHttpInfo
+     * Operation getUserApiKeyUsageLogsWithHttpInfo
      *
      * Read what an API key was used for
      *
      * @param  string $id The account the key belongs to (required)
      * @param  string $key_id The &#x60;keyId&#x60; of the key, as the list shows it (required)
      * @param  int $limit How many calls to return, newest first (optional, default to 500)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserApiKeyUsageLogs_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserApiKeyUsageLogs'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\GetUserApiKeyUsageLogsResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getUserApiKeyUsageLogs_0WithHttpInfo($id, $key_id, $limit = 500, string $contentType = self::contentTypes['getUserApiKeyUsageLogs_0'][0])
+    public function getUserApiKeyUsageLogsWithHttpInfo($id, $key_id, $limit = 500, string $contentType = self::contentTypes['getUserApiKeyUsageLogs'][0])
     {
-        $request = $this->getUserApiKeyUsageLogs_0Request($id, $key_id, $limit, $contentType);
+        $request = $this->getUserApiKeyUsageLogsRequest($id, $key_id, $limit, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3883,21 +2511,21 @@ class UsersApi
     }
 
     /**
-     * Operation getUserApiKeyUsageLogs_0Async
+     * Operation getUserApiKeyUsageLogsAsync
      *
      * Read what an API key was used for
      *
      * @param  string $id The account the key belongs to (required)
      * @param  string $key_id The &#x60;keyId&#x60; of the key, as the list shows it (required)
      * @param  int $limit How many calls to return, newest first (optional, default to 500)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserApiKeyUsageLogs_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserApiKeyUsageLogs'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getUserApiKeyUsageLogs_0Async($id, $key_id, $limit = 500, string $contentType = self::contentTypes['getUserApiKeyUsageLogs_0'][0])
+    public function getUserApiKeyUsageLogsAsync($id, $key_id, $limit = 500, string $contentType = self::contentTypes['getUserApiKeyUsageLogs'][0])
     {
-        return $this->getUserApiKeyUsageLogs_0AsyncWithHttpInfo($id, $key_id, $limit, $contentType)
+        return $this->getUserApiKeyUsageLogsAsyncWithHttpInfo($id, $key_id, $limit, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3906,22 +2534,22 @@ class UsersApi
     }
 
     /**
-     * Operation getUserApiKeyUsageLogs_0AsyncWithHttpInfo
+     * Operation getUserApiKeyUsageLogsAsyncWithHttpInfo
      *
      * Read what an API key was used for
      *
      * @param  string $id The account the key belongs to (required)
      * @param  string $key_id The &#x60;keyId&#x60; of the key, as the list shows it (required)
      * @param  int $limit How many calls to return, newest first (optional, default to 500)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserApiKeyUsageLogs_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserApiKeyUsageLogs'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getUserApiKeyUsageLogs_0AsyncWithHttpInfo($id, $key_id, $limit = 500, string $contentType = self::contentTypes['getUserApiKeyUsageLogs_0'][0])
+    public function getUserApiKeyUsageLogsAsyncWithHttpInfo($id, $key_id, $limit = 500, string $contentType = self::contentTypes['getUserApiKeyUsageLogs'][0])
     {
         $returnType = '\WidgeticApi\Model\GetUserApiKeyUsageLogsResponse';
-        $request = $this->getUserApiKeyUsageLogs_0Request($id, $key_id, $limit, $contentType);
+        $request = $this->getUserApiKeyUsageLogsRequest($id, $key_id, $limit, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3960,38 +2588,38 @@ class UsersApi
     }
 
     /**
-     * Create request for operation 'getUserApiKeyUsageLogs_0'
+     * Create request for operation 'getUserApiKeyUsageLogs'
      *
      * @param  string $id The account the key belongs to (required)
      * @param  string $key_id The &#x60;keyId&#x60; of the key, as the list shows it (required)
      * @param  int $limit How many calls to return, newest first (optional, default to 500)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserApiKeyUsageLogs_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserApiKeyUsageLogs'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getUserApiKeyUsageLogs_0Request($id, $key_id, $limit = 500, string $contentType = self::contentTypes['getUserApiKeyUsageLogs_0'][0])
+    public function getUserApiKeyUsageLogsRequest($id, $key_id, $limit = 500, string $contentType = self::contentTypes['getUserApiKeyUsageLogs'][0])
     {
 
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $id when calling getUserApiKeyUsageLogs_0'
+                'Missing the required parameter $id when calling getUserApiKeyUsageLogs'
             );
         }
 
         // verify the required parameter 'key_id' is set
         if ($key_id === null || (is_array($key_id) && count($key_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $key_id when calling getUserApiKeyUsageLogs_0'
+                'Missing the required parameter $key_id when calling getUserApiKeyUsageLogs'
             );
         }
 
         if ($limit !== null && $limit > 500) {
-            throw new \InvalidArgumentException('invalid value for "$limit" when calling UsersApi.getUserApiKeyUsageLogs_0, must be smaller than or equal to 500.');
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling UsersApi.getUserApiKeyUsageLogs, must be smaller than or equal to 500.');
         }
         if ($limit !== null && $limit < 1) {
-            throw new \InvalidArgumentException('invalid value for "$limit" when calling UsersApi.getUserApiKeyUsageLogs_0, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling UsersApi.getUserApiKeyUsageLogs, must be bigger than or equal to 1.');
         }
         
 
@@ -4089,38 +2717,38 @@ class UsersApi
     }
 
     /**
-     * Operation getUserApiKeys_0
+     * Operation getUserApiKeys
      *
      * List the API keys of an account
      *
      * @param  string $id The account the keys belong to. For your own keys, your own user id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserApiKeys_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserApiKeys'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\GetUserApiKeys200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function getUserApiKeys_0($id, string $contentType = self::contentTypes['getUserApiKeys_0'][0])
+    public function getUserApiKeys($id, string $contentType = self::contentTypes['getUserApiKeys'][0])
     {
-        list($response) = $this->getUserApiKeys_0WithHttpInfo($id, $contentType);
+        list($response) = $this->getUserApiKeysWithHttpInfo($id, $contentType);
         return $response;
     }
 
     /**
-     * Operation getUserApiKeys_0WithHttpInfo
+     * Operation getUserApiKeysWithHttpInfo
      *
      * List the API keys of an account
      *
      * @param  string $id The account the keys belong to. For your own keys, your own user id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserApiKeys_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserApiKeys'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\GetUserApiKeys200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getUserApiKeys_0WithHttpInfo($id, string $contentType = self::contentTypes['getUserApiKeys_0'][0])
+    public function getUserApiKeysWithHttpInfo($id, string $contentType = self::contentTypes['getUserApiKeys'][0])
     {
-        $request = $this->getUserApiKeys_0Request($id, $contentType);
+        $request = $this->getUserApiKeysRequest($id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4337,19 +2965,19 @@ class UsersApi
     }
 
     /**
-     * Operation getUserApiKeys_0Async
+     * Operation getUserApiKeysAsync
      *
      * List the API keys of an account
      *
      * @param  string $id The account the keys belong to. For your own keys, your own user id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserApiKeys_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserApiKeys'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getUserApiKeys_0Async($id, string $contentType = self::contentTypes['getUserApiKeys_0'][0])
+    public function getUserApiKeysAsync($id, string $contentType = self::contentTypes['getUserApiKeys'][0])
     {
-        return $this->getUserApiKeys_0AsyncWithHttpInfo($id, $contentType)
+        return $this->getUserApiKeysAsyncWithHttpInfo($id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4358,20 +2986,20 @@ class UsersApi
     }
 
     /**
-     * Operation getUserApiKeys_0AsyncWithHttpInfo
+     * Operation getUserApiKeysAsyncWithHttpInfo
      *
      * List the API keys of an account
      *
      * @param  string $id The account the keys belong to. For your own keys, your own user id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserApiKeys_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserApiKeys'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getUserApiKeys_0AsyncWithHttpInfo($id, string $contentType = self::contentTypes['getUserApiKeys_0'][0])
+    public function getUserApiKeysAsyncWithHttpInfo($id, string $contentType = self::contentTypes['getUserApiKeys'][0])
     {
         $returnType = '\WidgeticApi\Model\GetUserApiKeys200Response';
-        $request = $this->getUserApiKeys_0Request($id, $contentType);
+        $request = $this->getUserApiKeysRequest($id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4410,21 +3038,21 @@ class UsersApi
     }
 
     /**
-     * Create request for operation 'getUserApiKeys_0'
+     * Create request for operation 'getUserApiKeys'
      *
      * @param  string $id The account the keys belong to. For your own keys, your own user id (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserApiKeys_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getUserApiKeys'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getUserApiKeys_0Request($id, string $contentType = self::contentTypes['getUserApiKeys_0'][0])
+    public function getUserApiKeysRequest($id, string $contentType = self::contentTypes['getUserApiKeys'][0])
     {
 
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $id when calling getUserApiKeys_0'
+                'Missing the required parameter $id when calling getUserApiKeys'
             );
         }
 
@@ -4506,42 +3134,42 @@ class UsersApi
     }
 
     /**
-     * Operation removeUserAdapterConnection_0
+     * Operation removeUserAdapterConnection
      *
      * Remove an adapter key from an account
      *
      * @param  string $user_id The account that keeps the key. For your own, your own user id (required)
      * @param  string $adapter_id The adapter the key is for (required)
      * @param  string $credential_key The key&#39;s name within the adapter (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removeUserAdapterConnection_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removeUserAdapterConnection'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\RemoveUserAdapterConnection200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     * @return \WidgeticApi\Model\AdapterConnectionRemovalResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function removeUserAdapterConnection_0($user_id, $adapter_id, $credential_key, string $contentType = self::contentTypes['removeUserAdapterConnection_0'][0])
+    public function removeUserAdapterConnection($user_id, $adapter_id, $credential_key, string $contentType = self::contentTypes['removeUserAdapterConnection'][0])
     {
-        list($response) = $this->removeUserAdapterConnection_0WithHttpInfo($user_id, $adapter_id, $credential_key, $contentType);
+        list($response) = $this->removeUserAdapterConnectionWithHttpInfo($user_id, $adapter_id, $credential_key, $contentType);
         return $response;
     }
 
     /**
-     * Operation removeUserAdapterConnection_0WithHttpInfo
+     * Operation removeUserAdapterConnectionWithHttpInfo
      *
      * Remove an adapter key from an account
      *
      * @param  string $user_id The account that keeps the key. For your own, your own user id (required)
      * @param  string $adapter_id The adapter the key is for (required)
      * @param  string $credential_key The key&#39;s name within the adapter (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removeUserAdapterConnection_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removeUserAdapterConnection'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\RemoveUserAdapterConnection200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \WidgeticApi\Model\AdapterConnectionRemovalResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function removeUserAdapterConnection_0WithHttpInfo($user_id, $adapter_id, $credential_key, string $contentType = self::contentTypes['removeUserAdapterConnection_0'][0])
+    public function removeUserAdapterConnectionWithHttpInfo($user_id, $adapter_id, $credential_key, string $contentType = self::contentTypes['removeUserAdapterConnection'][0])
     {
-        $request = $this->removeUserAdapterConnection_0Request($user_id, $adapter_id, $credential_key, $contentType);
+        $request = $this->removeUserAdapterConnectionRequest($user_id, $adapter_id, $credential_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4568,11 +3196,11 @@ class UsersApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\WidgeticApi\Model\RemoveUserAdapterConnection200Response' === '\SplFileObject') {
+                    if ('\WidgeticApi\Model\AdapterConnectionRemovalResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\RemoveUserAdapterConnection200Response' !== 'string') {
+                        if ('\WidgeticApi\Model\AdapterConnectionRemovalResponse' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -4590,7 +3218,7 @@ class UsersApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\RemoveUserAdapterConnection200Response', []),
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\AdapterConnectionRemovalResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -4744,7 +3372,7 @@ class UsersApi
                 );
             }
 
-            $returnType = '\WidgeticApi\Model\RemoveUserAdapterConnection200Response';
+            $returnType = '\WidgeticApi\Model\AdapterConnectionRemovalResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -4777,7 +3405,7 @@ class UsersApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\WidgeticApi\Model\RemoveUserAdapterConnection200Response',
+                        '\WidgeticApi\Model\AdapterConnectionRemovalResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4828,21 +3456,21 @@ class UsersApi
     }
 
     /**
-     * Operation removeUserAdapterConnection_0Async
+     * Operation removeUserAdapterConnectionAsync
      *
      * Remove an adapter key from an account
      *
      * @param  string $user_id The account that keeps the key. For your own, your own user id (required)
      * @param  string $adapter_id The adapter the key is for (required)
      * @param  string $credential_key The key&#39;s name within the adapter (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removeUserAdapterConnection_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removeUserAdapterConnection'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function removeUserAdapterConnection_0Async($user_id, $adapter_id, $credential_key, string $contentType = self::contentTypes['removeUserAdapterConnection_0'][0])
+    public function removeUserAdapterConnectionAsync($user_id, $adapter_id, $credential_key, string $contentType = self::contentTypes['removeUserAdapterConnection'][0])
     {
-        return $this->removeUserAdapterConnection_0AsyncWithHttpInfo($user_id, $adapter_id, $credential_key, $contentType)
+        return $this->removeUserAdapterConnectionAsyncWithHttpInfo($user_id, $adapter_id, $credential_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4851,22 +3479,22 @@ class UsersApi
     }
 
     /**
-     * Operation removeUserAdapterConnection_0AsyncWithHttpInfo
+     * Operation removeUserAdapterConnectionAsyncWithHttpInfo
      *
      * Remove an adapter key from an account
      *
      * @param  string $user_id The account that keeps the key. For your own, your own user id (required)
      * @param  string $adapter_id The adapter the key is for (required)
      * @param  string $credential_key The key&#39;s name within the adapter (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removeUserAdapterConnection_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removeUserAdapterConnection'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function removeUserAdapterConnection_0AsyncWithHttpInfo($user_id, $adapter_id, $credential_key, string $contentType = self::contentTypes['removeUserAdapterConnection_0'][0])
+    public function removeUserAdapterConnectionAsyncWithHttpInfo($user_id, $adapter_id, $credential_key, string $contentType = self::contentTypes['removeUserAdapterConnection'][0])
     {
-        $returnType = '\WidgeticApi\Model\RemoveUserAdapterConnection200Response';
-        $request = $this->removeUserAdapterConnection_0Request($user_id, $adapter_id, $credential_key, $contentType);
+        $returnType = '\WidgeticApi\Model\AdapterConnectionRemovalResponse';
+        $request = $this->removeUserAdapterConnectionRequest($user_id, $adapter_id, $credential_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4905,44 +3533,44 @@ class UsersApi
     }
 
     /**
-     * Create request for operation 'removeUserAdapterConnection_0'
+     * Create request for operation 'removeUserAdapterConnection'
      *
      * @param  string $user_id The account that keeps the key. For your own, your own user id (required)
      * @param  string $adapter_id The adapter the key is for (required)
      * @param  string $credential_key The key&#39;s name within the adapter (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removeUserAdapterConnection_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removeUserAdapterConnection'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function removeUserAdapterConnection_0Request($user_id, $adapter_id, $credential_key, string $contentType = self::contentTypes['removeUserAdapterConnection_0'][0])
+    public function removeUserAdapterConnectionRequest($user_id, $adapter_id, $credential_key, string $contentType = self::contentTypes['removeUserAdapterConnection'][0])
     {
 
         // verify the required parameter 'user_id' is set
         if ($user_id === null || (is_array($user_id) && count($user_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $user_id when calling removeUserAdapterConnection_0'
+                'Missing the required parameter $user_id when calling removeUserAdapterConnection'
             );
         }
 
         // verify the required parameter 'adapter_id' is set
         if ($adapter_id === null || (is_array($adapter_id) && count($adapter_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $adapter_id when calling removeUserAdapterConnection_0'
+                'Missing the required parameter $adapter_id when calling removeUserAdapterConnection'
             );
         }
         if (strlen($adapter_id) > 40) {
-            throw new \InvalidArgumentException('invalid length for "$adapter_id" when calling UsersApi.removeUserAdapterConnection_0, must be smaller than or equal to 40.');
+            throw new \InvalidArgumentException('invalid length for "$adapter_id" when calling UsersApi.removeUserAdapterConnection, must be smaller than or equal to 40.');
         }
         
         // verify the required parameter 'credential_key' is set
         if ($credential_key === null || (is_array($credential_key) && count($credential_key) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $credential_key when calling removeUserAdapterConnection_0'
+                'Missing the required parameter $credential_key when calling removeUserAdapterConnection'
             );
         }
         if (strlen($credential_key) > 40) {
-            throw new \InvalidArgumentException('invalid length for "$credential_key" when calling UsersApi.removeUserAdapterConnection_0, must be smaller than or equal to 40.');
+            throw new \InvalidArgumentException('invalid length for "$credential_key" when calling UsersApi.removeUserAdapterConnection, must be smaller than or equal to 40.');
         }
         
 
@@ -5039,7 +3667,7 @@ class UsersApi
     }
 
     /**
-     * Operation setUserAdapterConnection_0
+     * Operation setUserAdapterConnection
      *
      * Connect an adapter key to an account
      *
@@ -5047,20 +3675,20 @@ class UsersApi
      * @param  string $adapter_id The adapter the key is for (required)
      * @param  string $credential_key The key&#39;s name within the adapter (required)
      * @param  \WidgeticApi\Model\SetAdapterConnectionRequest $set_adapter_connection_request set_adapter_connection_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setUserAdapterConnection_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setUserAdapterConnection'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\SetUserAdapterConnection200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     * @return \WidgeticApi\Model\AdapterConnectionResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function setUserAdapterConnection_0($user_id, $adapter_id, $credential_key, $set_adapter_connection_request, string $contentType = self::contentTypes['setUserAdapterConnection_0'][0])
+    public function setUserAdapterConnection($user_id, $adapter_id, $credential_key, $set_adapter_connection_request, string $contentType = self::contentTypes['setUserAdapterConnection'][0])
     {
-        list($response) = $this->setUserAdapterConnection_0WithHttpInfo($user_id, $adapter_id, $credential_key, $set_adapter_connection_request, $contentType);
+        list($response) = $this->setUserAdapterConnectionWithHttpInfo($user_id, $adapter_id, $credential_key, $set_adapter_connection_request, $contentType);
         return $response;
     }
 
     /**
-     * Operation setUserAdapterConnection_0WithHttpInfo
+     * Operation setUserAdapterConnectionWithHttpInfo
      *
      * Connect an adapter key to an account
      *
@@ -5068,15 +3696,15 @@ class UsersApi
      * @param  string $adapter_id The adapter the key is for (required)
      * @param  string $credential_key The key&#39;s name within the adapter (required)
      * @param  \WidgeticApi\Model\SetAdapterConnectionRequest $set_adapter_connection_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setUserAdapterConnection_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setUserAdapterConnection'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\SetUserAdapterConnection200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \WidgeticApi\Model\AdapterConnectionResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function setUserAdapterConnection_0WithHttpInfo($user_id, $adapter_id, $credential_key, $set_adapter_connection_request, string $contentType = self::contentTypes['setUserAdapterConnection_0'][0])
+    public function setUserAdapterConnectionWithHttpInfo($user_id, $adapter_id, $credential_key, $set_adapter_connection_request, string $contentType = self::contentTypes['setUserAdapterConnection'][0])
     {
-        $request = $this->setUserAdapterConnection_0Request($user_id, $adapter_id, $credential_key, $set_adapter_connection_request, $contentType);
+        $request = $this->setUserAdapterConnectionRequest($user_id, $adapter_id, $credential_key, $set_adapter_connection_request, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5103,11 +3731,11 @@ class UsersApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\WidgeticApi\Model\SetUserAdapterConnection200Response' === '\SplFileObject') {
+                    if ('\WidgeticApi\Model\AdapterConnectionResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\SetUserAdapterConnection200Response' !== 'string') {
+                        if ('\WidgeticApi\Model\AdapterConnectionResponse' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -5125,7 +3753,7 @@ class UsersApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\SetUserAdapterConnection200Response', []),
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\AdapterConnectionResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -5333,7 +3961,7 @@ class UsersApi
                 );
             }
 
-            $returnType = '\WidgeticApi\Model\SetUserAdapterConnection200Response';
+            $returnType = '\WidgeticApi\Model\AdapterConnectionResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -5366,7 +3994,7 @@ class UsersApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\WidgeticApi\Model\SetUserAdapterConnection200Response',
+                        '\WidgeticApi\Model\AdapterConnectionResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5433,7 +4061,7 @@ class UsersApi
     }
 
     /**
-     * Operation setUserAdapterConnection_0Async
+     * Operation setUserAdapterConnectionAsync
      *
      * Connect an adapter key to an account
      *
@@ -5441,14 +4069,14 @@ class UsersApi
      * @param  string $adapter_id The adapter the key is for (required)
      * @param  string $credential_key The key&#39;s name within the adapter (required)
      * @param  \WidgeticApi\Model\SetAdapterConnectionRequest $set_adapter_connection_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setUserAdapterConnection_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setUserAdapterConnection'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function setUserAdapterConnection_0Async($user_id, $adapter_id, $credential_key, $set_adapter_connection_request, string $contentType = self::contentTypes['setUserAdapterConnection_0'][0])
+    public function setUserAdapterConnectionAsync($user_id, $adapter_id, $credential_key, $set_adapter_connection_request, string $contentType = self::contentTypes['setUserAdapterConnection'][0])
     {
-        return $this->setUserAdapterConnection_0AsyncWithHttpInfo($user_id, $adapter_id, $credential_key, $set_adapter_connection_request, $contentType)
+        return $this->setUserAdapterConnectionAsyncWithHttpInfo($user_id, $adapter_id, $credential_key, $set_adapter_connection_request, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5457,7 +4085,7 @@ class UsersApi
     }
 
     /**
-     * Operation setUserAdapterConnection_0AsyncWithHttpInfo
+     * Operation setUserAdapterConnectionAsyncWithHttpInfo
      *
      * Connect an adapter key to an account
      *
@@ -5465,15 +4093,15 @@ class UsersApi
      * @param  string $adapter_id The adapter the key is for (required)
      * @param  string $credential_key The key&#39;s name within the adapter (required)
      * @param  \WidgeticApi\Model\SetAdapterConnectionRequest $set_adapter_connection_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setUserAdapterConnection_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setUserAdapterConnection'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function setUserAdapterConnection_0AsyncWithHttpInfo($user_id, $adapter_id, $credential_key, $set_adapter_connection_request, string $contentType = self::contentTypes['setUserAdapterConnection_0'][0])
+    public function setUserAdapterConnectionAsyncWithHttpInfo($user_id, $adapter_id, $credential_key, $set_adapter_connection_request, string $contentType = self::contentTypes['setUserAdapterConnection'][0])
     {
-        $returnType = '\WidgeticApi\Model\SetUserAdapterConnection200Response';
-        $request = $this->setUserAdapterConnection_0Request($user_id, $adapter_id, $credential_key, $set_adapter_connection_request, $contentType);
+        $returnType = '\WidgeticApi\Model\AdapterConnectionResponse';
+        $request = $this->setUserAdapterConnectionRequest($user_id, $adapter_id, $credential_key, $set_adapter_connection_request, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5512,51 +4140,51 @@ class UsersApi
     }
 
     /**
-     * Create request for operation 'setUserAdapterConnection_0'
+     * Create request for operation 'setUserAdapterConnection'
      *
      * @param  string $user_id The account that keeps the key. For your own, your own user id (required)
      * @param  string $adapter_id The adapter the key is for (required)
      * @param  string $credential_key The key&#39;s name within the adapter (required)
      * @param  \WidgeticApi\Model\SetAdapterConnectionRequest $set_adapter_connection_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setUserAdapterConnection_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setUserAdapterConnection'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function setUserAdapterConnection_0Request($user_id, $adapter_id, $credential_key, $set_adapter_connection_request, string $contentType = self::contentTypes['setUserAdapterConnection_0'][0])
+    public function setUserAdapterConnectionRequest($user_id, $adapter_id, $credential_key, $set_adapter_connection_request, string $contentType = self::contentTypes['setUserAdapterConnection'][0])
     {
 
         // verify the required parameter 'user_id' is set
         if ($user_id === null || (is_array($user_id) && count($user_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $user_id when calling setUserAdapterConnection_0'
+                'Missing the required parameter $user_id when calling setUserAdapterConnection'
             );
         }
 
         // verify the required parameter 'adapter_id' is set
         if ($adapter_id === null || (is_array($adapter_id) && count($adapter_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $adapter_id when calling setUserAdapterConnection_0'
+                'Missing the required parameter $adapter_id when calling setUserAdapterConnection'
             );
         }
         if (strlen($adapter_id) > 40) {
-            throw new \InvalidArgumentException('invalid length for "$adapter_id" when calling UsersApi.setUserAdapterConnection_0, must be smaller than or equal to 40.');
+            throw new \InvalidArgumentException('invalid length for "$adapter_id" when calling UsersApi.setUserAdapterConnection, must be smaller than or equal to 40.');
         }
         
         // verify the required parameter 'credential_key' is set
         if ($credential_key === null || (is_array($credential_key) && count($credential_key) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $credential_key when calling setUserAdapterConnection_0'
+                'Missing the required parameter $credential_key when calling setUserAdapterConnection'
             );
         }
         if (strlen($credential_key) > 40) {
-            throw new \InvalidArgumentException('invalid length for "$credential_key" when calling UsersApi.setUserAdapterConnection_0, must be smaller than or equal to 40.');
+            throw new \InvalidArgumentException('invalid length for "$credential_key" when calling UsersApi.setUserAdapterConnection, must be smaller than or equal to 40.');
         }
         
         // verify the required parameter 'set_adapter_connection_request' is set
         if ($set_adapter_connection_request === null || (is_array($set_adapter_connection_request) && count($set_adapter_connection_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $set_adapter_connection_request when calling setUserAdapterConnection_0'
+                'Missing the required parameter $set_adapter_connection_request when calling setUserAdapterConnection'
             );
         }
 
@@ -5661,568 +4289,42 @@ class UsersApi
     }
 
     /**
-     * Operation updatePersonalWorkspaceDomain_0
-     *
-     * Change a website on your list
-     *
-     * @param  string $id The account the list belongs to. For your own, your own user id (required)
-     * @param  string $domain_id The &#x60;id&#x60; of the entry, as the list shows it (required)
-     * @param  \WidgeticApi\Model\UpdateDomainRequest $update_domain_request update_domain_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updatePersonalWorkspaceDomain_0'] to see the possible values for this operation
-     *
-     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\PersonalWorkspaceDomainResultResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
-     */
-    public function updatePersonalWorkspaceDomain_0($id, $domain_id, $update_domain_request, string $contentType = self::contentTypes['updatePersonalWorkspaceDomain_0'][0])
-    {
-        list($response) = $this->updatePersonalWorkspaceDomain_0WithHttpInfo($id, $domain_id, $update_domain_request, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation updatePersonalWorkspaceDomain_0WithHttpInfo
-     *
-     * Change a website on your list
-     *
-     * @param  string $id The account the list belongs to. For your own, your own user id (required)
-     * @param  string $domain_id The &#x60;id&#x60; of the entry, as the list shows it (required)
-     * @param  \WidgeticApi\Model\UpdateDomainRequest $update_domain_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updatePersonalWorkspaceDomain_0'] to see the possible values for this operation
-     *
-     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\PersonalWorkspaceDomainResultResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
-     */
-    public function updatePersonalWorkspaceDomain_0WithHttpInfo($id, $domain_id, $update_domain_request, string $contentType = self::contentTypes['updatePersonalWorkspaceDomain_0'][0])
-    {
-        $request = $this->updatePersonalWorkspaceDomain_0Request($id, $domain_id, $update_domain_request, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 200:
-                    if ('\WidgeticApi\Model\PersonalWorkspaceDomainResultResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\PersonalWorkspaceDomainResultResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\PersonalWorkspaceDomainResultResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 400:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 401:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 403:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 404:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 409:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-            }
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            $returnType = '\WidgeticApi\Model\PersonalWorkspaceDomainResultResponse';
-            if ($returnType === '\SplFileObject') {
-                $content = $response->getBody(); //stream goes to serializer
-            } else {
-                $content = (string) $response->getBody();
-                if ($returnType !== 'string') {
-                    try {
-                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                    } catch (\JsonException $exception) {
-                        throw new ApiException(
-                            sprintf(
-                                'Error JSON decoding server response (%s)',
-                                $request->getUri()
-                            ),
-                            $statusCode,
-                            $response->getHeaders(),
-                            $content
-                        );
-                    }
-                }
-            }
-
-            return [
-                ObjectSerializer::deserialize($content, $returnType, []),
-                $response->getStatusCode(),
-                $response->getHeaders()
-            ];
-
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\PersonalWorkspaceDomainResultResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 400:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 401:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 403:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 404:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 409:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-            }
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation updatePersonalWorkspaceDomain_0Async
-     *
-     * Change a website on your list
-     *
-     * @param  string $id The account the list belongs to. For your own, your own user id (required)
-     * @param  string $domain_id The &#x60;id&#x60; of the entry, as the list shows it (required)
-     * @param  \WidgeticApi\Model\UpdateDomainRequest $update_domain_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updatePersonalWorkspaceDomain_0'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function updatePersonalWorkspaceDomain_0Async($id, $domain_id, $update_domain_request, string $contentType = self::contentTypes['updatePersonalWorkspaceDomain_0'][0])
-    {
-        return $this->updatePersonalWorkspaceDomain_0AsyncWithHttpInfo($id, $domain_id, $update_domain_request, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation updatePersonalWorkspaceDomain_0AsyncWithHttpInfo
-     *
-     * Change a website on your list
-     *
-     * @param  string $id The account the list belongs to. For your own, your own user id (required)
-     * @param  string $domain_id The &#x60;id&#x60; of the entry, as the list shows it (required)
-     * @param  \WidgeticApi\Model\UpdateDomainRequest $update_domain_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updatePersonalWorkspaceDomain_0'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function updatePersonalWorkspaceDomain_0AsyncWithHttpInfo($id, $domain_id, $update_domain_request, string $contentType = self::contentTypes['updatePersonalWorkspaceDomain_0'][0])
-    {
-        $returnType = '\WidgeticApi\Model\PersonalWorkspaceDomainResultResponse';
-        $request = $this->updatePersonalWorkspaceDomain_0Request($id, $domain_id, $update_domain_request, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'updatePersonalWorkspaceDomain_0'
-     *
-     * @param  string $id The account the list belongs to. For your own, your own user id (required)
-     * @param  string $domain_id The &#x60;id&#x60; of the entry, as the list shows it (required)
-     * @param  \WidgeticApi\Model\UpdateDomainRequest $update_domain_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updatePersonalWorkspaceDomain_0'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function updatePersonalWorkspaceDomain_0Request($id, $domain_id, $update_domain_request, string $contentType = self::contentTypes['updatePersonalWorkspaceDomain_0'][0])
-    {
-
-        // verify the required parameter 'id' is set
-        if ($id === null || (is_array($id) && count($id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $id when calling updatePersonalWorkspaceDomain_0'
-            );
-        }
-
-        // verify the required parameter 'domain_id' is set
-        if ($domain_id === null || (is_array($domain_id) && count($domain_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $domain_id when calling updatePersonalWorkspaceDomain_0'
-            );
-        }
-
-        // verify the required parameter 'update_domain_request' is set
-        if ($update_domain_request === null || (is_array($update_domain_request) && count($update_domain_request) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $update_domain_request when calling updatePersonalWorkspaceDomain_0'
-            );
-        }
-
-
-        $resourcePath = '/users/{id}/workspace/domains/{domainId}';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-
-        // path params
-        if ($id !== null) {
-            $resourcePath = str_replace(
-                '{' . 'id' . '}',
-                ObjectSerializer::toPathValue($id),
-                $resourcePath
-            );
-        }
-        // path params
-        if ($domain_id !== null) {
-            $resourcePath = str_replace(
-                '{' . 'domainId' . '}',
-                ObjectSerializer::toPathValue($domain_id),
-                $resourcePath
-            );
-        }
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (isset($update_domain_request)) {
-            if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($update_domain_request));
-            } else {
-                $httpBody = $update_domain_request;
-            }
-        } elseif (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-        // this endpoint requires Bearer (JWT) authentication (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'PUT',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation updateUserApiKey_0
+     * Operation updateUserApiKey
      *
      * Rename an API key, or switch it off or on
      *
      * @param  string $id The account the key belongs to (required)
      * @param  string $key_id The &#x60;keyId&#x60; of the key, as the list shows it (required)
      * @param  \WidgeticApi\Model\UpdateUserApiKeyRequest $update_user_api_key_request update_user_api_key_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateUserApiKey_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateUserApiKey'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\UserApiKeyResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function updateUserApiKey_0($id, $key_id, $update_user_api_key_request, string $contentType = self::contentTypes['updateUserApiKey_0'][0])
+    public function updateUserApiKey($id, $key_id, $update_user_api_key_request, string $contentType = self::contentTypes['updateUserApiKey'][0])
     {
-        list($response) = $this->updateUserApiKey_0WithHttpInfo($id, $key_id, $update_user_api_key_request, $contentType);
+        list($response) = $this->updateUserApiKeyWithHttpInfo($id, $key_id, $update_user_api_key_request, $contentType);
         return $response;
     }
 
     /**
-     * Operation updateUserApiKey_0WithHttpInfo
+     * Operation updateUserApiKeyWithHttpInfo
      *
      * Rename an API key, or switch it off or on
      *
      * @param  string $id The account the key belongs to (required)
      * @param  string $key_id The &#x60;keyId&#x60; of the key, as the list shows it (required)
      * @param  \WidgeticApi\Model\UpdateUserApiKeyRequest $update_user_api_key_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateUserApiKey_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateUserApiKey'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\UserApiKeyResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateUserApiKey_0WithHttpInfo($id, $key_id, $update_user_api_key_request, string $contentType = self::contentTypes['updateUserApiKey_0'][0])
+    public function updateUserApiKeyWithHttpInfo($id, $key_id, $update_user_api_key_request, string $contentType = self::contentTypes['updateUserApiKey'][0])
     {
-        $request = $this->updateUserApiKey_0Request($id, $key_id, $update_user_api_key_request, $contentType);
+        $request = $this->updateUserApiKeyRequest($id, $key_id, $update_user_api_key_request, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -6509,21 +4611,21 @@ class UsersApi
     }
 
     /**
-     * Operation updateUserApiKey_0Async
+     * Operation updateUserApiKeyAsync
      *
      * Rename an API key, or switch it off or on
      *
      * @param  string $id The account the key belongs to (required)
      * @param  string $key_id The &#x60;keyId&#x60; of the key, as the list shows it (required)
      * @param  \WidgeticApi\Model\UpdateUserApiKeyRequest $update_user_api_key_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateUserApiKey_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateUserApiKey'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateUserApiKey_0Async($id, $key_id, $update_user_api_key_request, string $contentType = self::contentTypes['updateUserApiKey_0'][0])
+    public function updateUserApiKeyAsync($id, $key_id, $update_user_api_key_request, string $contentType = self::contentTypes['updateUserApiKey'][0])
     {
-        return $this->updateUserApiKey_0AsyncWithHttpInfo($id, $key_id, $update_user_api_key_request, $contentType)
+        return $this->updateUserApiKeyAsyncWithHttpInfo($id, $key_id, $update_user_api_key_request, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6532,22 +4634,22 @@ class UsersApi
     }
 
     /**
-     * Operation updateUserApiKey_0AsyncWithHttpInfo
+     * Operation updateUserApiKeyAsyncWithHttpInfo
      *
      * Rename an API key, or switch it off or on
      *
      * @param  string $id The account the key belongs to (required)
      * @param  string $key_id The &#x60;keyId&#x60; of the key, as the list shows it (required)
      * @param  \WidgeticApi\Model\UpdateUserApiKeyRequest $update_user_api_key_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateUserApiKey_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateUserApiKey'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateUserApiKey_0AsyncWithHttpInfo($id, $key_id, $update_user_api_key_request, string $contentType = self::contentTypes['updateUserApiKey_0'][0])
+    public function updateUserApiKeyAsyncWithHttpInfo($id, $key_id, $update_user_api_key_request, string $contentType = self::contentTypes['updateUserApiKey'][0])
     {
         $returnType = '\WidgeticApi\Model\UserApiKeyResponse';
-        $request = $this->updateUserApiKey_0Request($id, $key_id, $update_user_api_key_request, $contentType);
+        $request = $this->updateUserApiKeyRequest($id, $key_id, $update_user_api_key_request, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6586,37 +4688,37 @@ class UsersApi
     }
 
     /**
-     * Create request for operation 'updateUserApiKey_0'
+     * Create request for operation 'updateUserApiKey'
      *
      * @param  string $id The account the key belongs to (required)
      * @param  string $key_id The &#x60;keyId&#x60; of the key, as the list shows it (required)
      * @param  \WidgeticApi\Model\UpdateUserApiKeyRequest $update_user_api_key_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateUserApiKey_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateUserApiKey'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateUserApiKey_0Request($id, $key_id, $update_user_api_key_request, string $contentType = self::contentTypes['updateUserApiKey_0'][0])
+    public function updateUserApiKeyRequest($id, $key_id, $update_user_api_key_request, string $contentType = self::contentTypes['updateUserApiKey'][0])
     {
 
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $id when calling updateUserApiKey_0'
+                'Missing the required parameter $id when calling updateUserApiKey'
             );
         }
 
         // verify the required parameter 'key_id' is set
         if ($key_id === null || (is_array($key_id) && count($key_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $key_id when calling updateUserApiKey_0'
+                'Missing the required parameter $key_id when calling updateUserApiKey'
             );
         }
 
         // verify the required parameter 'update_user_api_key_request' is set
         if ($update_user_api_key_request === null || (is_array($update_user_api_key_request) && count($update_user_api_key_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $update_user_api_key_request when calling updateUserApiKey_0'
+                'Missing the required parameter $update_user_api_key_request when calling updateUserApiKey'
             );
         }
 

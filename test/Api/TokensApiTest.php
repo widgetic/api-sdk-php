@@ -72,12 +72,12 @@ class TokensApiTest extends TestCase
     }
 
     /**
-     * Test case for validateToken_0
+     * Test case for validateToken
      *
      * Validate current authentication token.
      *
      */
-    public function testValidateToken0()
+    public function testValidateToken()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

@@ -150,4 +150,13 @@ class WorkflowStatsTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "failed_reasons"
+     */
+    public function testPropertyFailedReasons()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

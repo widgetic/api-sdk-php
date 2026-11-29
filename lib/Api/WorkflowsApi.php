@@ -71,70 +71,61 @@ class WorkflowsApi
 
     /** @var string[] $contentTypes **/
     public const contentTypes = [
-        'archiveWorkspaceWorkflow_0' => [
+        'archiveWorkspaceWorkflow' => [
             'application/json',
         ],
-        'createWorkspaceWorkflowFromPreset_0' => [
+        'createWorkspaceWorkflow' => [
             'application/json',
         ],
-        'createWorkspaceWorkflow_0' => [
+        'createWorkspaceWorkflowFromPreset' => [
             'application/json',
         ],
-        'deleteWorkspaceWorkflow_0' => [
+        'deleteWorkspaceWorkflow' => [
             'application/json',
         ],
-        'discardWorkspaceWorkflowChanges_0' => [
+        'discardWorkspaceWorkflowChanges' => [
             'application/json',
         ],
-        'duplicateWorkspaceWorkflow_0' => [
+        'duplicateWorkspaceWorkflow' => [
             'application/json',
         ],
-        'getWorkspaceWorkflowStats_0' => [
+        'getWorkspaceWorkflow' => [
             'application/json',
         ],
-        'getWorkspaceWorkflowVersion_0' => [
+        'getWorkspaceWorkflowStats' => [
             'application/json',
         ],
-        'getWorkspaceWorkflow_0' => [
+        'getWorkspaceWorkflowVersion' => [
             'application/json',
         ],
-        'listPartnerWorkflowPresets_1' => [
+        'listWorkspaceWorkflowCompositionOptions' => [
             'application/json',
         ],
-        'listWorkspaceWorkflowCompositionOptions_0' => [
+        'listWorkspaceWorkflowPresets' => [
             'application/json',
         ],
-        'listWorkspaceWorkflowPresets_0' => [
+        'listWorkspaceWorkflowVersions' => [
             'application/json',
         ],
-        'listWorkspaceWorkflowVersions_0' => [
+        'listWorkspaceWorkflows' => [
             'application/json',
         ],
-        'listWorkspaceWorkflows_0' => [
+        'pauseWorkspaceWorkflow' => [
             'application/json',
         ],
-        'pauseWorkspaceWorkflow_0' => [
+        'publishWorkspaceWorkflow' => [
             'application/json',
         ],
-        'publishWorkspaceWorkflow_0' => [
+        'restoreWorkspaceWorkflowVersion' => [
             'application/json',
         ],
-        'removePartnerWorkflowPreset_1' => [
+        'resumeWorkspaceWorkflow' => [
             'application/json',
         ],
-        'restoreWorkspaceWorkflowVersion_0' => [
+        'saveWorkspaceWorkflow' => [
             'application/json',
         ],
-        'resumeWorkspaceWorkflow_0' => [
-            'application/json',
-        ],
-        'saveWorkspaceWorkflow_0' => [
-            'application/json',
-        ],
-        'setPartnerWorkflowPreset_1' => [
-            'application/json',
-        ],
-        'unarchiveWorkspaceWorkflow_0' => [
+        'unarchiveWorkspaceWorkflow' => [
             'application/json',
         ],
     ];
@@ -186,44 +177,44 @@ class WorkflowsApi
     }
 
     /**
-     * Operation archiveWorkspaceWorkflow_0
+     * Operation archiveWorkspaceWorkflow
      *
      * Archive a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['archiveWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['archiveWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\SaveWorkspaceWorkflow200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     * @return \WidgeticApi\Model\WorkflowResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function archiveWorkspaceWorkflow_0($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['archiveWorkspaceWorkflow_0'][0])
+    public function archiveWorkspaceWorkflow($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['archiveWorkspaceWorkflow'][0])
     {
-        list($response) = $this->archiveWorkspaceWorkflow_0WithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        list($response) = $this->archiveWorkspaceWorkflowWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation archiveWorkspaceWorkflow_0WithHttpInfo
+     * Operation archiveWorkspaceWorkflowWithHttpInfo
      *
      * Archive a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['archiveWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['archiveWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\SaveWorkspaceWorkflow200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \WidgeticApi\Model\WorkflowResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function archiveWorkspaceWorkflow_0WithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['archiveWorkspaceWorkflow_0'][0])
+    public function archiveWorkspaceWorkflowWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['archiveWorkspaceWorkflow'][0])
     {
-        $request = $this->archiveWorkspaceWorkflow_0Request($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        $request = $this->archiveWorkspaceWorkflowRequest($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -250,11 +241,11 @@ class WorkflowsApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\WidgeticApi\Model\SaveWorkspaceWorkflow200Response' === '\SplFileObject') {
+                    if ('\WidgeticApi\Model\WorkflowResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\SaveWorkspaceWorkflow200Response' !== 'string') {
+                        if ('\WidgeticApi\Model\WorkflowResponse' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -272,7 +263,7 @@ class WorkflowsApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\SaveWorkspaceWorkflow200Response', []),
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\WorkflowResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -453,7 +444,7 @@ class WorkflowsApi
                 );
             }
 
-            $returnType = '\WidgeticApi\Model\SaveWorkspaceWorkflow200Response';
+            $returnType = '\WidgeticApi\Model\WorkflowResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -486,7 +477,7 @@ class WorkflowsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\WidgeticApi\Model\SaveWorkspaceWorkflow200Response',
+                        '\WidgeticApi\Model\WorkflowResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -545,22 +536,22 @@ class WorkflowsApi
     }
 
     /**
-     * Operation archiveWorkspaceWorkflow_0Async
+     * Operation archiveWorkspaceWorkflowAsync
      *
      * Archive a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['archiveWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['archiveWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function archiveWorkspaceWorkflow_0Async($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['archiveWorkspaceWorkflow_0'][0])
+    public function archiveWorkspaceWorkflowAsync($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['archiveWorkspaceWorkflow'][0])
     {
-        return $this->archiveWorkspaceWorkflow_0AsyncWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType)
+        return $this->archiveWorkspaceWorkflowAsyncWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -569,23 +560,23 @@ class WorkflowsApi
     }
 
     /**
-     * Operation archiveWorkspaceWorkflow_0AsyncWithHttpInfo
+     * Operation archiveWorkspaceWorkflowAsyncWithHttpInfo
      *
      * Archive a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['archiveWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['archiveWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function archiveWorkspaceWorkflow_0AsyncWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['archiveWorkspaceWorkflow_0'][0])
+    public function archiveWorkspaceWorkflowAsyncWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['archiveWorkspaceWorkflow'][0])
     {
-        $returnType = '\WidgeticApi\Model\SaveWorkspaceWorkflow200Response';
-        $request = $this->archiveWorkspaceWorkflow_0Request($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        $returnType = '\WidgeticApi\Model\WorkflowResponse';
+        $request = $this->archiveWorkspaceWorkflowRequest($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -624,40 +615,40 @@ class WorkflowsApi
     }
 
     /**
-     * Create request for operation 'archiveWorkspaceWorkflow_0'
+     * Create request for operation 'archiveWorkspaceWorkflow'
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['archiveWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['archiveWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function archiveWorkspaceWorkflow_0Request($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['archiveWorkspaceWorkflow_0'][0])
+    public function archiveWorkspaceWorkflowRequest($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['archiveWorkspaceWorkflow'][0])
     {
 
         // verify the required parameter 'workspace_id' is set
         if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $workspace_id when calling archiveWorkspaceWorkflow_0'
+                'Missing the required parameter $workspace_id when calling archiveWorkspaceWorkflow'
             );
         }
 
         // verify the required parameter 'workflow_id' is set
         if ($workflow_id === null || (is_array($workflow_id) && count($workflow_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $workflow_id when calling archiveWorkspaceWorkflow_0'
+                'Missing the required parameter $workflow_id when calling archiveWorkspaceWorkflow'
             );
         }
 
 
         if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) > 255) {
-            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.archiveWorkspaceWorkflow_0, must be smaller than or equal to 255.');
+            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.archiveWorkspaceWorkflow, must be smaller than or equal to 255.');
         }
         if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) < 1) {
-            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.archiveWorkspaceWorkflow_0, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.archiveWorkspaceWorkflow, must be bigger than or equal to 1.');
         }
         
 
@@ -754,638 +745,46 @@ class WorkflowsApi
     }
 
     /**
-     * Operation createWorkspaceWorkflowFromPreset_0
-     *
-     * Start a Workflow from a starting point
-     *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
-     * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
-     * @param  \WidgeticApi\Model\CreateWorkspaceWorkflowFromPresetRequest $create_workspace_workflow_from_preset_request create_workspace_workflow_from_preset_request (required)
-     * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWorkspaceWorkflowFromPreset_0'] to see the possible values for this operation
-     *
-     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
-     */
-    public function createWorkspaceWorkflowFromPreset_0($workspace_id, $idempotency_key, $create_workspace_workflow_from_preset_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['createWorkspaceWorkflowFromPreset_0'][0])
-    {
-        list($response) = $this->createWorkspaceWorkflowFromPreset_0WithHttpInfo($workspace_id, $idempotency_key, $create_workspace_workflow_from_preset_request, $x_managed_user_id, $x_managed_user_external_id, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation createWorkspaceWorkflowFromPreset_0WithHttpInfo
-     *
-     * Start a Workflow from a starting point
-     *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
-     * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
-     * @param  \WidgeticApi\Model\CreateWorkspaceWorkflowFromPresetRequest $create_workspace_workflow_from_preset_request (required)
-     * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWorkspaceWorkflowFromPreset_0'] to see the possible values for this operation
-     *
-     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
-     */
-    public function createWorkspaceWorkflowFromPreset_0WithHttpInfo($workspace_id, $idempotency_key, $create_workspace_workflow_from_preset_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['createWorkspaceWorkflowFromPreset_0'][0])
-    {
-        $request = $this->createWorkspaceWorkflowFromPreset_0Request($workspace_id, $idempotency_key, $create_workspace_workflow_from_preset_request, $x_managed_user_id, $x_managed_user_external_id, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 201:
-                    if ('\WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 400:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 401:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 403:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 404:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 422:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 503:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-            }
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            $returnType = '\WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response';
-            if ($returnType === '\SplFileObject') {
-                $content = $response->getBody(); //stream goes to serializer
-            } else {
-                $content = (string) $response->getBody();
-                if ($returnType !== 'string') {
-                    try {
-                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                    } catch (\JsonException $exception) {
-                        throw new ApiException(
-                            sprintf(
-                                'Error JSON decoding server response (%s)',
-                                $request->getUri()
-                            ),
-                            $statusCode,
-                            $response->getHeaders(),
-                            $content
-                        );
-                    }
-                }
-            }
-
-            return [
-                ObjectSerializer::deserialize($content, $returnType, []),
-                $response->getStatusCode(),
-                $response->getHeaders()
-            ];
-
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 201:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 400:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 401:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 403:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 404:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 422:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 503:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-            }
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation createWorkspaceWorkflowFromPreset_0Async
-     *
-     * Start a Workflow from a starting point
-     *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
-     * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
-     * @param  \WidgeticApi\Model\CreateWorkspaceWorkflowFromPresetRequest $create_workspace_workflow_from_preset_request (required)
-     * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWorkspaceWorkflowFromPreset_0'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function createWorkspaceWorkflowFromPreset_0Async($workspace_id, $idempotency_key, $create_workspace_workflow_from_preset_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['createWorkspaceWorkflowFromPreset_0'][0])
-    {
-        return $this->createWorkspaceWorkflowFromPreset_0AsyncWithHttpInfo($workspace_id, $idempotency_key, $create_workspace_workflow_from_preset_request, $x_managed_user_id, $x_managed_user_external_id, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation createWorkspaceWorkflowFromPreset_0AsyncWithHttpInfo
-     *
-     * Start a Workflow from a starting point
-     *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
-     * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
-     * @param  \WidgeticApi\Model\CreateWorkspaceWorkflowFromPresetRequest $create_workspace_workflow_from_preset_request (required)
-     * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWorkspaceWorkflowFromPreset_0'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function createWorkspaceWorkflowFromPreset_0AsyncWithHttpInfo($workspace_id, $idempotency_key, $create_workspace_workflow_from_preset_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['createWorkspaceWorkflowFromPreset_0'][0])
-    {
-        $returnType = '\WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response';
-        $request = $this->createWorkspaceWorkflowFromPreset_0Request($workspace_id, $idempotency_key, $create_workspace_workflow_from_preset_request, $x_managed_user_id, $x_managed_user_external_id, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'createWorkspaceWorkflowFromPreset_0'
-     *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
-     * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
-     * @param  \WidgeticApi\Model\CreateWorkspaceWorkflowFromPresetRequest $create_workspace_workflow_from_preset_request (required)
-     * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWorkspaceWorkflowFromPreset_0'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function createWorkspaceWorkflowFromPreset_0Request($workspace_id, $idempotency_key, $create_workspace_workflow_from_preset_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['createWorkspaceWorkflowFromPreset_0'][0])
-    {
-
-        // verify the required parameter 'workspace_id' is set
-        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $workspace_id when calling createWorkspaceWorkflowFromPreset_0'
-            );
-        }
-
-        // verify the required parameter 'idempotency_key' is set
-        if ($idempotency_key === null || (is_array($idempotency_key) && count($idempotency_key) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $idempotency_key when calling createWorkspaceWorkflowFromPreset_0'
-            );
-        }
-        if (strlen($idempotency_key) > 50) {
-            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling WorkflowsApi.createWorkspaceWorkflowFromPreset_0, must be smaller than or equal to 50.');
-        }
-        if (strlen($idempotency_key) < 8) {
-            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling WorkflowsApi.createWorkspaceWorkflowFromPreset_0, must be bigger than or equal to 8.');
-        }
-        if (!preg_match("/^[a-zA-Z0-9_-]{8,50}$/", $idempotency_key)) {
-            throw new \InvalidArgumentException("invalid value for \"idempotency_key\" when calling WorkflowsApi.createWorkspaceWorkflowFromPreset_0, must conform to the pattern /^[a-zA-Z0-9_-]{8,50}$/.");
-        }
-        
-        // verify the required parameter 'create_workspace_workflow_from_preset_request' is set
-        if ($create_workspace_workflow_from_preset_request === null || (is_array($create_workspace_workflow_from_preset_request) && count($create_workspace_workflow_from_preset_request) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $create_workspace_workflow_from_preset_request when calling createWorkspaceWorkflowFromPreset_0'
-            );
-        }
-
-
-        if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) > 255) {
-            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.createWorkspaceWorkflowFromPreset_0, must be smaller than or equal to 255.');
-        }
-        if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) < 1) {
-            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.createWorkspaceWorkflowFromPreset_0, must be bigger than or equal to 1.');
-        }
-        
-
-        $resourcePath = '/workspaces/{workspaceId}/workflows/from-preset';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-        // header params
-        if ($idempotency_key !== null) {
-            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
-        }
-        // header params
-        if ($x_managed_user_id !== null) {
-            $headerParams['X-Managed-User-Id'] = ObjectSerializer::toHeaderValue($x_managed_user_id);
-        }
-        // header params
-        if ($x_managed_user_external_id !== null) {
-            $headerParams['X-Managed-User-External-Id'] = ObjectSerializer::toHeaderValue($x_managed_user_external_id);
-        }
-
-        // path params
-        if ($workspace_id !== null) {
-            $resourcePath = str_replace(
-                '{' . 'workspaceId' . '}',
-                ObjectSerializer::toPathValue($workspace_id),
-                $resourcePath
-            );
-        }
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (isset($create_workspace_workflow_from_preset_request)) {
-            if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($create_workspace_workflow_from_preset_request));
-            } else {
-                $httpBody = $create_workspace_workflow_from_preset_request;
-            }
-        } elseif (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-        // this endpoint requires Bearer (JWT) authentication (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation createWorkspaceWorkflow_0
+     * Operation createWorkspaceWorkflow
      *
      * Create a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\CreateWorkspaceWorkflowRequest $create_workspace_workflow_request create_workspace_workflow_request (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     * @return \WidgeticApi\Model\WorkflowDetailResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function createWorkspaceWorkflow_0($workspace_id, $idempotency_key, $create_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['createWorkspaceWorkflow_0'][0])
+    public function createWorkspaceWorkflow($workspace_id, $idempotency_key, $create_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['createWorkspaceWorkflow'][0])
     {
-        list($response) = $this->createWorkspaceWorkflow_0WithHttpInfo($workspace_id, $idempotency_key, $create_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        list($response) = $this->createWorkspaceWorkflowWithHttpInfo($workspace_id, $idempotency_key, $create_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation createWorkspaceWorkflow_0WithHttpInfo
+     * Operation createWorkspaceWorkflowWithHttpInfo
      *
      * Create a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\CreateWorkspaceWorkflowRequest $create_workspace_workflow_request (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \WidgeticApi\Model\WorkflowDetailResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorkspaceWorkflow_0WithHttpInfo($workspace_id, $idempotency_key, $create_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['createWorkspaceWorkflow_0'][0])
+    public function createWorkspaceWorkflowWithHttpInfo($workspace_id, $idempotency_key, $create_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['createWorkspaceWorkflow'][0])
     {
-        $request = $this->createWorkspaceWorkflow_0Request($workspace_id, $idempotency_key, $create_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        $request = $this->createWorkspaceWorkflowRequest($workspace_id, $idempotency_key, $create_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1412,11 +811,11 @@ class WorkflowsApi
 
             switch($statusCode) {
                 case 201:
-                    if ('\WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response' === '\SplFileObject') {
+                    if ('\WidgeticApi\Model\WorkflowDetailResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response' !== 'string') {
+                        if ('\WidgeticApi\Model\WorkflowDetailResponse' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -1434,7 +833,7 @@ class WorkflowsApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response', []),
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\WorkflowDetailResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -1588,7 +987,7 @@ class WorkflowsApi
                 );
             }
 
-            $returnType = '\WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response';
+            $returnType = '\WidgeticApi\Model\WorkflowDetailResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -1621,7 +1020,7 @@ class WorkflowsApi
                 case 201:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response',
+                        '\WidgeticApi\Model\WorkflowDetailResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1672,23 +1071,23 @@ class WorkflowsApi
     }
 
     /**
-     * Operation createWorkspaceWorkflow_0Async
+     * Operation createWorkspaceWorkflowAsync
      *
      * Create a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\CreateWorkspaceWorkflowRequest $create_workspace_workflow_request (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorkspaceWorkflow_0Async($workspace_id, $idempotency_key, $create_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['createWorkspaceWorkflow_0'][0])
+    public function createWorkspaceWorkflowAsync($workspace_id, $idempotency_key, $create_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['createWorkspaceWorkflow'][0])
     {
-        return $this->createWorkspaceWorkflow_0AsyncWithHttpInfo($workspace_id, $idempotency_key, $create_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType)
+        return $this->createWorkspaceWorkflowAsyncWithHttpInfo($workspace_id, $idempotency_key, $create_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1697,24 +1096,24 @@ class WorkflowsApi
     }
 
     /**
-     * Operation createWorkspaceWorkflow_0AsyncWithHttpInfo
+     * Operation createWorkspaceWorkflowAsyncWithHttpInfo
      *
      * Create a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\CreateWorkspaceWorkflowRequest $create_workspace_workflow_request (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorkspaceWorkflow_0AsyncWithHttpInfo($workspace_id, $idempotency_key, $create_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['createWorkspaceWorkflow_0'][0])
+    public function createWorkspaceWorkflowAsyncWithHttpInfo($workspace_id, $idempotency_key, $create_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['createWorkspaceWorkflow'][0])
     {
-        $returnType = '\WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response';
-        $request = $this->createWorkspaceWorkflow_0Request($workspace_id, $idempotency_key, $create_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        $returnType = '\WidgeticApi\Model\WorkflowDetailResponse';
+        $request = $this->createWorkspaceWorkflowRequest($workspace_id, $idempotency_key, $create_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1753,57 +1152,57 @@ class WorkflowsApi
     }
 
     /**
-     * Create request for operation 'createWorkspaceWorkflow_0'
+     * Create request for operation 'createWorkspaceWorkflow'
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\CreateWorkspaceWorkflowRequest $create_workspace_workflow_request (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorkspaceWorkflow_0Request($workspace_id, $idempotency_key, $create_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['createWorkspaceWorkflow_0'][0])
+    public function createWorkspaceWorkflowRequest($workspace_id, $idempotency_key, $create_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['createWorkspaceWorkflow'][0])
     {
 
         // verify the required parameter 'workspace_id' is set
         if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $workspace_id when calling createWorkspaceWorkflow_0'
+                'Missing the required parameter $workspace_id when calling createWorkspaceWorkflow'
             );
         }
 
         // verify the required parameter 'idempotency_key' is set
         if ($idempotency_key === null || (is_array($idempotency_key) && count($idempotency_key) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $idempotency_key when calling createWorkspaceWorkflow_0'
+                'Missing the required parameter $idempotency_key when calling createWorkspaceWorkflow'
             );
         }
         if (strlen($idempotency_key) > 50) {
-            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling WorkflowsApi.createWorkspaceWorkflow_0, must be smaller than or equal to 50.');
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling WorkflowsApi.createWorkspaceWorkflow, must be smaller than or equal to 50.');
         }
         if (strlen($idempotency_key) < 8) {
-            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling WorkflowsApi.createWorkspaceWorkflow_0, must be bigger than or equal to 8.');
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling WorkflowsApi.createWorkspaceWorkflow, must be bigger than or equal to 8.');
         }
         if (!preg_match("/^[a-zA-Z0-9_-]{8,50}$/", $idempotency_key)) {
-            throw new \InvalidArgumentException("invalid value for \"idempotency_key\" when calling WorkflowsApi.createWorkspaceWorkflow_0, must conform to the pattern /^[a-zA-Z0-9_-]{8,50}$/.");
+            throw new \InvalidArgumentException("invalid value for \"idempotency_key\" when calling WorkflowsApi.createWorkspaceWorkflow, must conform to the pattern /^[a-zA-Z0-9_-]{8,50}$/.");
         }
         
         // verify the required parameter 'create_workspace_workflow_request' is set
         if ($create_workspace_workflow_request === null || (is_array($create_workspace_workflow_request) && count($create_workspace_workflow_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $create_workspace_workflow_request when calling createWorkspaceWorkflow_0'
+                'Missing the required parameter $create_workspace_workflow_request when calling createWorkspaceWorkflow'
             );
         }
 
 
         if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) > 255) {
-            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.createWorkspaceWorkflow_0, must be smaller than or equal to 255.');
+            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.createWorkspaceWorkflow, must be smaller than or equal to 255.');
         }
         if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) < 1) {
-            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.createWorkspaceWorkflow_0, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.createWorkspaceWorkflow, must be bigger than or equal to 1.');
         }
         
 
@@ -1903,44 +1302,636 @@ class WorkflowsApi
     }
 
     /**
-     * Operation deleteWorkspaceWorkflow_0
+     * Operation createWorkspaceWorkflowFromPreset
+     *
+     * Start a Workflow from a starting point
+     *
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
+     * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
+     * @param  \WidgeticApi\Model\CreateWorkspaceWorkflowFromPresetRequest $create_workspace_workflow_from_preset_request create_workspace_workflow_from_preset_request (required)
+     * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
+     * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWorkspaceWorkflowFromPreset'] to see the possible values for this operation
+     *
+     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \WidgeticApi\Model\WorkflowDetailResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     */
+    public function createWorkspaceWorkflowFromPreset($workspace_id, $idempotency_key, $create_workspace_workflow_from_preset_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['createWorkspaceWorkflowFromPreset'][0])
+    {
+        list($response) = $this->createWorkspaceWorkflowFromPresetWithHttpInfo($workspace_id, $idempotency_key, $create_workspace_workflow_from_preset_request, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation createWorkspaceWorkflowFromPresetWithHttpInfo
+     *
+     * Start a Workflow from a starting point
+     *
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
+     * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
+     * @param  \WidgeticApi\Model\CreateWorkspaceWorkflowFromPresetRequest $create_workspace_workflow_from_preset_request (required)
+     * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
+     * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWorkspaceWorkflowFromPreset'] to see the possible values for this operation
+     *
+     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \WidgeticApi\Model\WorkflowDetailResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function createWorkspaceWorkflowFromPresetWithHttpInfo($workspace_id, $idempotency_key, $create_workspace_workflow_from_preset_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['createWorkspaceWorkflowFromPreset'][0])
+    {
+        $request = $this->createWorkspaceWorkflowFromPresetRequest($workspace_id, $idempotency_key, $create_workspace_workflow_from_preset_request, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 201:
+                    if ('\WidgeticApi\Model\WorkflowDetailResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\WorkflowDetailResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\WorkflowDetailResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 422:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 503:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            $returnType = '\WidgeticApi\Model\WorkflowDetailResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 201:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\WorkflowDetailResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation createWorkspaceWorkflowFromPresetAsync
+     *
+     * Start a Workflow from a starting point
+     *
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
+     * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
+     * @param  \WidgeticApi\Model\CreateWorkspaceWorkflowFromPresetRequest $create_workspace_workflow_from_preset_request (required)
+     * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
+     * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWorkspaceWorkflowFromPreset'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createWorkspaceWorkflowFromPresetAsync($workspace_id, $idempotency_key, $create_workspace_workflow_from_preset_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['createWorkspaceWorkflowFromPreset'][0])
+    {
+        return $this->createWorkspaceWorkflowFromPresetAsyncWithHttpInfo($workspace_id, $idempotency_key, $create_workspace_workflow_from_preset_request, $x_managed_user_id, $x_managed_user_external_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation createWorkspaceWorkflowFromPresetAsyncWithHttpInfo
+     *
+     * Start a Workflow from a starting point
+     *
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
+     * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
+     * @param  \WidgeticApi\Model\CreateWorkspaceWorkflowFromPresetRequest $create_workspace_workflow_from_preset_request (required)
+     * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
+     * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWorkspaceWorkflowFromPreset'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createWorkspaceWorkflowFromPresetAsyncWithHttpInfo($workspace_id, $idempotency_key, $create_workspace_workflow_from_preset_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['createWorkspaceWorkflowFromPreset'][0])
+    {
+        $returnType = '\WidgeticApi\Model\WorkflowDetailResponse';
+        $request = $this->createWorkspaceWorkflowFromPresetRequest($workspace_id, $idempotency_key, $create_workspace_workflow_from_preset_request, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'createWorkspaceWorkflowFromPreset'
+     *
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
+     * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
+     * @param  \WidgeticApi\Model\CreateWorkspaceWorkflowFromPresetRequest $create_workspace_workflow_from_preset_request (required)
+     * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
+     * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWorkspaceWorkflowFromPreset'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function createWorkspaceWorkflowFromPresetRequest($workspace_id, $idempotency_key, $create_workspace_workflow_from_preset_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['createWorkspaceWorkflowFromPreset'][0])
+    {
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling createWorkspaceWorkflowFromPreset'
+            );
+        }
+
+        // verify the required parameter 'idempotency_key' is set
+        if ($idempotency_key === null || (is_array($idempotency_key) && count($idempotency_key) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $idempotency_key when calling createWorkspaceWorkflowFromPreset'
+            );
+        }
+        if (strlen($idempotency_key) > 50) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling WorkflowsApi.createWorkspaceWorkflowFromPreset, must be smaller than or equal to 50.');
+        }
+        if (strlen($idempotency_key) < 8) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling WorkflowsApi.createWorkspaceWorkflowFromPreset, must be bigger than or equal to 8.');
+        }
+        if (!preg_match("/^[a-zA-Z0-9_-]{8,50}$/", $idempotency_key)) {
+            throw new \InvalidArgumentException("invalid value for \"idempotency_key\" when calling WorkflowsApi.createWorkspaceWorkflowFromPreset, must conform to the pattern /^[a-zA-Z0-9_-]{8,50}$/.");
+        }
+        
+        // verify the required parameter 'create_workspace_workflow_from_preset_request' is set
+        if ($create_workspace_workflow_from_preset_request === null || (is_array($create_workspace_workflow_from_preset_request) && count($create_workspace_workflow_from_preset_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_workspace_workflow_from_preset_request when calling createWorkspaceWorkflowFromPreset'
+            );
+        }
+
+
+        if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.createWorkspaceWorkflowFromPreset, must be smaller than or equal to 255.');
+        }
+        if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.createWorkspaceWorkflowFromPreset, must be bigger than or equal to 1.');
+        }
+        
+
+        $resourcePath = '/workspaces/{workspaceId}/workflows/from-preset';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
+        // header params
+        if ($x_managed_user_id !== null) {
+            $headerParams['X-Managed-User-Id'] = ObjectSerializer::toHeaderValue($x_managed_user_id);
+        }
+        // header params
+        if ($x_managed_user_external_id !== null) {
+            $headerParams['X-Managed-User-External-Id'] = ObjectSerializer::toHeaderValue($x_managed_user_external_id);
+        }
+
+        // path params
+        if ($workspace_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'workspaceId' . '}',
+                ObjectSerializer::toPathValue($workspace_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($create_workspace_workflow_from_preset_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($create_workspace_workflow_from_preset_request));
+            } else {
+                $httpBody = $create_workspace_workflow_from_preset_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation deleteWorkspaceWorkflow
      *
      * Delete a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\DeleteWorkspaceWorkflow200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function deleteWorkspaceWorkflow_0($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['deleteWorkspaceWorkflow_0'][0])
+    public function deleteWorkspaceWorkflow($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['deleteWorkspaceWorkflow'][0])
     {
-        list($response) = $this->deleteWorkspaceWorkflow_0WithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        list($response) = $this->deleteWorkspaceWorkflowWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation deleteWorkspaceWorkflow_0WithHttpInfo
+     * Operation deleteWorkspaceWorkflowWithHttpInfo
      *
      * Delete a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\DeleteWorkspaceWorkflow200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function deleteWorkspaceWorkflow_0WithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['deleteWorkspaceWorkflow_0'][0])
+    public function deleteWorkspaceWorkflowWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['deleteWorkspaceWorkflow'][0])
     {
-        $request = $this->deleteWorkspaceWorkflow_0Request($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        $request = $this->deleteWorkspaceWorkflowRequest($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2227,22 +2218,22 @@ class WorkflowsApi
     }
 
     /**
-     * Operation deleteWorkspaceWorkflow_0Async
+     * Operation deleteWorkspaceWorkflowAsync
      *
      * Delete a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function deleteWorkspaceWorkflow_0Async($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['deleteWorkspaceWorkflow_0'][0])
+    public function deleteWorkspaceWorkflowAsync($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['deleteWorkspaceWorkflow'][0])
     {
-        return $this->deleteWorkspaceWorkflow_0AsyncWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType)
+        return $this->deleteWorkspaceWorkflowAsyncWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2251,23 +2242,23 @@ class WorkflowsApi
     }
 
     /**
-     * Operation deleteWorkspaceWorkflow_0AsyncWithHttpInfo
+     * Operation deleteWorkspaceWorkflowAsyncWithHttpInfo
      *
      * Delete a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function deleteWorkspaceWorkflow_0AsyncWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['deleteWorkspaceWorkflow_0'][0])
+    public function deleteWorkspaceWorkflowAsyncWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['deleteWorkspaceWorkflow'][0])
     {
         $returnType = '\WidgeticApi\Model\DeleteWorkspaceWorkflow200Response';
-        $request = $this->deleteWorkspaceWorkflow_0Request($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        $request = $this->deleteWorkspaceWorkflowRequest($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2306,40 +2297,40 @@ class WorkflowsApi
     }
 
     /**
-     * Create request for operation 'deleteWorkspaceWorkflow_0'
+     * Create request for operation 'deleteWorkspaceWorkflow'
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function deleteWorkspaceWorkflow_0Request($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['deleteWorkspaceWorkflow_0'][0])
+    public function deleteWorkspaceWorkflowRequest($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['deleteWorkspaceWorkflow'][0])
     {
 
         // verify the required parameter 'workspace_id' is set
         if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $workspace_id when calling deleteWorkspaceWorkflow_0'
+                'Missing the required parameter $workspace_id when calling deleteWorkspaceWorkflow'
             );
         }
 
         // verify the required parameter 'workflow_id' is set
         if ($workflow_id === null || (is_array($workflow_id) && count($workflow_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $workflow_id when calling deleteWorkspaceWorkflow_0'
+                'Missing the required parameter $workflow_id when calling deleteWorkspaceWorkflow'
             );
         }
 
 
         if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) > 255) {
-            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.deleteWorkspaceWorkflow_0, must be smaller than or equal to 255.');
+            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.deleteWorkspaceWorkflow, must be smaller than or equal to 255.');
         }
         if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) < 1) {
-            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.deleteWorkspaceWorkflow_0, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.deleteWorkspaceWorkflow, must be bigger than or equal to 1.');
         }
         
 
@@ -2436,46 +2427,46 @@ class WorkflowsApi
     }
 
     /**
-     * Operation discardWorkspaceWorkflowChanges_0
+     * Operation discardWorkspaceWorkflowChanges
      *
      * Discard the Unpublished Changes of a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  \WidgeticApi\Model\PublishWorkspaceWorkflowRequest $publish_workspace_workflow_request publish_workspace_workflow_request (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['discardWorkspaceWorkflowChanges_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['discardWorkspaceWorkflowChanges'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     * @return \WidgeticApi\Model\WorkflowDetailResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function discardWorkspaceWorkflowChanges_0($workspace_id, $workflow_id, $publish_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['discardWorkspaceWorkflowChanges_0'][0])
+    public function discardWorkspaceWorkflowChanges($workspace_id, $workflow_id, $publish_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['discardWorkspaceWorkflowChanges'][0])
     {
-        list($response) = $this->discardWorkspaceWorkflowChanges_0WithHttpInfo($workspace_id, $workflow_id, $publish_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        list($response) = $this->discardWorkspaceWorkflowChangesWithHttpInfo($workspace_id, $workflow_id, $publish_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation discardWorkspaceWorkflowChanges_0WithHttpInfo
+     * Operation discardWorkspaceWorkflowChangesWithHttpInfo
      *
      * Discard the Unpublished Changes of a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  \WidgeticApi\Model\PublishWorkspaceWorkflowRequest $publish_workspace_workflow_request (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['discardWorkspaceWorkflowChanges_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['discardWorkspaceWorkflowChanges'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \WidgeticApi\Model\WorkflowDetailResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function discardWorkspaceWorkflowChanges_0WithHttpInfo($workspace_id, $workflow_id, $publish_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['discardWorkspaceWorkflowChanges_0'][0])
+    public function discardWorkspaceWorkflowChangesWithHttpInfo($workspace_id, $workflow_id, $publish_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['discardWorkspaceWorkflowChanges'][0])
     {
-        $request = $this->discardWorkspaceWorkflowChanges_0Request($workspace_id, $workflow_id, $publish_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        $request = $this->discardWorkspaceWorkflowChangesRequest($workspace_id, $workflow_id, $publish_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2502,11 +2493,11 @@ class WorkflowsApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response' === '\SplFileObject') {
+                    if ('\WidgeticApi\Model\WorkflowDetailResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response' !== 'string') {
+                        if ('\WidgeticApi\Model\WorkflowDetailResponse' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -2524,7 +2515,7 @@ class WorkflowsApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response', []),
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\WorkflowDetailResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -2705,7 +2696,7 @@ class WorkflowsApi
                 );
             }
 
-            $returnType = '\WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response';
+            $returnType = '\WidgeticApi\Model\WorkflowDetailResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -2738,7 +2729,7 @@ class WorkflowsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response',
+                        '\WidgeticApi\Model\WorkflowDetailResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2797,23 +2788,23 @@ class WorkflowsApi
     }
 
     /**
-     * Operation discardWorkspaceWorkflowChanges_0Async
+     * Operation discardWorkspaceWorkflowChangesAsync
      *
      * Discard the Unpublished Changes of a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  \WidgeticApi\Model\PublishWorkspaceWorkflowRequest $publish_workspace_workflow_request (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['discardWorkspaceWorkflowChanges_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['discardWorkspaceWorkflowChanges'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function discardWorkspaceWorkflowChanges_0Async($workspace_id, $workflow_id, $publish_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['discardWorkspaceWorkflowChanges_0'][0])
+    public function discardWorkspaceWorkflowChangesAsync($workspace_id, $workflow_id, $publish_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['discardWorkspaceWorkflowChanges'][0])
     {
-        return $this->discardWorkspaceWorkflowChanges_0AsyncWithHttpInfo($workspace_id, $workflow_id, $publish_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType)
+        return $this->discardWorkspaceWorkflowChangesAsyncWithHttpInfo($workspace_id, $workflow_id, $publish_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2822,24 +2813,24 @@ class WorkflowsApi
     }
 
     /**
-     * Operation discardWorkspaceWorkflowChanges_0AsyncWithHttpInfo
+     * Operation discardWorkspaceWorkflowChangesAsyncWithHttpInfo
      *
      * Discard the Unpublished Changes of a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  \WidgeticApi\Model\PublishWorkspaceWorkflowRequest $publish_workspace_workflow_request (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['discardWorkspaceWorkflowChanges_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['discardWorkspaceWorkflowChanges'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function discardWorkspaceWorkflowChanges_0AsyncWithHttpInfo($workspace_id, $workflow_id, $publish_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['discardWorkspaceWorkflowChanges_0'][0])
+    public function discardWorkspaceWorkflowChangesAsyncWithHttpInfo($workspace_id, $workflow_id, $publish_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['discardWorkspaceWorkflowChanges'][0])
     {
-        $returnType = '\WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response';
-        $request = $this->discardWorkspaceWorkflowChanges_0Request($workspace_id, $workflow_id, $publish_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        $returnType = '\WidgeticApi\Model\WorkflowDetailResponse';
+        $request = $this->discardWorkspaceWorkflowChangesRequest($workspace_id, $workflow_id, $publish_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2878,48 +2869,48 @@ class WorkflowsApi
     }
 
     /**
-     * Create request for operation 'discardWorkspaceWorkflowChanges_0'
+     * Create request for operation 'discardWorkspaceWorkflowChanges'
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  \WidgeticApi\Model\PublishWorkspaceWorkflowRequest $publish_workspace_workflow_request (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['discardWorkspaceWorkflowChanges_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['discardWorkspaceWorkflowChanges'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function discardWorkspaceWorkflowChanges_0Request($workspace_id, $workflow_id, $publish_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['discardWorkspaceWorkflowChanges_0'][0])
+    public function discardWorkspaceWorkflowChangesRequest($workspace_id, $workflow_id, $publish_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['discardWorkspaceWorkflowChanges'][0])
     {
 
         // verify the required parameter 'workspace_id' is set
         if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $workspace_id when calling discardWorkspaceWorkflowChanges_0'
+                'Missing the required parameter $workspace_id when calling discardWorkspaceWorkflowChanges'
             );
         }
 
         // verify the required parameter 'workflow_id' is set
         if ($workflow_id === null || (is_array($workflow_id) && count($workflow_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $workflow_id when calling discardWorkspaceWorkflowChanges_0'
+                'Missing the required parameter $workflow_id when calling discardWorkspaceWorkflowChanges'
             );
         }
 
         // verify the required parameter 'publish_workspace_workflow_request' is set
         if ($publish_workspace_workflow_request === null || (is_array($publish_workspace_workflow_request) && count($publish_workspace_workflow_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $publish_workspace_workflow_request when calling discardWorkspaceWorkflowChanges_0'
+                'Missing the required parameter $publish_workspace_workflow_request when calling discardWorkspaceWorkflowChanges'
             );
         }
 
 
         if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) > 255) {
-            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.discardWorkspaceWorkflowChanges_0, must be smaller than or equal to 255.');
+            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.discardWorkspaceWorkflowChanges, must be smaller than or equal to 255.');
         }
         if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) < 1) {
-            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.discardWorkspaceWorkflowChanges_0, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.discardWorkspaceWorkflowChanges, must be bigger than or equal to 1.');
         }
         
 
@@ -3023,46 +3014,46 @@ class WorkflowsApi
     }
 
     /**
-     * Operation duplicateWorkspaceWorkflow_0
+     * Operation duplicateWorkspaceWorkflow
      *
      * Duplicate a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['duplicateWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['duplicateWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     * @return \WidgeticApi\Model\WorkflowDetailResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function duplicateWorkspaceWorkflow_0($workspace_id, $workflow_id, $idempotency_key, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['duplicateWorkspaceWorkflow_0'][0])
+    public function duplicateWorkspaceWorkflow($workspace_id, $workflow_id, $idempotency_key, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['duplicateWorkspaceWorkflow'][0])
     {
-        list($response) = $this->duplicateWorkspaceWorkflow_0WithHttpInfo($workspace_id, $workflow_id, $idempotency_key, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        list($response) = $this->duplicateWorkspaceWorkflowWithHttpInfo($workspace_id, $workflow_id, $idempotency_key, $x_managed_user_id, $x_managed_user_external_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation duplicateWorkspaceWorkflow_0WithHttpInfo
+     * Operation duplicateWorkspaceWorkflowWithHttpInfo
      *
      * Duplicate a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['duplicateWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['duplicateWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \WidgeticApi\Model\WorkflowDetailResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function duplicateWorkspaceWorkflow_0WithHttpInfo($workspace_id, $workflow_id, $idempotency_key, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['duplicateWorkspaceWorkflow_0'][0])
+    public function duplicateWorkspaceWorkflowWithHttpInfo($workspace_id, $workflow_id, $idempotency_key, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['duplicateWorkspaceWorkflow'][0])
     {
-        $request = $this->duplicateWorkspaceWorkflow_0Request($workspace_id, $workflow_id, $idempotency_key, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        $request = $this->duplicateWorkspaceWorkflowRequest($workspace_id, $workflow_id, $idempotency_key, $x_managed_user_id, $x_managed_user_external_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3089,11 +3080,11 @@ class WorkflowsApi
 
             switch($statusCode) {
                 case 201:
-                    if ('\WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response' === '\SplFileObject') {
+                    if ('\WidgeticApi\Model\WorkflowDetailResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response' !== 'string') {
+                        if ('\WidgeticApi\Model\WorkflowDetailResponse' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -3111,7 +3102,7 @@ class WorkflowsApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response', []),
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\WorkflowDetailResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -3292,7 +3283,7 @@ class WorkflowsApi
                 );
             }
 
-            $returnType = '\WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response';
+            $returnType = '\WidgeticApi\Model\WorkflowDetailResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -3325,7 +3316,7 @@ class WorkflowsApi
                 case 201:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response',
+                        '\WidgeticApi\Model\WorkflowDetailResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3384,23 +3375,23 @@ class WorkflowsApi
     }
 
     /**
-     * Operation duplicateWorkspaceWorkflow_0Async
+     * Operation duplicateWorkspaceWorkflowAsync
      *
      * Duplicate a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['duplicateWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['duplicateWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function duplicateWorkspaceWorkflow_0Async($workspace_id, $workflow_id, $idempotency_key, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['duplicateWorkspaceWorkflow_0'][0])
+    public function duplicateWorkspaceWorkflowAsync($workspace_id, $workflow_id, $idempotency_key, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['duplicateWorkspaceWorkflow'][0])
     {
-        return $this->duplicateWorkspaceWorkflow_0AsyncWithHttpInfo($workspace_id, $workflow_id, $idempotency_key, $x_managed_user_id, $x_managed_user_external_id, $contentType)
+        return $this->duplicateWorkspaceWorkflowAsyncWithHttpInfo($workspace_id, $workflow_id, $idempotency_key, $x_managed_user_id, $x_managed_user_external_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3409,24 +3400,24 @@ class WorkflowsApi
     }
 
     /**
-     * Operation duplicateWorkspaceWorkflow_0AsyncWithHttpInfo
+     * Operation duplicateWorkspaceWorkflowAsyncWithHttpInfo
      *
      * Duplicate a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['duplicateWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['duplicateWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function duplicateWorkspaceWorkflow_0AsyncWithHttpInfo($workspace_id, $workflow_id, $idempotency_key, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['duplicateWorkspaceWorkflow_0'][0])
+    public function duplicateWorkspaceWorkflowAsyncWithHttpInfo($workspace_id, $workflow_id, $idempotency_key, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['duplicateWorkspaceWorkflow'][0])
     {
-        $returnType = '\WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response';
-        $request = $this->duplicateWorkspaceWorkflow_0Request($workspace_id, $workflow_id, $idempotency_key, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        $returnType = '\WidgeticApi\Model\WorkflowDetailResponse';
+        $request = $this->duplicateWorkspaceWorkflowRequest($workspace_id, $workflow_id, $idempotency_key, $x_managed_user_id, $x_managed_user_external_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3465,57 +3456,57 @@ class WorkflowsApi
     }
 
     /**
-     * Create request for operation 'duplicateWorkspaceWorkflow_0'
+     * Create request for operation 'duplicateWorkspaceWorkflow'
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['duplicateWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['duplicateWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function duplicateWorkspaceWorkflow_0Request($workspace_id, $workflow_id, $idempotency_key, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['duplicateWorkspaceWorkflow_0'][0])
+    public function duplicateWorkspaceWorkflowRequest($workspace_id, $workflow_id, $idempotency_key, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['duplicateWorkspaceWorkflow'][0])
     {
 
         // verify the required parameter 'workspace_id' is set
         if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $workspace_id when calling duplicateWorkspaceWorkflow_0'
+                'Missing the required parameter $workspace_id when calling duplicateWorkspaceWorkflow'
             );
         }
 
         // verify the required parameter 'workflow_id' is set
         if ($workflow_id === null || (is_array($workflow_id) && count($workflow_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $workflow_id when calling duplicateWorkspaceWorkflow_0'
+                'Missing the required parameter $workflow_id when calling duplicateWorkspaceWorkflow'
             );
         }
 
         // verify the required parameter 'idempotency_key' is set
         if ($idempotency_key === null || (is_array($idempotency_key) && count($idempotency_key) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $idempotency_key when calling duplicateWorkspaceWorkflow_0'
+                'Missing the required parameter $idempotency_key when calling duplicateWorkspaceWorkflow'
             );
         }
         if (strlen($idempotency_key) > 50) {
-            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling WorkflowsApi.duplicateWorkspaceWorkflow_0, must be smaller than or equal to 50.');
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling WorkflowsApi.duplicateWorkspaceWorkflow, must be smaller than or equal to 50.');
         }
         if (strlen($idempotency_key) < 8) {
-            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling WorkflowsApi.duplicateWorkspaceWorkflow_0, must be bigger than or equal to 8.');
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling WorkflowsApi.duplicateWorkspaceWorkflow, must be bigger than or equal to 8.');
         }
         if (!preg_match("/^[a-zA-Z0-9_-]{8,50}$/", $idempotency_key)) {
-            throw new \InvalidArgumentException("invalid value for \"idempotency_key\" when calling WorkflowsApi.duplicateWorkspaceWorkflow_0, must conform to the pattern /^[a-zA-Z0-9_-]{8,50}$/.");
+            throw new \InvalidArgumentException("invalid value for \"idempotency_key\" when calling WorkflowsApi.duplicateWorkspaceWorkflow, must conform to the pattern /^[a-zA-Z0-9_-]{8,50}$/.");
         }
         
 
         if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) > 255) {
-            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.duplicateWorkspaceWorkflow_0, must be smaller than or equal to 255.');
+            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.duplicateWorkspaceWorkflow, must be smaller than or equal to 255.');
         }
         if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) < 1) {
-            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.duplicateWorkspaceWorkflow_0, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.duplicateWorkspaceWorkflow, must be bigger than or equal to 1.');
         }
         
 
@@ -3616,50 +3607,583 @@ class WorkflowsApi
     }
 
     /**
-     * Operation getWorkspaceWorkflowStats_0
+     * Operation getWorkspaceWorkflow
+     *
+     * Get a Workflow
+     *
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
+     * @param  string $workflow_id The workflow&#39;s id (required)
+     * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
+     * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWorkspaceWorkflow'] to see the possible values for this operation
+     *
+     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \WidgeticApi\Model\WorkflowDetailResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     */
+    public function getWorkspaceWorkflow($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['getWorkspaceWorkflow'][0])
+    {
+        list($response) = $this->getWorkspaceWorkflowWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getWorkspaceWorkflowWithHttpInfo
+     *
+     * Get a Workflow
+     *
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
+     * @param  string $workflow_id The workflow&#39;s id (required)
+     * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
+     * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWorkspaceWorkflow'] to see the possible values for this operation
+     *
+     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \WidgeticApi\Model\WorkflowDetailResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getWorkspaceWorkflowWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['getWorkspaceWorkflow'][0])
+    {
+        $request = $this->getWorkspaceWorkflowRequest($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    if ('\WidgeticApi\Model\WorkflowDetailResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\WorkflowDetailResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\WorkflowDetailResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 503:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            $returnType = '\WidgeticApi\Model\WorkflowDetailResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\WorkflowDetailResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getWorkspaceWorkflowAsync
+     *
+     * Get a Workflow
+     *
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
+     * @param  string $workflow_id The workflow&#39;s id (required)
+     * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
+     * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWorkspaceWorkflow'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getWorkspaceWorkflowAsync($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['getWorkspaceWorkflow'][0])
+    {
+        return $this->getWorkspaceWorkflowAsyncWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getWorkspaceWorkflowAsyncWithHttpInfo
+     *
+     * Get a Workflow
+     *
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
+     * @param  string $workflow_id The workflow&#39;s id (required)
+     * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
+     * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWorkspaceWorkflow'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getWorkspaceWorkflowAsyncWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['getWorkspaceWorkflow'][0])
+    {
+        $returnType = '\WidgeticApi\Model\WorkflowDetailResponse';
+        $request = $this->getWorkspaceWorkflowRequest($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getWorkspaceWorkflow'
+     *
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
+     * @param  string $workflow_id The workflow&#39;s id (required)
+     * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
+     * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWorkspaceWorkflow'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getWorkspaceWorkflowRequest($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['getWorkspaceWorkflow'][0])
+    {
+
+        // verify the required parameter 'workspace_id' is set
+        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workspace_id when calling getWorkspaceWorkflow'
+            );
+        }
+
+        // verify the required parameter 'workflow_id' is set
+        if ($workflow_id === null || (is_array($workflow_id) && count($workflow_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workflow_id when calling getWorkspaceWorkflow'
+            );
+        }
+
+
+        if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.getWorkspaceWorkflow, must be smaller than or equal to 255.');
+        }
+        if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.getWorkspaceWorkflow, must be bigger than or equal to 1.');
+        }
+        
+
+        $resourcePath = '/workspaces/{workspaceId}/workflows/{workflowId}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+        // header params
+        if ($x_managed_user_id !== null) {
+            $headerParams['X-Managed-User-Id'] = ObjectSerializer::toHeaderValue($x_managed_user_id);
+        }
+        // header params
+        if ($x_managed_user_external_id !== null) {
+            $headerParams['X-Managed-User-External-Id'] = ObjectSerializer::toHeaderValue($x_managed_user_external_id);
+        }
+
+        // path params
+        if ($workspace_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'workspaceId' . '}',
+                ObjectSerializer::toPathValue($workspace_id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($workflow_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'workflowId' . '}',
+                ObjectSerializer::toPathValue($workflow_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getWorkspaceWorkflowStats
      *
      * Get what Visitors Did in a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $version_id Count one version only (optional)
      * @param  string $from First UTC day (YYYY-MM-DD) (optional)
      * @param  string $to Last UTC day (YYYY-MM-DD) (optional)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWorkspaceWorkflowStats_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWorkspaceWorkflowStats'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\GetWorkspaceWorkflowStats200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function getWorkspaceWorkflowStats_0($workspace_id, $workflow_id, $version_id = null, $from = null, $to = null, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['getWorkspaceWorkflowStats_0'][0])
+    public function getWorkspaceWorkflowStats($workspace_id, $workflow_id, $version_id = null, $from = null, $to = null, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['getWorkspaceWorkflowStats'][0])
     {
-        list($response) = $this->getWorkspaceWorkflowStats_0WithHttpInfo($workspace_id, $workflow_id, $version_id, $from, $to, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        list($response) = $this->getWorkspaceWorkflowStatsWithHttpInfo($workspace_id, $workflow_id, $version_id, $from, $to, $x_managed_user_id, $x_managed_user_external_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation getWorkspaceWorkflowStats_0WithHttpInfo
+     * Operation getWorkspaceWorkflowStatsWithHttpInfo
      *
      * Get what Visitors Did in a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $version_id Count one version only (optional)
      * @param  string $from First UTC day (YYYY-MM-DD) (optional)
      * @param  string $to Last UTC day (YYYY-MM-DD) (optional)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWorkspaceWorkflowStats_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWorkspaceWorkflowStats'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\GetWorkspaceWorkflowStats200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getWorkspaceWorkflowStats_0WithHttpInfo($workspace_id, $workflow_id, $version_id = null, $from = null, $to = null, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['getWorkspaceWorkflowStats_0'][0])
+    public function getWorkspaceWorkflowStatsWithHttpInfo($workspace_id, $workflow_id, $version_id = null, $from = null, $to = null, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['getWorkspaceWorkflowStats'][0])
     {
-        $request = $this->getWorkspaceWorkflowStats_0Request($workspace_id, $workflow_id, $version_id, $from, $to, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        $request = $this->getWorkspaceWorkflowStatsRequest($workspace_id, $workflow_id, $version_id, $from, $to, $x_managed_user_id, $x_managed_user_external_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3946,25 +4470,25 @@ class WorkflowsApi
     }
 
     /**
-     * Operation getWorkspaceWorkflowStats_0Async
+     * Operation getWorkspaceWorkflowStatsAsync
      *
      * Get what Visitors Did in a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $version_id Count one version only (optional)
      * @param  string $from First UTC day (YYYY-MM-DD) (optional)
      * @param  string $to Last UTC day (YYYY-MM-DD) (optional)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWorkspaceWorkflowStats_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWorkspaceWorkflowStats'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getWorkspaceWorkflowStats_0Async($workspace_id, $workflow_id, $version_id = null, $from = null, $to = null, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['getWorkspaceWorkflowStats_0'][0])
+    public function getWorkspaceWorkflowStatsAsync($workspace_id, $workflow_id, $version_id = null, $from = null, $to = null, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['getWorkspaceWorkflowStats'][0])
     {
-        return $this->getWorkspaceWorkflowStats_0AsyncWithHttpInfo($workspace_id, $workflow_id, $version_id, $from, $to, $x_managed_user_id, $x_managed_user_external_id, $contentType)
+        return $this->getWorkspaceWorkflowStatsAsyncWithHttpInfo($workspace_id, $workflow_id, $version_id, $from, $to, $x_managed_user_id, $x_managed_user_external_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3973,26 +4497,26 @@ class WorkflowsApi
     }
 
     /**
-     * Operation getWorkspaceWorkflowStats_0AsyncWithHttpInfo
+     * Operation getWorkspaceWorkflowStatsAsyncWithHttpInfo
      *
      * Get what Visitors Did in a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $version_id Count one version only (optional)
      * @param  string $from First UTC day (YYYY-MM-DD) (optional)
      * @param  string $to Last UTC day (YYYY-MM-DD) (optional)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWorkspaceWorkflowStats_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWorkspaceWorkflowStats'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getWorkspaceWorkflowStats_0AsyncWithHttpInfo($workspace_id, $workflow_id, $version_id = null, $from = null, $to = null, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['getWorkspaceWorkflowStats_0'][0])
+    public function getWorkspaceWorkflowStatsAsyncWithHttpInfo($workspace_id, $workflow_id, $version_id = null, $from = null, $to = null, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['getWorkspaceWorkflowStats'][0])
     {
         $returnType = '\WidgeticApi\Model\GetWorkspaceWorkflowStats200Response';
-        $request = $this->getWorkspaceWorkflowStats_0Request($workspace_id, $workflow_id, $version_id, $from, $to, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        $request = $this->getWorkspaceWorkflowStatsRequest($workspace_id, $workflow_id, $version_id, $from, $to, $x_managed_user_id, $x_managed_user_external_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4031,34 +4555,34 @@ class WorkflowsApi
     }
 
     /**
-     * Create request for operation 'getWorkspaceWorkflowStats_0'
+     * Create request for operation 'getWorkspaceWorkflowStats'
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $version_id Count one version only (optional)
      * @param  string $from First UTC day (YYYY-MM-DD) (optional)
      * @param  string $to Last UTC day (YYYY-MM-DD) (optional)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWorkspaceWorkflowStats_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWorkspaceWorkflowStats'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getWorkspaceWorkflowStats_0Request($workspace_id, $workflow_id, $version_id = null, $from = null, $to = null, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['getWorkspaceWorkflowStats_0'][0])
+    public function getWorkspaceWorkflowStatsRequest($workspace_id, $workflow_id, $version_id = null, $from = null, $to = null, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['getWorkspaceWorkflowStats'][0])
     {
 
         // verify the required parameter 'workspace_id' is set
         if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $workspace_id when calling getWorkspaceWorkflowStats_0'
+                'Missing the required parameter $workspace_id when calling getWorkspaceWorkflowStats'
             );
         }
 
         // verify the required parameter 'workflow_id' is set
         if ($workflow_id === null || (is_array($workflow_id) && count($workflow_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $workflow_id when calling getWorkspaceWorkflowStats_0'
+                'Missing the required parameter $workflow_id when calling getWorkspaceWorkflowStats'
             );
         }
 
@@ -4067,10 +4591,10 @@ class WorkflowsApi
 
 
         if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) > 255) {
-            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.getWorkspaceWorkflowStats_0, must be smaller than or equal to 255.');
+            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.getWorkspaceWorkflowStats, must be smaller than or equal to 255.');
         }
         if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) < 1) {
-            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.getWorkspaceWorkflowStats_0, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.getWorkspaceWorkflowStats, must be bigger than or equal to 1.');
         }
         
 
@@ -4194,46 +4718,46 @@ class WorkflowsApi
     }
 
     /**
-     * Operation getWorkspaceWorkflowVersion_0
+     * Operation getWorkspaceWorkflowVersion
      *
      * Get a Published Version of a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $version_id The id of a published version of the workflow (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWorkspaceWorkflowVersion_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWorkspaceWorkflowVersion'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\GetWorkspaceWorkflowVersion200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function getWorkspaceWorkflowVersion_0($workspace_id, $workflow_id, $version_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['getWorkspaceWorkflowVersion_0'][0])
+    public function getWorkspaceWorkflowVersion($workspace_id, $workflow_id, $version_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['getWorkspaceWorkflowVersion'][0])
     {
-        list($response) = $this->getWorkspaceWorkflowVersion_0WithHttpInfo($workspace_id, $workflow_id, $version_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        list($response) = $this->getWorkspaceWorkflowVersionWithHttpInfo($workspace_id, $workflow_id, $version_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation getWorkspaceWorkflowVersion_0WithHttpInfo
+     * Operation getWorkspaceWorkflowVersionWithHttpInfo
      *
      * Get a Published Version of a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $version_id The id of a published version of the workflow (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWorkspaceWorkflowVersion_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWorkspaceWorkflowVersion'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\GetWorkspaceWorkflowVersion200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getWorkspaceWorkflowVersion_0WithHttpInfo($workspace_id, $workflow_id, $version_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['getWorkspaceWorkflowVersion_0'][0])
+    public function getWorkspaceWorkflowVersionWithHttpInfo($workspace_id, $workflow_id, $version_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['getWorkspaceWorkflowVersion'][0])
     {
-        $request = $this->getWorkspaceWorkflowVersion_0Request($workspace_id, $workflow_id, $version_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        $request = $this->getWorkspaceWorkflowVersionRequest($workspace_id, $workflow_id, $version_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4520,23 +5044,23 @@ class WorkflowsApi
     }
 
     /**
-     * Operation getWorkspaceWorkflowVersion_0Async
+     * Operation getWorkspaceWorkflowVersionAsync
      *
      * Get a Published Version of a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $version_id The id of a published version of the workflow (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWorkspaceWorkflowVersion_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWorkspaceWorkflowVersion'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getWorkspaceWorkflowVersion_0Async($workspace_id, $workflow_id, $version_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['getWorkspaceWorkflowVersion_0'][0])
+    public function getWorkspaceWorkflowVersionAsync($workspace_id, $workflow_id, $version_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['getWorkspaceWorkflowVersion'][0])
     {
-        return $this->getWorkspaceWorkflowVersion_0AsyncWithHttpInfo($workspace_id, $workflow_id, $version_id, $x_managed_user_id, $x_managed_user_external_id, $contentType)
+        return $this->getWorkspaceWorkflowVersionAsyncWithHttpInfo($workspace_id, $workflow_id, $version_id, $x_managed_user_id, $x_managed_user_external_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4545,24 +5069,24 @@ class WorkflowsApi
     }
 
     /**
-     * Operation getWorkspaceWorkflowVersion_0AsyncWithHttpInfo
+     * Operation getWorkspaceWorkflowVersionAsyncWithHttpInfo
      *
      * Get a Published Version of a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $version_id The id of a published version of the workflow (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWorkspaceWorkflowVersion_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWorkspaceWorkflowVersion'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getWorkspaceWorkflowVersion_0AsyncWithHttpInfo($workspace_id, $workflow_id, $version_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['getWorkspaceWorkflowVersion_0'][0])
+    public function getWorkspaceWorkflowVersionAsyncWithHttpInfo($workspace_id, $workflow_id, $version_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['getWorkspaceWorkflowVersion'][0])
     {
         $returnType = '\WidgeticApi\Model\GetWorkspaceWorkflowVersion200Response';
-        $request = $this->getWorkspaceWorkflowVersion_0Request($workspace_id, $workflow_id, $version_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        $request = $this->getWorkspaceWorkflowVersionRequest($workspace_id, $workflow_id, $version_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4601,48 +5125,48 @@ class WorkflowsApi
     }
 
     /**
-     * Create request for operation 'getWorkspaceWorkflowVersion_0'
+     * Create request for operation 'getWorkspaceWorkflowVersion'
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $version_id The id of a published version of the workflow (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWorkspaceWorkflowVersion_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWorkspaceWorkflowVersion'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getWorkspaceWorkflowVersion_0Request($workspace_id, $workflow_id, $version_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['getWorkspaceWorkflowVersion_0'][0])
+    public function getWorkspaceWorkflowVersionRequest($workspace_id, $workflow_id, $version_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['getWorkspaceWorkflowVersion'][0])
     {
 
         // verify the required parameter 'workspace_id' is set
         if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $workspace_id when calling getWorkspaceWorkflowVersion_0'
+                'Missing the required parameter $workspace_id when calling getWorkspaceWorkflowVersion'
             );
         }
 
         // verify the required parameter 'workflow_id' is set
         if ($workflow_id === null || (is_array($workflow_id) && count($workflow_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $workflow_id when calling getWorkspaceWorkflowVersion_0'
+                'Missing the required parameter $workflow_id when calling getWorkspaceWorkflowVersion'
             );
         }
 
         // verify the required parameter 'version_id' is set
         if ($version_id === null || (is_array($version_id) && count($version_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $version_id when calling getWorkspaceWorkflowVersion_0'
+                'Missing the required parameter $version_id when calling getWorkspaceWorkflowVersion'
             );
         }
 
 
         if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) > 255) {
-            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.getWorkspaceWorkflowVersion_0, must be smaller than or equal to 255.');
+            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.getWorkspaceWorkflowVersion, must be smaller than or equal to 255.');
         }
         if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) < 1) {
-            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.getWorkspaceWorkflowVersion_0, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.getWorkspaceWorkflowVersion, must be bigger than or equal to 1.');
         }
         
 
@@ -4747,1105 +5271,50 @@ class WorkflowsApi
     }
 
     /**
-     * Operation getWorkspaceWorkflow_0
-     *
-     * Get a Workflow
-     *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
-     * @param  string $workflow_id The workflow&#39;s id (required)
-     * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWorkspaceWorkflow_0'] to see the possible values for this operation
-     *
-     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
-     */
-    public function getWorkspaceWorkflow_0($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['getWorkspaceWorkflow_0'][0])
-    {
-        list($response) = $this->getWorkspaceWorkflow_0WithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation getWorkspaceWorkflow_0WithHttpInfo
-     *
-     * Get a Workflow
-     *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
-     * @param  string $workflow_id The workflow&#39;s id (required)
-     * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWorkspaceWorkflow_0'] to see the possible values for this operation
-     *
-     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
-     */
-    public function getWorkspaceWorkflow_0WithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['getWorkspaceWorkflow_0'][0])
-    {
-        $request = $this->getWorkspaceWorkflow_0Request($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 200:
-                    if ('\WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 400:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 401:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 403:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 404:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 503:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-            }
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            $returnType = '\WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response';
-            if ($returnType === '\SplFileObject') {
-                $content = $response->getBody(); //stream goes to serializer
-            } else {
-                $content = (string) $response->getBody();
-                if ($returnType !== 'string') {
-                    try {
-                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                    } catch (\JsonException $exception) {
-                        throw new ApiException(
-                            sprintf(
-                                'Error JSON decoding server response (%s)',
-                                $request->getUri()
-                            ),
-                            $statusCode,
-                            $response->getHeaders(),
-                            $content
-                        );
-                    }
-                }
-            }
-
-            return [
-                ObjectSerializer::deserialize($content, $returnType, []),
-                $response->getStatusCode(),
-                $response->getHeaders()
-            ];
-
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 400:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 401:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 403:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 404:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 503:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-            }
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation getWorkspaceWorkflow_0Async
-     *
-     * Get a Workflow
-     *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
-     * @param  string $workflow_id The workflow&#39;s id (required)
-     * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWorkspaceWorkflow_0'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function getWorkspaceWorkflow_0Async($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['getWorkspaceWorkflow_0'][0])
-    {
-        return $this->getWorkspaceWorkflow_0AsyncWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation getWorkspaceWorkflow_0AsyncWithHttpInfo
-     *
-     * Get a Workflow
-     *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
-     * @param  string $workflow_id The workflow&#39;s id (required)
-     * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWorkspaceWorkflow_0'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function getWorkspaceWorkflow_0AsyncWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['getWorkspaceWorkflow_0'][0])
-    {
-        $returnType = '\WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response';
-        $request = $this->getWorkspaceWorkflow_0Request($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'getWorkspaceWorkflow_0'
-     *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
-     * @param  string $workflow_id The workflow&#39;s id (required)
-     * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWorkspaceWorkflow_0'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function getWorkspaceWorkflow_0Request($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['getWorkspaceWorkflow_0'][0])
-    {
-
-        // verify the required parameter 'workspace_id' is set
-        if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $workspace_id when calling getWorkspaceWorkflow_0'
-            );
-        }
-
-        // verify the required parameter 'workflow_id' is set
-        if ($workflow_id === null || (is_array($workflow_id) && count($workflow_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $workflow_id when calling getWorkspaceWorkflow_0'
-            );
-        }
-
-
-        if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) > 255) {
-            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.getWorkspaceWorkflow_0, must be smaller than or equal to 255.');
-        }
-        if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) < 1) {
-            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.getWorkspaceWorkflow_0, must be bigger than or equal to 1.');
-        }
-        
-
-        $resourcePath = '/workspaces/{workspaceId}/workflows/{workflowId}';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-        // header params
-        if ($x_managed_user_id !== null) {
-            $headerParams['X-Managed-User-Id'] = ObjectSerializer::toHeaderValue($x_managed_user_id);
-        }
-        // header params
-        if ($x_managed_user_external_id !== null) {
-            $headerParams['X-Managed-User-External-Id'] = ObjectSerializer::toHeaderValue($x_managed_user_external_id);
-        }
-
-        // path params
-        if ($workspace_id !== null) {
-            $resourcePath = str_replace(
-                '{' . 'workspaceId' . '}',
-                ObjectSerializer::toPathValue($workspace_id),
-                $resourcePath
-            );
-        }
-        // path params
-        if ($workflow_id !== null) {
-            $resourcePath = str_replace(
-                '{' . 'workflowId' . '}',
-                ObjectSerializer::toPathValue($workflow_id),
-                $resourcePath
-            );
-        }
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-        // this endpoint requires Bearer (JWT) authentication (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation listPartnerWorkflowPresets_1
-     *
-     * List the workflows a partner offers as places to start
-     *
-     * @param  string $partner_id The partner whose starting points to list (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerWorkflowPresets_1'] to see the possible values for this operation
-     *
-     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\ListPartnerWorkflowPresets200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
-     */
-    public function listPartnerWorkflowPresets_1($partner_id, string $contentType = self::contentTypes['listPartnerWorkflowPresets_1'][0])
-    {
-        list($response) = $this->listPartnerWorkflowPresets_1WithHttpInfo($partner_id, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation listPartnerWorkflowPresets_1WithHttpInfo
-     *
-     * List the workflows a partner offers as places to start
-     *
-     * @param  string $partner_id The partner whose starting points to list (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerWorkflowPresets_1'] to see the possible values for this operation
-     *
-     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\ListPartnerWorkflowPresets200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
-     */
-    public function listPartnerWorkflowPresets_1WithHttpInfo($partner_id, string $contentType = self::contentTypes['listPartnerWorkflowPresets_1'][0])
-    {
-        $request = $this->listPartnerWorkflowPresets_1Request($partner_id, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 200:
-                    if ('\WidgeticApi\Model\ListPartnerWorkflowPresets200Response' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ListPartnerWorkflowPresets200Response' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ListPartnerWorkflowPresets200Response', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 400:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 401:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 403:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 404:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 409:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 503:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-            }
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            $returnType = '\WidgeticApi\Model\ListPartnerWorkflowPresets200Response';
-            if ($returnType === '\SplFileObject') {
-                $content = $response->getBody(); //stream goes to serializer
-            } else {
-                $content = (string) $response->getBody();
-                if ($returnType !== 'string') {
-                    try {
-                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                    } catch (\JsonException $exception) {
-                        throw new ApiException(
-                            sprintf(
-                                'Error JSON decoding server response (%s)',
-                                $request->getUri()
-                            ),
-                            $statusCode,
-                            $response->getHeaders(),
-                            $content
-                        );
-                    }
-                }
-            }
-
-            return [
-                ObjectSerializer::deserialize($content, $returnType, []),
-                $response->getStatusCode(),
-                $response->getHeaders()
-            ];
-
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ListPartnerWorkflowPresets200Response',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 400:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 401:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 403:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 404:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 409:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 503:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-            }
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation listPartnerWorkflowPresets_1Async
-     *
-     * List the workflows a partner offers as places to start
-     *
-     * @param  string $partner_id The partner whose starting points to list (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerWorkflowPresets_1'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function listPartnerWorkflowPresets_1Async($partner_id, string $contentType = self::contentTypes['listPartnerWorkflowPresets_1'][0])
-    {
-        return $this->listPartnerWorkflowPresets_1AsyncWithHttpInfo($partner_id, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation listPartnerWorkflowPresets_1AsyncWithHttpInfo
-     *
-     * List the workflows a partner offers as places to start
-     *
-     * @param  string $partner_id The partner whose starting points to list (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerWorkflowPresets_1'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function listPartnerWorkflowPresets_1AsyncWithHttpInfo($partner_id, string $contentType = self::contentTypes['listPartnerWorkflowPresets_1'][0])
-    {
-        $returnType = '\WidgeticApi\Model\ListPartnerWorkflowPresets200Response';
-        $request = $this->listPartnerWorkflowPresets_1Request($partner_id, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'listPartnerWorkflowPresets_1'
-     *
-     * @param  string $partner_id The partner whose starting points to list (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listPartnerWorkflowPresets_1'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function listPartnerWorkflowPresets_1Request($partner_id, string $contentType = self::contentTypes['listPartnerWorkflowPresets_1'][0])
-    {
-
-        // verify the required parameter 'partner_id' is set
-        if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling listPartnerWorkflowPresets_1'
-            );
-        }
-
-
-        $resourcePath = '/partners/{partnerId}/workflow-presets';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-
-        // path params
-        if ($partner_id !== null) {
-            $resourcePath = str_replace(
-                '{' . 'partnerId' . '}',
-                ObjectSerializer::toPathValue($partner_id),
-                $resourcePath
-            );
-        }
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-        // this endpoint requires Bearer (JWT) authentication (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation listWorkspaceWorkflowCompositionOptions_0
+     * Operation listWorkspaceWorkflowCompositionOptions
      *
      * List the compositions a workflow can show, and what each can do
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $search Text the composition&#39;s name must contain (optional)
      * @param  string $ids Only these compositions (comma-separated ids, at most 50), those of them you may see. Ask for the compositions a workflow shows with this, so each is found whatever page it would be on. An id you may not see is left out, as one that does not exist is. (optional)
      * @param  int $limit Page size (1-100, 50 when not given) (optional)
      * @param  int $offset How many to skip (0 when not given) (optional)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflowCompositionOptions_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflowCompositionOptions'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\ListWorkspaceWorkflowCompositionOptions200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function listWorkspaceWorkflowCompositionOptions_0($workspace_id, $search = null, $ids = null, $limit = null, $offset = null, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflowCompositionOptions_0'][0])
+    public function listWorkspaceWorkflowCompositionOptions($workspace_id, $search = null, $ids = null, $limit = null, $offset = null, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflowCompositionOptions'][0])
     {
-        list($response) = $this->listWorkspaceWorkflowCompositionOptions_0WithHttpInfo($workspace_id, $search, $ids, $limit, $offset, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        list($response) = $this->listWorkspaceWorkflowCompositionOptionsWithHttpInfo($workspace_id, $search, $ids, $limit, $offset, $x_managed_user_id, $x_managed_user_external_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation listWorkspaceWorkflowCompositionOptions_0WithHttpInfo
+     * Operation listWorkspaceWorkflowCompositionOptionsWithHttpInfo
      *
      * List the compositions a workflow can show, and what each can do
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $search Text the composition&#39;s name must contain (optional)
      * @param  string $ids Only these compositions (comma-separated ids, at most 50), those of them you may see. Ask for the compositions a workflow shows with this, so each is found whatever page it would be on. An id you may not see is left out, as one that does not exist is. (optional)
      * @param  int $limit Page size (1-100, 50 when not given) (optional)
      * @param  int $offset How many to skip (0 when not given) (optional)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflowCompositionOptions_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflowCompositionOptions'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\ListWorkspaceWorkflowCompositionOptions200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listWorkspaceWorkflowCompositionOptions_0WithHttpInfo($workspace_id, $search = null, $ids = null, $limit = null, $offset = null, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflowCompositionOptions_0'][0])
+    public function listWorkspaceWorkflowCompositionOptionsWithHttpInfo($workspace_id, $search = null, $ids = null, $limit = null, $offset = null, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflowCompositionOptions'][0])
     {
-        $request = $this->listWorkspaceWorkflowCompositionOptions_0Request($workspace_id, $search, $ids, $limit, $offset, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        $request = $this->listWorkspaceWorkflowCompositionOptionsRequest($workspace_id, $search, $ids, $limit, $offset, $x_managed_user_id, $x_managed_user_external_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -6097,25 +5566,25 @@ class WorkflowsApi
     }
 
     /**
-     * Operation listWorkspaceWorkflowCompositionOptions_0Async
+     * Operation listWorkspaceWorkflowCompositionOptionsAsync
      *
      * List the compositions a workflow can show, and what each can do
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $search Text the composition&#39;s name must contain (optional)
      * @param  string $ids Only these compositions (comma-separated ids, at most 50), those of them you may see. Ask for the compositions a workflow shows with this, so each is found whatever page it would be on. An id you may not see is left out, as one that does not exist is. (optional)
      * @param  int $limit Page size (1-100, 50 when not given) (optional)
      * @param  int $offset How many to skip (0 when not given) (optional)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflowCompositionOptions_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflowCompositionOptions'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWorkspaceWorkflowCompositionOptions_0Async($workspace_id, $search = null, $ids = null, $limit = null, $offset = null, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflowCompositionOptions_0'][0])
+    public function listWorkspaceWorkflowCompositionOptionsAsync($workspace_id, $search = null, $ids = null, $limit = null, $offset = null, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflowCompositionOptions'][0])
     {
-        return $this->listWorkspaceWorkflowCompositionOptions_0AsyncWithHttpInfo($workspace_id, $search, $ids, $limit, $offset, $x_managed_user_id, $x_managed_user_external_id, $contentType)
+        return $this->listWorkspaceWorkflowCompositionOptionsAsyncWithHttpInfo($workspace_id, $search, $ids, $limit, $offset, $x_managed_user_id, $x_managed_user_external_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6124,26 +5593,26 @@ class WorkflowsApi
     }
 
     /**
-     * Operation listWorkspaceWorkflowCompositionOptions_0AsyncWithHttpInfo
+     * Operation listWorkspaceWorkflowCompositionOptionsAsyncWithHttpInfo
      *
      * List the compositions a workflow can show, and what each can do
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $search Text the composition&#39;s name must contain (optional)
      * @param  string $ids Only these compositions (comma-separated ids, at most 50), those of them you may see. Ask for the compositions a workflow shows with this, so each is found whatever page it would be on. An id you may not see is left out, as one that does not exist is. (optional)
      * @param  int $limit Page size (1-100, 50 when not given) (optional)
      * @param  int $offset How many to skip (0 when not given) (optional)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflowCompositionOptions_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflowCompositionOptions'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWorkspaceWorkflowCompositionOptions_0AsyncWithHttpInfo($workspace_id, $search = null, $ids = null, $limit = null, $offset = null, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflowCompositionOptions_0'][0])
+    public function listWorkspaceWorkflowCompositionOptionsAsyncWithHttpInfo($workspace_id, $search = null, $ids = null, $limit = null, $offset = null, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflowCompositionOptions'][0])
     {
         $returnType = '\WidgeticApi\Model\ListWorkspaceWorkflowCompositionOptions200Response';
-        $request = $this->listWorkspaceWorkflowCompositionOptions_0Request($workspace_id, $search, $ids, $limit, $offset, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        $request = $this->listWorkspaceWorkflowCompositionOptionsRequest($workspace_id, $search, $ids, $limit, $offset, $x_managed_user_id, $x_managed_user_external_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6182,32 +5651,32 @@ class WorkflowsApi
     }
 
     /**
-     * Create request for operation 'listWorkspaceWorkflowCompositionOptions_0'
+     * Create request for operation 'listWorkspaceWorkflowCompositionOptions'
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $search Text the composition&#39;s name must contain (optional)
      * @param  string $ids Only these compositions (comma-separated ids, at most 50), those of them you may see. Ask for the compositions a workflow shows with this, so each is found whatever page it would be on. An id you may not see is left out, as one that does not exist is. (optional)
      * @param  int $limit Page size (1-100, 50 when not given) (optional)
      * @param  int $offset How many to skip (0 when not given) (optional)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflowCompositionOptions_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflowCompositionOptions'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listWorkspaceWorkflowCompositionOptions_0Request($workspace_id, $search = null, $ids = null, $limit = null, $offset = null, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflowCompositionOptions_0'][0])
+    public function listWorkspaceWorkflowCompositionOptionsRequest($workspace_id, $search = null, $ids = null, $limit = null, $offset = null, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflowCompositionOptions'][0])
     {
 
         // verify the required parameter 'workspace_id' is set
         if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $workspace_id when calling listWorkspaceWorkflowCompositionOptions_0'
+                'Missing the required parameter $workspace_id when calling listWorkspaceWorkflowCompositionOptions'
             );
         }
 
         if ($search !== null && strlen($search) > 120) {
-            throw new \InvalidArgumentException('invalid length for "$search" when calling WorkflowsApi.listWorkspaceWorkflowCompositionOptions_0, must be smaller than or equal to 120.');
+            throw new \InvalidArgumentException('invalid length for "$search" when calling WorkflowsApi.listWorkspaceWorkflowCompositionOptions, must be smaller than or equal to 120.');
         }
         
 
@@ -6215,10 +5684,10 @@ class WorkflowsApi
 
 
         if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) > 255) {
-            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.listWorkspaceWorkflowCompositionOptions_0, must be smaller than or equal to 255.');
+            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.listWorkspaceWorkflowCompositionOptions, must be smaller than or equal to 255.');
         }
         if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) < 1) {
-            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.listWorkspaceWorkflowCompositionOptions_0, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.listWorkspaceWorkflowCompositionOptions, must be bigger than or equal to 1.');
         }
         
 
@@ -6343,42 +5812,42 @@ class WorkflowsApi
     }
 
     /**
-     * Operation listWorkspaceWorkflowPresets_0
+     * Operation listWorkspaceWorkflowPresets
      *
      * List the starting points for a new Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflowPresets_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflowPresets'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\ListWorkspaceWorkflowPresets200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function listWorkspaceWorkflowPresets_0($workspace_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflowPresets_0'][0])
+    public function listWorkspaceWorkflowPresets($workspace_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflowPresets'][0])
     {
-        list($response) = $this->listWorkspaceWorkflowPresets_0WithHttpInfo($workspace_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        list($response) = $this->listWorkspaceWorkflowPresetsWithHttpInfo($workspace_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation listWorkspaceWorkflowPresets_0WithHttpInfo
+     * Operation listWorkspaceWorkflowPresetsWithHttpInfo
      *
      * List the starting points for a new Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflowPresets_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflowPresets'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\ListWorkspaceWorkflowPresets200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listWorkspaceWorkflowPresets_0WithHttpInfo($workspace_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflowPresets_0'][0])
+    public function listWorkspaceWorkflowPresetsWithHttpInfo($workspace_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflowPresets'][0])
     {
-        $request = $this->listWorkspaceWorkflowPresets_0Request($workspace_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        $request = $this->listWorkspaceWorkflowPresetsRequest($workspace_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -6630,21 +6099,21 @@ class WorkflowsApi
     }
 
     /**
-     * Operation listWorkspaceWorkflowPresets_0Async
+     * Operation listWorkspaceWorkflowPresetsAsync
      *
      * List the starting points for a new Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflowPresets_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflowPresets'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWorkspaceWorkflowPresets_0Async($workspace_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflowPresets_0'][0])
+    public function listWorkspaceWorkflowPresetsAsync($workspace_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflowPresets'][0])
     {
-        return $this->listWorkspaceWorkflowPresets_0AsyncWithHttpInfo($workspace_id, $x_managed_user_id, $x_managed_user_external_id, $contentType)
+        return $this->listWorkspaceWorkflowPresetsAsyncWithHttpInfo($workspace_id, $x_managed_user_id, $x_managed_user_external_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6653,22 +6122,22 @@ class WorkflowsApi
     }
 
     /**
-     * Operation listWorkspaceWorkflowPresets_0AsyncWithHttpInfo
+     * Operation listWorkspaceWorkflowPresetsAsyncWithHttpInfo
      *
      * List the starting points for a new Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflowPresets_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflowPresets'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWorkspaceWorkflowPresets_0AsyncWithHttpInfo($workspace_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflowPresets_0'][0])
+    public function listWorkspaceWorkflowPresetsAsyncWithHttpInfo($workspace_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflowPresets'][0])
     {
         $returnType = '\WidgeticApi\Model\ListWorkspaceWorkflowPresets200Response';
-        $request = $this->listWorkspaceWorkflowPresets_0Request($workspace_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        $request = $this->listWorkspaceWorkflowPresetsRequest($workspace_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6707,32 +6176,32 @@ class WorkflowsApi
     }
 
     /**
-     * Create request for operation 'listWorkspaceWorkflowPresets_0'
+     * Create request for operation 'listWorkspaceWorkflowPresets'
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflowPresets_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflowPresets'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listWorkspaceWorkflowPresets_0Request($workspace_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflowPresets_0'][0])
+    public function listWorkspaceWorkflowPresetsRequest($workspace_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflowPresets'][0])
     {
 
         // verify the required parameter 'workspace_id' is set
         if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $workspace_id when calling listWorkspaceWorkflowPresets_0'
+                'Missing the required parameter $workspace_id when calling listWorkspaceWorkflowPresets'
             );
         }
 
 
         if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) > 255) {
-            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.listWorkspaceWorkflowPresets_0, must be smaller than or equal to 255.');
+            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.listWorkspaceWorkflowPresets, must be smaller than or equal to 255.');
         }
         if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) < 1) {
-            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.listWorkspaceWorkflowPresets_0, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.listWorkspaceWorkflowPresets, must be bigger than or equal to 1.');
         }
         
 
@@ -6821,44 +6290,44 @@ class WorkflowsApi
     }
 
     /**
-     * Operation listWorkspaceWorkflowVersions_0
+     * Operation listWorkspaceWorkflowVersions
      *
      * List the Published Versions of a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflowVersions_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflowVersions'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\ListWorkspaceWorkflowVersions200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function listWorkspaceWorkflowVersions_0($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflowVersions_0'][0])
+    public function listWorkspaceWorkflowVersions($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflowVersions'][0])
     {
-        list($response) = $this->listWorkspaceWorkflowVersions_0WithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        list($response) = $this->listWorkspaceWorkflowVersionsWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation listWorkspaceWorkflowVersions_0WithHttpInfo
+     * Operation listWorkspaceWorkflowVersionsWithHttpInfo
      *
      * List the Published Versions of a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflowVersions_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflowVersions'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\ListWorkspaceWorkflowVersions200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listWorkspaceWorkflowVersions_0WithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflowVersions_0'][0])
+    public function listWorkspaceWorkflowVersionsWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflowVersions'][0])
     {
-        $request = $this->listWorkspaceWorkflowVersions_0Request($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        $request = $this->listWorkspaceWorkflowVersionsRequest($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -7145,22 +6614,22 @@ class WorkflowsApi
     }
 
     /**
-     * Operation listWorkspaceWorkflowVersions_0Async
+     * Operation listWorkspaceWorkflowVersionsAsync
      *
      * List the Published Versions of a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflowVersions_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflowVersions'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWorkspaceWorkflowVersions_0Async($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflowVersions_0'][0])
+    public function listWorkspaceWorkflowVersionsAsync($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflowVersions'][0])
     {
-        return $this->listWorkspaceWorkflowVersions_0AsyncWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType)
+        return $this->listWorkspaceWorkflowVersionsAsyncWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -7169,23 +6638,23 @@ class WorkflowsApi
     }
 
     /**
-     * Operation listWorkspaceWorkflowVersions_0AsyncWithHttpInfo
+     * Operation listWorkspaceWorkflowVersionsAsyncWithHttpInfo
      *
      * List the Published Versions of a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflowVersions_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflowVersions'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWorkspaceWorkflowVersions_0AsyncWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflowVersions_0'][0])
+    public function listWorkspaceWorkflowVersionsAsyncWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflowVersions'][0])
     {
         $returnType = '\WidgeticApi\Model\ListWorkspaceWorkflowVersions200Response';
-        $request = $this->listWorkspaceWorkflowVersions_0Request($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        $request = $this->listWorkspaceWorkflowVersionsRequest($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -7224,40 +6693,40 @@ class WorkflowsApi
     }
 
     /**
-     * Create request for operation 'listWorkspaceWorkflowVersions_0'
+     * Create request for operation 'listWorkspaceWorkflowVersions'
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflowVersions_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflowVersions'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listWorkspaceWorkflowVersions_0Request($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflowVersions_0'][0])
+    public function listWorkspaceWorkflowVersionsRequest($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflowVersions'][0])
     {
 
         // verify the required parameter 'workspace_id' is set
         if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $workspace_id when calling listWorkspaceWorkflowVersions_0'
+                'Missing the required parameter $workspace_id when calling listWorkspaceWorkflowVersions'
             );
         }
 
         // verify the required parameter 'workflow_id' is set
         if ($workflow_id === null || (is_array($workflow_id) && count($workflow_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $workflow_id when calling listWorkspaceWorkflowVersions_0'
+                'Missing the required parameter $workflow_id when calling listWorkspaceWorkflowVersions'
             );
         }
 
 
         if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) > 255) {
-            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.listWorkspaceWorkflowVersions_0, must be smaller than or equal to 255.');
+            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.listWorkspaceWorkflowVersions, must be smaller than or equal to 255.');
         }
         if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) < 1) {
-            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.listWorkspaceWorkflowVersions_0, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.listWorkspaceWorkflowVersions, must be bigger than or equal to 1.');
         }
         
 
@@ -7354,11 +6823,11 @@ class WorkflowsApi
     }
 
     /**
-     * Operation listWorkspaceWorkflows_0
+     * Operation listWorkspaceWorkflows
      *
      * List the Workflows of a Workspace
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $search Text the workflow&#39;s name must contain (optional)
      * @param  string $status One state to list (&#x60;draft&#x60;, &#x60;live&#x60;, &#x60;paused&#x60;, &#x60;archived&#x60;), or &#x60;all&#x60; for every state. Without it, the ones in use (draft, live and paused). (optional)
      * @param  string $sort &#x60;&lt;field&gt;:&lt;asc|desc&gt;&#x60; where field is createdAt, lastPublishedAt, runsCount or name (or just asc / desc for createdAt). Newest first when not given. (optional)
@@ -7366,24 +6835,24 @@ class WorkflowsApi
      * @param  int $offset How many to skip (0 when not given) (optional)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflows_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflows'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\ListWorkspaceWorkflows200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function listWorkspaceWorkflows_0($workspace_id, $search = null, $status = null, $sort = null, $limit = null, $offset = null, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflows_0'][0])
+    public function listWorkspaceWorkflows($workspace_id, $search = null, $status = null, $sort = null, $limit = null, $offset = null, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflows'][0])
     {
-        list($response) = $this->listWorkspaceWorkflows_0WithHttpInfo($workspace_id, $search, $status, $sort, $limit, $offset, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        list($response) = $this->listWorkspaceWorkflowsWithHttpInfo($workspace_id, $search, $status, $sort, $limit, $offset, $x_managed_user_id, $x_managed_user_external_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation listWorkspaceWorkflows_0WithHttpInfo
+     * Operation listWorkspaceWorkflowsWithHttpInfo
      *
      * List the Workflows of a Workspace
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $search Text the workflow&#39;s name must contain (optional)
      * @param  string $status One state to list (&#x60;draft&#x60;, &#x60;live&#x60;, &#x60;paused&#x60;, &#x60;archived&#x60;), or &#x60;all&#x60; for every state. Without it, the ones in use (draft, live and paused). (optional)
      * @param  string $sort &#x60;&lt;field&gt;:&lt;asc|desc&gt;&#x60; where field is createdAt, lastPublishedAt, runsCount or name (or just asc / desc for createdAt). Newest first when not given. (optional)
@@ -7391,15 +6860,15 @@ class WorkflowsApi
      * @param  int $offset How many to skip (0 when not given) (optional)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflows_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflows'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\ListWorkspaceWorkflows200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listWorkspaceWorkflows_0WithHttpInfo($workspace_id, $search = null, $status = null, $sort = null, $limit = null, $offset = null, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflows_0'][0])
+    public function listWorkspaceWorkflowsWithHttpInfo($workspace_id, $search = null, $status = null, $sort = null, $limit = null, $offset = null, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflows'][0])
     {
-        $request = $this->listWorkspaceWorkflows_0Request($workspace_id, $search, $status, $sort, $limit, $offset, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        $request = $this->listWorkspaceWorkflowsRequest($workspace_id, $search, $status, $sort, $limit, $offset, $x_managed_user_id, $x_managed_user_external_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -7651,11 +7120,11 @@ class WorkflowsApi
     }
 
     /**
-     * Operation listWorkspaceWorkflows_0Async
+     * Operation listWorkspaceWorkflowsAsync
      *
      * List the Workflows of a Workspace
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $search Text the workflow&#39;s name must contain (optional)
      * @param  string $status One state to list (&#x60;draft&#x60;, &#x60;live&#x60;, &#x60;paused&#x60;, &#x60;archived&#x60;), or &#x60;all&#x60; for every state. Without it, the ones in use (draft, live and paused). (optional)
      * @param  string $sort &#x60;&lt;field&gt;:&lt;asc|desc&gt;&#x60; where field is createdAt, lastPublishedAt, runsCount or name (or just asc / desc for createdAt). Newest first when not given. (optional)
@@ -7663,14 +7132,14 @@ class WorkflowsApi
      * @param  int $offset How many to skip (0 when not given) (optional)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflows_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflows'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWorkspaceWorkflows_0Async($workspace_id, $search = null, $status = null, $sort = null, $limit = null, $offset = null, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflows_0'][0])
+    public function listWorkspaceWorkflowsAsync($workspace_id, $search = null, $status = null, $sort = null, $limit = null, $offset = null, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflows'][0])
     {
-        return $this->listWorkspaceWorkflows_0AsyncWithHttpInfo($workspace_id, $search, $status, $sort, $limit, $offset, $x_managed_user_id, $x_managed_user_external_id, $contentType)
+        return $this->listWorkspaceWorkflowsAsyncWithHttpInfo($workspace_id, $search, $status, $sort, $limit, $offset, $x_managed_user_id, $x_managed_user_external_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -7679,11 +7148,11 @@ class WorkflowsApi
     }
 
     /**
-     * Operation listWorkspaceWorkflows_0AsyncWithHttpInfo
+     * Operation listWorkspaceWorkflowsAsyncWithHttpInfo
      *
      * List the Workflows of a Workspace
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $search Text the workflow&#39;s name must contain (optional)
      * @param  string $status One state to list (&#x60;draft&#x60;, &#x60;live&#x60;, &#x60;paused&#x60;, &#x60;archived&#x60;), or &#x60;all&#x60; for every state. Without it, the ones in use (draft, live and paused). (optional)
      * @param  string $sort &#x60;&lt;field&gt;:&lt;asc|desc&gt;&#x60; where field is createdAt, lastPublishedAt, runsCount or name (or just asc / desc for createdAt). Newest first when not given. (optional)
@@ -7691,15 +7160,15 @@ class WorkflowsApi
      * @param  int $offset How many to skip (0 when not given) (optional)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflows_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflows'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWorkspaceWorkflows_0AsyncWithHttpInfo($workspace_id, $search = null, $status = null, $sort = null, $limit = null, $offset = null, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflows_0'][0])
+    public function listWorkspaceWorkflowsAsyncWithHttpInfo($workspace_id, $search = null, $status = null, $sort = null, $limit = null, $offset = null, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflows'][0])
     {
         $returnType = '\WidgeticApi\Model\ListWorkspaceWorkflows200Response';
-        $request = $this->listWorkspaceWorkflows_0Request($workspace_id, $search, $status, $sort, $limit, $offset, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        $request = $this->listWorkspaceWorkflowsRequest($workspace_id, $search, $status, $sort, $limit, $offset, $x_managed_user_id, $x_managed_user_external_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -7738,9 +7207,9 @@ class WorkflowsApi
     }
 
     /**
-     * Create request for operation 'listWorkspaceWorkflows_0'
+     * Create request for operation 'listWorkspaceWorkflows'
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $search Text the workflow&#39;s name must contain (optional)
      * @param  string $status One state to list (&#x60;draft&#x60;, &#x60;live&#x60;, &#x60;paused&#x60;, &#x60;archived&#x60;), or &#x60;all&#x60; for every state. Without it, the ones in use (draft, live and paused). (optional)
      * @param  string $sort &#x60;&lt;field&gt;:&lt;asc|desc&gt;&#x60; where field is createdAt, lastPublishedAt, runsCount or name (or just asc / desc for createdAt). Newest first when not given. (optional)
@@ -7748,23 +7217,23 @@ class WorkflowsApi
      * @param  int $offset How many to skip (0 when not given) (optional)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflows_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaceWorkflows'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listWorkspaceWorkflows_0Request($workspace_id, $search = null, $status = null, $sort = null, $limit = null, $offset = null, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflows_0'][0])
+    public function listWorkspaceWorkflowsRequest($workspace_id, $search = null, $status = null, $sort = null, $limit = null, $offset = null, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['listWorkspaceWorkflows'][0])
     {
 
         // verify the required parameter 'workspace_id' is set
         if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $workspace_id when calling listWorkspaceWorkflows_0'
+                'Missing the required parameter $workspace_id when calling listWorkspaceWorkflows'
             );
         }
 
         if ($search !== null && strlen($search) > 120) {
-            throw new \InvalidArgumentException('invalid length for "$search" when calling WorkflowsApi.listWorkspaceWorkflows_0, must be smaller than or equal to 120.');
+            throw new \InvalidArgumentException('invalid length for "$search" when calling WorkflowsApi.listWorkspaceWorkflows, must be smaller than or equal to 120.');
         }
         
 
@@ -7773,10 +7242,10 @@ class WorkflowsApi
 
 
         if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) > 255) {
-            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.listWorkspaceWorkflows_0, must be smaller than or equal to 255.');
+            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.listWorkspaceWorkflows, must be smaller than or equal to 255.');
         }
         if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) < 1) {
-            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.listWorkspaceWorkflows_0, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.listWorkspaceWorkflows, must be bigger than or equal to 1.');
         }
         
 
@@ -7910,44 +7379,44 @@ class WorkflowsApi
     }
 
     /**
-     * Operation pauseWorkspaceWorkflow_0
+     * Operation pauseWorkspaceWorkflow
      *
      * Pause a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pauseWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pauseWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\SaveWorkspaceWorkflow200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     * @return \WidgeticApi\Model\WorkflowResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function pauseWorkspaceWorkflow_0($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['pauseWorkspaceWorkflow_0'][0])
+    public function pauseWorkspaceWorkflow($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['pauseWorkspaceWorkflow'][0])
     {
-        list($response) = $this->pauseWorkspaceWorkflow_0WithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        list($response) = $this->pauseWorkspaceWorkflowWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation pauseWorkspaceWorkflow_0WithHttpInfo
+     * Operation pauseWorkspaceWorkflowWithHttpInfo
      *
      * Pause a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pauseWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pauseWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\SaveWorkspaceWorkflow200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \WidgeticApi\Model\WorkflowResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function pauseWorkspaceWorkflow_0WithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['pauseWorkspaceWorkflow_0'][0])
+    public function pauseWorkspaceWorkflowWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['pauseWorkspaceWorkflow'][0])
     {
-        $request = $this->pauseWorkspaceWorkflow_0Request($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        $request = $this->pauseWorkspaceWorkflowRequest($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -7974,11 +7443,11 @@ class WorkflowsApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\WidgeticApi\Model\SaveWorkspaceWorkflow200Response' === '\SplFileObject') {
+                    if ('\WidgeticApi\Model\WorkflowResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\SaveWorkspaceWorkflow200Response' !== 'string') {
+                        if ('\WidgeticApi\Model\WorkflowResponse' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -7996,7 +7465,7 @@ class WorkflowsApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\SaveWorkspaceWorkflow200Response', []),
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\WorkflowResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -8177,7 +7646,7 @@ class WorkflowsApi
                 );
             }
 
-            $returnType = '\WidgeticApi\Model\SaveWorkspaceWorkflow200Response';
+            $returnType = '\WidgeticApi\Model\WorkflowResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -8210,7 +7679,7 @@ class WorkflowsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\WidgeticApi\Model\SaveWorkspaceWorkflow200Response',
+                        '\WidgeticApi\Model\WorkflowResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8269,22 +7738,22 @@ class WorkflowsApi
     }
 
     /**
-     * Operation pauseWorkspaceWorkflow_0Async
+     * Operation pauseWorkspaceWorkflowAsync
      *
      * Pause a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pauseWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pauseWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function pauseWorkspaceWorkflow_0Async($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['pauseWorkspaceWorkflow_0'][0])
+    public function pauseWorkspaceWorkflowAsync($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['pauseWorkspaceWorkflow'][0])
     {
-        return $this->pauseWorkspaceWorkflow_0AsyncWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType)
+        return $this->pauseWorkspaceWorkflowAsyncWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -8293,23 +7762,23 @@ class WorkflowsApi
     }
 
     /**
-     * Operation pauseWorkspaceWorkflow_0AsyncWithHttpInfo
+     * Operation pauseWorkspaceWorkflowAsyncWithHttpInfo
      *
      * Pause a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pauseWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pauseWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function pauseWorkspaceWorkflow_0AsyncWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['pauseWorkspaceWorkflow_0'][0])
+    public function pauseWorkspaceWorkflowAsyncWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['pauseWorkspaceWorkflow'][0])
     {
-        $returnType = '\WidgeticApi\Model\SaveWorkspaceWorkflow200Response';
-        $request = $this->pauseWorkspaceWorkflow_0Request($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        $returnType = '\WidgeticApi\Model\WorkflowResponse';
+        $request = $this->pauseWorkspaceWorkflowRequest($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -8348,40 +7817,40 @@ class WorkflowsApi
     }
 
     /**
-     * Create request for operation 'pauseWorkspaceWorkflow_0'
+     * Create request for operation 'pauseWorkspaceWorkflow'
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pauseWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pauseWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function pauseWorkspaceWorkflow_0Request($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['pauseWorkspaceWorkflow_0'][0])
+    public function pauseWorkspaceWorkflowRequest($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['pauseWorkspaceWorkflow'][0])
     {
 
         // verify the required parameter 'workspace_id' is set
         if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $workspace_id when calling pauseWorkspaceWorkflow_0'
+                'Missing the required parameter $workspace_id when calling pauseWorkspaceWorkflow'
             );
         }
 
         // verify the required parameter 'workflow_id' is set
         if ($workflow_id === null || (is_array($workflow_id) && count($workflow_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $workflow_id when calling pauseWorkspaceWorkflow_0'
+                'Missing the required parameter $workflow_id when calling pauseWorkspaceWorkflow'
             );
         }
 
 
         if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) > 255) {
-            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.pauseWorkspaceWorkflow_0, must be smaller than or equal to 255.');
+            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.pauseWorkspaceWorkflow, must be smaller than or equal to 255.');
         }
         if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) < 1) {
-            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.pauseWorkspaceWorkflow_0, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.pauseWorkspaceWorkflow, must be bigger than or equal to 1.');
         }
         
 
@@ -8478,48 +7947,48 @@ class WorkflowsApi
     }
 
     /**
-     * Operation publishWorkspaceWorkflow_0
+     * Operation publishWorkspaceWorkflow
      *
      * Publish the Draft of a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\PublishWorkspaceWorkflowRequest $publish_workspace_workflow_request publish_workspace_workflow_request (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['publishWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['publishWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\PublishWorkspaceWorkflow200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function publishWorkspaceWorkflow_0($workspace_id, $workflow_id, $idempotency_key, $publish_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['publishWorkspaceWorkflow_0'][0])
+    public function publishWorkspaceWorkflow($workspace_id, $workflow_id, $idempotency_key, $publish_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['publishWorkspaceWorkflow'][0])
     {
-        list($response) = $this->publishWorkspaceWorkflow_0WithHttpInfo($workspace_id, $workflow_id, $idempotency_key, $publish_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        list($response) = $this->publishWorkspaceWorkflowWithHttpInfo($workspace_id, $workflow_id, $idempotency_key, $publish_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation publishWorkspaceWorkflow_0WithHttpInfo
+     * Operation publishWorkspaceWorkflowWithHttpInfo
      *
      * Publish the Draft of a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\PublishWorkspaceWorkflowRequest $publish_workspace_workflow_request (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['publishWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['publishWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\PublishWorkspaceWorkflow200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function publishWorkspaceWorkflow_0WithHttpInfo($workspace_id, $workflow_id, $idempotency_key, $publish_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['publishWorkspaceWorkflow_0'][0])
+    public function publishWorkspaceWorkflowWithHttpInfo($workspace_id, $workflow_id, $idempotency_key, $publish_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['publishWorkspaceWorkflow'][0])
     {
-        $request = $this->publishWorkspaceWorkflow_0Request($workspace_id, $workflow_id, $idempotency_key, $publish_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        $request = $this->publishWorkspaceWorkflowRequest($workspace_id, $workflow_id, $idempotency_key, $publish_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -8876,24 +8345,24 @@ class WorkflowsApi
     }
 
     /**
-     * Operation publishWorkspaceWorkflow_0Async
+     * Operation publishWorkspaceWorkflowAsync
      *
      * Publish the Draft of a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\PublishWorkspaceWorkflowRequest $publish_workspace_workflow_request (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['publishWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['publishWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function publishWorkspaceWorkflow_0Async($workspace_id, $workflow_id, $idempotency_key, $publish_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['publishWorkspaceWorkflow_0'][0])
+    public function publishWorkspaceWorkflowAsync($workspace_id, $workflow_id, $idempotency_key, $publish_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['publishWorkspaceWorkflow'][0])
     {
-        return $this->publishWorkspaceWorkflow_0AsyncWithHttpInfo($workspace_id, $workflow_id, $idempotency_key, $publish_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType)
+        return $this->publishWorkspaceWorkflowAsyncWithHttpInfo($workspace_id, $workflow_id, $idempotency_key, $publish_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -8902,25 +8371,25 @@ class WorkflowsApi
     }
 
     /**
-     * Operation publishWorkspaceWorkflow_0AsyncWithHttpInfo
+     * Operation publishWorkspaceWorkflowAsyncWithHttpInfo
      *
      * Publish the Draft of a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\PublishWorkspaceWorkflowRequest $publish_workspace_workflow_request (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['publishWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['publishWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function publishWorkspaceWorkflow_0AsyncWithHttpInfo($workspace_id, $workflow_id, $idempotency_key, $publish_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['publishWorkspaceWorkflow_0'][0])
+    public function publishWorkspaceWorkflowAsyncWithHttpInfo($workspace_id, $workflow_id, $idempotency_key, $publish_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['publishWorkspaceWorkflow'][0])
     {
         $returnType = '\WidgeticApi\Model\PublishWorkspaceWorkflow200Response';
-        $request = $this->publishWorkspaceWorkflow_0Request($workspace_id, $workflow_id, $idempotency_key, $publish_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        $request = $this->publishWorkspaceWorkflowRequest($workspace_id, $workflow_id, $idempotency_key, $publish_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -8959,65 +8428,65 @@ class WorkflowsApi
     }
 
     /**
-     * Create request for operation 'publishWorkspaceWorkflow_0'
+     * Create request for operation 'publishWorkspaceWorkflow'
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $idempotency_key Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). (required)
      * @param  \WidgeticApi\Model\PublishWorkspaceWorkflowRequest $publish_workspace_workflow_request (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['publishWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['publishWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function publishWorkspaceWorkflow_0Request($workspace_id, $workflow_id, $idempotency_key, $publish_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['publishWorkspaceWorkflow_0'][0])
+    public function publishWorkspaceWorkflowRequest($workspace_id, $workflow_id, $idempotency_key, $publish_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['publishWorkspaceWorkflow'][0])
     {
 
         // verify the required parameter 'workspace_id' is set
         if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $workspace_id when calling publishWorkspaceWorkflow_0'
+                'Missing the required parameter $workspace_id when calling publishWorkspaceWorkflow'
             );
         }
 
         // verify the required parameter 'workflow_id' is set
         if ($workflow_id === null || (is_array($workflow_id) && count($workflow_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $workflow_id when calling publishWorkspaceWorkflow_0'
+                'Missing the required parameter $workflow_id when calling publishWorkspaceWorkflow'
             );
         }
 
         // verify the required parameter 'idempotency_key' is set
         if ($idempotency_key === null || (is_array($idempotency_key) && count($idempotency_key) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $idempotency_key when calling publishWorkspaceWorkflow_0'
+                'Missing the required parameter $idempotency_key when calling publishWorkspaceWorkflow'
             );
         }
         if (strlen($idempotency_key) > 50) {
-            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling WorkflowsApi.publishWorkspaceWorkflow_0, must be smaller than or equal to 50.');
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling WorkflowsApi.publishWorkspaceWorkflow, must be smaller than or equal to 50.');
         }
         if (strlen($idempotency_key) < 8) {
-            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling WorkflowsApi.publishWorkspaceWorkflow_0, must be bigger than or equal to 8.');
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling WorkflowsApi.publishWorkspaceWorkflow, must be bigger than or equal to 8.');
         }
         if (!preg_match("/^[a-zA-Z0-9_-]{8,50}$/", $idempotency_key)) {
-            throw new \InvalidArgumentException("invalid value for \"idempotency_key\" when calling WorkflowsApi.publishWorkspaceWorkflow_0, must conform to the pattern /^[a-zA-Z0-9_-]{8,50}$/.");
+            throw new \InvalidArgumentException("invalid value for \"idempotency_key\" when calling WorkflowsApi.publishWorkspaceWorkflow, must conform to the pattern /^[a-zA-Z0-9_-]{8,50}$/.");
         }
         
         // verify the required parameter 'publish_workspace_workflow_request' is set
         if ($publish_workspace_workflow_request === null || (is_array($publish_workspace_workflow_request) && count($publish_workspace_workflow_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $publish_workspace_workflow_request when calling publishWorkspaceWorkflow_0'
+                'Missing the required parameter $publish_workspace_workflow_request when calling publishWorkspaceWorkflow'
             );
         }
 
 
         if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) > 255) {
-            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.publishWorkspaceWorkflow_0, must be smaller than or equal to 255.');
+            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.publishWorkspaceWorkflow, must be smaller than or equal to 255.');
         }
         if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) < 1) {
-            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.publishWorkspaceWorkflow_0, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.publishWorkspaceWorkflow, must be bigger than or equal to 1.');
         }
         
 
@@ -9125,593 +8594,48 @@ class WorkflowsApi
     }
 
     /**
-     * Operation removePartnerWorkflowPreset_1
-     *
-     * Stop offering a workflow as a place to start
-     *
-     * @param  string $partner_id The partner whose starting point to remove (required)
-     * @param  string $key The key of the starting point to remove (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerWorkflowPreset_1'] to see the possible values for this operation
-     *
-     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\RemovePartnerWorkflowPreset200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
-     */
-    public function removePartnerWorkflowPreset_1($partner_id, $key, string $contentType = self::contentTypes['removePartnerWorkflowPreset_1'][0])
-    {
-        list($response) = $this->removePartnerWorkflowPreset_1WithHttpInfo($partner_id, $key, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation removePartnerWorkflowPreset_1WithHttpInfo
-     *
-     * Stop offering a workflow as a place to start
-     *
-     * @param  string $partner_id The partner whose starting point to remove (required)
-     * @param  string $key The key of the starting point to remove (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerWorkflowPreset_1'] to see the possible values for this operation
-     *
-     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\RemovePartnerWorkflowPreset200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
-     */
-    public function removePartnerWorkflowPreset_1WithHttpInfo($partner_id, $key, string $contentType = self::contentTypes['removePartnerWorkflowPreset_1'][0])
-    {
-        $request = $this->removePartnerWorkflowPreset_1Request($partner_id, $key, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 200:
-                    if ('\WidgeticApi\Model\RemovePartnerWorkflowPreset200Response' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\RemovePartnerWorkflowPreset200Response' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\RemovePartnerWorkflowPreset200Response', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 400:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 401:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 403:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 404:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 409:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 503:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-            }
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            $returnType = '\WidgeticApi\Model\RemovePartnerWorkflowPreset200Response';
-            if ($returnType === '\SplFileObject') {
-                $content = $response->getBody(); //stream goes to serializer
-            } else {
-                $content = (string) $response->getBody();
-                if ($returnType !== 'string') {
-                    try {
-                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                    } catch (\JsonException $exception) {
-                        throw new ApiException(
-                            sprintf(
-                                'Error JSON decoding server response (%s)',
-                                $request->getUri()
-                            ),
-                            $statusCode,
-                            $response->getHeaders(),
-                            $content
-                        );
-                    }
-                }
-            }
-
-            return [
-                ObjectSerializer::deserialize($content, $returnType, []),
-                $response->getStatusCode(),
-                $response->getHeaders()
-            ];
-
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\RemovePartnerWorkflowPreset200Response',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 400:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 401:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 403:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 404:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 409:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 503:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-            }
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation removePartnerWorkflowPreset_1Async
-     *
-     * Stop offering a workflow as a place to start
-     *
-     * @param  string $partner_id The partner whose starting point to remove (required)
-     * @param  string $key The key of the starting point to remove (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerWorkflowPreset_1'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function removePartnerWorkflowPreset_1Async($partner_id, $key, string $contentType = self::contentTypes['removePartnerWorkflowPreset_1'][0])
-    {
-        return $this->removePartnerWorkflowPreset_1AsyncWithHttpInfo($partner_id, $key, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation removePartnerWorkflowPreset_1AsyncWithHttpInfo
-     *
-     * Stop offering a workflow as a place to start
-     *
-     * @param  string $partner_id The partner whose starting point to remove (required)
-     * @param  string $key The key of the starting point to remove (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerWorkflowPreset_1'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function removePartnerWorkflowPreset_1AsyncWithHttpInfo($partner_id, $key, string $contentType = self::contentTypes['removePartnerWorkflowPreset_1'][0])
-    {
-        $returnType = '\WidgeticApi\Model\RemovePartnerWorkflowPreset200Response';
-        $request = $this->removePartnerWorkflowPreset_1Request($partner_id, $key, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'removePartnerWorkflowPreset_1'
-     *
-     * @param  string $partner_id The partner whose starting point to remove (required)
-     * @param  string $key The key of the starting point to remove (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removePartnerWorkflowPreset_1'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function removePartnerWorkflowPreset_1Request($partner_id, $key, string $contentType = self::contentTypes['removePartnerWorkflowPreset_1'][0])
-    {
-
-        // verify the required parameter 'partner_id' is set
-        if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling removePartnerWorkflowPreset_1'
-            );
-        }
-
-        // verify the required parameter 'key' is set
-        if ($key === null || (is_array($key) && count($key) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $key when calling removePartnerWorkflowPreset_1'
-            );
-        }
-        if (!preg_match("/^[a-z0-9][a-z0-9_-]{0,63}$/", $key)) {
-            throw new \InvalidArgumentException("invalid value for \"key\" when calling WorkflowsApi.removePartnerWorkflowPreset_1, must conform to the pattern /^[a-z0-9][a-z0-9_-]{0,63}$/.");
-        }
-        
-
-        $resourcePath = '/partners/{partnerId}/workflow-presets/{key}';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-
-        // path params
-        if ($partner_id !== null) {
-            $resourcePath = str_replace(
-                '{' . 'partnerId' . '}',
-                ObjectSerializer::toPathValue($partner_id),
-                $resourcePath
-            );
-        }
-        // path params
-        if ($key !== null) {
-            $resourcePath = str_replace(
-                '{' . 'key' . '}',
-                ObjectSerializer::toPathValue($key),
-                $resourcePath
-            );
-        }
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-        // this endpoint requires Bearer (JWT) authentication (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'DELETE',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation restoreWorkspaceWorkflowVersion_0
+     * Operation restoreWorkspaceWorkflowVersion
      *
      * Restore a Version of a Workflow into the Draft
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $version_id The id of a published version of the workflow (required)
      * @param  \WidgeticApi\Model\PublishWorkspaceWorkflowRequest $publish_workspace_workflow_request publish_workspace_workflow_request (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['restoreWorkspaceWorkflowVersion_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['restoreWorkspaceWorkflowVersion'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     * @return \WidgeticApi\Model\WorkflowDetailResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function restoreWorkspaceWorkflowVersion_0($workspace_id, $workflow_id, $version_id, $publish_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['restoreWorkspaceWorkflowVersion_0'][0])
+    public function restoreWorkspaceWorkflowVersion($workspace_id, $workflow_id, $version_id, $publish_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['restoreWorkspaceWorkflowVersion'][0])
     {
-        list($response) = $this->restoreWorkspaceWorkflowVersion_0WithHttpInfo($workspace_id, $workflow_id, $version_id, $publish_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        list($response) = $this->restoreWorkspaceWorkflowVersionWithHttpInfo($workspace_id, $workflow_id, $version_id, $publish_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation restoreWorkspaceWorkflowVersion_0WithHttpInfo
+     * Operation restoreWorkspaceWorkflowVersionWithHttpInfo
      *
      * Restore a Version of a Workflow into the Draft
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $version_id The id of a published version of the workflow (required)
      * @param  \WidgeticApi\Model\PublishWorkspaceWorkflowRequest $publish_workspace_workflow_request (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['restoreWorkspaceWorkflowVersion_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['restoreWorkspaceWorkflowVersion'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \WidgeticApi\Model\WorkflowDetailResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function restoreWorkspaceWorkflowVersion_0WithHttpInfo($workspace_id, $workflow_id, $version_id, $publish_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['restoreWorkspaceWorkflowVersion_0'][0])
+    public function restoreWorkspaceWorkflowVersionWithHttpInfo($workspace_id, $workflow_id, $version_id, $publish_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['restoreWorkspaceWorkflowVersion'][0])
     {
-        $request = $this->restoreWorkspaceWorkflowVersion_0Request($workspace_id, $workflow_id, $version_id, $publish_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        $request = $this->restoreWorkspaceWorkflowVersionRequest($workspace_id, $workflow_id, $version_id, $publish_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -9738,11 +8662,11 @@ class WorkflowsApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response' === '\SplFileObject') {
+                    if ('\WidgeticApi\Model\WorkflowDetailResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response' !== 'string') {
+                        if ('\WidgeticApi\Model\WorkflowDetailResponse' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -9760,7 +8684,7 @@ class WorkflowsApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response', []),
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\WorkflowDetailResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -9941,7 +8865,7 @@ class WorkflowsApi
                 );
             }
 
-            $returnType = '\WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response';
+            $returnType = '\WidgeticApi\Model\WorkflowDetailResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -9974,7 +8898,7 @@ class WorkflowsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response',
+                        '\WidgeticApi\Model\WorkflowDetailResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10033,24 +8957,24 @@ class WorkflowsApi
     }
 
     /**
-     * Operation restoreWorkspaceWorkflowVersion_0Async
+     * Operation restoreWorkspaceWorkflowVersionAsync
      *
      * Restore a Version of a Workflow into the Draft
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $version_id The id of a published version of the workflow (required)
      * @param  \WidgeticApi\Model\PublishWorkspaceWorkflowRequest $publish_workspace_workflow_request (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['restoreWorkspaceWorkflowVersion_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['restoreWorkspaceWorkflowVersion'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function restoreWorkspaceWorkflowVersion_0Async($workspace_id, $workflow_id, $version_id, $publish_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['restoreWorkspaceWorkflowVersion_0'][0])
+    public function restoreWorkspaceWorkflowVersionAsync($workspace_id, $workflow_id, $version_id, $publish_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['restoreWorkspaceWorkflowVersion'][0])
     {
-        return $this->restoreWorkspaceWorkflowVersion_0AsyncWithHttpInfo($workspace_id, $workflow_id, $version_id, $publish_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType)
+        return $this->restoreWorkspaceWorkflowVersionAsyncWithHttpInfo($workspace_id, $workflow_id, $version_id, $publish_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -10059,25 +8983,25 @@ class WorkflowsApi
     }
 
     /**
-     * Operation restoreWorkspaceWorkflowVersion_0AsyncWithHttpInfo
+     * Operation restoreWorkspaceWorkflowVersionAsyncWithHttpInfo
      *
      * Restore a Version of a Workflow into the Draft
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $version_id The id of a published version of the workflow (required)
      * @param  \WidgeticApi\Model\PublishWorkspaceWorkflowRequest $publish_workspace_workflow_request (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['restoreWorkspaceWorkflowVersion_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['restoreWorkspaceWorkflowVersion'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function restoreWorkspaceWorkflowVersion_0AsyncWithHttpInfo($workspace_id, $workflow_id, $version_id, $publish_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['restoreWorkspaceWorkflowVersion_0'][0])
+    public function restoreWorkspaceWorkflowVersionAsyncWithHttpInfo($workspace_id, $workflow_id, $version_id, $publish_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['restoreWorkspaceWorkflowVersion'][0])
     {
-        $returnType = '\WidgeticApi\Model\CreateWorkspaceWorkflowFromPreset201Response';
-        $request = $this->restoreWorkspaceWorkflowVersion_0Request($workspace_id, $workflow_id, $version_id, $publish_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        $returnType = '\WidgeticApi\Model\WorkflowDetailResponse';
+        $request = $this->restoreWorkspaceWorkflowVersionRequest($workspace_id, $workflow_id, $version_id, $publish_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -10116,56 +9040,56 @@ class WorkflowsApi
     }
 
     /**
-     * Create request for operation 'restoreWorkspaceWorkflowVersion_0'
+     * Create request for operation 'restoreWorkspaceWorkflowVersion'
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $version_id The id of a published version of the workflow (required)
      * @param  \WidgeticApi\Model\PublishWorkspaceWorkflowRequest $publish_workspace_workflow_request (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['restoreWorkspaceWorkflowVersion_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['restoreWorkspaceWorkflowVersion'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function restoreWorkspaceWorkflowVersion_0Request($workspace_id, $workflow_id, $version_id, $publish_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['restoreWorkspaceWorkflowVersion_0'][0])
+    public function restoreWorkspaceWorkflowVersionRequest($workspace_id, $workflow_id, $version_id, $publish_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['restoreWorkspaceWorkflowVersion'][0])
     {
 
         // verify the required parameter 'workspace_id' is set
         if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $workspace_id when calling restoreWorkspaceWorkflowVersion_0'
+                'Missing the required parameter $workspace_id when calling restoreWorkspaceWorkflowVersion'
             );
         }
 
         // verify the required parameter 'workflow_id' is set
         if ($workflow_id === null || (is_array($workflow_id) && count($workflow_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $workflow_id when calling restoreWorkspaceWorkflowVersion_0'
+                'Missing the required parameter $workflow_id when calling restoreWorkspaceWorkflowVersion'
             );
         }
 
         // verify the required parameter 'version_id' is set
         if ($version_id === null || (is_array($version_id) && count($version_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $version_id when calling restoreWorkspaceWorkflowVersion_0'
+                'Missing the required parameter $version_id when calling restoreWorkspaceWorkflowVersion'
             );
         }
 
         // verify the required parameter 'publish_workspace_workflow_request' is set
         if ($publish_workspace_workflow_request === null || (is_array($publish_workspace_workflow_request) && count($publish_workspace_workflow_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $publish_workspace_workflow_request when calling restoreWorkspaceWorkflowVersion_0'
+                'Missing the required parameter $publish_workspace_workflow_request when calling restoreWorkspaceWorkflowVersion'
             );
         }
 
 
         if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) > 255) {
-            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.restoreWorkspaceWorkflowVersion_0, must be smaller than or equal to 255.');
+            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.restoreWorkspaceWorkflowVersion, must be smaller than or equal to 255.');
         }
         if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) < 1) {
-            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.restoreWorkspaceWorkflowVersion_0, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.restoreWorkspaceWorkflowVersion, must be bigger than or equal to 1.');
         }
         
 
@@ -10277,44 +9201,44 @@ class WorkflowsApi
     }
 
     /**
-     * Operation resumeWorkspaceWorkflow_0
+     * Operation resumeWorkspaceWorkflow
      *
      * Resume a Paused Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['resumeWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['resumeWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\SaveWorkspaceWorkflow200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     * @return \WidgeticApi\Model\WorkflowResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function resumeWorkspaceWorkflow_0($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['resumeWorkspaceWorkflow_0'][0])
+    public function resumeWorkspaceWorkflow($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['resumeWorkspaceWorkflow'][0])
     {
-        list($response) = $this->resumeWorkspaceWorkflow_0WithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        list($response) = $this->resumeWorkspaceWorkflowWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation resumeWorkspaceWorkflow_0WithHttpInfo
+     * Operation resumeWorkspaceWorkflowWithHttpInfo
      *
      * Resume a Paused Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['resumeWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['resumeWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\SaveWorkspaceWorkflow200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \WidgeticApi\Model\WorkflowResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function resumeWorkspaceWorkflow_0WithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['resumeWorkspaceWorkflow_0'][0])
+    public function resumeWorkspaceWorkflowWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['resumeWorkspaceWorkflow'][0])
     {
-        $request = $this->resumeWorkspaceWorkflow_0Request($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        $request = $this->resumeWorkspaceWorkflowRequest($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -10341,11 +9265,11 @@ class WorkflowsApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\WidgeticApi\Model\SaveWorkspaceWorkflow200Response' === '\SplFileObject') {
+                    if ('\WidgeticApi\Model\WorkflowResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\SaveWorkspaceWorkflow200Response' !== 'string') {
+                        if ('\WidgeticApi\Model\WorkflowResponse' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -10363,7 +9287,7 @@ class WorkflowsApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\SaveWorkspaceWorkflow200Response', []),
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\WorkflowResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -10544,7 +9468,7 @@ class WorkflowsApi
                 );
             }
 
-            $returnType = '\WidgeticApi\Model\SaveWorkspaceWorkflow200Response';
+            $returnType = '\WidgeticApi\Model\WorkflowResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -10577,7 +9501,7 @@ class WorkflowsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\WidgeticApi\Model\SaveWorkspaceWorkflow200Response',
+                        '\WidgeticApi\Model\WorkflowResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10636,22 +9560,22 @@ class WorkflowsApi
     }
 
     /**
-     * Operation resumeWorkspaceWorkflow_0Async
+     * Operation resumeWorkspaceWorkflowAsync
      *
      * Resume a Paused Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['resumeWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['resumeWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function resumeWorkspaceWorkflow_0Async($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['resumeWorkspaceWorkflow_0'][0])
+    public function resumeWorkspaceWorkflowAsync($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['resumeWorkspaceWorkflow'][0])
     {
-        return $this->resumeWorkspaceWorkflow_0AsyncWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType)
+        return $this->resumeWorkspaceWorkflowAsyncWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -10660,23 +9584,23 @@ class WorkflowsApi
     }
 
     /**
-     * Operation resumeWorkspaceWorkflow_0AsyncWithHttpInfo
+     * Operation resumeWorkspaceWorkflowAsyncWithHttpInfo
      *
      * Resume a Paused Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['resumeWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['resumeWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function resumeWorkspaceWorkflow_0AsyncWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['resumeWorkspaceWorkflow_0'][0])
+    public function resumeWorkspaceWorkflowAsyncWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['resumeWorkspaceWorkflow'][0])
     {
-        $returnType = '\WidgeticApi\Model\SaveWorkspaceWorkflow200Response';
-        $request = $this->resumeWorkspaceWorkflow_0Request($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        $returnType = '\WidgeticApi\Model\WorkflowResponse';
+        $request = $this->resumeWorkspaceWorkflowRequest($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -10715,40 +9639,40 @@ class WorkflowsApi
     }
 
     /**
-     * Create request for operation 'resumeWorkspaceWorkflow_0'
+     * Create request for operation 'resumeWorkspaceWorkflow'
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['resumeWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['resumeWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function resumeWorkspaceWorkflow_0Request($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['resumeWorkspaceWorkflow_0'][0])
+    public function resumeWorkspaceWorkflowRequest($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['resumeWorkspaceWorkflow'][0])
     {
 
         // verify the required parameter 'workspace_id' is set
         if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $workspace_id when calling resumeWorkspaceWorkflow_0'
+                'Missing the required parameter $workspace_id when calling resumeWorkspaceWorkflow'
             );
         }
 
         // verify the required parameter 'workflow_id' is set
         if ($workflow_id === null || (is_array($workflow_id) && count($workflow_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $workflow_id when calling resumeWorkspaceWorkflow_0'
+                'Missing the required parameter $workflow_id when calling resumeWorkspaceWorkflow'
             );
         }
 
 
         if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) > 255) {
-            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.resumeWorkspaceWorkflow_0, must be smaller than or equal to 255.');
+            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.resumeWorkspaceWorkflow, must be smaller than or equal to 255.');
         }
         if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) < 1) {
-            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.resumeWorkspaceWorkflow_0, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.resumeWorkspaceWorkflow, must be bigger than or equal to 1.');
         }
         
 
@@ -10845,46 +9769,46 @@ class WorkflowsApi
     }
 
     /**
-     * Operation saveWorkspaceWorkflow_0
+     * Operation saveWorkspaceWorkflow
      *
      * Save the Draft of a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  \WidgeticApi\Model\SaveWorkspaceWorkflowRequest $save_workspace_workflow_request save_workspace_workflow_request (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['saveWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['saveWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\SaveWorkspaceWorkflow200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     * @return \WidgeticApi\Model\WorkflowResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function saveWorkspaceWorkflow_0($workspace_id, $workflow_id, $save_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['saveWorkspaceWorkflow_0'][0])
+    public function saveWorkspaceWorkflow($workspace_id, $workflow_id, $save_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['saveWorkspaceWorkflow'][0])
     {
-        list($response) = $this->saveWorkspaceWorkflow_0WithHttpInfo($workspace_id, $workflow_id, $save_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        list($response) = $this->saveWorkspaceWorkflowWithHttpInfo($workspace_id, $workflow_id, $save_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation saveWorkspaceWorkflow_0WithHttpInfo
+     * Operation saveWorkspaceWorkflowWithHttpInfo
      *
      * Save the Draft of a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  \WidgeticApi\Model\SaveWorkspaceWorkflowRequest $save_workspace_workflow_request (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['saveWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['saveWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\SaveWorkspaceWorkflow200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \WidgeticApi\Model\WorkflowResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function saveWorkspaceWorkflow_0WithHttpInfo($workspace_id, $workflow_id, $save_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['saveWorkspaceWorkflow_0'][0])
+    public function saveWorkspaceWorkflowWithHttpInfo($workspace_id, $workflow_id, $save_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['saveWorkspaceWorkflow'][0])
     {
-        $request = $this->saveWorkspaceWorkflow_0Request($workspace_id, $workflow_id, $save_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        $request = $this->saveWorkspaceWorkflowRequest($workspace_id, $workflow_id, $save_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -10911,11 +9835,11 @@ class WorkflowsApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\WidgeticApi\Model\SaveWorkspaceWorkflow200Response' === '\SplFileObject') {
+                    if ('\WidgeticApi\Model\WorkflowResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\SaveWorkspaceWorkflow200Response' !== 'string') {
+                        if ('\WidgeticApi\Model\WorkflowResponse' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -10933,7 +9857,7 @@ class WorkflowsApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\SaveWorkspaceWorkflow200Response', []),
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\WorkflowResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -11114,7 +10038,7 @@ class WorkflowsApi
                 );
             }
 
-            $returnType = '\WidgeticApi\Model\SaveWorkspaceWorkflow200Response';
+            $returnType = '\WidgeticApi\Model\WorkflowResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -11147,7 +10071,7 @@ class WorkflowsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\WidgeticApi\Model\SaveWorkspaceWorkflow200Response',
+                        '\WidgeticApi\Model\WorkflowResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -11206,23 +10130,23 @@ class WorkflowsApi
     }
 
     /**
-     * Operation saveWorkspaceWorkflow_0Async
+     * Operation saveWorkspaceWorkflowAsync
      *
      * Save the Draft of a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  \WidgeticApi\Model\SaveWorkspaceWorkflowRequest $save_workspace_workflow_request (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['saveWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['saveWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function saveWorkspaceWorkflow_0Async($workspace_id, $workflow_id, $save_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['saveWorkspaceWorkflow_0'][0])
+    public function saveWorkspaceWorkflowAsync($workspace_id, $workflow_id, $save_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['saveWorkspaceWorkflow'][0])
     {
-        return $this->saveWorkspaceWorkflow_0AsyncWithHttpInfo($workspace_id, $workflow_id, $save_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType)
+        return $this->saveWorkspaceWorkflowAsyncWithHttpInfo($workspace_id, $workflow_id, $save_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -11231,24 +10155,24 @@ class WorkflowsApi
     }
 
     /**
-     * Operation saveWorkspaceWorkflow_0AsyncWithHttpInfo
+     * Operation saveWorkspaceWorkflowAsyncWithHttpInfo
      *
      * Save the Draft of a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  \WidgeticApi\Model\SaveWorkspaceWorkflowRequest $save_workspace_workflow_request (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['saveWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['saveWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function saveWorkspaceWorkflow_0AsyncWithHttpInfo($workspace_id, $workflow_id, $save_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['saveWorkspaceWorkflow_0'][0])
+    public function saveWorkspaceWorkflowAsyncWithHttpInfo($workspace_id, $workflow_id, $save_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['saveWorkspaceWorkflow'][0])
     {
-        $returnType = '\WidgeticApi\Model\SaveWorkspaceWorkflow200Response';
-        $request = $this->saveWorkspaceWorkflow_0Request($workspace_id, $workflow_id, $save_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        $returnType = '\WidgeticApi\Model\WorkflowResponse';
+        $request = $this->saveWorkspaceWorkflowRequest($workspace_id, $workflow_id, $save_workspace_workflow_request, $x_managed_user_id, $x_managed_user_external_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -11287,48 +10211,48 @@ class WorkflowsApi
     }
 
     /**
-     * Create request for operation 'saveWorkspaceWorkflow_0'
+     * Create request for operation 'saveWorkspaceWorkflow'
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  \WidgeticApi\Model\SaveWorkspaceWorkflowRequest $save_workspace_workflow_request (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['saveWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['saveWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function saveWorkspaceWorkflow_0Request($workspace_id, $workflow_id, $save_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['saveWorkspaceWorkflow_0'][0])
+    public function saveWorkspaceWorkflowRequest($workspace_id, $workflow_id, $save_workspace_workflow_request, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['saveWorkspaceWorkflow'][0])
     {
 
         // verify the required parameter 'workspace_id' is set
         if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $workspace_id when calling saveWorkspaceWorkflow_0'
+                'Missing the required parameter $workspace_id when calling saveWorkspaceWorkflow'
             );
         }
 
         // verify the required parameter 'workflow_id' is set
         if ($workflow_id === null || (is_array($workflow_id) && count($workflow_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $workflow_id when calling saveWorkspaceWorkflow_0'
+                'Missing the required parameter $workflow_id when calling saveWorkspaceWorkflow'
             );
         }
 
         // verify the required parameter 'save_workspace_workflow_request' is set
         if ($save_workspace_workflow_request === null || (is_array($save_workspace_workflow_request) && count($save_workspace_workflow_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $save_workspace_workflow_request when calling saveWorkspaceWorkflow_0'
+                'Missing the required parameter $save_workspace_workflow_request when calling saveWorkspaceWorkflow'
             );
         }
 
 
         if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) > 255) {
-            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.saveWorkspaceWorkflow_0, must be smaller than or equal to 255.');
+            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.saveWorkspaceWorkflow, must be smaller than or equal to 255.');
         }
         if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) < 1) {
-            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.saveWorkspaceWorkflow_0, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.saveWorkspaceWorkflow, must be bigger than or equal to 1.');
         }
         
 
@@ -11432,42 +10356,44 @@ class WorkflowsApi
     }
 
     /**
-     * Operation setPartnerWorkflowPreset_1
+     * Operation unarchiveWorkspaceWorkflow
      *
-     * Offer a workflow as a place to start, or replace what a key offers
+     * Unarchive a Workflow
      *
-     * @param  string $partner_id The partner whose starting point to set (required)
-     * @param  string $key The name your code and the picker use for the starting point (required)
-     * @param  \WidgeticApi\Model\OfferWorkflowPresetRequest $offer_workflow_preset_request offer_workflow_preset_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerWorkflowPreset_1'] to see the possible values for this operation
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
+     * @param  string $workflow_id The workflow&#39;s id (required)
+     * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
+     * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['unarchiveWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\SetPartnerWorkflowPreset200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     * @return \WidgeticApi\Model\WorkflowResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function setPartnerWorkflowPreset_1($partner_id, $key, $offer_workflow_preset_request, string $contentType = self::contentTypes['setPartnerWorkflowPreset_1'][0])
+    public function unarchiveWorkspaceWorkflow($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['unarchiveWorkspaceWorkflow'][0])
     {
-        list($response) = $this->setPartnerWorkflowPreset_1WithHttpInfo($partner_id, $key, $offer_workflow_preset_request, $contentType);
+        list($response) = $this->unarchiveWorkspaceWorkflowWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
         return $response;
     }
 
     /**
-     * Operation setPartnerWorkflowPreset_1WithHttpInfo
+     * Operation unarchiveWorkspaceWorkflowWithHttpInfo
      *
-     * Offer a workflow as a place to start, or replace what a key offers
+     * Unarchive a Workflow
      *
-     * @param  string $partner_id The partner whose starting point to set (required)
-     * @param  string $key The name your code and the picker use for the starting point (required)
-     * @param  \WidgeticApi\Model\OfferWorkflowPresetRequest $offer_workflow_preset_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerWorkflowPreset_1'] to see the possible values for this operation
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
+     * @param  string $workflow_id The workflow&#39;s id (required)
+     * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
+     * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['unarchiveWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\SetPartnerWorkflowPreset200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \WidgeticApi\Model\WorkflowResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function setPartnerWorkflowPreset_1WithHttpInfo($partner_id, $key, $offer_workflow_preset_request, string $contentType = self::contentTypes['setPartnerWorkflowPreset_1'][0])
+    public function unarchiveWorkspaceWorkflowWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['unarchiveWorkspaceWorkflow'][0])
     {
-        $request = $this->setPartnerWorkflowPreset_1Request($partner_id, $key, $offer_workflow_preset_request, $contentType);
+        $request = $this->unarchiveWorkspaceWorkflowRequest($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -11494,11 +10420,11 @@ class WorkflowsApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\WidgeticApi\Model\SetPartnerWorkflowPreset200Response' === '\SplFileObject') {
+                    if ('\WidgeticApi\Model\WorkflowResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\SetPartnerWorkflowPreset200Response' !== 'string') {
+                        if ('\WidgeticApi\Model\WorkflowResponse' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -11516,608 +10442,7 @@ class WorkflowsApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\SetPartnerWorkflowPreset200Response', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 400:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 401:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 403:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 404:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 409:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 422:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 503:
-                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-            }
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            $returnType = '\WidgeticApi\Model\SetPartnerWorkflowPreset200Response';
-            if ($returnType === '\SplFileObject') {
-                $content = $response->getBody(); //stream goes to serializer
-            } else {
-                $content = (string) $response->getBody();
-                if ($returnType !== 'string') {
-                    try {
-                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                    } catch (\JsonException $exception) {
-                        throw new ApiException(
-                            sprintf(
-                                'Error JSON decoding server response (%s)',
-                                $request->getUri()
-                            ),
-                            $statusCode,
-                            $response->getHeaders(),
-                            $content
-                        );
-                    }
-                }
-            }
-
-            return [
-                ObjectSerializer::deserialize($content, $returnType, []),
-                $response->getStatusCode(),
-                $response->getHeaders()
-            ];
-
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\SetPartnerWorkflowPreset200Response',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 400:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 401:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 403:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 404:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 409:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 422:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 503:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-            }
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation setPartnerWorkflowPreset_1Async
-     *
-     * Offer a workflow as a place to start, or replace what a key offers
-     *
-     * @param  string $partner_id The partner whose starting point to set (required)
-     * @param  string $key The name your code and the picker use for the starting point (required)
-     * @param  \WidgeticApi\Model\OfferWorkflowPresetRequest $offer_workflow_preset_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerWorkflowPreset_1'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function setPartnerWorkflowPreset_1Async($partner_id, $key, $offer_workflow_preset_request, string $contentType = self::contentTypes['setPartnerWorkflowPreset_1'][0])
-    {
-        return $this->setPartnerWorkflowPreset_1AsyncWithHttpInfo($partner_id, $key, $offer_workflow_preset_request, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation setPartnerWorkflowPreset_1AsyncWithHttpInfo
-     *
-     * Offer a workflow as a place to start, or replace what a key offers
-     *
-     * @param  string $partner_id The partner whose starting point to set (required)
-     * @param  string $key The name your code and the picker use for the starting point (required)
-     * @param  \WidgeticApi\Model\OfferWorkflowPresetRequest $offer_workflow_preset_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerWorkflowPreset_1'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function setPartnerWorkflowPreset_1AsyncWithHttpInfo($partner_id, $key, $offer_workflow_preset_request, string $contentType = self::contentTypes['setPartnerWorkflowPreset_1'][0])
-    {
-        $returnType = '\WidgeticApi\Model\SetPartnerWorkflowPreset200Response';
-        $request = $this->setPartnerWorkflowPreset_1Request($partner_id, $key, $offer_workflow_preset_request, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'setPartnerWorkflowPreset_1'
-     *
-     * @param  string $partner_id The partner whose starting point to set (required)
-     * @param  string $key The name your code and the picker use for the starting point (required)
-     * @param  \WidgeticApi\Model\OfferWorkflowPresetRequest $offer_workflow_preset_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setPartnerWorkflowPreset_1'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function setPartnerWorkflowPreset_1Request($partner_id, $key, $offer_workflow_preset_request, string $contentType = self::contentTypes['setPartnerWorkflowPreset_1'][0])
-    {
-
-        // verify the required parameter 'partner_id' is set
-        if ($partner_id === null || (is_array($partner_id) && count($partner_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $partner_id when calling setPartnerWorkflowPreset_1'
-            );
-        }
-
-        // verify the required parameter 'key' is set
-        if ($key === null || (is_array($key) && count($key) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $key when calling setPartnerWorkflowPreset_1'
-            );
-        }
-        if (!preg_match("/^[a-z0-9][a-z0-9_-]{0,63}$/", $key)) {
-            throw new \InvalidArgumentException("invalid value for \"key\" when calling WorkflowsApi.setPartnerWorkflowPreset_1, must conform to the pattern /^[a-z0-9][a-z0-9_-]{0,63}$/.");
-        }
-        
-        // verify the required parameter 'offer_workflow_preset_request' is set
-        if ($offer_workflow_preset_request === null || (is_array($offer_workflow_preset_request) && count($offer_workflow_preset_request) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $offer_workflow_preset_request when calling setPartnerWorkflowPreset_1'
-            );
-        }
-
-
-        $resourcePath = '/partners/{partnerId}/workflow-presets/{key}';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-
-        // path params
-        if ($partner_id !== null) {
-            $resourcePath = str_replace(
-                '{' . 'partnerId' . '}',
-                ObjectSerializer::toPathValue($partner_id),
-                $resourcePath
-            );
-        }
-        // path params
-        if ($key !== null) {
-            $resourcePath = str_replace(
-                '{' . 'key' . '}',
-                ObjectSerializer::toPathValue($key),
-                $resourcePath
-            );
-        }
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (isset($offer_workflow_preset_request)) {
-            if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($offer_workflow_preset_request));
-            } else {
-                $httpBody = $offer_workflow_preset_request;
-            }
-        } elseif (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-        // this endpoint requires Bearer (JWT) authentication (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'PUT',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation unarchiveWorkspaceWorkflow_0
-     *
-     * Unarchive a Workflow
-     *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
-     * @param  string $workflow_id The workflow&#39;s id (required)
-     * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['unarchiveWorkspaceWorkflow_0'] to see the possible values for this operation
-     *
-     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\SaveWorkspaceWorkflow200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
-     */
-    public function unarchiveWorkspaceWorkflow_0($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['unarchiveWorkspaceWorkflow_0'][0])
-    {
-        list($response) = $this->unarchiveWorkspaceWorkflow_0WithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation unarchiveWorkspaceWorkflow_0WithHttpInfo
-     *
-     * Unarchive a Workflow
-     *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
-     * @param  string $workflow_id The workflow&#39;s id (required)
-     * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['unarchiveWorkspaceWorkflow_0'] to see the possible values for this operation
-     *
-     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\SaveWorkspaceWorkflow200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
-     */
-    public function unarchiveWorkspaceWorkflow_0WithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['unarchiveWorkspaceWorkflow_0'][0])
-    {
-        $request = $this->unarchiveWorkspaceWorkflow_0Request($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 200:
-                    if ('\WidgeticApi\Model\SaveWorkspaceWorkflow200Response' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\SaveWorkspaceWorkflow200Response' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\SaveWorkspaceWorkflow200Response', []),
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\WorkflowResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -12298,7 +10623,7 @@ class WorkflowsApi
                 );
             }
 
-            $returnType = '\WidgeticApi\Model\SaveWorkspaceWorkflow200Response';
+            $returnType = '\WidgeticApi\Model\WorkflowResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -12331,7 +10656,7 @@ class WorkflowsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\WidgeticApi\Model\SaveWorkspaceWorkflow200Response',
+                        '\WidgeticApi\Model\WorkflowResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -12390,22 +10715,22 @@ class WorkflowsApi
     }
 
     /**
-     * Operation unarchiveWorkspaceWorkflow_0Async
+     * Operation unarchiveWorkspaceWorkflowAsync
      *
      * Unarchive a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['unarchiveWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['unarchiveWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function unarchiveWorkspaceWorkflow_0Async($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['unarchiveWorkspaceWorkflow_0'][0])
+    public function unarchiveWorkspaceWorkflowAsync($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['unarchiveWorkspaceWorkflow'][0])
     {
-        return $this->unarchiveWorkspaceWorkflow_0AsyncWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType)
+        return $this->unarchiveWorkspaceWorkflowAsyncWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -12414,23 +10739,23 @@ class WorkflowsApi
     }
 
     /**
-     * Operation unarchiveWorkspaceWorkflow_0AsyncWithHttpInfo
+     * Operation unarchiveWorkspaceWorkflowAsyncWithHttpInfo
      *
      * Unarchive a Workflow
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['unarchiveWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['unarchiveWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function unarchiveWorkspaceWorkflow_0AsyncWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['unarchiveWorkspaceWorkflow_0'][0])
+    public function unarchiveWorkspaceWorkflowAsyncWithHttpInfo($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['unarchiveWorkspaceWorkflow'][0])
     {
-        $returnType = '\WidgeticApi\Model\SaveWorkspaceWorkflow200Response';
-        $request = $this->unarchiveWorkspaceWorkflow_0Request($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
+        $returnType = '\WidgeticApi\Model\WorkflowResponse';
+        $request = $this->unarchiveWorkspaceWorkflowRequest($workspace_id, $workflow_id, $x_managed_user_id, $x_managed_user_external_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -12469,40 +10794,40 @@ class WorkflowsApi
     }
 
     /**
-     * Create request for operation 'unarchiveWorkspaceWorkflow_0'
+     * Create request for operation 'unarchiveWorkspaceWorkflow'
      *
-     * @param  string $workspace_id The workspace: &#39;personal&#39; for your own workspace, or the UUID of an organization. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;) always uses &#39;personal&#39;: a managed user has no other workspace, and a call that names an organization is refused with 403. (required)
+     * @param  string $workspace_id The workspace: the UUID of a workspace you belong to. There is no personal workspace: everything you make lives in a workspace, and &#x60;personal&#x60; is refused with 400. A call made for one of your managed users (&#x60;X-Managed-User-Id&#x60;, or an editor session) always names your partner workspace, the one an editor session answers with (&#x60;workspaceId&#x60;): a managed user has no workspace of their own, and a call that names any other workspace is refused (403 for the key, 404 for an editor session). (required)
      * @param  string $workflow_id The workflow&#39;s id (required)
      * @param  string $x_managed_user_id The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
      * @param  string $x_managed_user_external_id Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['unarchiveWorkspaceWorkflow_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['unarchiveWorkspaceWorkflow'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function unarchiveWorkspaceWorkflow_0Request($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['unarchiveWorkspaceWorkflow_0'][0])
+    public function unarchiveWorkspaceWorkflowRequest($workspace_id, $workflow_id, $x_managed_user_id = null, $x_managed_user_external_id = null, string $contentType = self::contentTypes['unarchiveWorkspaceWorkflow'][0])
     {
 
         // verify the required parameter 'workspace_id' is set
         if ($workspace_id === null || (is_array($workspace_id) && count($workspace_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $workspace_id when calling unarchiveWorkspaceWorkflow_0'
+                'Missing the required parameter $workspace_id when calling unarchiveWorkspaceWorkflow'
             );
         }
 
         // verify the required parameter 'workflow_id' is set
         if ($workflow_id === null || (is_array($workflow_id) && count($workflow_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $workflow_id when calling unarchiveWorkspaceWorkflow_0'
+                'Missing the required parameter $workflow_id when calling unarchiveWorkspaceWorkflow'
             );
         }
 
 
         if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) > 255) {
-            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.unarchiveWorkspaceWorkflow_0, must be smaller than or equal to 255.');
+            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.unarchiveWorkspaceWorkflow, must be smaller than or equal to 255.');
         }
         if ($x_managed_user_external_id !== null && strlen($x_managed_user_external_id) < 1) {
-            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.unarchiveWorkspaceWorkflow_0, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException('invalid length for "$x_managed_user_external_id" when calling WorkflowsApi.unarchiveWorkspaceWorkflow, must be bigger than or equal to 1.');
         }
         
 

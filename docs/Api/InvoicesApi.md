@@ -4,13 +4,13 @@ All URIs are relative to https://api.widgetic.com/v1, except if the operation de
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**getInvoicesByPartnerId_0()**](InvoicesApi.md#getInvoicesByPartnerId_0) | **GET** /invoices/partner/{partnerId} | List a partner&#39;s invoices |
+| [**getInvoicesByPartnerId()**](InvoicesApi.md#getInvoicesByPartnerId) | **GET** /invoices/partner/{partnerId} | List a partner&#39;s invoices |
 
 
-## `getInvoicesByPartnerId_0()`
+## `getInvoicesByPartnerId()`
 
 ```php
-getInvoicesByPartnerId_0($partner_id, $status, $limit, $offset): \WidgeticApi\Model\GetInvoicesByPartnerId200Response
+getInvoicesByPartnerId($partner_id, $status, $limit, $offset): \WidgeticApi\Model\GetInvoicesByPartnerId200Response
 ```
 
 List a partner's invoices
@@ -40,10 +40,10 @@ $limit = 50; // int | Maximum number of invoices to return
 $offset = 0; // int | Number of invoices to skip
 
 try {
-    $result = $apiInstance->getInvoicesByPartnerId_0($partner_id, $status, $limit, $offset);
+    $result = $apiInstance->getInvoicesByPartnerId($partner_id, $status, $limit, $offset);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling InvoicesApi->getInvoicesByPartnerId_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling InvoicesApi->getInvoicesByPartnerId: ', $e->getMessage(), PHP_EOL;
 }
 ```
 

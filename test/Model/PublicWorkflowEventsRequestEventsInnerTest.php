@@ -105,4 +105,13 @@ class PublicWorkflowEventsRequestEventsInnerTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "r"
+     */
+    public function testPropertyR()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

@@ -71,35 +71,38 @@ class PublicEmbedApi
 
     /** @var string[] $contentTypes **/
     public const contentTypes = [
-        'callPublicCompositionAdapter_0' => [
+        'callPublicCompositionAdapter' => [
             'application/json',
         ],
-        'createPublicCompositionEntry_0' => [
+        'clearPublicCompositionEntries' => [
             'application/json',
         ],
-        'getPublicCompositionEmbed_0' => [
+        'createPublicCompositionEntry' => [
             'application/json',
         ],
-        'getPublicCompositionIframe_0' => [
+        'getPublicCompositionEmbed' => [
             'application/json',
         ],
-        'getPublicWorkflowFrame_0' => [
+        'getPublicCompositionIframe' => [
             'application/json',
         ],
-        'getPublicWorkflowVersion_0' => [
+        'getPublicWorkflow' => [
             'application/json',
         ],
-        'getPublicWorkflow_0' => [
+        'getPublicWorkflowFrame' => [
             'application/json',
         ],
-        'postPublicCompositionEmbedStatus_0' => [
+        'getPublicWorkflowVersion' => [
             'application/json',
         ],
-        'reportPublicWorkflowEvents_0' => [
+        'postPublicCompositionEmbedStatus' => [
+            'application/json',
+        ],
+        'reportPublicWorkflowEvents' => [
             'application/json',
             'text/plain',
         ],
-        'uploadPublicCompositionAdapterFile_0' => [
+        'uploadPublicCompositionAdapterFile' => [
             'application/pdf',
             'audio/aac',
             'audio/flac',
@@ -167,7 +170,7 @@ class PublicEmbedApi
     }
 
     /**
-     * Operation callPublicCompositionAdapter_0
+     * Operation callPublicCompositionAdapter
      *
      * Call a gateway operation of an adapter a published widget uses
      *
@@ -181,20 +184,20 @@ class PublicEmbedApi
      * @param  \WidgeticApi\Model\PublicAdapterCallRequest $public_adapter_call_request public_adapter_call_request (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['callPublicCompositionAdapter_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['callPublicCompositionAdapter'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\PublicAdapterCallResult|\WidgeticApi\Model\PublicAdapterCallError|\WidgeticApi\Model\PublicAdapterCallError|\WidgeticApi\Model\PublicAdapterCallError|\WidgeticApi\Model\PublicAdapterCallError|\WidgeticApi\Model\PublicAdapterCallError|\WidgeticApi\Model\PublicAdapterCallError|\WidgeticApi\Model\PublicAdapterCallError|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicAdapterCallError|\WidgeticApi\Model\PublicAdapterCallError|\WidgeticApi\Model\PublicAdapterCallError
      */
-    public function callPublicCompositionAdapter_0($composition_id, $adapter_id, $operation, $public_adapter_call_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['callPublicCompositionAdapter_0'][0])
+    public function callPublicCompositionAdapter($composition_id, $adapter_id, $operation, $public_adapter_call_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['callPublicCompositionAdapter'][0])
     {
-        list($response) = $this->callPublicCompositionAdapter_0WithHttpInfo($composition_id, $adapter_id, $operation, $public_adapter_call_request, $hostIndex, $variables, $contentType);
+        list($response) = $this->callPublicCompositionAdapterWithHttpInfo($composition_id, $adapter_id, $operation, $public_adapter_call_request, $hostIndex, $variables, $contentType);
         return $response;
     }
 
     /**
-     * Operation callPublicCompositionAdapter_0WithHttpInfo
+     * Operation callPublicCompositionAdapterWithHttpInfo
      *
      * Call a gateway operation of an adapter a published widget uses
      *
@@ -208,15 +211,15 @@ class PublicEmbedApi
      * @param  \WidgeticApi\Model\PublicAdapterCallRequest $public_adapter_call_request (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['callPublicCompositionAdapter_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['callPublicCompositionAdapter'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\PublicAdapterCallResult|\WidgeticApi\Model\PublicAdapterCallError|\WidgeticApi\Model\PublicAdapterCallError|\WidgeticApi\Model\PublicAdapterCallError|\WidgeticApi\Model\PublicAdapterCallError|\WidgeticApi\Model\PublicAdapterCallError|\WidgeticApi\Model\PublicAdapterCallError|\WidgeticApi\Model\PublicAdapterCallError|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicAdapterCallError|\WidgeticApi\Model\PublicAdapterCallError|\WidgeticApi\Model\PublicAdapterCallError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function callPublicCompositionAdapter_0WithHttpInfo($composition_id, $adapter_id, $operation, $public_adapter_call_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['callPublicCompositionAdapter_0'][0])
+    public function callPublicCompositionAdapterWithHttpInfo($composition_id, $adapter_id, $operation, $public_adapter_call_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['callPublicCompositionAdapter'][0])
     {
-        $request = $this->callPublicCompositionAdapter_0Request($composition_id, $adapter_id, $operation, $public_adapter_call_request, $hostIndex, $variables, $contentType);
+        $request = $this->callPublicCompositionAdapterRequest($composition_id, $adapter_id, $operation, $public_adapter_call_request, $hostIndex, $variables, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -713,7 +716,7 @@ class PublicEmbedApi
     }
 
     /**
-     * Operation callPublicCompositionAdapter_0Async
+     * Operation callPublicCompositionAdapterAsync
      *
      * Call a gateway operation of an adapter a published widget uses
      *
@@ -727,14 +730,14 @@ class PublicEmbedApi
      * @param  \WidgeticApi\Model\PublicAdapterCallRequest $public_adapter_call_request (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['callPublicCompositionAdapter_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['callPublicCompositionAdapter'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function callPublicCompositionAdapter_0Async($composition_id, $adapter_id, $operation, $public_adapter_call_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['callPublicCompositionAdapter_0'][0])
+    public function callPublicCompositionAdapterAsync($composition_id, $adapter_id, $operation, $public_adapter_call_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['callPublicCompositionAdapter'][0])
     {
-        return $this->callPublicCompositionAdapter_0AsyncWithHttpInfo($composition_id, $adapter_id, $operation, $public_adapter_call_request, $hostIndex, $variables, $contentType)
+        return $this->callPublicCompositionAdapterAsyncWithHttpInfo($composition_id, $adapter_id, $operation, $public_adapter_call_request, $hostIndex, $variables, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -743,7 +746,7 @@ class PublicEmbedApi
     }
 
     /**
-     * Operation callPublicCompositionAdapter_0AsyncWithHttpInfo
+     * Operation callPublicCompositionAdapterAsyncWithHttpInfo
      *
      * Call a gateway operation of an adapter a published widget uses
      *
@@ -757,15 +760,15 @@ class PublicEmbedApi
      * @param  \WidgeticApi\Model\PublicAdapterCallRequest $public_adapter_call_request (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['callPublicCompositionAdapter_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['callPublicCompositionAdapter'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function callPublicCompositionAdapter_0AsyncWithHttpInfo($composition_id, $adapter_id, $operation, $public_adapter_call_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['callPublicCompositionAdapter_0'][0])
+    public function callPublicCompositionAdapterAsyncWithHttpInfo($composition_id, $adapter_id, $operation, $public_adapter_call_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['callPublicCompositionAdapter'][0])
     {
         $returnType = '\WidgeticApi\Model\PublicAdapterCallResult';
-        $request = $this->callPublicCompositionAdapter_0Request($composition_id, $adapter_id, $operation, $public_adapter_call_request, $hostIndex, $variables, $contentType);
+        $request = $this->callPublicCompositionAdapterRequest($composition_id, $adapter_id, $operation, $public_adapter_call_request, $hostIndex, $variables, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -804,7 +807,7 @@ class PublicEmbedApi
     }
 
     /**
-     * Create request for operation 'callPublicCompositionAdapter_0'
+     * Create request for operation 'callPublicCompositionAdapter'
      *
     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
     * if needed, use the 'variables' parameter to pass variables to the host.
@@ -816,51 +819,51 @@ class PublicEmbedApi
      * @param  \WidgeticApi\Model\PublicAdapterCallRequest $public_adapter_call_request (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['callPublicCompositionAdapter_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['callPublicCompositionAdapter'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function callPublicCompositionAdapter_0Request($composition_id, $adapter_id, $operation, $public_adapter_call_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['callPublicCompositionAdapter_0'][0])
+    public function callPublicCompositionAdapterRequest($composition_id, $adapter_id, $operation, $public_adapter_call_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['callPublicCompositionAdapter'][0])
     {
 
         // verify the required parameter 'composition_id' is set
         if ($composition_id === null || (is_array($composition_id) && count($composition_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $composition_id when calling callPublicCompositionAdapter_0'
+                'Missing the required parameter $composition_id when calling callPublicCompositionAdapter'
             );
         }
 
         // verify the required parameter 'adapter_id' is set
         if ($adapter_id === null || (is_array($adapter_id) && count($adapter_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $adapter_id when calling callPublicCompositionAdapter_0'
+                'Missing the required parameter $adapter_id when calling callPublicCompositionAdapter'
             );
         }
         if (strlen($adapter_id) > 40) {
-            throw new \InvalidArgumentException('invalid length for "$adapter_id" when calling PublicEmbedApi.callPublicCompositionAdapter_0, must be smaller than or equal to 40.');
+            throw new \InvalidArgumentException('invalid length for "$adapter_id" when calling PublicEmbedApi.callPublicCompositionAdapter, must be smaller than or equal to 40.');
         }
         if (!preg_match("/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/", $adapter_id)) {
-            throw new \InvalidArgumentException("invalid value for \"adapter_id\" when calling PublicEmbedApi.callPublicCompositionAdapter_0, must conform to the pattern /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.");
+            throw new \InvalidArgumentException("invalid value for \"adapter_id\" when calling PublicEmbedApi.callPublicCompositionAdapter, must conform to the pattern /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.");
         }
         
         // verify the required parameter 'operation' is set
         if ($operation === null || (is_array($operation) && count($operation) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $operation when calling callPublicCompositionAdapter_0'
+                'Missing the required parameter $operation when calling callPublicCompositionAdapter'
             );
         }
         if (strlen($operation) > 40) {
-            throw new \InvalidArgumentException('invalid length for "$operation" when calling PublicEmbedApi.callPublicCompositionAdapter_0, must be smaller than or equal to 40.');
+            throw new \InvalidArgumentException('invalid length for "$operation" when calling PublicEmbedApi.callPublicCompositionAdapter, must be smaller than or equal to 40.');
         }
         if (!preg_match("/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/", $operation)) {
-            throw new \InvalidArgumentException("invalid value for \"operation\" when calling PublicEmbedApi.callPublicCompositionAdapter_0, must conform to the pattern /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.");
+            throw new \InvalidArgumentException("invalid value for \"operation\" when calling PublicEmbedApi.callPublicCompositionAdapter, must conform to the pattern /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.");
         }
         
         // verify the required parameter 'public_adapter_call_request' is set
         if ($public_adapter_call_request === null || (is_array($public_adapter_call_request) && count($public_adapter_call_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $public_adapter_call_request when calling callPublicCompositionAdapter_0'
+                'Missing the required parameter $public_adapter_call_request when calling callPublicCompositionAdapter'
             );
         }
 
@@ -955,7 +958,7 @@ class PublicEmbedApi
             $hostIndex = $this->hostIndex;
         }
 
-        $hostSettings = $this->getHostSettingsForcallPublicCompositionAdapter_0();
+        $hostSettings = $this->getHostSettingsForcallPublicCompositionAdapter();
 
         if ($hostIndex < 0 || $hostIndex >= count($hostSettings)) {
             throw new \InvalidArgumentException("Invalid index {$hostIndex} when selecting the host. Must be less than ".count($hostSettings));
@@ -971,11 +974,11 @@ class PublicEmbedApi
     }
 
     /**
-     * Returns an array of host settings for Operation callPublicCompositionAdapter_0
+     * Returns an array of host settings for Operation callPublicCompositionAdapter
      *
      * @return array an array of host settings
      */
-    protected function getHostSettingsForcallPublicCompositionAdapter_0(): array
+    protected function getHostSettingsForcallPublicCompositionAdapter(): array
     {
         return [
             [
@@ -986,7 +989,476 @@ class PublicEmbedApi
     }
 
     /**
-     * Operation createPublicCompositionEntry_0
+     * Operation clearPublicCompositionEntries
+     *
+     * Reset one table of a composition
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://api.widgetic.com
+     *
+     * @param  string $composition_id composition_id (required)
+     * @param  string $table table (required)
+     * @param  string $x_widgetic_write_token x_widgetic_write_token (required)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['clearPublicCompositionEntries'] to see the possible values for this operation
+     *
+     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \WidgeticApi\Model\SuccessResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     */
+    public function clearPublicCompositionEntries($composition_id, $table, $x_widgetic_write_token, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['clearPublicCompositionEntries'][0])
+    {
+        list($response) = $this->clearPublicCompositionEntriesWithHttpInfo($composition_id, $table, $x_widgetic_write_token, $hostIndex, $variables, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation clearPublicCompositionEntriesWithHttpInfo
+     *
+     * Reset one table of a composition
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://api.widgetic.com
+     *
+     * @param  string $composition_id (required)
+     * @param  string $table (required)
+     * @param  string $x_widgetic_write_token (required)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['clearPublicCompositionEntries'] to see the possible values for this operation
+     *
+     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \WidgeticApi\Model\SuccessResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function clearPublicCompositionEntriesWithHttpInfo($composition_id, $table, $x_widgetic_write_token, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['clearPublicCompositionEntries'][0])
+    {
+        $request = $this->clearPublicCompositionEntriesRequest($composition_id, $table, $x_widgetic_write_token, $hostIndex, $variables, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    if ('\WidgeticApi\Model\SuccessResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\SuccessResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\SuccessResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            $returnType = '\WidgeticApi\Model\SuccessResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\SuccessResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation clearPublicCompositionEntriesAsync
+     *
+     * Reset one table of a composition
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://api.widgetic.com
+     *
+     * @param  string $composition_id (required)
+     * @param  string $table (required)
+     * @param  string $x_widgetic_write_token (required)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['clearPublicCompositionEntries'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function clearPublicCompositionEntriesAsync($composition_id, $table, $x_widgetic_write_token, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['clearPublicCompositionEntries'][0])
+    {
+        return $this->clearPublicCompositionEntriesAsyncWithHttpInfo($composition_id, $table, $x_widgetic_write_token, $hostIndex, $variables, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation clearPublicCompositionEntriesAsyncWithHttpInfo
+     *
+     * Reset one table of a composition
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://api.widgetic.com
+     *
+     * @param  string $composition_id (required)
+     * @param  string $table (required)
+     * @param  string $x_widgetic_write_token (required)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['clearPublicCompositionEntries'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function clearPublicCompositionEntriesAsyncWithHttpInfo($composition_id, $table, $x_widgetic_write_token, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['clearPublicCompositionEntries'][0])
+    {
+        $returnType = '\WidgeticApi\Model\SuccessResponse';
+        $request = $this->clearPublicCompositionEntriesRequest($composition_id, $table, $x_widgetic_write_token, $hostIndex, $variables, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'clearPublicCompositionEntries'
+     *
+    * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+    * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://api.widgetic.com
+     *
+     * @param  string $composition_id (required)
+     * @param  string $table (required)
+     * @param  string $x_widgetic_write_token (required)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['clearPublicCompositionEntries'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function clearPublicCompositionEntriesRequest($composition_id, $table, $x_widgetic_write_token, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['clearPublicCompositionEntries'][0])
+    {
+
+        // verify the required parameter 'composition_id' is set
+        if ($composition_id === null || (is_array($composition_id) && count($composition_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $composition_id when calling clearPublicCompositionEntries'
+            );
+        }
+
+        // verify the required parameter 'table' is set
+        if ($table === null || (is_array($table) && count($table) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $table when calling clearPublicCompositionEntries'
+            );
+        }
+
+        // verify the required parameter 'x_widgetic_write_token' is set
+        if ($x_widgetic_write_token === null || (is_array($x_widgetic_write_token) && count($x_widgetic_write_token) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $x_widgetic_write_token when calling clearPublicCompositionEntries'
+            );
+        }
+
+
+        $resourcePath = '/embed/compositions/{compositionId}/entries/{table}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+        // header params
+        if ($x_widgetic_write_token !== null) {
+            $headerParams['X-Widgetic-Write-Token'] = ObjectSerializer::toHeaderValue($x_widgetic_write_token);
+        }
+
+        // path params
+        if ($composition_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'compositionId' . '}',
+                ObjectSerializer::toPathValue($composition_id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($table !== null) {
+            $resourcePath = str_replace(
+                '{' . 'table' . '}',
+                ObjectSerializer::toPathValue($table),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        # Preserve the original behavior of server indexing.
+        if ($hostIndex === null) {
+            $hostIndex = $this->hostIndex;
+        }
+
+        $hostSettings = $this->getHostSettingsForclearPublicCompositionEntries();
+
+        if ($hostIndex < 0 || $hostIndex >= count($hostSettings)) {
+            throw new \InvalidArgumentException("Invalid index {$hostIndex} when selecting the host. Must be less than ".count($hostSettings));
+        }
+        $operationHost = Configuration::getHostString($hostSettings, $hostIndex, $variables);
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'DELETE',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Returns an array of host settings for Operation clearPublicCompositionEntries
+     *
+     * @return array an array of host settings
+     */
+    protected function getHostSettingsForclearPublicCompositionEntries(): array
+    {
+        return [
+            [
+                "url" => "https://api.widgetic.com",
+                "description" => "The public embed routes are served at the root of the API host, not under /v1.",
+            ]
+        ];
+    }
+
+    /**
+     * Operation createPublicCompositionEntry
      *
      * Append a visitor entry through the gateway
      *
@@ -1001,20 +1473,20 @@ class PublicEmbedApi
      * @param  string $x_widgetic_visitor_id A random id the widget&#39;s browser makes once and keeps (16 to 64 characters of &#x60;A-Za-z0-9_-&#x60;), sent so a table&#39;s per-visitor &#x60;limit&#x60; (declared in the widget database file) can count this browser. Not an identity and not a secret. Without it, or with a malformed value, the limit counts only by network address. (optional)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createPublicCompositionEntry_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createPublicCompositionEntry'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\PublicCompositionEntryCreated|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure
      */
-    public function createPublicCompositionEntry_0($composition_id, $table, $public_composition_entry_request, $x_widgetic_write_token = null, $x_widgetic_visitor_id = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['createPublicCompositionEntry_0'][0])
+    public function createPublicCompositionEntry($composition_id, $table, $public_composition_entry_request, $x_widgetic_write_token = null, $x_widgetic_visitor_id = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['createPublicCompositionEntry'][0])
     {
-        list($response) = $this->createPublicCompositionEntry_0WithHttpInfo($composition_id, $table, $public_composition_entry_request, $x_widgetic_write_token, $x_widgetic_visitor_id, $hostIndex, $variables, $contentType);
+        list($response) = $this->createPublicCompositionEntryWithHttpInfo($composition_id, $table, $public_composition_entry_request, $x_widgetic_write_token, $x_widgetic_visitor_id, $hostIndex, $variables, $contentType);
         return $response;
     }
 
     /**
-     * Operation createPublicCompositionEntry_0WithHttpInfo
+     * Operation createPublicCompositionEntryWithHttpInfo
      *
      * Append a visitor entry through the gateway
      *
@@ -1029,15 +1501,15 @@ class PublicEmbedApi
      * @param  string $x_widgetic_visitor_id A random id the widget&#39;s browser makes once and keeps (16 to 64 characters of &#x60;A-Za-z0-9_-&#x60;), sent so a table&#39;s per-visitor &#x60;limit&#x60; (declared in the widget database file) can count this browser. Not an identity and not a secret. Without it, or with a malformed value, the limit counts only by network address. (optional)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createPublicCompositionEntry_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createPublicCompositionEntry'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\PublicCompositionEntryCreated|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createPublicCompositionEntry_0WithHttpInfo($composition_id, $table, $public_composition_entry_request, $x_widgetic_write_token = null, $x_widgetic_visitor_id = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['createPublicCompositionEntry_0'][0])
+    public function createPublicCompositionEntryWithHttpInfo($composition_id, $table, $public_composition_entry_request, $x_widgetic_write_token = null, $x_widgetic_visitor_id = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['createPublicCompositionEntry'][0])
     {
-        $request = $this->createPublicCompositionEntry_0Request($composition_id, $table, $public_composition_entry_request, $x_widgetic_write_token, $x_widgetic_visitor_id, $hostIndex, $variables, $contentType);
+        $request = $this->createPublicCompositionEntryRequest($composition_id, $table, $public_composition_entry_request, $x_widgetic_write_token, $x_widgetic_visitor_id, $hostIndex, $variables, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1429,7 +1901,7 @@ class PublicEmbedApi
     }
 
     /**
-     * Operation createPublicCompositionEntry_0Async
+     * Operation createPublicCompositionEntryAsync
      *
      * Append a visitor entry through the gateway
      *
@@ -1444,14 +1916,14 @@ class PublicEmbedApi
      * @param  string $x_widgetic_visitor_id A random id the widget&#39;s browser makes once and keeps (16 to 64 characters of &#x60;A-Za-z0-9_-&#x60;), sent so a table&#39;s per-visitor &#x60;limit&#x60; (declared in the widget database file) can count this browser. Not an identity and not a secret. Without it, or with a malformed value, the limit counts only by network address. (optional)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createPublicCompositionEntry_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createPublicCompositionEntry'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createPublicCompositionEntry_0Async($composition_id, $table, $public_composition_entry_request, $x_widgetic_write_token = null, $x_widgetic_visitor_id = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['createPublicCompositionEntry_0'][0])
+    public function createPublicCompositionEntryAsync($composition_id, $table, $public_composition_entry_request, $x_widgetic_write_token = null, $x_widgetic_visitor_id = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['createPublicCompositionEntry'][0])
     {
-        return $this->createPublicCompositionEntry_0AsyncWithHttpInfo($composition_id, $table, $public_composition_entry_request, $x_widgetic_write_token, $x_widgetic_visitor_id, $hostIndex, $variables, $contentType)
+        return $this->createPublicCompositionEntryAsyncWithHttpInfo($composition_id, $table, $public_composition_entry_request, $x_widgetic_write_token, $x_widgetic_visitor_id, $hostIndex, $variables, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1460,7 +1932,7 @@ class PublicEmbedApi
     }
 
     /**
-     * Operation createPublicCompositionEntry_0AsyncWithHttpInfo
+     * Operation createPublicCompositionEntryAsyncWithHttpInfo
      *
      * Append a visitor entry through the gateway
      *
@@ -1475,15 +1947,15 @@ class PublicEmbedApi
      * @param  string $x_widgetic_visitor_id A random id the widget&#39;s browser makes once and keeps (16 to 64 characters of &#x60;A-Za-z0-9_-&#x60;), sent so a table&#39;s per-visitor &#x60;limit&#x60; (declared in the widget database file) can count this browser. Not an identity and not a secret. Without it, or with a malformed value, the limit counts only by network address. (optional)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createPublicCompositionEntry_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createPublicCompositionEntry'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createPublicCompositionEntry_0AsyncWithHttpInfo($composition_id, $table, $public_composition_entry_request, $x_widgetic_write_token = null, $x_widgetic_visitor_id = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['createPublicCompositionEntry_0'][0])
+    public function createPublicCompositionEntryAsyncWithHttpInfo($composition_id, $table, $public_composition_entry_request, $x_widgetic_write_token = null, $x_widgetic_visitor_id = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['createPublicCompositionEntry'][0])
     {
         $returnType = '\WidgeticApi\Model\PublicCompositionEntryCreated';
-        $request = $this->createPublicCompositionEntry_0Request($composition_id, $table, $public_composition_entry_request, $x_widgetic_write_token, $x_widgetic_visitor_id, $hostIndex, $variables, $contentType);
+        $request = $this->createPublicCompositionEntryRequest($composition_id, $table, $public_composition_entry_request, $x_widgetic_write_token, $x_widgetic_visitor_id, $hostIndex, $variables, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1522,7 +1994,7 @@ class PublicEmbedApi
     }
 
     /**
-     * Create request for operation 'createPublicCompositionEntry_0'
+     * Create request for operation 'createPublicCompositionEntry'
      *
     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
     * if needed, use the 'variables' parameter to pass variables to the host.
@@ -1535,38 +2007,38 @@ class PublicEmbedApi
      * @param  string $x_widgetic_visitor_id A random id the widget&#39;s browser makes once and keeps (16 to 64 characters of &#x60;A-Za-z0-9_-&#x60;), sent so a table&#39;s per-visitor &#x60;limit&#x60; (declared in the widget database file) can count this browser. Not an identity and not a secret. Without it, or with a malformed value, the limit counts only by network address. (optional)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createPublicCompositionEntry_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createPublicCompositionEntry'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createPublicCompositionEntry_0Request($composition_id, $table, $public_composition_entry_request, $x_widgetic_write_token = null, $x_widgetic_visitor_id = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['createPublicCompositionEntry_0'][0])
+    public function createPublicCompositionEntryRequest($composition_id, $table, $public_composition_entry_request, $x_widgetic_write_token = null, $x_widgetic_visitor_id = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['createPublicCompositionEntry'][0])
     {
 
         // verify the required parameter 'composition_id' is set
         if ($composition_id === null || (is_array($composition_id) && count($composition_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $composition_id when calling createPublicCompositionEntry_0'
+                'Missing the required parameter $composition_id when calling createPublicCompositionEntry'
             );
         }
 
         // verify the required parameter 'table' is set
         if ($table === null || (is_array($table) && count($table) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $table when calling createPublicCompositionEntry_0'
+                'Missing the required parameter $table when calling createPublicCompositionEntry'
             );
         }
 
         // verify the required parameter 'public_composition_entry_request' is set
         if ($public_composition_entry_request === null || (is_array($public_composition_entry_request) && count($public_composition_entry_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $public_composition_entry_request when calling createPublicCompositionEntry_0'
+                'Missing the required parameter $public_composition_entry_request when calling createPublicCompositionEntry'
             );
         }
 
 
         if ($x_widgetic_visitor_id !== null && !preg_match("/^[A-Za-z0-9_-]{16,64}$/", $x_widgetic_visitor_id)) {
-            throw new \InvalidArgumentException("invalid value for \"x_widgetic_visitor_id\" when calling PublicEmbedApi.createPublicCompositionEntry_0, must conform to the pattern /^[A-Za-z0-9_-]{16,64}$/.");
+            throw new \InvalidArgumentException("invalid value for \"x_widgetic_visitor_id\" when calling PublicEmbedApi.createPublicCompositionEntry, must conform to the pattern /^[A-Za-z0-9_-]{16,64}$/.");
         }
         
 
@@ -1660,7 +2132,7 @@ class PublicEmbedApi
             $hostIndex = $this->hostIndex;
         }
 
-        $hostSettings = $this->getHostSettingsForcreatePublicCompositionEntry_0();
+        $hostSettings = $this->getHostSettingsForcreatePublicCompositionEntry();
 
         if ($hostIndex < 0 || $hostIndex >= count($hostSettings)) {
             throw new \InvalidArgumentException("Invalid index {$hostIndex} when selecting the host. Must be less than ".count($hostSettings));
@@ -1676,11 +2148,11 @@ class PublicEmbedApi
     }
 
     /**
-     * Returns an array of host settings for Operation createPublicCompositionEntry_0
+     * Returns an array of host settings for Operation createPublicCompositionEntry
      *
      * @return array an array of host settings
      */
-    protected function getHostSettingsForcreatePublicCompositionEntry_0(): array
+    protected function getHostSettingsForcreatePublicCompositionEntry(): array
     {
         return [
             [
@@ -1691,7 +2163,7 @@ class PublicEmbedApi
     }
 
     /**
-     * Operation getPublicCompositionEmbed_0
+     * Operation getPublicCompositionEmbed
      *
      * Resolve a composition UUID to a published widget URL
      *
@@ -1702,20 +2174,20 @@ class PublicEmbedApi
      * @param  string $composition_id composition_id (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicCompositionEmbed_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicCompositionEmbed'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\GetPublicCompositionEmbed200Response|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure
      */
-    public function getPublicCompositionEmbed_0($composition_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicCompositionEmbed_0'][0])
+    public function getPublicCompositionEmbed($composition_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicCompositionEmbed'][0])
     {
-        list($response) = $this->getPublicCompositionEmbed_0WithHttpInfo($composition_id, $hostIndex, $variables, $contentType);
+        list($response) = $this->getPublicCompositionEmbedWithHttpInfo($composition_id, $hostIndex, $variables, $contentType);
         return $response;
     }
 
     /**
-     * Operation getPublicCompositionEmbed_0WithHttpInfo
+     * Operation getPublicCompositionEmbedWithHttpInfo
      *
      * Resolve a composition UUID to a published widget URL
      *
@@ -1726,15 +2198,15 @@ class PublicEmbedApi
      * @param  string $composition_id (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicCompositionEmbed_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicCompositionEmbed'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\GetPublicCompositionEmbed200Response|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getPublicCompositionEmbed_0WithHttpInfo($composition_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicCompositionEmbed_0'][0])
+    public function getPublicCompositionEmbedWithHttpInfo($composition_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicCompositionEmbed'][0])
     {
-        $request = $this->getPublicCompositionEmbed_0Request($composition_id, $hostIndex, $variables, $contentType);
+        $request = $this->getPublicCompositionEmbedRequest($composition_id, $hostIndex, $variables, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1951,7 +2423,7 @@ class PublicEmbedApi
     }
 
     /**
-     * Operation getPublicCompositionEmbed_0Async
+     * Operation getPublicCompositionEmbedAsync
      *
      * Resolve a composition UUID to a published widget URL
      *
@@ -1962,14 +2434,14 @@ class PublicEmbedApi
      * @param  string $composition_id (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicCompositionEmbed_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicCompositionEmbed'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPublicCompositionEmbed_0Async($composition_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicCompositionEmbed_0'][0])
+    public function getPublicCompositionEmbedAsync($composition_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicCompositionEmbed'][0])
     {
-        return $this->getPublicCompositionEmbed_0AsyncWithHttpInfo($composition_id, $hostIndex, $variables, $contentType)
+        return $this->getPublicCompositionEmbedAsyncWithHttpInfo($composition_id, $hostIndex, $variables, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1978,7 +2450,7 @@ class PublicEmbedApi
     }
 
     /**
-     * Operation getPublicCompositionEmbed_0AsyncWithHttpInfo
+     * Operation getPublicCompositionEmbedAsyncWithHttpInfo
      *
      * Resolve a composition UUID to a published widget URL
      *
@@ -1989,15 +2461,15 @@ class PublicEmbedApi
      * @param  string $composition_id (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicCompositionEmbed_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicCompositionEmbed'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPublicCompositionEmbed_0AsyncWithHttpInfo($composition_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicCompositionEmbed_0'][0])
+    public function getPublicCompositionEmbedAsyncWithHttpInfo($composition_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicCompositionEmbed'][0])
     {
         $returnType = '\WidgeticApi\Model\GetPublicCompositionEmbed200Response';
-        $request = $this->getPublicCompositionEmbed_0Request($composition_id, $hostIndex, $variables, $contentType);
+        $request = $this->getPublicCompositionEmbedRequest($composition_id, $hostIndex, $variables, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2036,7 +2508,7 @@ class PublicEmbedApi
     }
 
     /**
-     * Create request for operation 'getPublicCompositionEmbed_0'
+     * Create request for operation 'getPublicCompositionEmbed'
      *
     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
     * if needed, use the 'variables' parameter to pass variables to the host.
@@ -2045,18 +2517,18 @@ class PublicEmbedApi
      * @param  string $composition_id (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicCompositionEmbed_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicCompositionEmbed'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getPublicCompositionEmbed_0Request($composition_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicCompositionEmbed_0'][0])
+    public function getPublicCompositionEmbedRequest($composition_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicCompositionEmbed'][0])
     {
 
         // verify the required parameter 'composition_id' is set
         if ($composition_id === null || (is_array($composition_id) && count($composition_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $composition_id when calling getPublicCompositionEmbed_0'
+                'Missing the required parameter $composition_id when calling getPublicCompositionEmbed'
             );
         }
 
@@ -2128,7 +2600,7 @@ class PublicEmbedApi
             $hostIndex = $this->hostIndex;
         }
 
-        $hostSettings = $this->getHostSettingsForgetPublicCompositionEmbed_0();
+        $hostSettings = $this->getHostSettingsForgetPublicCompositionEmbed();
 
         if ($hostIndex < 0 || $hostIndex >= count($hostSettings)) {
             throw new \InvalidArgumentException("Invalid index {$hostIndex} when selecting the host. Must be less than ".count($hostSettings));
@@ -2144,11 +2616,11 @@ class PublicEmbedApi
     }
 
     /**
-     * Returns an array of host settings for Operation getPublicCompositionEmbed_0
+     * Returns an array of host settings for Operation getPublicCompositionEmbed
      *
      * @return array an array of host settings
      */
-    protected function getHostSettingsForgetPublicCompositionEmbed_0(): array
+    protected function getHostSettingsForgetPublicCompositionEmbed(): array
     {
         return [
             [
@@ -2159,7 +2631,7 @@ class PublicEmbedApi
     }
 
     /**
-     * Operation getPublicCompositionIframe_0
+     * Operation getPublicCompositionIframe
      *
      * Embed a published composition with its saved values
      *
@@ -2170,20 +2642,20 @@ class PublicEmbedApi
      * @param  string $composition_id composition_id (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicCompositionIframe_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicCompositionIframe'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return string|\WidgeticApi\Model\ErrorResponse|string|\WidgeticApi\Model\ErrorResponse
      */
-    public function getPublicCompositionIframe_0($composition_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicCompositionIframe_0'][0])
+    public function getPublicCompositionIframe($composition_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicCompositionIframe'][0])
     {
-        list($response) = $this->getPublicCompositionIframe_0WithHttpInfo($composition_id, $hostIndex, $variables, $contentType);
+        list($response) = $this->getPublicCompositionIframeWithHttpInfo($composition_id, $hostIndex, $variables, $contentType);
         return $response;
     }
 
     /**
-     * Operation getPublicCompositionIframe_0WithHttpInfo
+     * Operation getPublicCompositionIframeWithHttpInfo
      *
      * Embed a published composition with its saved values
      *
@@ -2194,15 +2666,15 @@ class PublicEmbedApi
      * @param  string $composition_id (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicCompositionIframe_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicCompositionIframe'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of string|\WidgeticApi\Model\ErrorResponse|string|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getPublicCompositionIframe_0WithHttpInfo($composition_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicCompositionIframe_0'][0])
+    public function getPublicCompositionIframeWithHttpInfo($composition_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicCompositionIframe'][0])
     {
-        $request = $this->getPublicCompositionIframe_0Request($composition_id, $hostIndex, $variables, $contentType);
+        $request = $this->getPublicCompositionIframeRequest($composition_id, $hostIndex, $variables, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2419,7 +2891,7 @@ class PublicEmbedApi
     }
 
     /**
-     * Operation getPublicCompositionIframe_0Async
+     * Operation getPublicCompositionIframeAsync
      *
      * Embed a published composition with its saved values
      *
@@ -2430,14 +2902,14 @@ class PublicEmbedApi
      * @param  string $composition_id (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicCompositionIframe_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicCompositionIframe'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPublicCompositionIframe_0Async($composition_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicCompositionIframe_0'][0])
+    public function getPublicCompositionIframeAsync($composition_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicCompositionIframe'][0])
     {
-        return $this->getPublicCompositionIframe_0AsyncWithHttpInfo($composition_id, $hostIndex, $variables, $contentType)
+        return $this->getPublicCompositionIframeAsyncWithHttpInfo($composition_id, $hostIndex, $variables, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2446,7 +2918,7 @@ class PublicEmbedApi
     }
 
     /**
-     * Operation getPublicCompositionIframe_0AsyncWithHttpInfo
+     * Operation getPublicCompositionIframeAsyncWithHttpInfo
      *
      * Embed a published composition with its saved values
      *
@@ -2457,15 +2929,15 @@ class PublicEmbedApi
      * @param  string $composition_id (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicCompositionIframe_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicCompositionIframe'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPublicCompositionIframe_0AsyncWithHttpInfo($composition_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicCompositionIframe_0'][0])
+    public function getPublicCompositionIframeAsyncWithHttpInfo($composition_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicCompositionIframe'][0])
     {
         $returnType = 'string';
-        $request = $this->getPublicCompositionIframe_0Request($composition_id, $hostIndex, $variables, $contentType);
+        $request = $this->getPublicCompositionIframeRequest($composition_id, $hostIndex, $variables, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2504,7 +2976,7 @@ class PublicEmbedApi
     }
 
     /**
-     * Create request for operation 'getPublicCompositionIframe_0'
+     * Create request for operation 'getPublicCompositionIframe'
      *
     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
     * if needed, use the 'variables' parameter to pass variables to the host.
@@ -2513,18 +2985,18 @@ class PublicEmbedApi
      * @param  string $composition_id (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicCompositionIframe_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicCompositionIframe'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getPublicCompositionIframe_0Request($composition_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicCompositionIframe_0'][0])
+    public function getPublicCompositionIframeRequest($composition_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicCompositionIframe'][0])
     {
 
         // verify the required parameter 'composition_id' is set
         if ($composition_id === null || (is_array($composition_id) && count($composition_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $composition_id when calling getPublicCompositionIframe_0'
+                'Missing the required parameter $composition_id when calling getPublicCompositionIframe'
             );
         }
 
@@ -2596,7 +3068,7 @@ class PublicEmbedApi
             $hostIndex = $this->hostIndex;
         }
 
-        $hostSettings = $this->getHostSettingsForgetPublicCompositionIframe_0();
+        $hostSettings = $this->getHostSettingsForgetPublicCompositionIframe();
 
         if ($hostIndex < 0 || $hostIndex >= count($hostSettings)) {
             throw new \InvalidArgumentException("Invalid index {$hostIndex} when selecting the host. Must be less than ".count($hostSettings));
@@ -2612,11 +3084,11 @@ class PublicEmbedApi
     }
 
     /**
-     * Returns an array of host settings for Operation getPublicCompositionIframe_0
+     * Returns an array of host settings for Operation getPublicCompositionIframe
      *
      * @return array an array of host settings
      */
-    protected function getHostSettingsForgetPublicCompositionIframe_0(): array
+    protected function getHostSettingsForgetPublicCompositionIframe(): array
     {
         return [
             [
@@ -2627,7 +3099,510 @@ class PublicEmbedApi
     }
 
     /**
-     * Operation getPublicWorkflowFrame_0
+     * Operation getPublicWorkflow
+     *
+     * Read the published Workflow of an embed
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://api.widgetic.com
+     *
+     * @param  string $workflow_id workflow_id (required)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicWorkflow'] to see the possible values for this operation
+     *
+     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \WidgeticApi\Model\PublicWorkflowResponse|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure
+     */
+    public function getPublicWorkflow($workflow_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicWorkflow'][0])
+    {
+        list($response) = $this->getPublicWorkflowWithHttpInfo($workflow_id, $hostIndex, $variables, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getPublicWorkflowWithHttpInfo
+     *
+     * Read the published Workflow of an embed
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://api.widgetic.com
+     *
+     * @param  string $workflow_id (required)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicWorkflow'] to see the possible values for this operation
+     *
+     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \WidgeticApi\Model\PublicWorkflowResponse|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getPublicWorkflowWithHttpInfo($workflow_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicWorkflow'][0])
+    {
+        $request = $this->getPublicWorkflowRequest($workflow_id, $hostIndex, $variables, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    if ('\WidgeticApi\Model\PublicWorkflowResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\PublicWorkflowResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\PublicWorkflowResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\WidgeticApi\Model\PublicEmbedFailure' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\PublicEmbedFailure' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\PublicEmbedFailure', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\WidgeticApi\Model\PublicEmbedFailure' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\PublicEmbedFailure' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\PublicEmbedFailure', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\WidgeticApi\Model\PublicEmbedFailure' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\PublicEmbedFailure' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\PublicEmbedFailure', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 503:
+                    if ('\WidgeticApi\Model\PublicEmbedFailure' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\PublicEmbedFailure' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\PublicEmbedFailure', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            $returnType = '\WidgeticApi\Model\PublicWorkflowResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\PublicWorkflowResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\PublicEmbedFailure',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\PublicEmbedFailure',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\PublicEmbedFailure',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\PublicEmbedFailure',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getPublicWorkflowAsync
+     *
+     * Read the published Workflow of an embed
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://api.widgetic.com
+     *
+     * @param  string $workflow_id (required)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicWorkflow'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getPublicWorkflowAsync($workflow_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicWorkflow'][0])
+    {
+        return $this->getPublicWorkflowAsyncWithHttpInfo($workflow_id, $hostIndex, $variables, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getPublicWorkflowAsyncWithHttpInfo
+     *
+     * Read the published Workflow of an embed
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://api.widgetic.com
+     *
+     * @param  string $workflow_id (required)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicWorkflow'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getPublicWorkflowAsyncWithHttpInfo($workflow_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicWorkflow'][0])
+    {
+        $returnType = '\WidgeticApi\Model\PublicWorkflowResponse';
+        $request = $this->getPublicWorkflowRequest($workflow_id, $hostIndex, $variables, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getPublicWorkflow'
+     *
+    * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+    * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://api.widgetic.com
+     *
+     * @param  string $workflow_id (required)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicWorkflow'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getPublicWorkflowRequest($workflow_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicWorkflow'][0])
+    {
+
+        // verify the required parameter 'workflow_id' is set
+        if ($workflow_id === null || (is_array($workflow_id) && count($workflow_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $workflow_id when calling getPublicWorkflow'
+            );
+        }
+
+
+        $resourcePath = '/embed/workflows/{workflowId}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($workflow_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'workflowId' . '}',
+                ObjectSerializer::toPathValue($workflow_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        # Preserve the original behavior of server indexing.
+        if ($hostIndex === null) {
+            $hostIndex = $this->hostIndex;
+        }
+
+        $hostSettings = $this->getHostSettingsForgetPublicWorkflow();
+
+        if ($hostIndex < 0 || $hostIndex >= count($hostSettings)) {
+            throw new \InvalidArgumentException("Invalid index {$hostIndex} when selecting the host. Must be less than ".count($hostSettings));
+        }
+        $operationHost = Configuration::getHostString($hostSettings, $hostIndex, $variables);
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Returns an array of host settings for Operation getPublicWorkflow
+     *
+     * @return array an array of host settings
+     */
+    protected function getHostSettingsForgetPublicWorkflow(): array
+    {
+        return [
+            [
+                "url" => "https://api.widgetic.com",
+                "description" => "The public embed routes are served at the root of the API host, not under /v1.",
+            ]
+        ];
+    }
+
+    /**
+     * Operation getPublicWorkflowFrame
      *
      * Show a published Workflow in a page of its own
      *
@@ -2638,20 +3613,20 @@ class PublicEmbedApi
      * @param  string $workflow_id workflow_id (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicWorkflowFrame_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicWorkflowFrame'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return string|\WidgeticApi\Model\ErrorResponse|string|\WidgeticApi\Model\ErrorResponse|string
      */
-    public function getPublicWorkflowFrame_0($workflow_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicWorkflowFrame_0'][0])
+    public function getPublicWorkflowFrame($workflow_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicWorkflowFrame'][0])
     {
-        list($response) = $this->getPublicWorkflowFrame_0WithHttpInfo($workflow_id, $hostIndex, $variables, $contentType);
+        list($response) = $this->getPublicWorkflowFrameWithHttpInfo($workflow_id, $hostIndex, $variables, $contentType);
         return $response;
     }
 
     /**
-     * Operation getPublicWorkflowFrame_0WithHttpInfo
+     * Operation getPublicWorkflowFrameWithHttpInfo
      *
      * Show a published Workflow in a page of its own
      *
@@ -2662,15 +3637,15 @@ class PublicEmbedApi
      * @param  string $workflow_id (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicWorkflowFrame_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicWorkflowFrame'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of string|\WidgeticApi\Model\ErrorResponse|string|\WidgeticApi\Model\ErrorResponse|string, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getPublicWorkflowFrame_0WithHttpInfo($workflow_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicWorkflowFrame_0'][0])
+    public function getPublicWorkflowFrameWithHttpInfo($workflow_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicWorkflowFrame'][0])
     {
-        $request = $this->getPublicWorkflowFrame_0Request($workflow_id, $hostIndex, $variables, $contentType);
+        $request = $this->getPublicWorkflowFrameRequest($workflow_id, $hostIndex, $variables, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2922,7 +3897,7 @@ class PublicEmbedApi
     }
 
     /**
-     * Operation getPublicWorkflowFrame_0Async
+     * Operation getPublicWorkflowFrameAsync
      *
      * Show a published Workflow in a page of its own
      *
@@ -2933,14 +3908,14 @@ class PublicEmbedApi
      * @param  string $workflow_id (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicWorkflowFrame_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicWorkflowFrame'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPublicWorkflowFrame_0Async($workflow_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicWorkflowFrame_0'][0])
+    public function getPublicWorkflowFrameAsync($workflow_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicWorkflowFrame'][0])
     {
-        return $this->getPublicWorkflowFrame_0AsyncWithHttpInfo($workflow_id, $hostIndex, $variables, $contentType)
+        return $this->getPublicWorkflowFrameAsyncWithHttpInfo($workflow_id, $hostIndex, $variables, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2949,7 +3924,7 @@ class PublicEmbedApi
     }
 
     /**
-     * Operation getPublicWorkflowFrame_0AsyncWithHttpInfo
+     * Operation getPublicWorkflowFrameAsyncWithHttpInfo
      *
      * Show a published Workflow in a page of its own
      *
@@ -2960,15 +3935,15 @@ class PublicEmbedApi
      * @param  string $workflow_id (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicWorkflowFrame_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicWorkflowFrame'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPublicWorkflowFrame_0AsyncWithHttpInfo($workflow_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicWorkflowFrame_0'][0])
+    public function getPublicWorkflowFrameAsyncWithHttpInfo($workflow_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicWorkflowFrame'][0])
     {
         $returnType = 'string';
-        $request = $this->getPublicWorkflowFrame_0Request($workflow_id, $hostIndex, $variables, $contentType);
+        $request = $this->getPublicWorkflowFrameRequest($workflow_id, $hostIndex, $variables, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3007,7 +3982,7 @@ class PublicEmbedApi
     }
 
     /**
-     * Create request for operation 'getPublicWorkflowFrame_0'
+     * Create request for operation 'getPublicWorkflowFrame'
      *
     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
     * if needed, use the 'variables' parameter to pass variables to the host.
@@ -3016,18 +3991,18 @@ class PublicEmbedApi
      * @param  string $workflow_id (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicWorkflowFrame_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicWorkflowFrame'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getPublicWorkflowFrame_0Request($workflow_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicWorkflowFrame_0'][0])
+    public function getPublicWorkflowFrameRequest($workflow_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicWorkflowFrame'][0])
     {
 
         // verify the required parameter 'workflow_id' is set
         if ($workflow_id === null || (is_array($workflow_id) && count($workflow_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $workflow_id when calling getPublicWorkflowFrame_0'
+                'Missing the required parameter $workflow_id when calling getPublicWorkflowFrame'
             );
         }
 
@@ -3099,7 +4074,7 @@ class PublicEmbedApi
             $hostIndex = $this->hostIndex;
         }
 
-        $hostSettings = $this->getHostSettingsForgetPublicWorkflowFrame_0();
+        $hostSettings = $this->getHostSettingsForgetPublicWorkflowFrame();
 
         if ($hostIndex < 0 || $hostIndex >= count($hostSettings)) {
             throw new \InvalidArgumentException("Invalid index {$hostIndex} when selecting the host. Must be less than ".count($hostSettings));
@@ -3115,11 +4090,11 @@ class PublicEmbedApi
     }
 
     /**
-     * Returns an array of host settings for Operation getPublicWorkflowFrame_0
+     * Returns an array of host settings for Operation getPublicWorkflowFrame
      *
      * @return array an array of host settings
      */
-    protected function getHostSettingsForgetPublicWorkflowFrame_0(): array
+    protected function getHostSettingsForgetPublicWorkflowFrame(): array
     {
         return [
             [
@@ -3130,7 +4105,7 @@ class PublicEmbedApi
     }
 
     /**
-     * Operation getPublicWorkflowVersion_0
+     * Operation getPublicWorkflowVersion
      *
      * Read one published version of a Workflow
      *
@@ -3142,20 +4117,20 @@ class PublicEmbedApi
      * @param  string $version_id version_id (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicWorkflowVersion_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicWorkflowVersion'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\GetPublicWorkflow200Response|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure
+     * @return \WidgeticApi\Model\PublicWorkflowResponse|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure
      */
-    public function getPublicWorkflowVersion_0($workflow_id, $version_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicWorkflowVersion_0'][0])
+    public function getPublicWorkflowVersion($workflow_id, $version_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicWorkflowVersion'][0])
     {
-        list($response) = $this->getPublicWorkflowVersion_0WithHttpInfo($workflow_id, $version_id, $hostIndex, $variables, $contentType);
+        list($response) = $this->getPublicWorkflowVersionWithHttpInfo($workflow_id, $version_id, $hostIndex, $variables, $contentType);
         return $response;
     }
 
     /**
-     * Operation getPublicWorkflowVersion_0WithHttpInfo
+     * Operation getPublicWorkflowVersionWithHttpInfo
      *
      * Read one published version of a Workflow
      *
@@ -3167,15 +4142,15 @@ class PublicEmbedApi
      * @param  string $version_id (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicWorkflowVersion_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicWorkflowVersion'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\GetPublicWorkflow200Response|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \WidgeticApi\Model\PublicWorkflowResponse|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getPublicWorkflowVersion_0WithHttpInfo($workflow_id, $version_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicWorkflowVersion_0'][0])
+    public function getPublicWorkflowVersionWithHttpInfo($workflow_id, $version_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicWorkflowVersion'][0])
     {
-        $request = $this->getPublicWorkflowVersion_0Request($workflow_id, $version_id, $hostIndex, $variables, $contentType);
+        $request = $this->getPublicWorkflowVersionRequest($workflow_id, $version_id, $hostIndex, $variables, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3202,11 +4177,11 @@ class PublicEmbedApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\WidgeticApi\Model\GetPublicWorkflow200Response' === '\SplFileObject') {
+                    if ('\WidgeticApi\Model\PublicWorkflowResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\GetPublicWorkflow200Response' !== 'string') {
+                        if ('\WidgeticApi\Model\PublicWorkflowResponse' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -3224,7 +4199,7 @@ class PublicEmbedApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\GetPublicWorkflow200Response', []),
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\PublicWorkflowResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -3351,7 +4326,7 @@ class PublicEmbedApi
                 );
             }
 
-            $returnType = '\WidgeticApi\Model\GetPublicWorkflow200Response';
+            $returnType = '\WidgeticApi\Model\PublicWorkflowResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -3384,7 +4359,7 @@ class PublicEmbedApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\WidgeticApi\Model\GetPublicWorkflow200Response',
+                        '\WidgeticApi\Model\PublicWorkflowResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3427,7 +4402,7 @@ class PublicEmbedApi
     }
 
     /**
-     * Operation getPublicWorkflowVersion_0Async
+     * Operation getPublicWorkflowVersionAsync
      *
      * Read one published version of a Workflow
      *
@@ -3439,14 +4414,14 @@ class PublicEmbedApi
      * @param  string $version_id (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicWorkflowVersion_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicWorkflowVersion'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPublicWorkflowVersion_0Async($workflow_id, $version_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicWorkflowVersion_0'][0])
+    public function getPublicWorkflowVersionAsync($workflow_id, $version_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicWorkflowVersion'][0])
     {
-        return $this->getPublicWorkflowVersion_0AsyncWithHttpInfo($workflow_id, $version_id, $hostIndex, $variables, $contentType)
+        return $this->getPublicWorkflowVersionAsyncWithHttpInfo($workflow_id, $version_id, $hostIndex, $variables, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3455,7 +4430,7 @@ class PublicEmbedApi
     }
 
     /**
-     * Operation getPublicWorkflowVersion_0AsyncWithHttpInfo
+     * Operation getPublicWorkflowVersionAsyncWithHttpInfo
      *
      * Read one published version of a Workflow
      *
@@ -3467,15 +4442,15 @@ class PublicEmbedApi
      * @param  string $version_id (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicWorkflowVersion_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicWorkflowVersion'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPublicWorkflowVersion_0AsyncWithHttpInfo($workflow_id, $version_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicWorkflowVersion_0'][0])
+    public function getPublicWorkflowVersionAsyncWithHttpInfo($workflow_id, $version_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicWorkflowVersion'][0])
     {
-        $returnType = '\WidgeticApi\Model\GetPublicWorkflow200Response';
-        $request = $this->getPublicWorkflowVersion_0Request($workflow_id, $version_id, $hostIndex, $variables, $contentType);
+        $returnType = '\WidgeticApi\Model\PublicWorkflowResponse';
+        $request = $this->getPublicWorkflowVersionRequest($workflow_id, $version_id, $hostIndex, $variables, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3514,7 +4489,7 @@ class PublicEmbedApi
     }
 
     /**
-     * Create request for operation 'getPublicWorkflowVersion_0'
+     * Create request for operation 'getPublicWorkflowVersion'
      *
     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
     * if needed, use the 'variables' parameter to pass variables to the host.
@@ -3524,25 +4499,25 @@ class PublicEmbedApi
      * @param  string $version_id (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicWorkflowVersion_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicWorkflowVersion'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getPublicWorkflowVersion_0Request($workflow_id, $version_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicWorkflowVersion_0'][0])
+    public function getPublicWorkflowVersionRequest($workflow_id, $version_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicWorkflowVersion'][0])
     {
 
         // verify the required parameter 'workflow_id' is set
         if ($workflow_id === null || (is_array($workflow_id) && count($workflow_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $workflow_id when calling getPublicWorkflowVersion_0'
+                'Missing the required parameter $workflow_id when calling getPublicWorkflowVersion'
             );
         }
 
         // verify the required parameter 'version_id' is set
         if ($version_id === null || (is_array($version_id) && count($version_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $version_id when calling getPublicWorkflowVersion_0'
+                'Missing the required parameter $version_id when calling getPublicWorkflowVersion'
             );
         }
 
@@ -3622,7 +4597,7 @@ class PublicEmbedApi
             $hostIndex = $this->hostIndex;
         }
 
-        $hostSettings = $this->getHostSettingsForgetPublicWorkflowVersion_0();
+        $hostSettings = $this->getHostSettingsForgetPublicWorkflowVersion();
 
         if ($hostIndex < 0 || $hostIndex >= count($hostSettings)) {
             throw new \InvalidArgumentException("Invalid index {$hostIndex} when selecting the host. Must be less than ".count($hostSettings));
@@ -3638,11 +4613,11 @@ class PublicEmbedApi
     }
 
     /**
-     * Returns an array of host settings for Operation getPublicWorkflowVersion_0
+     * Returns an array of host settings for Operation getPublicWorkflowVersion
      *
      * @return array an array of host settings
      */
-    protected function getHostSettingsForgetPublicWorkflowVersion_0(): array
+    protected function getHostSettingsForgetPublicWorkflowVersion(): array
     {
         return [
             [
@@ -3653,510 +4628,7 @@ class PublicEmbedApi
     }
 
     /**
-     * Operation getPublicWorkflow_0
-     *
-     * Read the published Workflow of an embed
-     *
-     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
-     * if needed, use the 'variables' parameter to pass variables to the host.
-     * URL: https://api.widgetic.com
-     *
-     * @param  string $workflow_id workflow_id (required)
-     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
-     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicWorkflow_0'] to see the possible values for this operation
-     *
-     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\GetPublicWorkflow200Response|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure
-     */
-    public function getPublicWorkflow_0($workflow_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicWorkflow_0'][0])
-    {
-        list($response) = $this->getPublicWorkflow_0WithHttpInfo($workflow_id, $hostIndex, $variables, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation getPublicWorkflow_0WithHttpInfo
-     *
-     * Read the published Workflow of an embed
-     *
-     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
-     * if needed, use the 'variables' parameter to pass variables to the host.
-     * URL: https://api.widgetic.com
-     *
-     * @param  string $workflow_id (required)
-     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
-     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicWorkflow_0'] to see the possible values for this operation
-     *
-     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\GetPublicWorkflow200Response|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure, HTTP status code, HTTP response headers (array of strings)
-     */
-    public function getPublicWorkflow_0WithHttpInfo($workflow_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicWorkflow_0'][0])
-    {
-        $request = $this->getPublicWorkflow_0Request($workflow_id, $hostIndex, $variables, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 200:
-                    if ('\WidgeticApi\Model\GetPublicWorkflow200Response' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\GetPublicWorkflow200Response' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\GetPublicWorkflow200Response', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 400:
-                    if ('\WidgeticApi\Model\PublicEmbedFailure' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\PublicEmbedFailure' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\PublicEmbedFailure', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 404:
-                    if ('\WidgeticApi\Model\PublicEmbedFailure' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\PublicEmbedFailure' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\PublicEmbedFailure', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 429:
-                    if ('\WidgeticApi\Model\PublicEmbedFailure' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\PublicEmbedFailure' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\PublicEmbedFailure', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 503:
-                    if ('\WidgeticApi\Model\PublicEmbedFailure' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\WidgeticApi\Model\PublicEmbedFailure' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\PublicEmbedFailure', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-            }
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            $returnType = '\WidgeticApi\Model\GetPublicWorkflow200Response';
-            if ($returnType === '\SplFileObject') {
-                $content = $response->getBody(); //stream goes to serializer
-            } else {
-                $content = (string) $response->getBody();
-                if ($returnType !== 'string') {
-                    try {
-                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                    } catch (\JsonException $exception) {
-                        throw new ApiException(
-                            sprintf(
-                                'Error JSON decoding server response (%s)',
-                                $request->getUri()
-                            ),
-                            $statusCode,
-                            $response->getHeaders(),
-                            $content
-                        );
-                    }
-                }
-            }
-
-            return [
-                ObjectSerializer::deserialize($content, $returnType, []),
-                $response->getStatusCode(),
-                $response->getHeaders()
-            ];
-
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\GetPublicWorkflow200Response',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 400:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\PublicEmbedFailure',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 404:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\PublicEmbedFailure',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 429:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\PublicEmbedFailure',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 503:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\WidgeticApi\Model\PublicEmbedFailure',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-            }
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation getPublicWorkflow_0Async
-     *
-     * Read the published Workflow of an embed
-     *
-     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
-     * if needed, use the 'variables' parameter to pass variables to the host.
-     * URL: https://api.widgetic.com
-     *
-     * @param  string $workflow_id (required)
-     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
-     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicWorkflow_0'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function getPublicWorkflow_0Async($workflow_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicWorkflow_0'][0])
-    {
-        return $this->getPublicWorkflow_0AsyncWithHttpInfo($workflow_id, $hostIndex, $variables, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation getPublicWorkflow_0AsyncWithHttpInfo
-     *
-     * Read the published Workflow of an embed
-     *
-     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
-     * if needed, use the 'variables' parameter to pass variables to the host.
-     * URL: https://api.widgetic.com
-     *
-     * @param  string $workflow_id (required)
-     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
-     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicWorkflow_0'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function getPublicWorkflow_0AsyncWithHttpInfo($workflow_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicWorkflow_0'][0])
-    {
-        $returnType = '\WidgeticApi\Model\GetPublicWorkflow200Response';
-        $request = $this->getPublicWorkflow_0Request($workflow_id, $hostIndex, $variables, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'getPublicWorkflow_0'
-     *
-    * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
-    * if needed, use the 'variables' parameter to pass variables to the host.
-     * URL: https://api.widgetic.com
-     *
-     * @param  string $workflow_id (required)
-     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
-     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPublicWorkflow_0'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function getPublicWorkflow_0Request($workflow_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPublicWorkflow_0'][0])
-    {
-
-        // verify the required parameter 'workflow_id' is set
-        if ($workflow_id === null || (is_array($workflow_id) && count($workflow_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $workflow_id when calling getPublicWorkflow_0'
-            );
-        }
-
-
-        $resourcePath = '/embed/workflows/{workflowId}';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-
-        // path params
-        if ($workflow_id !== null) {
-            $resourcePath = str_replace(
-                '{' . 'workflowId' . '}',
-                ObjectSerializer::toPathValue($workflow_id),
-                $resourcePath
-            );
-        }
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        # Preserve the original behavior of server indexing.
-        if ($hostIndex === null) {
-            $hostIndex = $this->hostIndex;
-        }
-
-        $hostSettings = $this->getHostSettingsForgetPublicWorkflow_0();
-
-        if ($hostIndex < 0 || $hostIndex >= count($hostSettings)) {
-            throw new \InvalidArgumentException("Invalid index {$hostIndex} when selecting the host. Must be less than ".count($hostSettings));
-        }
-        $operationHost = Configuration::getHostString($hostSettings, $hostIndex, $variables);
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Returns an array of host settings for Operation getPublicWorkflow_0
-     *
-     * @return array an array of host settings
-     */
-    protected function getHostSettingsForgetPublicWorkflow_0(): array
-    {
-        return [
-            [
-                "url" => "https://api.widgetic.com",
-                "description" => "The public embed routes are served at the root of the API host, not under /v1.",
-            ]
-        ];
-    }
-
-    /**
-     * Operation postPublicCompositionEmbedStatus_0
+     * Operation postPublicCompositionEmbedStatus
      *
      * Batch-check whether compositions are currently served for embed
      *
@@ -4167,20 +4639,20 @@ class PublicEmbedApi
      * @param  \WidgeticApi\Model\PostPublicCompositionEmbedStatusRequest $post_public_composition_embed_status_request post_public_composition_embed_status_request (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postPublicCompositionEmbedStatus_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postPublicCompositionEmbedStatus'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\PostPublicCompositionEmbedStatus200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\PublicEmbedFailure
      */
-    public function postPublicCompositionEmbedStatus_0($post_public_composition_embed_status_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postPublicCompositionEmbedStatus_0'][0])
+    public function postPublicCompositionEmbedStatus($post_public_composition_embed_status_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postPublicCompositionEmbedStatus'][0])
     {
-        list($response) = $this->postPublicCompositionEmbedStatus_0WithHttpInfo($post_public_composition_embed_status_request, $hostIndex, $variables, $contentType);
+        list($response) = $this->postPublicCompositionEmbedStatusWithHttpInfo($post_public_composition_embed_status_request, $hostIndex, $variables, $contentType);
         return $response;
     }
 
     /**
-     * Operation postPublicCompositionEmbedStatus_0WithHttpInfo
+     * Operation postPublicCompositionEmbedStatusWithHttpInfo
      *
      * Batch-check whether compositions are currently served for embed
      *
@@ -4191,15 +4663,15 @@ class PublicEmbedApi
      * @param  \WidgeticApi\Model\PostPublicCompositionEmbedStatusRequest $post_public_composition_embed_status_request (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postPublicCompositionEmbedStatus_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postPublicCompositionEmbedStatus'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\PostPublicCompositionEmbedStatus200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\PublicEmbedFailure, HTTP status code, HTTP response headers (array of strings)
      */
-    public function postPublicCompositionEmbedStatus_0WithHttpInfo($post_public_composition_embed_status_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postPublicCompositionEmbedStatus_0'][0])
+    public function postPublicCompositionEmbedStatusWithHttpInfo($post_public_composition_embed_status_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postPublicCompositionEmbedStatus'][0])
     {
-        $request = $this->postPublicCompositionEmbedStatus_0Request($post_public_composition_embed_status_request, $hostIndex, $variables, $contentType);
+        $request = $this->postPublicCompositionEmbedStatusRequest($post_public_composition_embed_status_request, $hostIndex, $variables, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4381,7 +4853,7 @@ class PublicEmbedApi
     }
 
     /**
-     * Operation postPublicCompositionEmbedStatus_0Async
+     * Operation postPublicCompositionEmbedStatusAsync
      *
      * Batch-check whether compositions are currently served for embed
      *
@@ -4392,14 +4864,14 @@ class PublicEmbedApi
      * @param  \WidgeticApi\Model\PostPublicCompositionEmbedStatusRequest $post_public_composition_embed_status_request (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postPublicCompositionEmbedStatus_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postPublicCompositionEmbedStatus'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function postPublicCompositionEmbedStatus_0Async($post_public_composition_embed_status_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postPublicCompositionEmbedStatus_0'][0])
+    public function postPublicCompositionEmbedStatusAsync($post_public_composition_embed_status_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postPublicCompositionEmbedStatus'][0])
     {
-        return $this->postPublicCompositionEmbedStatus_0AsyncWithHttpInfo($post_public_composition_embed_status_request, $hostIndex, $variables, $contentType)
+        return $this->postPublicCompositionEmbedStatusAsyncWithHttpInfo($post_public_composition_embed_status_request, $hostIndex, $variables, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4408,7 +4880,7 @@ class PublicEmbedApi
     }
 
     /**
-     * Operation postPublicCompositionEmbedStatus_0AsyncWithHttpInfo
+     * Operation postPublicCompositionEmbedStatusAsyncWithHttpInfo
      *
      * Batch-check whether compositions are currently served for embed
      *
@@ -4419,15 +4891,15 @@ class PublicEmbedApi
      * @param  \WidgeticApi\Model\PostPublicCompositionEmbedStatusRequest $post_public_composition_embed_status_request (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postPublicCompositionEmbedStatus_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postPublicCompositionEmbedStatus'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function postPublicCompositionEmbedStatus_0AsyncWithHttpInfo($post_public_composition_embed_status_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postPublicCompositionEmbedStatus_0'][0])
+    public function postPublicCompositionEmbedStatusAsyncWithHttpInfo($post_public_composition_embed_status_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postPublicCompositionEmbedStatus'][0])
     {
         $returnType = '\WidgeticApi\Model\PostPublicCompositionEmbedStatus200Response';
-        $request = $this->postPublicCompositionEmbedStatus_0Request($post_public_composition_embed_status_request, $hostIndex, $variables, $contentType);
+        $request = $this->postPublicCompositionEmbedStatusRequest($post_public_composition_embed_status_request, $hostIndex, $variables, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4466,7 +4938,7 @@ class PublicEmbedApi
     }
 
     /**
-     * Create request for operation 'postPublicCompositionEmbedStatus_0'
+     * Create request for operation 'postPublicCompositionEmbedStatus'
      *
     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
     * if needed, use the 'variables' parameter to pass variables to the host.
@@ -4475,18 +4947,18 @@ class PublicEmbedApi
      * @param  \WidgeticApi\Model\PostPublicCompositionEmbedStatusRequest $post_public_composition_embed_status_request (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postPublicCompositionEmbedStatus_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postPublicCompositionEmbedStatus'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function postPublicCompositionEmbedStatus_0Request($post_public_composition_embed_status_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postPublicCompositionEmbedStatus_0'][0])
+    public function postPublicCompositionEmbedStatusRequest($post_public_composition_embed_status_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postPublicCompositionEmbedStatus'][0])
     {
 
         // verify the required parameter 'post_public_composition_embed_status_request' is set
         if ($post_public_composition_embed_status_request === null || (is_array($post_public_composition_embed_status_request) && count($post_public_composition_embed_status_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $post_public_composition_embed_status_request when calling postPublicCompositionEmbedStatus_0'
+                'Missing the required parameter $post_public_composition_embed_status_request when calling postPublicCompositionEmbedStatus'
             );
         }
 
@@ -4557,7 +5029,7 @@ class PublicEmbedApi
             $hostIndex = $this->hostIndex;
         }
 
-        $hostSettings = $this->getHostSettingsForpostPublicCompositionEmbedStatus_0();
+        $hostSettings = $this->getHostSettingsForpostPublicCompositionEmbedStatus();
 
         if ($hostIndex < 0 || $hostIndex >= count($hostSettings)) {
             throw new \InvalidArgumentException("Invalid index {$hostIndex} when selecting the host. Must be less than ".count($hostSettings));
@@ -4573,11 +5045,11 @@ class PublicEmbedApi
     }
 
     /**
-     * Returns an array of host settings for Operation postPublicCompositionEmbedStatus_0
+     * Returns an array of host settings for Operation postPublicCompositionEmbedStatus
      *
      * @return array an array of host settings
      */
-    protected function getHostSettingsForpostPublicCompositionEmbedStatus_0(): array
+    protected function getHostSettingsForpostPublicCompositionEmbedStatus(): array
     {
         return [
             [
@@ -4588,7 +5060,7 @@ class PublicEmbedApi
     }
 
     /**
-     * Operation reportPublicWorkflowEvents_0
+     * Operation reportPublicWorkflowEvents
      *
      * Report what visitors did in a Workflow, as counts
      *
@@ -4600,20 +5072,20 @@ class PublicEmbedApi
      * @param  \WidgeticApi\Model\PublicWorkflowEventsRequest $public_workflow_events_request public_workflow_events_request (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['reportPublicWorkflowEvents_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['reportPublicWorkflowEvents'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\ReportPublicWorkflowEvents200Response|\WidgeticApi\Model\ReportPublicWorkflowEvents200Response|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure
      */
-    public function reportPublicWorkflowEvents_0($workflow_id, $public_workflow_events_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['reportPublicWorkflowEvents_0'][0])
+    public function reportPublicWorkflowEvents($workflow_id, $public_workflow_events_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['reportPublicWorkflowEvents'][0])
     {
-        list($response) = $this->reportPublicWorkflowEvents_0WithHttpInfo($workflow_id, $public_workflow_events_request, $hostIndex, $variables, $contentType);
+        list($response) = $this->reportPublicWorkflowEventsWithHttpInfo($workflow_id, $public_workflow_events_request, $hostIndex, $variables, $contentType);
         return $response;
     }
 
     /**
-     * Operation reportPublicWorkflowEvents_0WithHttpInfo
+     * Operation reportPublicWorkflowEventsWithHttpInfo
      *
      * Report what visitors did in a Workflow, as counts
      *
@@ -4625,15 +5097,15 @@ class PublicEmbedApi
      * @param  \WidgeticApi\Model\PublicWorkflowEventsRequest $public_workflow_events_request (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['reportPublicWorkflowEvents_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['reportPublicWorkflowEvents'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\ReportPublicWorkflowEvents200Response|\WidgeticApi\Model\ReportPublicWorkflowEvents200Response|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicEmbedFailure, HTTP status code, HTTP response headers (array of strings)
      */
-    public function reportPublicWorkflowEvents_0WithHttpInfo($workflow_id, $public_workflow_events_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['reportPublicWorkflowEvents_0'][0])
+    public function reportPublicWorkflowEventsWithHttpInfo($workflow_id, $public_workflow_events_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['reportPublicWorkflowEvents'][0])
     {
-        $request = $this->reportPublicWorkflowEvents_0Request($workflow_id, $public_workflow_events_request, $hostIndex, $variables, $contentType);
+        $request = $this->reportPublicWorkflowEventsRequest($workflow_id, $public_workflow_events_request, $hostIndex, $variables, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5025,7 +5497,7 @@ class PublicEmbedApi
     }
 
     /**
-     * Operation reportPublicWorkflowEvents_0Async
+     * Operation reportPublicWorkflowEventsAsync
      *
      * Report what visitors did in a Workflow, as counts
      *
@@ -5037,14 +5509,14 @@ class PublicEmbedApi
      * @param  \WidgeticApi\Model\PublicWorkflowEventsRequest $public_workflow_events_request (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['reportPublicWorkflowEvents_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['reportPublicWorkflowEvents'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function reportPublicWorkflowEvents_0Async($workflow_id, $public_workflow_events_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['reportPublicWorkflowEvents_0'][0])
+    public function reportPublicWorkflowEventsAsync($workflow_id, $public_workflow_events_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['reportPublicWorkflowEvents'][0])
     {
-        return $this->reportPublicWorkflowEvents_0AsyncWithHttpInfo($workflow_id, $public_workflow_events_request, $hostIndex, $variables, $contentType)
+        return $this->reportPublicWorkflowEventsAsyncWithHttpInfo($workflow_id, $public_workflow_events_request, $hostIndex, $variables, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5053,7 +5525,7 @@ class PublicEmbedApi
     }
 
     /**
-     * Operation reportPublicWorkflowEvents_0AsyncWithHttpInfo
+     * Operation reportPublicWorkflowEventsAsyncWithHttpInfo
      *
      * Report what visitors did in a Workflow, as counts
      *
@@ -5065,15 +5537,15 @@ class PublicEmbedApi
      * @param  \WidgeticApi\Model\PublicWorkflowEventsRequest $public_workflow_events_request (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['reportPublicWorkflowEvents_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['reportPublicWorkflowEvents'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function reportPublicWorkflowEvents_0AsyncWithHttpInfo($workflow_id, $public_workflow_events_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['reportPublicWorkflowEvents_0'][0])
+    public function reportPublicWorkflowEventsAsyncWithHttpInfo($workflow_id, $public_workflow_events_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['reportPublicWorkflowEvents'][0])
     {
         $returnType = '\WidgeticApi\Model\ReportPublicWorkflowEvents200Response';
-        $request = $this->reportPublicWorkflowEvents_0Request($workflow_id, $public_workflow_events_request, $hostIndex, $variables, $contentType);
+        $request = $this->reportPublicWorkflowEventsRequest($workflow_id, $public_workflow_events_request, $hostIndex, $variables, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5112,7 +5584,7 @@ class PublicEmbedApi
     }
 
     /**
-     * Create request for operation 'reportPublicWorkflowEvents_0'
+     * Create request for operation 'reportPublicWorkflowEvents'
      *
     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
     * if needed, use the 'variables' parameter to pass variables to the host.
@@ -5122,25 +5594,25 @@ class PublicEmbedApi
      * @param  \WidgeticApi\Model\PublicWorkflowEventsRequest $public_workflow_events_request (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['reportPublicWorkflowEvents_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['reportPublicWorkflowEvents'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function reportPublicWorkflowEvents_0Request($workflow_id, $public_workflow_events_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['reportPublicWorkflowEvents_0'][0])
+    public function reportPublicWorkflowEventsRequest($workflow_id, $public_workflow_events_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['reportPublicWorkflowEvents'][0])
     {
 
         // verify the required parameter 'workflow_id' is set
         if ($workflow_id === null || (is_array($workflow_id) && count($workflow_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $workflow_id when calling reportPublicWorkflowEvents_0'
+                'Missing the required parameter $workflow_id when calling reportPublicWorkflowEvents'
             );
         }
 
         // verify the required parameter 'public_workflow_events_request' is set
         if ($public_workflow_events_request === null || (is_array($public_workflow_events_request) && count($public_workflow_events_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $public_workflow_events_request when calling reportPublicWorkflowEvents_0'
+                'Missing the required parameter $public_workflow_events_request when calling reportPublicWorkflowEvents'
             );
         }
 
@@ -5219,7 +5691,7 @@ class PublicEmbedApi
             $hostIndex = $this->hostIndex;
         }
 
-        $hostSettings = $this->getHostSettingsForreportPublicWorkflowEvents_0();
+        $hostSettings = $this->getHostSettingsForreportPublicWorkflowEvents();
 
         if ($hostIndex < 0 || $hostIndex >= count($hostSettings)) {
             throw new \InvalidArgumentException("Invalid index {$hostIndex} when selecting the host. Must be less than ".count($hostSettings));
@@ -5235,11 +5707,11 @@ class PublicEmbedApi
     }
 
     /**
-     * Returns an array of host settings for Operation reportPublicWorkflowEvents_0
+     * Returns an array of host settings for Operation reportPublicWorkflowEvents
      *
      * @return array an array of host settings
      */
-    protected function getHostSettingsForreportPublicWorkflowEvents_0(): array
+    protected function getHostSettingsForreportPublicWorkflowEvents(): array
     {
         return [
             [
@@ -5250,7 +5722,7 @@ class PublicEmbedApi
     }
 
     /**
-     * Operation uploadPublicCompositionAdapterFile_0
+     * Operation uploadPublicCompositionAdapterFile
      *
      * Send the file a visitor chose through the upload adapter of a published widget
      *
@@ -5263,20 +5735,20 @@ class PublicEmbedApi
      * @param  \SplFileObject $body body (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadPublicCompositionAdapterFile_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadPublicCompositionAdapterFile'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\PublicAdapterFileResult|\WidgeticApi\Model\PublicAdapterCallError|\WidgeticApi\Model\PublicAdapterCallError|\WidgeticApi\Model\PublicAdapterCallError|\WidgeticApi\Model\PublicAdapterCallError|\WidgeticApi\Model\PublicAdapterCallError|\WidgeticApi\Model\PublicAdapterCallError|\WidgeticApi\Model\PublicAdapterCallError|\WidgeticApi\Model\PublicAdapterCallError|\WidgeticApi\Model\PublicAdapterCallError|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicAdapterCallError|\WidgeticApi\Model\PublicAdapterCallError
      */
-    public function uploadPublicCompositionAdapterFile_0($composition_id, $ticket, $body, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['uploadPublicCompositionAdapterFile_0'][0])
+    public function uploadPublicCompositionAdapterFile($composition_id, $ticket, $body, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['uploadPublicCompositionAdapterFile'][0])
     {
-        list($response) = $this->uploadPublicCompositionAdapterFile_0WithHttpInfo($composition_id, $ticket, $body, $hostIndex, $variables, $contentType);
+        list($response) = $this->uploadPublicCompositionAdapterFileWithHttpInfo($composition_id, $ticket, $body, $hostIndex, $variables, $contentType);
         return $response;
     }
 
     /**
-     * Operation uploadPublicCompositionAdapterFile_0WithHttpInfo
+     * Operation uploadPublicCompositionAdapterFileWithHttpInfo
      *
      * Send the file a visitor chose through the upload adapter of a published widget
      *
@@ -5289,15 +5761,15 @@ class PublicEmbedApi
      * @param  \SplFileObject $body (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadPublicCompositionAdapterFile_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadPublicCompositionAdapterFile'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\PublicAdapterFileResult|\WidgeticApi\Model\PublicAdapterCallError|\WidgeticApi\Model\PublicAdapterCallError|\WidgeticApi\Model\PublicAdapterCallError|\WidgeticApi\Model\PublicAdapterCallError|\WidgeticApi\Model\PublicAdapterCallError|\WidgeticApi\Model\PublicAdapterCallError|\WidgeticApi\Model\PublicAdapterCallError|\WidgeticApi\Model\PublicAdapterCallError|\WidgeticApi\Model\PublicAdapterCallError|\WidgeticApi\Model\PublicEmbedFailure|\WidgeticApi\Model\PublicAdapterCallError|\WidgeticApi\Model\PublicAdapterCallError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function uploadPublicCompositionAdapterFile_0WithHttpInfo($composition_id, $ticket, $body, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['uploadPublicCompositionAdapterFile_0'][0])
+    public function uploadPublicCompositionAdapterFileWithHttpInfo($composition_id, $ticket, $body, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['uploadPublicCompositionAdapterFile'][0])
     {
-        $request = $this->uploadPublicCompositionAdapterFile_0Request($composition_id, $ticket, $body, $hostIndex, $variables, $contentType);
+        $request = $this->uploadPublicCompositionAdapterFileRequest($composition_id, $ticket, $body, $hostIndex, $variables, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5829,7 +6301,7 @@ class PublicEmbedApi
     }
 
     /**
-     * Operation uploadPublicCompositionAdapterFile_0Async
+     * Operation uploadPublicCompositionAdapterFileAsync
      *
      * Send the file a visitor chose through the upload adapter of a published widget
      *
@@ -5842,14 +6314,14 @@ class PublicEmbedApi
      * @param  \SplFileObject $body (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadPublicCompositionAdapterFile_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadPublicCompositionAdapterFile'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function uploadPublicCompositionAdapterFile_0Async($composition_id, $ticket, $body, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['uploadPublicCompositionAdapterFile_0'][0])
+    public function uploadPublicCompositionAdapterFileAsync($composition_id, $ticket, $body, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['uploadPublicCompositionAdapterFile'][0])
     {
-        return $this->uploadPublicCompositionAdapterFile_0AsyncWithHttpInfo($composition_id, $ticket, $body, $hostIndex, $variables, $contentType)
+        return $this->uploadPublicCompositionAdapterFileAsyncWithHttpInfo($composition_id, $ticket, $body, $hostIndex, $variables, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5858,7 +6330,7 @@ class PublicEmbedApi
     }
 
     /**
-     * Operation uploadPublicCompositionAdapterFile_0AsyncWithHttpInfo
+     * Operation uploadPublicCompositionAdapterFileAsyncWithHttpInfo
      *
      * Send the file a visitor chose through the upload adapter of a published widget
      *
@@ -5871,15 +6343,15 @@ class PublicEmbedApi
      * @param  \SplFileObject $body (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadPublicCompositionAdapterFile_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadPublicCompositionAdapterFile'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function uploadPublicCompositionAdapterFile_0AsyncWithHttpInfo($composition_id, $ticket, $body, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['uploadPublicCompositionAdapterFile_0'][0])
+    public function uploadPublicCompositionAdapterFileAsyncWithHttpInfo($composition_id, $ticket, $body, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['uploadPublicCompositionAdapterFile'][0])
     {
         $returnType = '\WidgeticApi\Model\PublicAdapterFileResult';
-        $request = $this->uploadPublicCompositionAdapterFile_0Request($composition_id, $ticket, $body, $hostIndex, $variables, $contentType);
+        $request = $this->uploadPublicCompositionAdapterFileRequest($composition_id, $ticket, $body, $hostIndex, $variables, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5918,7 +6390,7 @@ class PublicEmbedApi
     }
 
     /**
-     * Create request for operation 'uploadPublicCompositionAdapterFile_0'
+     * Create request for operation 'uploadPublicCompositionAdapterFile'
      *
     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
     * if needed, use the 'variables' parameter to pass variables to the host.
@@ -5929,41 +6401,41 @@ class PublicEmbedApi
      * @param  \SplFileObject $body (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadPublicCompositionAdapterFile_0'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadPublicCompositionAdapterFile'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function uploadPublicCompositionAdapterFile_0Request($composition_id, $ticket, $body, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['uploadPublicCompositionAdapterFile_0'][0])
+    public function uploadPublicCompositionAdapterFileRequest($composition_id, $ticket, $body, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['uploadPublicCompositionAdapterFile'][0])
     {
 
         // verify the required parameter 'composition_id' is set
         if ($composition_id === null || (is_array($composition_id) && count($composition_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $composition_id when calling uploadPublicCompositionAdapterFile_0'
+                'Missing the required parameter $composition_id when calling uploadPublicCompositionAdapterFile'
             );
         }
 
         // verify the required parameter 'ticket' is set
         if ($ticket === null || (is_array($ticket) && count($ticket) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $ticket when calling uploadPublicCompositionAdapterFile_0'
+                'Missing the required parameter $ticket when calling uploadPublicCompositionAdapterFile'
             );
         }
         if (strlen($ticket) > 128) {
-            throw new \InvalidArgumentException('invalid length for "$ticket" when calling PublicEmbedApi.uploadPublicCompositionAdapterFile_0, must be smaller than or equal to 128.');
+            throw new \InvalidArgumentException('invalid length for "$ticket" when calling PublicEmbedApi.uploadPublicCompositionAdapterFile, must be smaller than or equal to 128.');
         }
         if (strlen($ticket) < 20) {
-            throw new \InvalidArgumentException('invalid length for "$ticket" when calling PublicEmbedApi.uploadPublicCompositionAdapterFile_0, must be bigger than or equal to 20.');
+            throw new \InvalidArgumentException('invalid length for "$ticket" when calling PublicEmbedApi.uploadPublicCompositionAdapterFile, must be bigger than or equal to 20.');
         }
         if (!preg_match("/^[A-Za-z0-9_-]{20,128}$/", $ticket)) {
-            throw new \InvalidArgumentException("invalid value for \"ticket\" when calling PublicEmbedApi.uploadPublicCompositionAdapterFile_0, must conform to the pattern /^[A-Za-z0-9_-]{20,128}$/.");
+            throw new \InvalidArgumentException("invalid value for \"ticket\" when calling PublicEmbedApi.uploadPublicCompositionAdapterFile, must conform to the pattern /^[A-Za-z0-9_-]{20,128}$/.");
         }
         
         // verify the required parameter 'body' is set
         if ($body === null || (is_array($body) && count($body) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $body when calling uploadPublicCompositionAdapterFile_0'
+                'Missing the required parameter $body when calling uploadPublicCompositionAdapterFile'
             );
         }
 
@@ -6050,7 +6522,7 @@ class PublicEmbedApi
             $hostIndex = $this->hostIndex;
         }
 
-        $hostSettings = $this->getHostSettingsForuploadPublicCompositionAdapterFile_0();
+        $hostSettings = $this->getHostSettingsForuploadPublicCompositionAdapterFile();
 
         if ($hostIndex < 0 || $hostIndex >= count($hostSettings)) {
             throw new \InvalidArgumentException("Invalid index {$hostIndex} when selecting the host. Must be less than ".count($hostSettings));
@@ -6066,11 +6538,11 @@ class PublicEmbedApi
     }
 
     /**
-     * Returns an array of host settings for Operation uploadPublicCompositionAdapterFile_0
+     * Returns an array of host settings for Operation uploadPublicCompositionAdapterFile
      *
      * @return array an array of host settings
      */
-    protected function getHostSettingsForuploadPublicCompositionAdapterFile_0(): array
+    protected function getHostSettingsForuploadPublicCompositionAdapterFile(): array
     {
         return [
             [

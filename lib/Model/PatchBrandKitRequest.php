@@ -60,6 +60,7 @@ class PatchBrandKitRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     protected static $openAPITypes = [
         'colors' => '\WidgeticApi\Model\BrandColor[]',
         'fonts' => '\WidgeticApi\Model\PatchBrandKitRequestFonts',
+        'text_styles' => '\WidgeticApi\Model\BrandTextStyle[]',
         'spacing' => '\WidgeticApi\Model\PatchBrandKitRequestSpacing',
         'corner_radius' => 'int',
         'instructions' => 'string',
@@ -76,6 +77,7 @@ class PatchBrandKitRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     protected static $openAPIFormats = [
         'colors' => null,
         'fonts' => null,
+        'text_styles' => null,
         'spacing' => null,
         'corner_radius' => null,
         'instructions' => null,
@@ -90,6 +92,7 @@ class PatchBrandKitRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     protected static array $openAPINullables = [
         'colors' => false,
         'fonts' => false,
+        'text_styles' => false,
         'spacing' => false,
         'corner_radius' => false,
         'instructions' => false,
@@ -184,6 +187,7 @@ class PatchBrandKitRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     protected static $attributeMap = [
         'colors' => 'colors',
         'fonts' => 'fonts',
+        'text_styles' => 'textStyles',
         'spacing' => 'spacing',
         'corner_radius' => 'cornerRadius',
         'instructions' => 'instructions',
@@ -198,6 +202,7 @@ class PatchBrandKitRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     protected static $setters = [
         'colors' => 'setColors',
         'fonts' => 'setFonts',
+        'text_styles' => 'setTextStyles',
         'spacing' => 'setSpacing',
         'corner_radius' => 'setCornerRadius',
         'instructions' => 'setInstructions',
@@ -212,6 +217,7 @@ class PatchBrandKitRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     protected static $getters = [
         'colors' => 'getColors',
         'fonts' => 'getFonts',
+        'text_styles' => 'getTextStyles',
         'spacing' => 'getSpacing',
         'corner_radius' => 'getCornerRadius',
         'instructions' => 'getInstructions',
@@ -277,6 +283,7 @@ class PatchBrandKitRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     {
         $this->setIfExists('colors', $data ?? [], null);
         $this->setIfExists('fonts', $data ?? [], null);
+        $this->setIfExists('text_styles', $data ?? [], null);
         $this->setIfExists('spacing', $data ?? [], null);
         $this->setIfExists('corner_radius', $data ?? [], null);
         $this->setIfExists('instructions', $data ?? [], null);
@@ -314,8 +321,12 @@ class PatchBrandKitRequest implements ModelInterface, ArrayAccess, \JsonSerializ
             $invalidProperties[] = "invalid value for 'colors', number of items must be less than or equal to 24.";
         }
 
-        if (!is_null($this->container['corner_radius']) && ($this->container['corner_radius'] > 64)) {
-            $invalidProperties[] = "invalid value for 'corner_radius', must be smaller than or equal to 64.";
+        if (!is_null($this->container['text_styles']) && (count($this->container['text_styles']) > 12)) {
+            $invalidProperties[] = "invalid value for 'text_styles', number of items must be less than or equal to 12.";
+        }
+
+        if (!is_null($this->container['corner_radius']) && ($this->container['corner_radius'] > 40)) {
+            $invalidProperties[] = "invalid value for 'corner_radius', must be smaller than or equal to 40.";
         }
 
         if (!is_null($this->container['corner_radius']) && ($this->container['corner_radius'] < 0)) {
@@ -400,6 +411,37 @@ class PatchBrandKitRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     }
 
     /**
+     * Gets text_styles
+     *
+     * @return \WidgeticApi\Model\BrandTextStyle[]|null
+     */
+    public function getTextStyles()
+    {
+        return $this->container['text_styles'];
+    }
+
+    /**
+     * Sets text_styles
+     *
+     * @param \WidgeticApi\Model\BrandTextStyle[]|null $text_styles The whole list of text styles (it replaces the saved list). An empty list removes them, and the fonts by role apply again. Left out, the saved text styles stay as they are.
+     *
+     * @return self
+     */
+    public function setTextStyles($text_styles)
+    {
+        if (is_null($text_styles)) {
+            throw new \InvalidArgumentException('non-nullable text_styles cannot be null');
+        }
+
+        if ((count($text_styles) > 12)) {
+            throw new \InvalidArgumentException('invalid value for $text_styles when calling PatchBrandKitRequest., number of items must be less than or equal to 12.');
+        }
+        $this->container['text_styles'] = $text_styles;
+
+        return $this;
+    }
+
+    /**
      * Gets spacing
      *
      * @return \WidgeticApi\Model\PatchBrandKitRequestSpacing|null
@@ -449,8 +491,8 @@ class PatchBrandKitRequest implements ModelInterface, ArrayAccess, \JsonSerializ
             throw new \InvalidArgumentException('non-nullable corner_radius cannot be null');
         }
 
-        if (($corner_radius > 64)) {
-            throw new \InvalidArgumentException('invalid value for $corner_radius when calling PatchBrandKitRequest., must be smaller than or equal to 64.');
+        if (($corner_radius > 40)) {
+            throw new \InvalidArgumentException('invalid value for $corner_radius when calling PatchBrandKitRequest., must be smaller than or equal to 40.');
         }
         if (($corner_radius < 0)) {
             throw new \InvalidArgumentException('invalid value for $corner_radius when calling PatchBrandKitRequest., must be bigger than or equal to 0.');

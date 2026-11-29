@@ -62,6 +62,7 @@ class EditorSession implements ModelInterface, ArrayAccess, \JsonSerializable
         'session_id' => 'string',
         'managed_user_id' => 'string',
         'managed_user_external_id' => 'string',
+        'workspace_id' => 'string',
         'surfaces' => 'string[]',
         'allowed_origin' => 'string',
         'max_credits' => 'int',
@@ -81,6 +82,7 @@ class EditorSession implements ModelInterface, ArrayAccess, \JsonSerializable
         'session_id' => 'uuid',
         'managed_user_id' => 'uuid',
         'managed_user_external_id' => null,
+        'workspace_id' => 'uuid',
         'surfaces' => null,
         'allowed_origin' => null,
         'max_credits' => null,
@@ -98,6 +100,7 @@ class EditorSession implements ModelInterface, ArrayAccess, \JsonSerializable
         'session_id' => false,
         'managed_user_id' => false,
         'managed_user_external_id' => false,
+        'workspace_id' => true,
         'surfaces' => false,
         'allowed_origin' => true,
         'max_credits' => true,
@@ -195,6 +198,7 @@ class EditorSession implements ModelInterface, ArrayAccess, \JsonSerializable
         'session_id' => 'sessionId',
         'managed_user_id' => 'managedUserId',
         'managed_user_external_id' => 'managedUserExternalId',
+        'workspace_id' => 'workspaceId',
         'surfaces' => 'surfaces',
         'allowed_origin' => 'allowedOrigin',
         'max_credits' => 'maxCredits',
@@ -212,6 +216,7 @@ class EditorSession implements ModelInterface, ArrayAccess, \JsonSerializable
         'session_id' => 'setSessionId',
         'managed_user_id' => 'setManagedUserId',
         'managed_user_external_id' => 'setManagedUserExternalId',
+        'workspace_id' => 'setWorkspaceId',
         'surfaces' => 'setSurfaces',
         'allowed_origin' => 'setAllowedOrigin',
         'max_credits' => 'setMaxCredits',
@@ -229,6 +234,7 @@ class EditorSession implements ModelInterface, ArrayAccess, \JsonSerializable
         'session_id' => 'getSessionId',
         'managed_user_id' => 'getManagedUserId',
         'managed_user_external_id' => 'getManagedUserExternalId',
+        'workspace_id' => 'getWorkspaceId',
         'surfaces' => 'getSurfaces',
         'allowed_origin' => 'getAllowedOrigin',
         'max_credits' => 'getMaxCredits',
@@ -316,6 +322,7 @@ class EditorSession implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('session_id', $data ?? [], null);
         $this->setIfExists('managed_user_id', $data ?? [], null);
         $this->setIfExists('managed_user_external_id', $data ?? [], null);
+        $this->setIfExists('workspace_id', $data ?? [], null);
         $this->setIfExists('surfaces', $data ?? [], null);
         $this->setIfExists('allowed_origin', $data ?? [], null);
         $this->setIfExists('max_credits', $data ?? [], null);
@@ -361,6 +368,9 @@ class EditorSession implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['managed_user_external_id'] === null) {
             $invalidProperties[] = "'managed_user_external_id' can't be null";
+        }
+        if ($this->container['workspace_id'] === null) {
+            $invalidProperties[] = "'workspace_id' can't be null";
         }
         if ($this->container['surfaces'] === null) {
             $invalidProperties[] = "'surfaces' can't be null";
@@ -490,6 +500,40 @@ class EditorSession implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable managed_user_external_id cannot be null');
         }
         $this->container['managed_user_external_id'] = $managed_user_external_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets workspace_id
+     *
+     * @return string
+     */
+    public function getWorkspaceId()
+    {
+        return $this->container['workspace_id'];
+    }
+
+    /**
+     * Sets workspace_id
+     *
+     * @param string $workspace_id The workspace this user's content is filed in: your partner workspace, the one made with your partner account (your customers have no workspace of their own). The `workflows` surface names it in every path (`/workspaces/{workspaceId}/workflows`), and the Workflows editor takes it as its `workspaceId`. Any other workspace, your teams included, is refused. Null only when your account has no partner workspace.
+     *
+     * @return self
+     */
+    public function setWorkspaceId($workspace_id)
+    {
+        if (is_null($workspace_id)) {
+            array_push($this->openAPINullablesSetToNull, 'workspace_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('workspace_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['workspace_id'] = $workspace_id;
 
         return $this;
     }

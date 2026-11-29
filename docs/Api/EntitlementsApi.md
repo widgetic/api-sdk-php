@@ -4,14 +4,14 @@ All URIs are relative to https://api.widgetic.com/v1, except if the operation de
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**getManagedUserEntitlements_0()**](EntitlementsApi.md#getManagedUserEntitlements_0) | **GET** /entitlements/managed-users/{managedUserId} | Get managed user entitlements |
-| [**getPartnerEntitlements_0()**](EntitlementsApi.md#getPartnerEntitlements_0) | **GET** /entitlements/partners/{partnerId} | Get partner entitlements |
+| [**getManagedUserEntitlements()**](EntitlementsApi.md#getManagedUserEntitlements) | **GET** /entitlements/managed-users/{managedUserId} | Get managed user entitlements |
+| [**getPartnerEntitlements()**](EntitlementsApi.md#getPartnerEntitlements) | **GET** /entitlements/partners/{partnerId} | Get partner entitlements |
 
 
-## `getManagedUserEntitlements_0()`
+## `getManagedUserEntitlements()`
 
 ```php
-getManagedUserEntitlements_0($managed_user_id, $include_expired, $feature, $source): \WidgeticApi\Model\GetManagedUserEntitlementsResponse
+getManagedUserEntitlements($managed_user_id, $include_expired, $feature, $source): \WidgeticApi\Model\GetManagedUserEntitlementsResponse
 ```
 
 Get managed user entitlements
@@ -41,10 +41,10 @@ $feature = 'feature_example'; // string | Filter by specific feature
 $source = 'source_example'; // string | Filter by entitlement source
 
 try {
-    $result = $apiInstance->getManagedUserEntitlements_0($managed_user_id, $include_expired, $feature, $source);
+    $result = $apiInstance->getManagedUserEntitlements($managed_user_id, $include_expired, $feature, $source);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling EntitlementsApi->getManagedUserEntitlements_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling EntitlementsApi->getManagedUserEntitlements: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -74,10 +74,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getPartnerEntitlements_0()`
+## `getPartnerEntitlements()`
 
 ```php
-getPartnerEntitlements_0($partner_id, $include_expired, $feature, $source): \WidgeticApi\Model\GetPartnerEntitlementsResponse
+getPartnerEntitlements($partner_id, $include_expired, $feature, $source): \WidgeticApi\Model\GetPartnerEntitlementsResponse
 ```
 
 Get partner entitlements
@@ -107,10 +107,10 @@ $feature = 'feature_example'; // string | Filter by specific feature
 $source = 'source_example'; // string | Filter by entitlement source
 
 try {
-    $result = $apiInstance->getPartnerEntitlements_0($partner_id, $include_expired, $feature, $source);
+    $result = $apiInstance->getPartnerEntitlements($partner_id, $include_expired, $feature, $source);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling EntitlementsApi->getPartnerEntitlements_0: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling EntitlementsApi->getPartnerEntitlements: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
