@@ -58,7 +58,6 @@ class Composition implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static $openAPITypes = [
         'id' => 'string',
-        'creator_id' => 'string',
         'widget_id' => 'string',
         'name' => 'string',
         'content' => 'object',
@@ -68,12 +67,9 @@ class Composition implements ModelInterface, ArrayAccess, \JsonSerializable
         'updated_at' => '\DateTime',
         'embed_settings' => 'object',
         'design' => 'object',
-        'database_id' => 'string',
         'project_id' => 'string',
         'managed_user_id' => 'string',
-        'direct' => 'bool',
-        'last_edited_by' => '\WidgeticApi\Model\CompositionLastEditedBy',
-        'last_edited_at' => '\DateTime'
+        'managed_user_external_id' => 'string'
     ];
 
     /**
@@ -85,7 +81,6 @@ class Composition implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static $openAPIFormats = [
         'id' => 'uuid',
-        'creator_id' => 'uuid',
         'widget_id' => 'uuid',
         'name' => null,
         'content' => null,
@@ -95,12 +90,9 @@ class Composition implements ModelInterface, ArrayAccess, \JsonSerializable
         'updated_at' => 'date-time',
         'embed_settings' => null,
         'design' => null,
-        'database_id' => 'uuid',
         'project_id' => 'uuid',
         'managed_user_id' => 'uuid',
-        'direct' => null,
-        'last_edited_by' => null,
-        'last_edited_at' => 'date-time'
+        'managed_user_external_id' => null
     ];
 
     /**
@@ -110,7 +102,6 @@ class Composition implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static array $openAPINullables = [
         'id' => false,
-        'creator_id' => false,
         'widget_id' => false,
         'name' => false,
         'content' => false,
@@ -120,12 +111,9 @@ class Composition implements ModelInterface, ArrayAccess, \JsonSerializable
         'updated_at' => false,
         'embed_settings' => false,
         'design' => false,
-        'database_id' => false,
         'project_id' => false,
         'managed_user_id' => true,
-        'direct' => true,
-        'last_edited_by' => true,
-        'last_edited_at' => true
+        'managed_user_external_id' => true
     ];
 
     /**
@@ -215,7 +203,6 @@ class Composition implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $attributeMap = [
         'id' => 'id',
-        'creator_id' => 'creatorId',
         'widget_id' => 'widgetId',
         'name' => 'name',
         'content' => 'content',
@@ -225,12 +212,9 @@ class Composition implements ModelInterface, ArrayAccess, \JsonSerializable
         'updated_at' => 'updatedAt',
         'embed_settings' => 'embedSettings',
         'design' => 'design',
-        'database_id' => 'databaseId',
         'project_id' => 'projectId',
         'managed_user_id' => 'managedUserId',
-        'direct' => 'direct',
-        'last_edited_by' => 'lastEditedBy',
-        'last_edited_at' => 'lastEditedAt'
+        'managed_user_external_id' => 'managedUserExternalId'
     ];
 
     /**
@@ -240,7 +224,6 @@ class Composition implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $setters = [
         'id' => 'setId',
-        'creator_id' => 'setCreatorId',
         'widget_id' => 'setWidgetId',
         'name' => 'setName',
         'content' => 'setContent',
@@ -250,12 +233,9 @@ class Composition implements ModelInterface, ArrayAccess, \JsonSerializable
         'updated_at' => 'setUpdatedAt',
         'embed_settings' => 'setEmbedSettings',
         'design' => 'setDesign',
-        'database_id' => 'setDatabaseId',
         'project_id' => 'setProjectId',
         'managed_user_id' => 'setManagedUserId',
-        'direct' => 'setDirect',
-        'last_edited_by' => 'setLastEditedBy',
-        'last_edited_at' => 'setLastEditedAt'
+        'managed_user_external_id' => 'setManagedUserExternalId'
     ];
 
     /**
@@ -265,7 +245,6 @@ class Composition implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $getters = [
         'id' => 'getId',
-        'creator_id' => 'getCreatorId',
         'widget_id' => 'getWidgetId',
         'name' => 'getName',
         'content' => 'getContent',
@@ -275,12 +254,9 @@ class Composition implements ModelInterface, ArrayAccess, \JsonSerializable
         'updated_at' => 'getUpdatedAt',
         'embed_settings' => 'getEmbedSettings',
         'design' => 'getDesign',
-        'database_id' => 'getDatabaseId',
         'project_id' => 'getProjectId',
         'managed_user_id' => 'getManagedUserId',
-        'direct' => 'getDirect',
-        'last_edited_by' => 'getLastEditedBy',
-        'last_edited_at' => 'getLastEditedAt'
+        'managed_user_external_id' => 'getManagedUserExternalId'
     ];
 
     /**
@@ -358,7 +334,6 @@ class Composition implements ModelInterface, ArrayAccess, \JsonSerializable
     public function __construct(array $data = null)
     {
         $this->setIfExists('id', $data ?? [], null);
-        $this->setIfExists('creator_id', $data ?? [], null);
         $this->setIfExists('widget_id', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('content', $data ?? [], null);
@@ -368,12 +343,9 @@ class Composition implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('updated_at', $data ?? [], null);
         $this->setIfExists('embed_settings', $data ?? [], null);
         $this->setIfExists('design', $data ?? [], null);
-        $this->setIfExists('database_id', $data ?? [], null);
         $this->setIfExists('project_id', $data ?? [], null);
         $this->setIfExists('managed_user_id', $data ?? [], null);
-        $this->setIfExists('direct', $data ?? [], null);
-        $this->setIfExists('last_edited_by', $data ?? [], null);
-        $this->setIfExists('last_edited_at', $data ?? [], null);
+        $this->setIfExists('managed_user_external_id', $data ?? [], null);
     }
 
     /**
@@ -405,9 +377,6 @@ class Composition implements ModelInterface, ArrayAccess, \JsonSerializable
 
         if ($this->container['id'] === null) {
             $invalidProperties[] = "'id' can't be null";
-        }
-        if ($this->container['creator_id'] === null) {
-            $invalidProperties[] = "'creator_id' can't be null";
         }
         if ($this->container['widget_id'] === null) {
             $invalidProperties[] = "'widget_id' can't be null";
@@ -474,33 +443,6 @@ class Composition implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable id cannot be null');
         }
         $this->container['id'] = $id;
-
-        return $this;
-    }
-
-    /**
-     * Gets creator_id
-     *
-     * @return string
-     */
-    public function getCreatorId()
-    {
-        return $this->container['creator_id'];
-    }
-
-    /**
-     * Sets creator_id
-     *
-     * @param string $creator_id ID of the user who created the composition
-     *
-     * @return self
-     */
-    public function setCreatorId($creator_id)
-    {
-        if (is_null($creator_id)) {
-            throw new \InvalidArgumentException('non-nullable creator_id cannot be null');
-        }
-        $this->container['creator_id'] = $creator_id;
 
         return $this;
     }
@@ -759,33 +701,6 @@ class Composition implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
-     * Gets database_id
-     *
-     * @return string|null
-     */
-    public function getDatabaseId()
-    {
-        return $this->container['database_id'];
-    }
-
-    /**
-     * Sets database_id
-     *
-     * @param string|null $database_id Legacy. The id of a Neon database that an earlier version made for this composition. A composition now keeps its tables in a schema of its own (named `comp_` followed by its id) in a database shared with other compositions, so new compositions have none.
-     *
-     * @return self
-     */
-    public function setDatabaseId($database_id)
-    {
-        if (is_null($database_id)) {
-            throw new \InvalidArgumentException('non-nullable database_id cannot be null');
-        }
-        $this->container['database_id'] = $database_id;
-
-        return $this;
-    }
-
-    /**
      * Gets project_id
      *
      * @return string|null
@@ -847,103 +762,35 @@ class Composition implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
-     * Gets direct
+     * Gets managed_user_external_id
      *
-     * @return bool|null
+     * @return string|null
      */
-    public function getDirect()
+    public function getManagedUserExternalId()
     {
-        return $this->container['direct'];
+        return $this->container['managed_user_external_id'];
     }
 
     /**
-     * Sets direct
+     * Sets managed_user_external_id
      *
-     * @param bool|null $direct Whether the widget the composition is made from is drawn straight into the page, without a frame (`true`), or inside a frame (`false`). `null` when the widget has no published version yet. It is a fact about the widget's published version, so every composition of one widget answers the same, and it changes when you publish another version. It cannot be set. Only `getCompositionById` returns it: the other calls that return a composition leave it out, and so does that one on the rare occasion the answer could not be worked out just then (ask again).
+     * @param string|null $managed_user_external_id Your own id for that managed user (the `externalId` you registered it with). Only in the contents of a project of a partner's own workspace (`getProjectContents`); null for what is the account's own.
      *
      * @return self
      */
-    public function setDirect($direct)
+    public function setManagedUserExternalId($managed_user_external_id)
     {
-        if (is_null($direct)) {
-            array_push($this->openAPINullablesSetToNull, 'direct');
+        if (is_null($managed_user_external_id)) {
+            array_push($this->openAPINullablesSetToNull, 'managed_user_external_id');
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('direct', $nullablesSetToNull);
+            $index = array_search('managed_user_external_id', $nullablesSetToNull);
             if ($index !== FALSE) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['direct'] = $direct;
-
-        return $this;
-    }
-
-    /**
-     * Gets last_edited_by
-     *
-     * @return \WidgeticApi\Model\CompositionLastEditedBy|null
-     */
-    public function getLastEditedBy()
-    {
-        return $this->container['last_edited_by'];
-    }
-
-    /**
-     * Sets last_edited_by
-     *
-     * @param \WidgeticApi\Model\CompositionLastEditedBy|null $last_edited_by last_edited_by
-     *
-     * @return self
-     */
-    public function setLastEditedBy($last_edited_by)
-    {
-        if (is_null($last_edited_by)) {
-            array_push($this->openAPINullablesSetToNull, 'last_edited_by');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('last_edited_by', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['last_edited_by'] = $last_edited_by;
-
-        return $this;
-    }
-
-    /**
-     * Gets last_edited_at
-     *
-     * @return \DateTime|null
-     */
-    public function getLastEditedAt()
-    {
-        return $this->container['last_edited_at'];
-    }
-
-    /**
-     * Sets last_edited_at
-     *
-     * @param \DateTime|null $last_edited_at When that latest change was made. Present whenever `lastEditedBy` is.
-     *
-     * @return self
-     */
-    public function setLastEditedAt($last_edited_at)
-    {
-        if (is_null($last_edited_at)) {
-            array_push($this->openAPINullablesSetToNull, 'last_edited_at');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('last_edited_at', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['last_edited_at'] = $last_edited_at;
+        $this->container['managed_user_external_id'] = $managed_user_external_id;
 
         return $this;
     }

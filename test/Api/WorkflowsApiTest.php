@@ -252,6 +252,18 @@ class WorkflowsApiTest extends TestCase
     }
 
     /**
+     * Test case for removeWorkspaceWorkflowManagedUser
+     *
+     * Take a Workflow's Managed User Label Off.
+     *
+     */
+    public function testRemoveWorkspaceWorkflowManagedUser()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for restoreWorkspaceWorkflowVersion
      *
      * Restore a Version of a Workflow into the Draft.
@@ -282,6 +294,18 @@ class WorkflowsApiTest extends TestCase
      *
      */
     public function testSaveWorkspaceWorkflow()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for setWorkspaceWorkflowManagedUser
+     *
+     * Move a Workflow to Another Managed User.
+     *
+     */
+    public function testSetWorkspaceWorkflowManagedUser()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

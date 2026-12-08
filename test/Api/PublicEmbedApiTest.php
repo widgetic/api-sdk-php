@@ -84,18 +84,6 @@ class PublicEmbedApiTest extends TestCase
     }
 
     /**
-     * Test case for clearPublicCompositionEntries
-     *
-     * Reset one table of a composition.
-     *
-     */
-    public function testClearPublicCompositionEntries()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test case for createPublicCompositionEntry
      *
      * Append a visitor entry through the gateway.

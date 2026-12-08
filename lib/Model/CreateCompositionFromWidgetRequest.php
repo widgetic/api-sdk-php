@@ -482,7 +482,7 @@ class CreateCompositionFromWidgetRequest implements ModelInterface, ArrayAccess,
     /**
      * Sets managed_user_id
      *
-     * @param string|null $managed_user_id managed_user_id
+     * @param string|null $managed_user_id The managed user the composition is made for (Widgetic's id for the user). Partners only, with an active partner API key. Leave it out when the widget is already tagged with a managed user; when you send it, it must match that tag.
      *
      * @return self
      */

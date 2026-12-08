@@ -35,7 +35,7 @@ use \WidgeticApi\ObjectSerializer;
  * NewWidget Class Doc Comment
  *
  * @category Class
- * @description What a new widget starts from. Only the fields listed here are used. The widget is created without code: it is a record with a name, a type and some starting content, on a canvas (a new one, unless you name one of yours). It has no database: what the visitors of a composition leave is kept in the tables of that composition.
+ * @description What a new widget starts from. Only the fields listed here are used. The widget is created without code: it is a record with a name, a type and some starting content, on a canvas (a new one, unless you name an empty one of yours: a canvas holds one widget). It has no database: what the visitors of a composition leave is kept in the tables of that composition.
  * @package  WidgeticApi
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -66,7 +66,6 @@ class NewWidget implements ModelInterface, ArrayAccess, \JsonSerializable
         'canvas_id' => 'string',
         'project_id' => 'string',
         'organization_id' => 'string',
-        'workspace_type' => 'string',
         'managed_user_id' => 'string',
         'managed_user_external_id' => 'string'
     ];
@@ -87,7 +86,6 @@ class NewWidget implements ModelInterface, ArrayAccess, \JsonSerializable
         'canvas_id' => 'uuid',
         'project_id' => 'uuid',
         'organization_id' => 'uuid',
-        'workspace_type' => null,
         'managed_user_id' => 'uuid',
         'managed_user_external_id' => null
     ];
@@ -106,7 +104,6 @@ class NewWidget implements ModelInterface, ArrayAccess, \JsonSerializable
         'canvas_id' => false,
         'project_id' => false,
         'organization_id' => false,
-        'workspace_type' => false,
         'managed_user_id' => false,
         'managed_user_external_id' => false
     ];
@@ -205,7 +202,6 @@ class NewWidget implements ModelInterface, ArrayAccess, \JsonSerializable
         'canvas_id' => 'canvasId',
         'project_id' => 'projectId',
         'organization_id' => 'organizationId',
-        'workspace_type' => 'workspaceType',
         'managed_user_id' => 'managedUserId',
         'managed_user_external_id' => 'managedUserExternalId'
     ];
@@ -224,7 +220,6 @@ class NewWidget implements ModelInterface, ArrayAccess, \JsonSerializable
         'canvas_id' => 'setCanvasId',
         'project_id' => 'setProjectId',
         'organization_id' => 'setOrganizationId',
-        'workspace_type' => 'setWorkspaceType',
         'managed_user_id' => 'setManagedUserId',
         'managed_user_external_id' => 'setManagedUserExternalId'
     ];
@@ -243,7 +238,6 @@ class NewWidget implements ModelInterface, ArrayAccess, \JsonSerializable
         'canvas_id' => 'getCanvasId',
         'project_id' => 'getProjectId',
         'organization_id' => 'getOrganizationId',
-        'workspace_type' => 'getWorkspaceType',
         'managed_user_id' => 'getManagedUserId',
         'managed_user_external_id' => 'getManagedUserExternalId'
     ];
@@ -289,19 +283,6 @@ class NewWidget implements ModelInterface, ArrayAccess, \JsonSerializable
         return self::$openAPIModelName;
     }
 
-    public const WORKSPACE_TYPE_ORGANIZATION = 'organization';
-
-    /**
-     * Gets allowable values of the enum
-     *
-     * @return string[]
-     */
-    public function getWorkspaceTypeAllowableValues()
-    {
-        return [
-            self::WORKSPACE_TYPE_ORGANIZATION,
-        ];
-    }
 
     /**
      * Associative array for storing property values
@@ -326,7 +307,6 @@ class NewWidget implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('canvas_id', $data ?? [], null);
         $this->setIfExists('project_id', $data ?? [], null);
         $this->setIfExists('organization_id', $data ?? [], null);
-        $this->setIfExists('workspace_type', $data ?? [], null);
         $this->setIfExists('managed_user_id', $data ?? [], null);
         $this->setIfExists('managed_user_external_id', $data ?? [], null);
     }
@@ -375,15 +355,6 @@ class NewWidget implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['content'] === null) {
             $invalidProperties[] = "'content' can't be null";
         }
-        $allowedValues = $this->getWorkspaceTypeAllowableValues();
-        if (!is_null($this->container['workspace_type']) && !in_array($this->container['workspace_type'], $allowedValues, true)) {
-            $invalidProperties[] = sprintf(
-                "invalid value '%s' for 'workspace_type', must be one of '%s'",
-                $this->container['workspace_type'],
-                implode("', '", $allowedValues)
-            );
-        }
-
         if (!is_null($this->container['managed_user_external_id']) && (mb_strlen($this->container['managed_user_external_id']) > 255)) {
             $invalidProperties[] = "invalid value for 'managed_user_external_id', the character length must be smaller than or equal to 255.";
         }
@@ -561,7 +532,7 @@ class NewWidget implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets canvas_id
      *
-     * @param string|null $canvas_id Put the widget on this existing canvas instead of a new one. You must own the canvas.
+     * @param string|null $canvas_id Put the widget on this existing canvas instead of a new one. You must own the canvas, and it must have no widget yet: a canvas holds one widget, and one that already has a widget is refused with 409 (`CANVAS_ALREADY_HAS_WIDGET`).
      *
      * @return self
      */
@@ -588,7 +559,7 @@ class NewWidget implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets project_id
      *
-     * @param string|null $project_id Project to file the widget in. You must be able to edit the project.
+     * @param string|null $project_id Project to file the widget in. You must be able to edit the project. Leave it out and a key, an MCP app or a CLI login given exactly one project (the session of a Shopify store has its store's) files the widget in that project. One given several projects and no `projectId` is refused (`PROJECT_REQUIRED`), and so is a `projectId` it does not cover (`API_KEY_PROJECT_SCOPE`, `PROJECT_OUT_OF_SCOPE`).
      *
      * @return self
      */
@@ -630,43 +601,6 @@ class NewWidget implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
-     * Gets workspace_type
-     *
-     * @return string|null
-     */
-    public function getWorkspaceType()
-    {
-        return $this->container['workspace_type'];
-    }
-
-    /**
-     * Sets workspace_type
-     *
-     * @param string|null $workspace_type Always `organization`: every widget lives in a workspace, and there is no personal workspace any more. May be left out.
-     *
-     * @return self
-     */
-    public function setWorkspaceType($workspace_type)
-    {
-        if (is_null($workspace_type)) {
-            throw new \InvalidArgumentException('non-nullable workspace_type cannot be null');
-        }
-        $allowedValues = $this->getWorkspaceTypeAllowableValues();
-        if (!in_array($workspace_type, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'workspace_type', must be one of '%s'",
-                    $workspace_type,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
-        $this->container['workspace_type'] = $workspace_type;
-
-        return $this;
-    }
-
-    /**
      * Gets managed_user_id
      *
      * @return string|null
@@ -679,7 +613,7 @@ class NewWidget implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets managed_user_id
      *
-     * @param string|null $managed_user_id Make the widget for one of your managed users, by Widgetic's id for the user. Send this or `managedUserExternalId`, not both. The managed user must be yours and active. The widget stays in your account; the tag lets you list one user's widgets and keeps it out of the others' lists. It is set here and does not change afterwards.
+     * @param string|null $managed_user_id Make the widget for one of your managed users, by Widgetic's id for the user. Partners only, with an active partner API key. Send this or `managedUserExternalId`, not both. The managed user must be yours and active. The widget stays in your account; the tag lets you list one user's widgets and keeps it out of the others' lists. It is set here and does not change afterwards.
      *
      * @return self
      */
@@ -706,7 +640,7 @@ class NewWidget implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets managed_user_external_id
      *
-     * @param string|null $managed_user_external_id The same, by your own identifier for the user, the `externalId` you gave when you created the managed user (answers show it as `externalId`). Send this or `managedUserId`, not both.
+     * @param string|null $managed_user_external_id The same, by your own identifier for the user, the `externalId` you gave when you created the managed user (answers show it as `externalId`). Partners only. Send this or `managedUserId`, not both.
      *
      * @return self
      */

@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  * PartnerNotificationTest Class Doc Comment
  *
  * @category    Class
- * @description One thing that happened to your partner account. The same object is what your webhook receives as &#x60;data&#x60; of a call (beside &#x60;id&#x60;, &#x60;type&#x60;, &#x60;createdAt&#x60; and &#x60;partnerId&#x60;), and what the list in your dashboard shows.
+ * @description One thing that happened to your partner account. The same object is what your webhook receives as &#x60;data&#x60; of a call (beside &#x60;id&#x60;, &#x60;type&#x60;, &#x60;createdAt&#x60; and &#x60;partnerId&#x60;), and what the list in your dashboard shows. The webhook&#39;s &#x60;title&#x60; and &#x60;body&#x60; are always English. The list in your dashboard may show them in the language of the person reading it, and every other field is the same in every language.
  * @package     WidgeticApi
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech

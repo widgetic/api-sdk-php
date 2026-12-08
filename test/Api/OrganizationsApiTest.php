@@ -84,6 +84,42 @@ class OrganizationsApiTest extends TestCase
     }
 
     /**
+     * Test case for createOrganizationApiKey
+     *
+     * Create Organization API Key.
+     *
+     */
+    public function testCreateOrganizationApiKey()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for createOrganizationTranslation
+     *
+     * Create Organization Translation.
+     *
+     */
+    public function testCreateOrganizationTranslation()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for deleteOrganizationApiKey
+     *
+     * Delete Organization API Key.
+     *
+     */
+    public function testDeleteOrganizationApiKey()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for deleteOrganizationDomain
      *
      * Delete Organization Allowed Domain.
@@ -96,12 +132,60 @@ class OrganizationsApiTest extends TestCase
     }
 
     /**
+     * Test case for getOrganizationApiKeyUsageLogs
+     *
+     * Get Organization API Key Usage Logs.
+     *
+     */
+    public function testGetOrganizationApiKeyUsageLogs()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for getOrganizationApiKeys
+     *
+     * Get Organization API Keys.
+     *
+     */
+    public function testGetOrganizationApiKeys()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for getOrganizationDomains
      *
      * Get Organization Allowed Domains.
      *
      */
     public function testGetOrganizationDomains()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for listOrganizationTranslations
+     *
+     * List Organization Translations.
+     *
+     */
+    public function testListOrganizationTranslations()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for updateOrganizationApiKey
+     *
+     * Update Organization API Key.
+     *
+     */
+    public function testUpdateOrganizationApiKey()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

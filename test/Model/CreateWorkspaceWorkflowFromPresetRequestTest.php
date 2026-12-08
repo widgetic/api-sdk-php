@@ -96,4 +96,13 @@ class CreateWorkspaceWorkflowFromPresetRequestTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "project_id"
+     */
+    public function testPropertyProjectId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

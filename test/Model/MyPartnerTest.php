@@ -152,6 +152,15 @@ class MyPartnerTest extends TestCase
     }
 
     /**
+     * Test attribute "partnership"
+     */
+    public function testPropertyPartnership()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "created_at"
      */
     public function testPropertyCreatedAt()

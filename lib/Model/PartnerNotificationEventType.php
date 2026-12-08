@@ -83,6 +83,8 @@ class PartnerNotificationEventType
 
     public const WORKFLOW_DELETED = 'workflow.deleted';
 
+    public const PARTNER_ENDING = 'partner.ending';
+
     /**
      * Gets allowable values of the enum
      * @return string[]
@@ -109,7 +111,8 @@ class PartnerNotificationEventType
             self::WORKFLOW_CREATED,
             self::WORKFLOW_PUBLISHED,
             self::WORKFLOW_STATE_CHANGED,
-            self::WORKFLOW_DELETED
+            self::WORKFLOW_DELETED,
+            self::PARTNER_ENDING
         ];
     }
 }

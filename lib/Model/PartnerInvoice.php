@@ -62,6 +62,7 @@ class PartnerInvoice implements ModelInterface, ArrayAccess, \JsonSerializable
         'partner_id' => 'string',
         'number' => 'string',
         'description' => 'string',
+        'purpose' => 'string',
         'amount' => 'float',
         'subtotal' => 'float',
         'tax_amount' => 'float',
@@ -96,6 +97,7 @@ class PartnerInvoice implements ModelInterface, ArrayAccess, \JsonSerializable
         'partner_id' => 'uuid',
         'number' => null,
         'description' => null,
+        'purpose' => null,
         'amount' => null,
         'subtotal' => null,
         'tax_amount' => null,
@@ -128,6 +130,7 @@ class PartnerInvoice implements ModelInterface, ArrayAccess, \JsonSerializable
         'partner_id' => true,
         'number' => true,
         'description' => true,
+        'purpose' => false,
         'amount' => false,
         'subtotal' => false,
         'tax_amount' => false,
@@ -240,6 +243,7 @@ class PartnerInvoice implements ModelInterface, ArrayAccess, \JsonSerializable
         'partner_id' => 'partnerId',
         'number' => 'number',
         'description' => 'description',
+        'purpose' => 'purpose',
         'amount' => 'amount',
         'subtotal' => 'subtotal',
         'tax_amount' => 'taxAmount',
@@ -272,6 +276,7 @@ class PartnerInvoice implements ModelInterface, ArrayAccess, \JsonSerializable
         'partner_id' => 'setPartnerId',
         'number' => 'setNumber',
         'description' => 'setDescription',
+        'purpose' => 'setPurpose',
         'amount' => 'setAmount',
         'subtotal' => 'setSubtotal',
         'tax_amount' => 'setTaxAmount',
@@ -304,6 +309,7 @@ class PartnerInvoice implements ModelInterface, ArrayAccess, \JsonSerializable
         'partner_id' => 'getPartnerId',
         'number' => 'getNumber',
         'description' => 'getDescription',
+        'purpose' => 'getPurpose',
         'amount' => 'getAmount',
         'subtotal' => 'getSubtotal',
         'tax_amount' => 'getTaxAmount',
@@ -367,6 +373,8 @@ class PartnerInvoice implements ModelInterface, ArrayAccess, \JsonSerializable
         return self::$openAPIModelName;
     }
 
+    public const PURPOSE_CONTRACT = 'contract';
+    public const PURPOSE_EXTRA_CREDITS = 'extra_credits';
     public const STATUS_DRAFT = 'draft';
     public const STATUS_OPEN = 'open';
     public const STATUS_PENDING = 'pending';
@@ -376,6 +384,19 @@ class PartnerInvoice implements ModelInterface, ArrayAccess, \JsonSerializable
     public const STATUS_UNCOLLECTIBLE = 'uncollectible';
     public const STATUS_REFUNDED = 'refunded';
     public const STATUS_CANCELED = 'canceled';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getPurposeAllowableValues()
+    {
+        return [
+            self::PURPOSE_CONTRACT,
+            self::PURPOSE_EXTRA_CREDITS,
+        ];
+    }
 
     /**
      * Gets allowable values of the enum
@@ -416,6 +437,7 @@ class PartnerInvoice implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('partner_id', $data ?? [], null);
         $this->setIfExists('number', $data ?? [], null);
         $this->setIfExists('description', $data ?? [], null);
+        $this->setIfExists('purpose', $data ?? [], null);
         $this->setIfExists('amount', $data ?? [], null);
         $this->setIfExists('subtotal', $data ?? [], null);
         $this->setIfExists('tax_amount', $data ?? [], null);
@@ -464,6 +486,15 @@ class PartnerInvoice implements ModelInterface, ArrayAccess, \JsonSerializable
     public function listInvalidProperties()
     {
         $invalidProperties = [];
+
+        $allowedValues = $this->getPurposeAllowableValues();
+        if (!is_null($this->container['purpose']) && !in_array($this->container['purpose'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'purpose', must be one of '%s'",
+                $this->container['purpose'],
+                implode("', '", $allowedValues)
+            );
+        }
 
         $allowedValues = $this->getStatusAllowableValues();
         if (!is_null($this->container['status']) && !in_array($this->container['status'], $allowedValues, true)) {
@@ -614,6 +645,43 @@ class PartnerInvoice implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['description'] = $description;
+
+        return $this;
+    }
+
+    /**
+     * Gets purpose
+     *
+     * @return string|null
+     */
+    public function getPurpose()
+    {
+        return $this->container['purpose'];
+    }
+
+    /**
+     * Sets purpose
+     *
+     * @param string|null $purpose Which kind of invoice this is. `contract` is what the partner agreed to pay: one that is unpaid past its due day puts the partner in payment arrears. `extra_credits` is credits the partner chose to buy on top of the contract: nothing waits for it, and its credits are added when it is paid. Every invoice that does not say otherwise is a contract invoice.
+     *
+     * @return self
+     */
+    public function setPurpose($purpose)
+    {
+        if (is_null($purpose)) {
+            throw new \InvalidArgumentException('non-nullable purpose cannot be null');
+        }
+        $allowedValues = $this->getPurposeAllowableValues();
+        if (!in_array($purpose, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'purpose', must be one of '%s'",
+                    $purpose,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['purpose'] = $purpose;
 
         return $this;
     }

@@ -35,6 +35,7 @@ use \WidgeticApi\ObjectSerializer;
  * BrandKitViewOwner Class Doc Comment
  *
  * @category Class
+ * @description The workspace the kit belongs to. Every kit belongs to a workspace.
  * @package  WidgeticApi
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -80,7 +81,7 @@ class BrandKitViewOwner implements ModelInterface, ArrayAccess, \JsonSerializabl
       */
     protected static array $openAPINullables = [
         'type' => false,
-        'organization_id' => true
+        'organization_id' => false
     ];
 
     /**
@@ -234,7 +235,6 @@ class BrandKitViewOwner implements ModelInterface, ArrayAccess, \JsonSerializabl
         return self::$openAPIModelName;
     }
 
-    public const TYPE_USER = 'user';
     public const TYPE_ORGANIZATION = 'organization';
 
     /**
@@ -245,7 +245,6 @@ class BrandKitViewOwner implements ModelInterface, ArrayAccess, \JsonSerializabl
     public function getTypeAllowableValues()
     {
         return [
-            self::TYPE_USER,
             self::TYPE_ORGANIZATION,
         ];
     }
@@ -376,21 +375,14 @@ class BrandKitViewOwner implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets organization_id
      *
-     * @param string $organization_id organization_id
+     * @param string $organization_id The workspace the kit belongs to.
      *
      * @return self
      */
     public function setOrganizationId($organization_id)
     {
         if (is_null($organization_id)) {
-            array_push($this->openAPINullablesSetToNull, 'organization_id');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('organization_id', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new \InvalidArgumentException('non-nullable organization_id cannot be null');
         }
         $this->container['organization_id'] = $organization_id;
 

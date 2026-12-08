@@ -60,6 +60,7 @@ class WorkflowCompositionOption implements ModelInterface, ArrayAccess, \JsonSer
     protected static $openAPITypes = [
         'id' => 'string',
         'name' => 'string',
+        'project_id' => 'string',
         'thumbnail_url' => 'string',
         'published' => 'bool',
         'allowed_websites' => 'string[]',
@@ -77,6 +78,7 @@ class WorkflowCompositionOption implements ModelInterface, ArrayAccess, \JsonSer
     protected static $openAPIFormats = [
         'id' => 'uuid',
         'name' => null,
+        'project_id' => 'uuid',
         'thumbnail_url' => null,
         'published' => null,
         'allowed_websites' => null,
@@ -92,6 +94,7 @@ class WorkflowCompositionOption implements ModelInterface, ArrayAccess, \JsonSer
     protected static array $openAPINullables = [
         'id' => false,
         'name' => false,
+        'project_id' => true,
         'thumbnail_url' => true,
         'published' => false,
         'allowed_websites' => false,
@@ -187,6 +190,7 @@ class WorkflowCompositionOption implements ModelInterface, ArrayAccess, \JsonSer
     protected static $attributeMap = [
         'id' => 'id',
         'name' => 'name',
+        'project_id' => 'projectId',
         'thumbnail_url' => 'thumbnailUrl',
         'published' => 'published',
         'allowed_websites' => 'allowedWebsites',
@@ -202,6 +206,7 @@ class WorkflowCompositionOption implements ModelInterface, ArrayAccess, \JsonSer
     protected static $setters = [
         'id' => 'setId',
         'name' => 'setName',
+        'project_id' => 'setProjectId',
         'thumbnail_url' => 'setThumbnailUrl',
         'published' => 'setPublished',
         'allowed_websites' => 'setAllowedWebsites',
@@ -217,6 +222,7 @@ class WorkflowCompositionOption implements ModelInterface, ArrayAccess, \JsonSer
     protected static $getters = [
         'id' => 'getId',
         'name' => 'getName',
+        'project_id' => 'getProjectId',
         'thumbnail_url' => 'getThumbnailUrl',
         'published' => 'getPublished',
         'allowed_websites' => 'getAllowedWebsites',
@@ -283,6 +289,7 @@ class WorkflowCompositionOption implements ModelInterface, ArrayAccess, \JsonSer
     {
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
+        $this->setIfExists('project_id', $data ?? [], null);
         $this->setIfExists('thumbnail_url', $data ?? [], null);
         $this->setIfExists('published', $data ?? [], null);
         $this->setIfExists('allowed_websites', $data ?? [], null);
@@ -322,6 +329,9 @@ class WorkflowCompositionOption implements ModelInterface, ArrayAccess, \JsonSer
         }
         if ($this->container['name'] === null) {
             $invalidProperties[] = "'name' can't be null";
+        }
+        if ($this->container['project_id'] === null) {
+            $invalidProperties[] = "'project_id' can't be null";
         }
         if ($this->container['published'] === null) {
             $invalidProperties[] = "'published' can't be null";
@@ -400,6 +410,40 @@ class WorkflowCompositionOption implements ModelInterface, ArrayAccess, \JsonSer
             throw new \InvalidArgumentException('non-nullable name cannot be null');
         }
         $this->container['name'] = $name;
+
+        return $this;
+    }
+
+    /**
+     * Gets project_id
+     *
+     * @return string
+     */
+    public function getProjectId()
+    {
+        return $this->container['project_id'];
+    }
+
+    /**
+     * Sets project_id
+     *
+     * @param string $project_id The project the composition is in. A workflow chains only the compositions of its own project.
+     *
+     * @return self
+     */
+    public function setProjectId($project_id)
+    {
+        if (is_null($project_id)) {
+            array_push($this->openAPINullablesSetToNull, 'project_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('project_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['project_id'] = $project_id;
 
         return $this;
     }

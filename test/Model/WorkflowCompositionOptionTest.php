@@ -98,6 +98,15 @@ class WorkflowCompositionOptionTest extends TestCase
     }
 
     /**
+     * Test attribute "project_id"
+     */
+    public function testPropertyProjectId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "thumbnail_url"
      */
     public function testPropertyThumbnailUrl()

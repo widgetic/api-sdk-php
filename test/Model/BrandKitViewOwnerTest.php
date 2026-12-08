@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  * BrandKitViewOwnerTest Class Doc Comment
  *
  * @category    Class
- * @description BrandKitViewOwner
+ * @description The workspace the kit belongs to. Every kit belongs to a workspace.
  * @package     WidgeticApi
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech

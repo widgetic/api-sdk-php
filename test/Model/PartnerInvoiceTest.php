@@ -116,6 +116,15 @@ class PartnerInvoiceTest extends TestCase
     }
 
     /**
+     * Test attribute "purpose"
+     */
+    public function testPropertyPurpose()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "amount"
      */
     public function testPropertyAmount()

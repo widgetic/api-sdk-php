@@ -1014,8 +1014,8 @@ class CanvasesApi
      * @param  \DateTime $created_before Filter canvases created before the specified date (ISO 8601 format) (optional)
      * @param  \DateTime $updated_after Filter canvases updated after the specified date (ISO 8601 format) (optional)
      * @param  \DateTime $updated_before Filter canvases updated before the specified date (ISO 8601 format) (optional)
-     * @param  string $managed_user_id List only the canvases made for this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
-     * @param  string $managed_user_external_id List only the canvases made for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Send this or &#x60;managedUserId&#x60;, not both. (optional)
+     * @param  string $managed_user_id List only the canvases made for this managed user (Widgetic&#39;s id for the user). Partners only, with an active partner API key. Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
+     * @param  string $managed_user_external_id List only the canvases made for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Partners only. Send this or &#x60;managedUserId&#x60;, not both. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAllCanvases'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
@@ -1040,8 +1040,8 @@ class CanvasesApi
      * @param  \DateTime $created_before Filter canvases created before the specified date (ISO 8601 format) (optional)
      * @param  \DateTime $updated_after Filter canvases updated after the specified date (ISO 8601 format) (optional)
      * @param  \DateTime $updated_before Filter canvases updated before the specified date (ISO 8601 format) (optional)
-     * @param  string $managed_user_id List only the canvases made for this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
-     * @param  string $managed_user_external_id List only the canvases made for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Send this or &#x60;managedUserId&#x60;, not both. (optional)
+     * @param  string $managed_user_id List only the canvases made for this managed user (Widgetic&#39;s id for the user). Partners only, with an active partner API key. Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
+     * @param  string $managed_user_external_id List only the canvases made for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Partners only. Send this or &#x60;managedUserId&#x60;, not both. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAllCanvases'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
@@ -1278,8 +1278,8 @@ class CanvasesApi
      * @param  \DateTime $created_before Filter canvases created before the specified date (ISO 8601 format) (optional)
      * @param  \DateTime $updated_after Filter canvases updated after the specified date (ISO 8601 format) (optional)
      * @param  \DateTime $updated_before Filter canvases updated before the specified date (ISO 8601 format) (optional)
-     * @param  string $managed_user_id List only the canvases made for this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
-     * @param  string $managed_user_external_id List only the canvases made for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Send this or &#x60;managedUserId&#x60;, not both. (optional)
+     * @param  string $managed_user_id List only the canvases made for this managed user (Widgetic&#39;s id for the user). Partners only, with an active partner API key. Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
+     * @param  string $managed_user_external_id List only the canvases made for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Partners only. Send this or &#x60;managedUserId&#x60;, not both. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAllCanvases'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1307,8 +1307,8 @@ class CanvasesApi
      * @param  \DateTime $created_before Filter canvases created before the specified date (ISO 8601 format) (optional)
      * @param  \DateTime $updated_after Filter canvases updated after the specified date (ISO 8601 format) (optional)
      * @param  \DateTime $updated_before Filter canvases updated before the specified date (ISO 8601 format) (optional)
-     * @param  string $managed_user_id List only the canvases made for this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
-     * @param  string $managed_user_external_id List only the canvases made for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Send this or &#x60;managedUserId&#x60;, not both. (optional)
+     * @param  string $managed_user_id List only the canvases made for this managed user (Widgetic&#39;s id for the user). Partners only, with an active partner API key. Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
+     * @param  string $managed_user_external_id List only the canvases made for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Partners only. Send this or &#x60;managedUserId&#x60;, not both. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAllCanvases'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1365,8 +1365,8 @@ class CanvasesApi
      * @param  \DateTime $created_before Filter canvases created before the specified date (ISO 8601 format) (optional)
      * @param  \DateTime $updated_after Filter canvases updated after the specified date (ISO 8601 format) (optional)
      * @param  \DateTime $updated_before Filter canvases updated before the specified date (ISO 8601 format) (optional)
-     * @param  string $managed_user_id List only the canvases made for this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
-     * @param  string $managed_user_external_id List only the canvases made for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Send this or &#x60;managedUserId&#x60;, not both. (optional)
+     * @param  string $managed_user_id List only the canvases made for this managed user (Widgetic&#39;s id for the user). Partners only, with an active partner API key. Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
+     * @param  string $managed_user_external_id List only the canvases made for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Partners only. Send this or &#x60;managedUserId&#x60;, not both. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAllCanvases'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException

@@ -394,7 +394,7 @@ class ErrorDetail implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets message
      *
-     * @param string $message Human-readable explanation.
+     * @param string $message Human-readable explanation, written for a person. It is in English unless the request names another language with the `X-Widgetic-Locale` header, or the caller is a signed-in browser or an OAuth MCP connection and the person saved a language, so never parse it or compare it with a text: match on `code`.
      *
      * @return self
      */

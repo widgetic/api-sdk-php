@@ -59,7 +59,6 @@ class NewComposition implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'name' => 'string',
         'widget_id' => 'string',
-        'creator_id' => 'string',
         'content' => 'object',
         'status' => 'string',
         'embed_settings' => 'object',
@@ -80,7 +79,6 @@ class NewComposition implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'name' => null,
         'widget_id' => 'uuid',
-        'creator_id' => 'uuid',
         'content' => null,
         'status' => null,
         'embed_settings' => null,
@@ -99,7 +97,6 @@ class NewComposition implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static array $openAPINullables = [
         'name' => false,
         'widget_id' => false,
-        'creator_id' => false,
         'content' => false,
         'status' => false,
         'embed_settings' => false,
@@ -198,7 +195,6 @@ class NewComposition implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'name' => 'name',
         'widget_id' => 'widgetId',
-        'creator_id' => 'creatorId',
         'content' => 'content',
         'status' => 'status',
         'embed_settings' => 'embedSettings',
@@ -217,7 +213,6 @@ class NewComposition implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'name' => 'setName',
         'widget_id' => 'setWidgetId',
-        'creator_id' => 'setCreatorId',
         'content' => 'setContent',
         'status' => 'setStatus',
         'embed_settings' => 'setEmbedSettings',
@@ -236,7 +231,6 @@ class NewComposition implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'name' => 'getName',
         'widget_id' => 'getWidgetId',
-        'creator_id' => 'getCreatorId',
         'content' => 'getContent',
         'status' => 'getStatus',
         'embed_settings' => 'getEmbedSettings',
@@ -306,7 +300,6 @@ class NewComposition implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('widget_id', $data ?? [], null);
-        $this->setIfExists('creator_id', $data ?? [], null);
         $this->setIfExists('content', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], 'draft');
         $this->setIfExists('embed_settings', $data ?? [], null);
@@ -419,33 +412,6 @@ class NewComposition implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable widget_id cannot be null');
         }
         $this->container['widget_id'] = $widget_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets creator_id
-     *
-     * @return string|null
-     */
-    public function getCreatorId()
-    {
-        return $this->container['creator_id'];
-    }
-
-    /**
-     * Sets creator_id
-     *
-     * @param string|null $creator_id ID of the user creating the composition
-     *
-     * @return self
-     */
-    public function setCreatorId($creator_id)
-    {
-        if (is_null($creator_id)) {
-            throw new \InvalidArgumentException('non-nullable creator_id cannot be null');
-        }
-        $this->container['creator_id'] = $creator_id;
 
         return $this;
     }
@@ -598,7 +564,7 @@ class NewComposition implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets project_id
      *
-     * @param string|null $project_id ID of the project this composition belongs to
+     * @param string|null $project_id ID of the project to file the composition in: a project you are part of and may change, that the key or connection covers. Leave it out and the composition goes in the project of its widget. A key or an MCP app given selected projects files it in the widget's project when it covers that one, else in the one project it covers; with several and none named it is refused (`PROJECT_REQUIRED`). The session of a Shopify store files it in its store's project.
      *
      * @return self
      */
@@ -625,7 +591,7 @@ class NewComposition implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets managed_user_id
      *
-     * @param string|null $managed_user_id Make the composition for one of your managed users, by Widgetic's id for the user. Send this or `managedUserExternalId`, not both. The managed user must be yours and active. The composition stays in your account; the tag lets you list one user's compositions and keeps it out of the others' lists. It is set here and does not change afterwards.
+     * @param string|null $managed_user_id Make the composition for one of your managed users, by Widgetic's id for the user. Partners only, with an active partner API key. Send this or `managedUserExternalId`, not both. The managed user must be yours and active. The composition stays in your account; the tag lets you list one user's compositions and keeps it out of the others' lists. It is set here and does not change afterwards.
      *
      * @return self
      */
@@ -652,7 +618,7 @@ class NewComposition implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets managed_user_external_id
      *
-     * @param string|null $managed_user_external_id The same, by your own identifier for the user, the `externalId` you gave when you created the managed user (answers show it as `externalId`). Send this or `managedUserId`, not both.
+     * @param string|null $managed_user_external_id The same, by your own identifier for the user, the `externalId` you gave when you created the managed user (answers show it as `externalId`). Partners only. Send this or `managedUserId`, not both.
      *
      * @return self
      */

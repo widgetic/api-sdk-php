@@ -84,60 +84,12 @@ class UsersApiTest extends TestCase
     }
 
     /**
-     * Test case for createUserApiKey
-     *
-     * Create an API key.
-     *
-     */
-    public function testCreateUserApiKey()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for deleteUserApiKey
-     *
-     * Delete an API key.
-     *
-     */
-    public function testDeleteUserApiKey()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test case for getUserAdapterConnections
      *
      * See which adapter keys an account has connected.
      *
      */
     public function testGetUserAdapterConnections()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for getUserApiKeyUsageLogs
-     *
-     * Read what an API key was used for.
-     *
-     */
-    public function testGetUserApiKeyUsageLogs()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for getUserApiKeys
-     *
-     * List the API keys of an account.
-     *
-     */
-    public function testGetUserApiKeys()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -162,18 +114,6 @@ class UsersApiTest extends TestCase
      *
      */
     public function testSetUserAdapterConnection()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for updateUserApiKey
-     *
-     * Rename an API key, or switch it off or on.
-     *
-     */
-    public function testUpdateUserApiKey()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

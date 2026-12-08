@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  * GetOperationResponseDataMetadataTest Class Doc Comment
  *
  * @category    Class
- * @description What the operation tells about its work. A finished composition duplication names the new composition in &#x60;newCompositionId&#x60;, and lists any problem with its database in &#x60;warnings&#x60; (absent when there is none). A code generation whose request declared &#x60;clientCapabilities&#x60; also tells what that client asked to show: &#x60;plan&#x60; while it builds, &#x60;outcome&#x60; &#x60;needs_answers&#x60; with the card in &#x60;clarification&#x60; when it asked before building, &#x60;nextSteps&#x60; once it is done, and &#x60;codeChanges&#x60; (what the build changed in the files) with it. A key whose part the client did not declare is never present. During code generation, &#x60;stage&#x60; is a short status line. While the model streams code, &#x60;streamTail&#x60; holds the last portion of generated source (replaced periodically, cleared when streaming ends). While the model streams reasoning before code, &#x60;thinkingTail&#x60; holds the last portion of reasoning text (same cadence; cleared when code streaming starts or the run ends). Clients may read &#x60;thinkingTail&#x60; or &#x60;thinking_tail&#x60;.
+ * @description What the operation tells about its work. A finished composition duplication names the new composition in &#x60;newCompositionId&#x60;, and lists any problem with its database in &#x60;warnings&#x60; (absent when there is none).
  * @package     WidgeticApi
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech
@@ -80,54 +80,18 @@ class GetOperationResponseDataMetadataTest extends TestCase
     }
 
     /**
-     * Test attribute "plan"
+     * Test attribute "new_composition_id"
      */
-    public function testPropertyPlan()
+    public function testPropertyNewCompositionId()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test attribute "outcome"
+     * Test attribute "warnings"
      */
-    public function testPropertyOutcome()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "clarification"
-     */
-    public function testPropertyClarification()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "next_steps"
-     */
-    public function testPropertyNextSteps()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "code_changes"
-     */
-    public function testPropertyCodeChanges()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "started_by"
-     */
-    public function testPropertyStartedBy()
+    public function testPropertyWarnings()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

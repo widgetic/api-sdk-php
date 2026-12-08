@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **partner_id** | **string** |  | [optional]
 **number** | **string** | The number printed on the invoice, once it has been issued | [optional]
 **description** | **string** | What the invoice is for | [optional]
+**purpose** | **string** | Which kind of invoice this is. &#x60;contract&#x60; is what the partner agreed to pay: one that is unpaid past its due day puts the partner in payment arrears. &#x60;extra_credits&#x60; is credits the partner chose to buy on top of the contract: nothing waits for it, and its credits are added when it is paid. Every invoice that does not say otherwise is a contract invoice. | [optional]
 **amount** | **float** | Total, in dollars. The price plus the tax (the same number as &#x60;total&#x60;) | [optional]
 **subtotal** | **float** | The price, before tax, in dollars | [optional]
 **tax_amount** | **float** | The tax on the price, in dollars. 0 when there is none, for example under the EU reverse charge | [optional]

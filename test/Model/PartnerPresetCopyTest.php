@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  * PartnerPresetCopyTest Class Doc Comment
  *
  * @category    Class
- * @description Where the copy of a preset is. Open the widget creator on &#x60;canvasId&#x60; and &#x60;widgetId&#x60;.
+ * @description Where the copy of a preset is. Open the Widget Creator on &#x60;canvasId&#x60; and &#x60;widgetId&#x60;.
  * @package     WidgeticApi
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech

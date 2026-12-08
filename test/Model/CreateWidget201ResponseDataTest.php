@@ -89,15 +89,6 @@ class CreateWidget201ResponseDataTest extends TestCase
     }
 
     /**
-     * Test attribute "creator_id"
-     */
-    public function testPropertyCreatorId()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test attribute "name"
      */
     public function testPropertyName()
@@ -152,15 +143,6 @@ class CreateWidget201ResponseDataTest extends TestCase
     }
 
     /**
-     * Test attribute "share_id"
-     */
-    public function testPropertyShareId()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test attribute "created_at"
      */
     public function testPropertyCreatedAt()
@@ -179,9 +161,9 @@ class CreateWidget201ResponseDataTest extends TestCase
     }
 
     /**
-     * Test attribute "js_path"
+     * Test attribute "thumbnail_url"
      */
-    public function testPropertyJsPath()
+    public function testPropertyThumbnailUrl()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -200,42 +182,6 @@ class CreateWidget201ResponseDataTest extends TestCase
      * Test attribute "canvas_id"
      */
     public function testPropertyCanvasId()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "repo_id"
-     */
-    public function testPropertyRepoId()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "database_id"
-     */
-    public function testPropertyDatabaseId()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "version"
-     */
-    public function testPropertyVersion()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "last_commit_sha"
-     */
-    public function testPropertyLastCommitSha()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -269,27 +215,18 @@ class CreateWidget201ResponseDataTest extends TestCase
     }
 
     /**
-     * Test attribute "project_folder"
-     */
-    public function testPropertyProjectFolder()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "workspace_type"
-     */
-    public function testPropertyWorkspaceType()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test attribute "managed_user_id"
      */
     public function testPropertyManagedUserId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "managed_user_external_id"
+     */
+    public function testPropertyManagedUserExternalId()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

@@ -540,7 +540,7 @@ class UpdateComposition implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets project_id
      *
-     * @param string|null $project_id Updated project ID
+     * @param string|null $project_id The project to file the composition in, for a composition that is in no project yet (a project you are part of and may change, that the key or connection covers). A composition that is in a project stays in it: sending that project changes nothing, and sending another is refused (409, `COMPOSITION_PROJECT_FIXED`). Send `projectId` to `updateWidget` to move the widget: it files the widget and all of its compositions in the other project.
      *
      * @return self
      */

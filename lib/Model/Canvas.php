@@ -60,12 +60,10 @@ class Canvas implements ModelInterface, ArrayAccess, \JsonSerializable
         'id' => 'string',
         'persistence_key' => 'string',
         'canvas_content' => 'object',
-        'creator_id' => 'string',
         'primary_widget_id' => 'string',
         'managed_user_id' => 'string',
         'created_at' => '\DateTime',
-        'updated_at' => '\DateTime',
-        'active_operation' => '\WidgeticApi\Model\CanvasActiveOperation'
+        'updated_at' => '\DateTime'
     ];
 
     /**
@@ -79,12 +77,10 @@ class Canvas implements ModelInterface, ArrayAccess, \JsonSerializable
         'id' => 'uuid',
         'persistence_key' => null,
         'canvas_content' => null,
-        'creator_id' => 'uuid',
         'primary_widget_id' => 'uuid',
         'managed_user_id' => 'uuid',
         'created_at' => 'date-time',
-        'updated_at' => 'date-time',
-        'active_operation' => null
+        'updated_at' => 'date-time'
     ];
 
     /**
@@ -96,12 +92,10 @@ class Canvas implements ModelInterface, ArrayAccess, \JsonSerializable
         'id' => false,
         'persistence_key' => false,
         'canvas_content' => false,
-        'creator_id' => false,
         'primary_widget_id' => true,
         'managed_user_id' => true,
         'created_at' => false,
-        'updated_at' => false,
-        'active_operation' => false
+        'updated_at' => false
     ];
 
     /**
@@ -193,12 +187,10 @@ class Canvas implements ModelInterface, ArrayAccess, \JsonSerializable
         'id' => 'id',
         'persistence_key' => 'persistenceKey',
         'canvas_content' => 'canvasContent',
-        'creator_id' => 'creatorId',
         'primary_widget_id' => 'primaryWidgetId',
         'managed_user_id' => 'managedUserId',
         'created_at' => 'createdAt',
-        'updated_at' => 'updatedAt',
-        'active_operation' => 'activeOperation'
+        'updated_at' => 'updatedAt'
     ];
 
     /**
@@ -210,12 +202,10 @@ class Canvas implements ModelInterface, ArrayAccess, \JsonSerializable
         'id' => 'setId',
         'persistence_key' => 'setPersistenceKey',
         'canvas_content' => 'setCanvasContent',
-        'creator_id' => 'setCreatorId',
         'primary_widget_id' => 'setPrimaryWidgetId',
         'managed_user_id' => 'setManagedUserId',
         'created_at' => 'setCreatedAt',
-        'updated_at' => 'setUpdatedAt',
-        'active_operation' => 'setActiveOperation'
+        'updated_at' => 'setUpdatedAt'
     ];
 
     /**
@@ -227,12 +217,10 @@ class Canvas implements ModelInterface, ArrayAccess, \JsonSerializable
         'id' => 'getId',
         'persistence_key' => 'getPersistenceKey',
         'canvas_content' => 'getCanvasContent',
-        'creator_id' => 'getCreatorId',
         'primary_widget_id' => 'getPrimaryWidgetId',
         'managed_user_id' => 'getManagedUserId',
         'created_at' => 'getCreatedAt',
-        'updated_at' => 'getUpdatedAt',
-        'active_operation' => 'getActiveOperation'
+        'updated_at' => 'getUpdatedAt'
     ];
 
     /**
@@ -295,12 +283,10 @@ class Canvas implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('persistence_key', $data ?? [], null);
         $this->setIfExists('canvas_content', $data ?? [], null);
-        $this->setIfExists('creator_id', $data ?? [], null);
         $this->setIfExists('primary_widget_id', $data ?? [], null);
         $this->setIfExists('managed_user_id', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
         $this->setIfExists('updated_at', $data ?? [], null);
-        $this->setIfExists('active_operation', $data ?? [], null);
     }
 
     /**
@@ -439,33 +425,6 @@ class Canvas implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
-     * Gets creator_id
-     *
-     * @return string|null
-     */
-    public function getCreatorId()
-    {
-        return $this->container['creator_id'];
-    }
-
-    /**
-     * Sets creator_id
-     *
-     * @param string|null $creator_id UUID of the user who created the canvas
-     *
-     * @return self
-     */
-    public function setCreatorId($creator_id)
-    {
-        if (is_null($creator_id)) {
-            throw new \InvalidArgumentException('non-nullable creator_id cannot be null');
-        }
-        $this->container['creator_id'] = $creator_id;
-
-        return $this;
-    }
-
-    /**
      * Gets primary_widget_id
      *
      * @return string|null
@@ -478,7 +437,7 @@ class Canvas implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets primary_widget_id
      *
-     * @param string|null $primary_widget_id Primary widget for My widgets list and canvas-only deep-link (Convert per shape may add secondary widgets on the same canvas)
+     * @param string|null $primary_widget_id The widget on this canvas. A canvas holds one widget, so this is its id, or null while the canvas has none.
      *
      * @return self
      */
@@ -583,33 +542,6 @@ class Canvas implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable updated_at cannot be null');
         }
         $this->container['updated_at'] = $updated_at;
-
-        return $this;
-    }
-
-    /**
-     * Gets active_operation
-     *
-     * @return \WidgeticApi\Model\CanvasActiveOperation|null
-     */
-    public function getActiveOperation()
-    {
-        return $this->container['active_operation'];
-    }
-
-    /**
-     * Sets active_operation
-     *
-     * @param \WidgeticApi\Model\CanvasActiveOperation|null $active_operation active_operation
-     *
-     * @return self
-     */
-    public function setActiveOperation($active_operation)
-    {
-        if (is_null($active_operation)) {
-            throw new \InvalidArgumentException('non-nullable active_operation cannot be null');
-        }
-        $this->container['active_operation'] = $active_operation;
 
         return $this;
     }

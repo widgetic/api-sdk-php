@@ -35,7 +35,7 @@ use \WidgeticApi\ObjectSerializer;
  * GetOperationResponseDataMetadata Class Doc Comment
  *
  * @category Class
- * @description What the operation tells about its work. A finished composition duplication names the new composition in &#x60;newCompositionId&#x60;, and lists any problem with its database in &#x60;warnings&#x60; (absent when there is none). A code generation whose request declared &#x60;clientCapabilities&#x60; also tells what that client asked to show: &#x60;plan&#x60; while it builds, &#x60;outcome&#x60; &#x60;needs_answers&#x60; with the card in &#x60;clarification&#x60; when it asked before building, &#x60;nextSteps&#x60; once it is done, and &#x60;codeChanges&#x60; (what the build changed in the files) with it. A key whose part the client did not declare is never present. During code generation, &#x60;stage&#x60; is a short status line. While the model streams code, &#x60;streamTail&#x60; holds the last portion of generated source (replaced periodically, cleared when streaming ends). While the model streams reasoning before code, &#x60;thinkingTail&#x60; holds the last portion of reasoning text (same cadence; cleared when code streaming starts or the run ends). Clients may read &#x60;thinkingTail&#x60; or &#x60;thinking_tail&#x60;.
+ * @description What the operation tells about its work. A finished composition duplication names the new composition in &#x60;newCompositionId&#x60;, and lists any problem with its database in &#x60;warnings&#x60; (absent when there is none).
  * @package  WidgeticApi
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -58,12 +58,8 @@ class GetOperationResponseDataMetadata implements ModelInterface, ArrayAccess, \
       * @var string[]
       */
     protected static $openAPITypes = [
-        'plan' => '\WidgeticApi\Model\WidgetPlan',
-        'outcome' => 'string',
-        'clarification' => '\WidgeticApi\Model\WidgetClarification',
-        'next_steps' => '\WidgeticApi\Model\WidgetNextStep[]',
-        'code_changes' => '\WidgeticApi\Model\WidgetCodeChanges',
-        'started_by' => 'string'
+        'new_composition_id' => 'string',
+        'warnings' => 'string[]'
     ];
 
     /**
@@ -74,12 +70,8 @@ class GetOperationResponseDataMetadata implements ModelInterface, ArrayAccess, \
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'plan' => null,
-        'outcome' => null,
-        'clarification' => null,
-        'next_steps' => null,
-        'code_changes' => null,
-        'started_by' => null
+        'new_composition_id' => 'uuid',
+        'warnings' => null
     ];
 
     /**
@@ -88,12 +80,8 @@ class GetOperationResponseDataMetadata implements ModelInterface, ArrayAccess, \
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'plan' => true,
-        'outcome' => false,
-        'clarification' => false,
-        'next_steps' => false,
-        'code_changes' => false,
-        'started_by' => false
+        'new_composition_id' => false,
+        'warnings' => false
     ];
 
     /**
@@ -182,12 +170,8 @@ class GetOperationResponseDataMetadata implements ModelInterface, ArrayAccess, \
      * @var string[]
      */
     protected static $attributeMap = [
-        'plan' => 'plan',
-        'outcome' => 'outcome',
-        'clarification' => 'clarification',
-        'next_steps' => 'nextSteps',
-        'code_changes' => 'codeChanges',
-        'started_by' => 'startedBy'
+        'new_composition_id' => 'newCompositionId',
+        'warnings' => 'warnings'
     ];
 
     /**
@@ -196,12 +180,8 @@ class GetOperationResponseDataMetadata implements ModelInterface, ArrayAccess, \
      * @var string[]
      */
     protected static $setters = [
-        'plan' => 'setPlan',
-        'outcome' => 'setOutcome',
-        'clarification' => 'setClarification',
-        'next_steps' => 'setNextSteps',
-        'code_changes' => 'setCodeChanges',
-        'started_by' => 'setStartedBy'
+        'new_composition_id' => 'setNewCompositionId',
+        'warnings' => 'setWarnings'
     ];
 
     /**
@@ -210,12 +190,8 @@ class GetOperationResponseDataMetadata implements ModelInterface, ArrayAccess, \
      * @var string[]
      */
     protected static $getters = [
-        'plan' => 'getPlan',
-        'outcome' => 'getOutcome',
-        'clarification' => 'getClarification',
-        'next_steps' => 'getNextSteps',
-        'code_changes' => 'getCodeChanges',
-        'started_by' => 'getStartedBy'
+        'new_composition_id' => 'getNewCompositionId',
+        'warnings' => 'getWarnings'
     ];
 
     /**
@@ -259,32 +235,6 @@ class GetOperationResponseDataMetadata implements ModelInterface, ArrayAccess, \
         return self::$openAPIModelName;
     }
 
-    public const OUTCOME_NEEDS_ANSWERS = 'needs_answers';
-    public const STARTED_BY_AGENT = 'agent';
-
-    /**
-     * Gets allowable values of the enum
-     *
-     * @return string[]
-     */
-    public function getOutcomeAllowableValues()
-    {
-        return [
-            self::OUTCOME_NEEDS_ANSWERS,
-        ];
-    }
-
-    /**
-     * Gets allowable values of the enum
-     *
-     * @return string[]
-     */
-    public function getStartedByAllowableValues()
-    {
-        return [
-            self::STARTED_BY_AGENT,
-        ];
-    }
 
     /**
      * Associative array for storing property values
@@ -301,12 +251,8 @@ class GetOperationResponseDataMetadata implements ModelInterface, ArrayAccess, \
      */
     public function __construct(array $data = null)
     {
-        $this->setIfExists('plan', $data ?? [], null);
-        $this->setIfExists('outcome', $data ?? [], null);
-        $this->setIfExists('clarification', $data ?? [], null);
-        $this->setIfExists('next_steps', $data ?? [], null);
-        $this->setIfExists('code_changes', $data ?? [], null);
-        $this->setIfExists('started_by', $data ?? [], null);
+        $this->setIfExists('new_composition_id', $data ?? [], null);
+        $this->setIfExists('warnings', $data ?? [], null);
     }
 
     /**
@@ -336,24 +282,6 @@ class GetOperationResponseDataMetadata implements ModelInterface, ArrayAccess, \
     {
         $invalidProperties = [];
 
-        $allowedValues = $this->getOutcomeAllowableValues();
-        if (!is_null($this->container['outcome']) && !in_array($this->container['outcome'], $allowedValues, true)) {
-            $invalidProperties[] = sprintf(
-                "invalid value '%s' for 'outcome', must be one of '%s'",
-                $this->container['outcome'],
-                implode("', '", $allowedValues)
-            );
-        }
-
-        $allowedValues = $this->getStartedByAllowableValues();
-        if (!is_null($this->container['started_by']) && !in_array($this->container['started_by'], $allowedValues, true)) {
-            $invalidProperties[] = sprintf(
-                "invalid value '%s' for 'started_by', must be one of '%s'",
-                $this->container['started_by'],
-                implode("', '", $allowedValues)
-            );
-        }
-
         return $invalidProperties;
     }
 
@@ -370,190 +298,55 @@ class GetOperationResponseDataMetadata implements ModelInterface, ArrayAccess, \
 
 
     /**
-     * Gets plan
-     *
-     * @return \WidgeticApi\Model\WidgetPlan|null
-     */
-    public function getPlan()
-    {
-        return $this->container['plan'];
-    }
-
-    /**
-     * Sets plan
-     *
-     * @param \WidgeticApi\Model\WidgetPlan|null $plan The plan of a code generation, published when it is made and again each time a step changes (`pending`, `in_progress`, `done`, `failed`). `null` when the build was called off, so the client hides the plan it showed.
-     *
-     * @return self
-     */
-    public function setPlan($plan)
-    {
-        if (is_null($plan)) {
-            array_push($this->openAPINullablesSetToNull, 'plan');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('plan', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['plan'] = $plan;
-
-        return $this;
-    }
-
-    /**
-     * Gets outcome
+     * Gets new_composition_id
      *
      * @return string|null
      */
-    public function getOutcome()
+    public function getNewCompositionId()
     {
-        return $this->container['outcome'];
+        return $this->container['new_composition_id'];
     }
 
     /**
-     * Sets outcome
+     * Sets new_composition_id
      *
-     * @param string|null $outcome `needs_answers` on a code generation that completed by asking questions: nothing was built, the credit was returned, and the card is in `clarification`. Absent on every other outcome.
+     * @param string|null $new_composition_id The composition a finished duplication made.
      *
      * @return self
      */
-    public function setOutcome($outcome)
+    public function setNewCompositionId($new_composition_id)
     {
-        if (is_null($outcome)) {
-            throw new \InvalidArgumentException('non-nullable outcome cannot be null');
+        if (is_null($new_composition_id)) {
+            throw new \InvalidArgumentException('non-nullable new_composition_id cannot be null');
         }
-        $allowedValues = $this->getOutcomeAllowableValues();
-        if (!in_array($outcome, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'outcome', must be one of '%s'",
-                    $outcome,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
-        $this->container['outcome'] = $outcome;
+        $this->container['new_composition_id'] = $new_composition_id;
 
         return $this;
     }
 
     /**
-     * Gets clarification
+     * Gets warnings
      *
-     * @return \WidgeticApi\Model\WidgetClarification|null
+     * @return string[]|null
      */
-    public function getClarification()
+    public function getWarnings()
     {
-        return $this->container['clarification'];
+        return $this->container['warnings'];
     }
 
     /**
-     * Sets clarification
+     * Sets warnings
      *
-     * @param \WidgeticApi\Model\WidgetClarification|null $clarification The card of questions, present with `outcome` `needs_answers`.
+     * @param string[]|null $warnings The problems with the duplicate's database (for example, tables that could not be made just now), one sentence each. Absent when there is none.
      *
      * @return self
      */
-    public function setClarification($clarification)
+    public function setWarnings($warnings)
     {
-        if (is_null($clarification)) {
-            throw new \InvalidArgumentException('non-nullable clarification cannot be null');
+        if (is_null($warnings)) {
+            throw new \InvalidArgumentException('non-nullable warnings cannot be null');
         }
-        $this->container['clarification'] = $clarification;
-
-        return $this;
-    }
-
-    /**
-     * Gets next_steps
-     *
-     * @return \WidgeticApi\Model\WidgetNextStep[]|null
-     */
-    public function getNextSteps()
-    {
-        return $this->container['next_steps'];
-    }
-
-    /**
-     * Sets next_steps
-     *
-     * @param \WidgeticApi\Model\WidgetNextStep[]|null $next_steps Suggested next improvements of a completed code generation, the recommended one first. Absent when none were made in time or the build was not kept.
-     *
-     * @return self
-     */
-    public function setNextSteps($next_steps)
-    {
-        if (is_null($next_steps)) {
-            throw new \InvalidArgumentException('non-nullable next_steps cannot be null');
-        }
-        $this->container['next_steps'] = $next_steps;
-
-        return $this;
-    }
-
-    /**
-     * Gets code_changes
-     *
-     * @return \WidgeticApi\Model\WidgetCodeChanges|null
-     */
-    public function getCodeChanges()
-    {
-        return $this->container['code_changes'];
-    }
-
-    /**
-     * Sets code_changes
-     *
-     * @param \WidgeticApi\Model\WidgetCodeChanges|null $code_changes What a completed code generation changed in the widget's files, per file as unified hunks, for a client that declared `clientCapabilities.codeChanges`. Absent when the build was not kept, when it was the first message of a conversation (it replaces what the repository held, so there is nothing to compare), or when nothing a person could see changed.
-     *
-     * @return self
-     */
-    public function setCodeChanges($code_changes)
-    {
-        if (is_null($code_changes)) {
-            throw new \InvalidArgumentException('non-nullable code_changes cannot be null');
-        }
-        $this->container['code_changes'] = $code_changes;
-
-        return $this;
-    }
-
-    /**
-     * Gets started_by
-     *
-     * @return string|null
-     */
-    public function getStartedBy()
-    {
-        return $this->container['started_by'];
-    }
-
-    /**
-     * Sets started_by
-     *
-     * @param string|null $started_by `agent` on a code generation that an agent began (the Widgetic assistant, or an MCP client through `create_widget`, `replicate_widget` or `revise_widget`): nobody pressed a button for it, so an editor that shows the widget can say who is building and offer to take over. Absent on a generation the person began in the editor.
-     *
-     * @return self
-     */
-    public function setStartedBy($started_by)
-    {
-        if (is_null($started_by)) {
-            throw new \InvalidArgumentException('non-nullable started_by cannot be null');
-        }
-        $allowedValues = $this->getStartedByAllowableValues();
-        if (!in_array($started_by, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'started_by', must be one of '%s'",
-                    $started_by,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
-        $this->container['started_by'] = $started_by;
+        $this->container['warnings'] = $warnings;
 
         return $this;
     }

@@ -5,7 +5,6 @@ All URIs are relative to https://api.widgetic.com/v1, except if the operation de
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
 | [**callPublicCompositionAdapter()**](PublicEmbedApi.md#callPublicCompositionAdapter) | **POST** /embed/compositions/{compositionId}/adapters/{adapterId}/{operation} | Call a gateway operation of an adapter a published widget uses |
-| [**clearPublicCompositionEntries()**](PublicEmbedApi.md#clearPublicCompositionEntries) | **DELETE** /embed/compositions/{compositionId}/entries/{table} | Reset one table of a composition |
 | [**createPublicCompositionEntry()**](PublicEmbedApi.md#createPublicCompositionEntry) | **POST** /embed/compositions/{compositionId}/entries/{table} | Append a visitor entry through the gateway |
 | [**getPublicCompositionEmbed()**](PublicEmbedApi.md#getPublicCompositionEmbed) | **GET** /embed/compositions/{compositionId} | Resolve a composition UUID to a published widget URL |
 | [**getPublicCompositionIframe()**](PublicEmbedApi.md#getPublicCompositionIframe) | **GET** /embed/compositions/{compositionId}/frame | Embed a published composition with its saved values |
@@ -80,73 +79,6 @@ No authorization required
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
-## `clearPublicCompositionEntries()`
-
-```php
-clearPublicCompositionEntries($composition_id, $table, $x_widgetic_write_token): \WidgeticApi\Model\SuccessResponse
-```
-### URI(s):
-- https://api.widgetic.com The public embed routes are served at the root of the API host, not under /v1.
-Reset one table of a composition
-
-Removes every row of one table. The caller must send the composition write token (`X-Widgetic-Write-Token`), the same token a widget receives as `entries.writeToken`. No owner session. A permitted Origin is required, the same rule as appending a row.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-
-$apiInstance = new WidgeticApi\Api\PublicEmbedApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
-);
-$composition_id = 'composition_id_example'; // string
-$table = 'table_example'; // string
-$x_widgetic_write_token = 'x_widgetic_write_token_example'; // string
-
-$hostIndex = 0;
-$variables = [
-];
-
-try {
-    $result = $apiInstance->clearPublicCompositionEntries($composition_id, $table, $x_widgetic_write_token, $hostIndex, $variables);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling PublicEmbedApi->clearPublicCompositionEntries: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **composition_id** | **string**|  | |
-| **table** | **string**|  | |
-| **x_widgetic_write_token** | **string**|  | |
-| hostIndex | null|int | Host index. Defaults to null. If null, then the library will use $this->hostIndex instead | [optional] |
-| variables | array | Associative array of variables to pass to the host. Defaults to empty array. | [optional] |
-
-### Return type
-
-[**\WidgeticApi\Model\SuccessResponse**](../Model/SuccessResponse.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

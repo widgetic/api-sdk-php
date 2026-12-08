@@ -2818,16 +2818,20 @@ class ManagedUsersApi
      *
      * @param  int $page Page number for pagination (optional, default to 1)
      * @param  int $size Number of items per page (optional, default to 10)
-     * @param  string $sort Sort field and direction, &#x60;&lt;field&gt;:&lt;asc|desc&gt;&#x60;. The field is &#x60;createdAt&#x60;, &#x60;updatedAt&#x60; or &#x60;externalId&#x60; (the snake_case spellings &#x60;created_at&#x60;, &#x60;updated_at&#x60; and &#x60;external_id&#x60; work too); &#x60;asc&#x60; or &#x60;desc&#x60; alone sorts by &#x60;createdAt&#x60;. Any other field is a 400. (optional, default to 'createdAt:desc')
+     * @param  string $sort Sort field and direction, &#x60;&lt;field&gt;:&lt;asc|desc&gt;&#x60;. The field is &#x60;createdAt&#x60;, &#x60;updatedAt&#x60;, &#x60;externalId&#x60; or &#x60;lastActivityAt&#x60; (the snake_case spellings &#x60;created_at&#x60;, &#x60;updated_at&#x60;, &#x60;external_id&#x60; and &#x60;last_activity_at&#x60; work too); &#x60;asc&#x60; or &#x60;desc&#x60; alone sorts by &#x60;createdAt&#x60;. Any other field is a 400. (optional, default to 'createdAt:desc')
+     * @param  string $search Text the managed user&#39;s &#x60;externalId&#x60;, name or email contains, in upper or lower case. Cut to 100 characters. Empty: no search. (optional)
+     * @param  string $cursor Where the page before ended: the &#x60;nextCursor&#x60; that page answered. A request with a cursor returns the page that follows it and ignores &#x60;page&#x60;. The cursor is made for one &#x60;sort&#x60; and one &#x60;search&#x60;; use it with the same ones (a cursor made for another sort is a 400). (optional)
+     * @param  string $include &#x60;counts&#x60; adds what each managed user has made (&#x60;counts&#x60;: widgets, compositions, workflows) to every row of the page. (optional)
+     * @param  string $external_id Only the managed user registered with this &#x60;externalId&#x60;, your own identifier for the user. The match is exact: the same letters in the same case. The list holds that user, or is empty (&#x60;meta.total&#x60; is 0) when none of yours has this id. Send it once, and not empty: a repeated or an empty value is a 400, never a list of everyone. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAllManagedUsers'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\GetAllManagedUsers200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     * @return \WidgeticApi\Model\GetAllManagedUsers200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function getAllManagedUsers($page = 1, $size = 10, $sort = 'createdAt:desc', string $contentType = self::contentTypes['getAllManagedUsers'][0])
+    public function getAllManagedUsers($page = 1, $size = 10, $sort = 'createdAt:desc', $search = null, $cursor = null, $include = null, $external_id = null, string $contentType = self::contentTypes['getAllManagedUsers'][0])
     {
-        list($response) = $this->getAllManagedUsersWithHttpInfo($page, $size, $sort, $contentType);
+        list($response) = $this->getAllManagedUsersWithHttpInfo($page, $size, $sort, $search, $cursor, $include, $external_id, $contentType);
         return $response;
     }
 
@@ -2838,16 +2842,20 @@ class ManagedUsersApi
      *
      * @param  int $page Page number for pagination (optional, default to 1)
      * @param  int $size Number of items per page (optional, default to 10)
-     * @param  string $sort Sort field and direction, &#x60;&lt;field&gt;:&lt;asc|desc&gt;&#x60;. The field is &#x60;createdAt&#x60;, &#x60;updatedAt&#x60; or &#x60;externalId&#x60; (the snake_case spellings &#x60;created_at&#x60;, &#x60;updated_at&#x60; and &#x60;external_id&#x60; work too); &#x60;asc&#x60; or &#x60;desc&#x60; alone sorts by &#x60;createdAt&#x60;. Any other field is a 400. (optional, default to 'createdAt:desc')
+     * @param  string $sort Sort field and direction, &#x60;&lt;field&gt;:&lt;asc|desc&gt;&#x60;. The field is &#x60;createdAt&#x60;, &#x60;updatedAt&#x60;, &#x60;externalId&#x60; or &#x60;lastActivityAt&#x60; (the snake_case spellings &#x60;created_at&#x60;, &#x60;updated_at&#x60;, &#x60;external_id&#x60; and &#x60;last_activity_at&#x60; work too); &#x60;asc&#x60; or &#x60;desc&#x60; alone sorts by &#x60;createdAt&#x60;. Any other field is a 400. (optional, default to 'createdAt:desc')
+     * @param  string $search Text the managed user&#39;s &#x60;externalId&#x60;, name or email contains, in upper or lower case. Cut to 100 characters. Empty: no search. (optional)
+     * @param  string $cursor Where the page before ended: the &#x60;nextCursor&#x60; that page answered. A request with a cursor returns the page that follows it and ignores &#x60;page&#x60;. The cursor is made for one &#x60;sort&#x60; and one &#x60;search&#x60;; use it with the same ones (a cursor made for another sort is a 400). (optional)
+     * @param  string $include &#x60;counts&#x60; adds what each managed user has made (&#x60;counts&#x60;: widgets, compositions, workflows) to every row of the page. (optional)
+     * @param  string $external_id Only the managed user registered with this &#x60;externalId&#x60;, your own identifier for the user. The match is exact: the same letters in the same case. The list holds that user, or is empty (&#x60;meta.total&#x60; is 0) when none of yours has this id. Send it once, and not empty: a repeated or an empty value is a 400, never a list of everyone. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAllManagedUsers'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\GetAllManagedUsers200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \WidgeticApi\Model\GetAllManagedUsers200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getAllManagedUsersWithHttpInfo($page = 1, $size = 10, $sort = 'createdAt:desc', string $contentType = self::contentTypes['getAllManagedUsers'][0])
+    public function getAllManagedUsersWithHttpInfo($page = 1, $size = 10, $sort = 'createdAt:desc', $search = null, $cursor = null, $include = null, $external_id = null, string $contentType = self::contentTypes['getAllManagedUsers'][0])
     {
-        $request = $this->getAllManagedUsersRequest($page, $size, $sort, $contentType);
+        $request = $this->getAllManagedUsersRequest($page, $size, $sort, $search, $cursor, $include, $external_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2897,6 +2905,33 @@ class ManagedUsersApi
 
                     return [
                         ObjectSerializer::deserialize($content, '\WidgeticApi\Model\GetAllManagedUsers200Response', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -3007,6 +3042,14 @@ class ManagedUsersApi
                     );
                     $e->setResponseObject($data);
                     break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -3035,15 +3078,19 @@ class ManagedUsersApi
      *
      * @param  int $page Page number for pagination (optional, default to 1)
      * @param  int $size Number of items per page (optional, default to 10)
-     * @param  string $sort Sort field and direction, &#x60;&lt;field&gt;:&lt;asc|desc&gt;&#x60;. The field is &#x60;createdAt&#x60;, &#x60;updatedAt&#x60; or &#x60;externalId&#x60; (the snake_case spellings &#x60;created_at&#x60;, &#x60;updated_at&#x60; and &#x60;external_id&#x60; work too); &#x60;asc&#x60; or &#x60;desc&#x60; alone sorts by &#x60;createdAt&#x60;. Any other field is a 400. (optional, default to 'createdAt:desc')
+     * @param  string $sort Sort field and direction, &#x60;&lt;field&gt;:&lt;asc|desc&gt;&#x60;. The field is &#x60;createdAt&#x60;, &#x60;updatedAt&#x60;, &#x60;externalId&#x60; or &#x60;lastActivityAt&#x60; (the snake_case spellings &#x60;created_at&#x60;, &#x60;updated_at&#x60;, &#x60;external_id&#x60; and &#x60;last_activity_at&#x60; work too); &#x60;asc&#x60; or &#x60;desc&#x60; alone sorts by &#x60;createdAt&#x60;. Any other field is a 400. (optional, default to 'createdAt:desc')
+     * @param  string $search Text the managed user&#39;s &#x60;externalId&#x60;, name or email contains, in upper or lower case. Cut to 100 characters. Empty: no search. (optional)
+     * @param  string $cursor Where the page before ended: the &#x60;nextCursor&#x60; that page answered. A request with a cursor returns the page that follows it and ignores &#x60;page&#x60;. The cursor is made for one &#x60;sort&#x60; and one &#x60;search&#x60;; use it with the same ones (a cursor made for another sort is a 400). (optional)
+     * @param  string $include &#x60;counts&#x60; adds what each managed user has made (&#x60;counts&#x60;: widgets, compositions, workflows) to every row of the page. (optional)
+     * @param  string $external_id Only the managed user registered with this &#x60;externalId&#x60;, your own identifier for the user. The match is exact: the same letters in the same case. The list holds that user, or is empty (&#x60;meta.total&#x60; is 0) when none of yours has this id. Send it once, and not empty: a repeated or an empty value is a 400, never a list of everyone. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAllManagedUsers'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getAllManagedUsersAsync($page = 1, $size = 10, $sort = 'createdAt:desc', string $contentType = self::contentTypes['getAllManagedUsers'][0])
+    public function getAllManagedUsersAsync($page = 1, $size = 10, $sort = 'createdAt:desc', $search = null, $cursor = null, $include = null, $external_id = null, string $contentType = self::contentTypes['getAllManagedUsers'][0])
     {
-        return $this->getAllManagedUsersAsyncWithHttpInfo($page, $size, $sort, $contentType)
+        return $this->getAllManagedUsersAsyncWithHttpInfo($page, $size, $sort, $search, $cursor, $include, $external_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3058,16 +3105,20 @@ class ManagedUsersApi
      *
      * @param  int $page Page number for pagination (optional, default to 1)
      * @param  int $size Number of items per page (optional, default to 10)
-     * @param  string $sort Sort field and direction, &#x60;&lt;field&gt;:&lt;asc|desc&gt;&#x60;. The field is &#x60;createdAt&#x60;, &#x60;updatedAt&#x60; or &#x60;externalId&#x60; (the snake_case spellings &#x60;created_at&#x60;, &#x60;updated_at&#x60; and &#x60;external_id&#x60; work too); &#x60;asc&#x60; or &#x60;desc&#x60; alone sorts by &#x60;createdAt&#x60;. Any other field is a 400. (optional, default to 'createdAt:desc')
+     * @param  string $sort Sort field and direction, &#x60;&lt;field&gt;:&lt;asc|desc&gt;&#x60;. The field is &#x60;createdAt&#x60;, &#x60;updatedAt&#x60;, &#x60;externalId&#x60; or &#x60;lastActivityAt&#x60; (the snake_case spellings &#x60;created_at&#x60;, &#x60;updated_at&#x60;, &#x60;external_id&#x60; and &#x60;last_activity_at&#x60; work too); &#x60;asc&#x60; or &#x60;desc&#x60; alone sorts by &#x60;createdAt&#x60;. Any other field is a 400. (optional, default to 'createdAt:desc')
+     * @param  string $search Text the managed user&#39;s &#x60;externalId&#x60;, name or email contains, in upper or lower case. Cut to 100 characters. Empty: no search. (optional)
+     * @param  string $cursor Where the page before ended: the &#x60;nextCursor&#x60; that page answered. A request with a cursor returns the page that follows it and ignores &#x60;page&#x60;. The cursor is made for one &#x60;sort&#x60; and one &#x60;search&#x60;; use it with the same ones (a cursor made for another sort is a 400). (optional)
+     * @param  string $include &#x60;counts&#x60; adds what each managed user has made (&#x60;counts&#x60;: widgets, compositions, workflows) to every row of the page. (optional)
+     * @param  string $external_id Only the managed user registered with this &#x60;externalId&#x60;, your own identifier for the user. The match is exact: the same letters in the same case. The list holds that user, or is empty (&#x60;meta.total&#x60; is 0) when none of yours has this id. Send it once, and not empty: a repeated or an empty value is a 400, never a list of everyone. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAllManagedUsers'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getAllManagedUsersAsyncWithHttpInfo($page = 1, $size = 10, $sort = 'createdAt:desc', string $contentType = self::contentTypes['getAllManagedUsers'][0])
+    public function getAllManagedUsersAsyncWithHttpInfo($page = 1, $size = 10, $sort = 'createdAt:desc', $search = null, $cursor = null, $include = null, $external_id = null, string $contentType = self::contentTypes['getAllManagedUsers'][0])
     {
         $returnType = '\WidgeticApi\Model\GetAllManagedUsers200Response';
-        $request = $this->getAllManagedUsersRequest($page, $size, $sort, $contentType);
+        $request = $this->getAllManagedUsersRequest($page, $size, $sort, $search, $cursor, $include, $external_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3110,13 +3161,17 @@ class ManagedUsersApi
      *
      * @param  int $page Page number for pagination (optional, default to 1)
      * @param  int $size Number of items per page (optional, default to 10)
-     * @param  string $sort Sort field and direction, &#x60;&lt;field&gt;:&lt;asc|desc&gt;&#x60;. The field is &#x60;createdAt&#x60;, &#x60;updatedAt&#x60; or &#x60;externalId&#x60; (the snake_case spellings &#x60;created_at&#x60;, &#x60;updated_at&#x60; and &#x60;external_id&#x60; work too); &#x60;asc&#x60; or &#x60;desc&#x60; alone sorts by &#x60;createdAt&#x60;. Any other field is a 400. (optional, default to 'createdAt:desc')
+     * @param  string $sort Sort field and direction, &#x60;&lt;field&gt;:&lt;asc|desc&gt;&#x60;. The field is &#x60;createdAt&#x60;, &#x60;updatedAt&#x60;, &#x60;externalId&#x60; or &#x60;lastActivityAt&#x60; (the snake_case spellings &#x60;created_at&#x60;, &#x60;updated_at&#x60;, &#x60;external_id&#x60; and &#x60;last_activity_at&#x60; work too); &#x60;asc&#x60; or &#x60;desc&#x60; alone sorts by &#x60;createdAt&#x60;. Any other field is a 400. (optional, default to 'createdAt:desc')
+     * @param  string $search Text the managed user&#39;s &#x60;externalId&#x60;, name or email contains, in upper or lower case. Cut to 100 characters. Empty: no search. (optional)
+     * @param  string $cursor Where the page before ended: the &#x60;nextCursor&#x60; that page answered. A request with a cursor returns the page that follows it and ignores &#x60;page&#x60;. The cursor is made for one &#x60;sort&#x60; and one &#x60;search&#x60;; use it with the same ones (a cursor made for another sort is a 400). (optional)
+     * @param  string $include &#x60;counts&#x60; adds what each managed user has made (&#x60;counts&#x60;: widgets, compositions, workflows) to every row of the page. (optional)
+     * @param  string $external_id Only the managed user registered with this &#x60;externalId&#x60;, your own identifier for the user. The match is exact: the same letters in the same case. The list holds that user, or is empty (&#x60;meta.total&#x60; is 0) when none of yours has this id. Send it once, and not empty: a repeated or an empty value is a 400, never a list of everyone. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAllManagedUsers'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getAllManagedUsersRequest($page = 1, $size = 10, $sort = 'createdAt:desc', string $contentType = self::contentTypes['getAllManagedUsers'][0])
+    public function getAllManagedUsersRequest($page = 1, $size = 10, $sort = 'createdAt:desc', $search = null, $cursor = null, $include = null, $external_id = null, string $contentType = self::contentTypes['getAllManagedUsers'][0])
     {
 
         if ($page !== null && $page < 1) {
@@ -3131,6 +3186,19 @@ class ManagedUsersApi
         }
         
 
+        if ($search !== null && strlen($search) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$search" when calling ManagedUsersApi.getAllManagedUsers, must be smaller than or equal to 255.');
+        }
+        
+
+
+        if ($external_id !== null && strlen($external_id) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$external_id" when calling ManagedUsersApi.getAllManagedUsers, must be smaller than or equal to 255.');
+        }
+        if ($external_id !== null && strlen($external_id) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$external_id" when calling ManagedUsersApi.getAllManagedUsers, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/managed-users';
         $formParams = [];
@@ -3161,6 +3229,42 @@ class ManagedUsersApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $sort,
             'sort', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $search,
+            'search', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $cursor,
+            'cursor', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $include,
+            'include', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $external_id,
+            'externalId', // param base name
             'string', // openApiType
             'form', // style
             true, // explode
@@ -5386,15 +5490,16 @@ class ManagedUsersApi
      * @param  int $page Page number for pagination (optional, default to 1)
      * @param  int $size Number of items per page (optional, default to 10)
      * @param  string $sort Sort field and direction, &#x60;&lt;field&gt;:&lt;asc|desc&gt;&#x60;. The field is &#x60;createdAt&#x60;, &#x60;updatedAt&#x60; or &#x60;externalId&#x60; (the snake_case spellings &#x60;created_at&#x60;, &#x60;updated_at&#x60; and &#x60;external_id&#x60; work too); &#x60;asc&#x60; or &#x60;desc&#x60; alone sorts by &#x60;createdAt&#x60;. Any other field is a 400. (optional, default to 'createdAt:desc')
+     * @param  string $external_id Only the managed user registered with this &#x60;externalId&#x60;, your own identifier for the user. The match is exact: the same letters in the same case. The list holds that user, or is empty (&#x60;total&#x60; is 0) when none of yours has this id. Send it once, and not empty: a repeated or an empty value is a 400, never a list of everyone. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUsersByManagerId'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\GetManagedUsersByManagerIdResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function getManagedUsersByManagerId($manager_id, $page = 1, $size = 10, $sort = 'createdAt:desc', string $contentType = self::contentTypes['getManagedUsersByManagerId'][0])
+    public function getManagedUsersByManagerId($manager_id, $page = 1, $size = 10, $sort = 'createdAt:desc', $external_id = null, string $contentType = self::contentTypes['getManagedUsersByManagerId'][0])
     {
-        list($response) = $this->getManagedUsersByManagerIdWithHttpInfo($manager_id, $page, $size, $sort, $contentType);
+        list($response) = $this->getManagedUsersByManagerIdWithHttpInfo($manager_id, $page, $size, $sort, $external_id, $contentType);
         return $response;
     }
 
@@ -5407,15 +5512,16 @@ class ManagedUsersApi
      * @param  int $page Page number for pagination (optional, default to 1)
      * @param  int $size Number of items per page (optional, default to 10)
      * @param  string $sort Sort field and direction, &#x60;&lt;field&gt;:&lt;asc|desc&gt;&#x60;. The field is &#x60;createdAt&#x60;, &#x60;updatedAt&#x60; or &#x60;externalId&#x60; (the snake_case spellings &#x60;created_at&#x60;, &#x60;updated_at&#x60; and &#x60;external_id&#x60; work too); &#x60;asc&#x60; or &#x60;desc&#x60; alone sorts by &#x60;createdAt&#x60;. Any other field is a 400. (optional, default to 'createdAt:desc')
+     * @param  string $external_id Only the managed user registered with this &#x60;externalId&#x60;, your own identifier for the user. The match is exact: the same letters in the same case. The list holds that user, or is empty (&#x60;total&#x60; is 0) when none of yours has this id. Send it once, and not empty: a repeated or an empty value is a 400, never a list of everyone. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUsersByManagerId'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\GetManagedUsersByManagerIdResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getManagedUsersByManagerIdWithHttpInfo($manager_id, $page = 1, $size = 10, $sort = 'createdAt:desc', string $contentType = self::contentTypes['getManagedUsersByManagerId'][0])
+    public function getManagedUsersByManagerIdWithHttpInfo($manager_id, $page = 1, $size = 10, $sort = 'createdAt:desc', $external_id = null, string $contentType = self::contentTypes['getManagedUsersByManagerId'][0])
     {
-        $request = $this->getManagedUsersByManagerIdRequest($manager_id, $page, $size, $sort, $contentType);
+        $request = $this->getManagedUsersByManagerIdRequest($manager_id, $page, $size, $sort, $external_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5605,14 +5711,15 @@ class ManagedUsersApi
      * @param  int $page Page number for pagination (optional, default to 1)
      * @param  int $size Number of items per page (optional, default to 10)
      * @param  string $sort Sort field and direction, &#x60;&lt;field&gt;:&lt;asc|desc&gt;&#x60;. The field is &#x60;createdAt&#x60;, &#x60;updatedAt&#x60; or &#x60;externalId&#x60; (the snake_case spellings &#x60;created_at&#x60;, &#x60;updated_at&#x60; and &#x60;external_id&#x60; work too); &#x60;asc&#x60; or &#x60;desc&#x60; alone sorts by &#x60;createdAt&#x60;. Any other field is a 400. (optional, default to 'createdAt:desc')
+     * @param  string $external_id Only the managed user registered with this &#x60;externalId&#x60;, your own identifier for the user. The match is exact: the same letters in the same case. The list holds that user, or is empty (&#x60;total&#x60; is 0) when none of yours has this id. Send it once, and not empty: a repeated or an empty value is a 400, never a list of everyone. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUsersByManagerId'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getManagedUsersByManagerIdAsync($manager_id, $page = 1, $size = 10, $sort = 'createdAt:desc', string $contentType = self::contentTypes['getManagedUsersByManagerId'][0])
+    public function getManagedUsersByManagerIdAsync($manager_id, $page = 1, $size = 10, $sort = 'createdAt:desc', $external_id = null, string $contentType = self::contentTypes['getManagedUsersByManagerId'][0])
     {
-        return $this->getManagedUsersByManagerIdAsyncWithHttpInfo($manager_id, $page, $size, $sort, $contentType)
+        return $this->getManagedUsersByManagerIdAsyncWithHttpInfo($manager_id, $page, $size, $sort, $external_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5629,15 +5736,16 @@ class ManagedUsersApi
      * @param  int $page Page number for pagination (optional, default to 1)
      * @param  int $size Number of items per page (optional, default to 10)
      * @param  string $sort Sort field and direction, &#x60;&lt;field&gt;:&lt;asc|desc&gt;&#x60;. The field is &#x60;createdAt&#x60;, &#x60;updatedAt&#x60; or &#x60;externalId&#x60; (the snake_case spellings &#x60;created_at&#x60;, &#x60;updated_at&#x60; and &#x60;external_id&#x60; work too); &#x60;asc&#x60; or &#x60;desc&#x60; alone sorts by &#x60;createdAt&#x60;. Any other field is a 400. (optional, default to 'createdAt:desc')
+     * @param  string $external_id Only the managed user registered with this &#x60;externalId&#x60;, your own identifier for the user. The match is exact: the same letters in the same case. The list holds that user, or is empty (&#x60;total&#x60; is 0) when none of yours has this id. Send it once, and not empty: a repeated or an empty value is a 400, never a list of everyone. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUsersByManagerId'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getManagedUsersByManagerIdAsyncWithHttpInfo($manager_id, $page = 1, $size = 10, $sort = 'createdAt:desc', string $contentType = self::contentTypes['getManagedUsersByManagerId'][0])
+    public function getManagedUsersByManagerIdAsyncWithHttpInfo($manager_id, $page = 1, $size = 10, $sort = 'createdAt:desc', $external_id = null, string $contentType = self::contentTypes['getManagedUsersByManagerId'][0])
     {
         $returnType = '\WidgeticApi\Model\GetManagedUsersByManagerIdResponse';
-        $request = $this->getManagedUsersByManagerIdRequest($manager_id, $page, $size, $sort, $contentType);
+        $request = $this->getManagedUsersByManagerIdRequest($manager_id, $page, $size, $sort, $external_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5682,12 +5790,13 @@ class ManagedUsersApi
      * @param  int $page Page number for pagination (optional, default to 1)
      * @param  int $size Number of items per page (optional, default to 10)
      * @param  string $sort Sort field and direction, &#x60;&lt;field&gt;:&lt;asc|desc&gt;&#x60;. The field is &#x60;createdAt&#x60;, &#x60;updatedAt&#x60; or &#x60;externalId&#x60; (the snake_case spellings &#x60;created_at&#x60;, &#x60;updated_at&#x60; and &#x60;external_id&#x60; work too); &#x60;asc&#x60; or &#x60;desc&#x60; alone sorts by &#x60;createdAt&#x60;. Any other field is a 400. (optional, default to 'createdAt:desc')
+     * @param  string $external_id Only the managed user registered with this &#x60;externalId&#x60;, your own identifier for the user. The match is exact: the same letters in the same case. The list holds that user, or is empty (&#x60;total&#x60; is 0) when none of yours has this id. Send it once, and not empty: a repeated or an empty value is a 400, never a list of everyone. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getManagedUsersByManagerId'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getManagedUsersByManagerIdRequest($manager_id, $page = 1, $size = 10, $sort = 'createdAt:desc', string $contentType = self::contentTypes['getManagedUsersByManagerId'][0])
+    public function getManagedUsersByManagerIdRequest($manager_id, $page = 1, $size = 10, $sort = 'createdAt:desc', $external_id = null, string $contentType = self::contentTypes['getManagedUsersByManagerId'][0])
     {
 
         // verify the required parameter 'manager_id' is set
@@ -5709,6 +5818,13 @@ class ManagedUsersApi
         }
         
 
+        if ($external_id !== null && strlen($external_id) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$external_id" when calling ManagedUsersApi.getManagedUsersByManagerId, must be smaller than or equal to 255.');
+        }
+        if ($external_id !== null && strlen($external_id) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$external_id" when calling ManagedUsersApi.getManagedUsersByManagerId, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/users/{managerId}/managed-users';
         $formParams = [];
@@ -5739,6 +5855,15 @@ class ManagedUsersApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $sort,
             'sort', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $external_id,
+            'externalId', // param base name
             'string', // openApiType
             'form', // style
             true, // explode

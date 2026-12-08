@@ -98,9 +98,27 @@ class WorkflowDetailTest extends TestCase
     }
 
     /**
+     * Test attribute "project_id"
+     */
+    public function testPropertyProjectId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "managed_user_id"
      */
     public function testPropertyManagedUserId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "managed_user_external_id"
+     */
+    public function testPropertyManagedUserExternalId()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

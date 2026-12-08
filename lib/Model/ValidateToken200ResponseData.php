@@ -62,7 +62,9 @@ class ValidateToken200ResponseData implements ModelInterface, ArrayAccess, \Json
         'scopes' => 'string[]',
         'user_id' => 'string',
         'expires_at' => '\DateTime',
-        'workspace' => '\WidgeticApi\Model\ValidateToken200ResponseDataWorkspace'
+        'renews_while_used' => 'bool',
+        'workspace' => '\WidgeticApi\Model\ValidateToken200ResponseDataWorkspace',
+        'projects' => '\WidgeticApi\Model\ValidateToken200ResponseDataProjectsInner[]'
     ];
 
     /**
@@ -78,7 +80,9 @@ class ValidateToken200ResponseData implements ModelInterface, ArrayAccess, \Json
         'scopes' => null,
         'user_id' => null,
         'expires_at' => 'date-time',
-        'workspace' => null
+        'renews_while_used' => null,
+        'workspace' => null,
+        'projects' => null
     ];
 
     /**
@@ -91,8 +95,10 @@ class ValidateToken200ResponseData implements ModelInterface, ArrayAccess, \Json
         'token_type' => false,
         'scopes' => false,
         'user_id' => false,
-        'expires_at' => false,
-        'workspace' => true
+        'expires_at' => true,
+        'renews_while_used' => false,
+        'workspace' => true,
+        'projects' => true
     ];
 
     /**
@@ -186,7 +192,9 @@ class ValidateToken200ResponseData implements ModelInterface, ArrayAccess, \Json
         'scopes' => 'scopes',
         'user_id' => 'userId',
         'expires_at' => 'expiresAt',
-        'workspace' => 'workspace'
+        'renews_while_used' => 'renewsWhileUsed',
+        'workspace' => 'workspace',
+        'projects' => 'projects'
     ];
 
     /**
@@ -200,7 +208,9 @@ class ValidateToken200ResponseData implements ModelInterface, ArrayAccess, \Json
         'scopes' => 'setScopes',
         'user_id' => 'setUserId',
         'expires_at' => 'setExpiresAt',
-        'workspace' => 'setWorkspace'
+        'renews_while_used' => 'setRenewsWhileUsed',
+        'workspace' => 'setWorkspace',
+        'projects' => 'setProjects'
     ];
 
     /**
@@ -214,7 +224,9 @@ class ValidateToken200ResponseData implements ModelInterface, ArrayAccess, \Json
         'scopes' => 'getScopes',
         'user_id' => 'getUserId',
         'expires_at' => 'getExpiresAt',
-        'workspace' => 'getWorkspace'
+        'renews_while_used' => 'getRenewsWhileUsed',
+        'workspace' => 'getWorkspace',
+        'projects' => 'getProjects'
     ];
 
     /**
@@ -296,7 +308,9 @@ class ValidateToken200ResponseData implements ModelInterface, ArrayAccess, \Json
         $this->setIfExists('scopes', $data ?? [], null);
         $this->setIfExists('user_id', $data ?? [], null);
         $this->setIfExists('expires_at', $data ?? [], null);
+        $this->setIfExists('renews_while_used', $data ?? [], null);
         $this->setIfExists('workspace', $data ?? [], null);
+        $this->setIfExists('projects', $data ?? [], null);
     }
 
     /**
@@ -481,16 +495,50 @@ class ValidateToken200ResponseData implements ModelInterface, ArrayAccess, \Json
     /**
      * Sets expires_at
      *
-     * @param \DateTime|null $expires_at expires_at
+     * @param \DateTime|null $expires_at When the credential stops working. An API key made with an expiry reports it; a key that was made with none reports null, as does a signed-in session. A key that renews while it is used (the token the CLI is given when a person signs in from a browser, `renewsWhileUsed`) reports the expiry it has now, and every day it is used moves it forward, so it is reached only by a key that is left alone.
      *
      * @return self
      */
     public function setExpiresAt($expires_at)
     {
         if (is_null($expires_at)) {
-            throw new \InvalidArgumentException('non-nullable expires_at cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'expires_at');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('expires_at', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['expires_at'] = $expires_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets renews_while_used
+     *
+     * @return bool|null
+     */
+    public function getRenewsWhileUsed()
+    {
+        return $this->container['renews_while_used'];
+    }
+
+    /**
+     * Sets renews_while_used
+     *
+     * @param bool|null $renews_while_used True for a key whose expiry moves forward every time it is used (the CLI's token: it ends 30 days after it was last used), so a program that shows `expiresAt` can say that the date is not a deadline for a key that is in use. False for every other credential.
+     *
+     * @return self
+     */
+    public function setRenewsWhileUsed($renews_while_used)
+    {
+        if (is_null($renews_while_used)) {
+            throw new \InvalidArgumentException('non-nullable renews_while_used cannot be null');
+        }
+        $this->container['renews_while_used'] = $renews_while_used;
 
         return $this;
     }
@@ -525,6 +573,40 @@ class ValidateToken200ResponseData implements ModelInterface, ArrayAccess, \Json
             }
         }
         $this->container['workspace'] = $workspace;
+
+        return $this;
+    }
+
+    /**
+     * Gets projects
+     *
+     * @return \WidgeticApi\Model\ValidateToken200ResponseDataProjectsInner[]|null
+     */
+    public function getProjects()
+    {
+        return $this->container['projects'];
+    }
+
+    /**
+     * Sets projects
+     *
+     * @param \WidgeticApi\Model\ValidateToken200ResponseDataProjectsInner[]|null $projects The projects the credential is limited to, in the order they were chosen. Null for a credential that is not limited to projects: it reaches every project its person may use.
+     *
+     * @return self
+     */
+    public function setProjects($projects)
+    {
+        if (is_null($projects)) {
+            array_push($this->openAPINullablesSetToNull, 'projects');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('projects', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['projects'] = $projects;
 
         return $this;
     }

@@ -66,6 +66,7 @@ class MyPartner implements ModelInterface, ArrayAccess, \JsonSerializable
         'platform_domain' => 'string',
         'suspended_at' => '\DateTime',
         'suspension_reason' => 'string',
+        'partnership' => '\WidgeticApi\Model\MyPartnership',
         'created_at' => '\DateTime'
     ];
 
@@ -85,6 +86,7 @@ class MyPartner implements ModelInterface, ArrayAccess, \JsonSerializable
         'platform_domain' => null,
         'suspended_at' => 'date-time',
         'suspension_reason' => null,
+        'partnership' => null,
         'created_at' => 'date-time'
     ];
 
@@ -102,6 +104,7 @@ class MyPartner implements ModelInterface, ArrayAccess, \JsonSerializable
         'platform_domain' => true,
         'suspended_at' => true,
         'suspension_reason' => true,
+        'partnership' => false,
         'created_at' => true
     ];
 
@@ -199,6 +202,7 @@ class MyPartner implements ModelInterface, ArrayAccess, \JsonSerializable
         'platform_domain' => 'platformDomain',
         'suspended_at' => 'suspendedAt',
         'suspension_reason' => 'suspensionReason',
+        'partnership' => 'partnership',
         'created_at' => 'createdAt'
     ];
 
@@ -216,6 +220,7 @@ class MyPartner implements ModelInterface, ArrayAccess, \JsonSerializable
         'platform_domain' => 'setPlatformDomain',
         'suspended_at' => 'setSuspendedAt',
         'suspension_reason' => 'setSuspensionReason',
+        'partnership' => 'setPartnership',
         'created_at' => 'setCreatedAt'
     ];
 
@@ -233,6 +238,7 @@ class MyPartner implements ModelInterface, ArrayAccess, \JsonSerializable
         'platform_domain' => 'getPlatformDomain',
         'suspended_at' => 'getSuspendedAt',
         'suspension_reason' => 'getSuspensionReason',
+        'partnership' => 'getPartnership',
         'created_at' => 'getCreatedAt'
     ];
 
@@ -318,6 +324,7 @@ class MyPartner implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('platform_domain', $data ?? [], null);
         $this->setIfExists('suspended_at', $data ?? [], null);
         $this->setIfExists('suspension_reason', $data ?? [], null);
+        $this->setIfExists('partnership', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
     }
 
@@ -377,6 +384,9 @@ class MyPartner implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['suspension_reason'] === null) {
             $invalidProperties[] = "'suspension_reason' can't be null";
+        }
+        if ($this->container['partnership'] === null) {
+            $invalidProperties[] = "'partnership' can't be null";
         }
         return $invalidProperties;
     }
@@ -643,6 +653,33 @@ class MyPartner implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['suspension_reason'] = $suspension_reason;
+
+        return $this;
+    }
+
+    /**
+     * Gets partnership
+     *
+     * @return \WidgeticApi\Model\MyPartnership
+     */
+    public function getPartnership()
+    {
+        return $this->container['partnership'];
+    }
+
+    /**
+     * Sets partnership
+     *
+     * @param \WidgeticApi\Model\MyPartnership $partnership partnership
+     *
+     * @return self
+     */
+    public function setPartnership($partnership)
+    {
+        if (is_null($partnership)) {
+            throw new \InvalidArgumentException('non-nullable partnership cannot be null');
+        }
+        $this->container['partnership'] = $partnership;
 
         return $this;
     }

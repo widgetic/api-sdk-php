@@ -58,7 +58,8 @@ class CreateWorkspaceWorkflowFromPresetRequest implements ModelInterface, ArrayA
       */
     protected static $openAPITypes = [
         'key' => 'string',
-        'name' => 'string'
+        'name' => 'string',
+        'project_id' => 'string'
     ];
 
     /**
@@ -70,7 +71,8 @@ class CreateWorkspaceWorkflowFromPresetRequest implements ModelInterface, ArrayA
       */
     protected static $openAPIFormats = [
         'key' => null,
-        'name' => null
+        'name' => null,
+        'project_id' => 'uuid'
     ];
 
     /**
@@ -80,7 +82,8 @@ class CreateWorkspaceWorkflowFromPresetRequest implements ModelInterface, ArrayA
       */
     protected static array $openAPINullables = [
         'key' => false,
-        'name' => true
+        'name' => true,
+        'project_id' => true
     ];
 
     /**
@@ -170,7 +173,8 @@ class CreateWorkspaceWorkflowFromPresetRequest implements ModelInterface, ArrayA
      */
     protected static $attributeMap = [
         'key' => 'key',
-        'name' => 'name'
+        'name' => 'name',
+        'project_id' => 'projectId'
     ];
 
     /**
@@ -180,7 +184,8 @@ class CreateWorkspaceWorkflowFromPresetRequest implements ModelInterface, ArrayA
      */
     protected static $setters = [
         'key' => 'setKey',
-        'name' => 'setName'
+        'name' => 'setName',
+        'project_id' => 'setProjectId'
     ];
 
     /**
@@ -190,7 +195,8 @@ class CreateWorkspaceWorkflowFromPresetRequest implements ModelInterface, ArrayA
      */
     protected static $getters = [
         'key' => 'getKey',
-        'name' => 'getName'
+        'name' => 'getName',
+        'project_id' => 'getProjectId'
     ];
 
     /**
@@ -252,6 +258,7 @@ class CreateWorkspaceWorkflowFromPresetRequest implements ModelInterface, ArrayA
     {
         $this->setIfExists('key', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
+        $this->setIfExists('project_id', $data ?? [], null);
     }
 
     /**
@@ -380,6 +387,40 @@ class CreateWorkspaceWorkflowFromPresetRequest implements ModelInterface, ArrayA
         }
 
         $this->container['name'] = $name;
+
+        return $this;
+    }
+
+    /**
+     * Gets project_id
+     *
+     * @return string|null
+     */
+    public function getProjectId()
+    {
+        return $this->container['project_id'];
+    }
+
+    /**
+     * Sets project_id
+     *
+     * @param string|null $project_id The project the copies and the workflow are made in. You must be allowed to change it.
+     *
+     * @return self
+     */
+    public function setProjectId($project_id)
+    {
+        if (is_null($project_id)) {
+            array_push($this->openAPINullablesSetToNull, 'project_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('project_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['project_id'] = $project_id;
 
         return $this;
     }

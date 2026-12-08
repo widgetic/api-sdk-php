@@ -58,29 +58,22 @@ class CreateWidget201ResponseData implements ModelInterface, ArrayAccess, \JsonS
       */
     protected static $openAPITypes = [
         'id' => 'string',
-        'creator_id' => 'string',
         'name' => 'string',
         'description' => 'string',
         'type' => 'string',
         'content' => 'array<string,mixed>',
         'is_public' => 'bool',
         'is_draft' => 'bool',
-        'share_id' => 'string',
         'created_at' => '\DateTime',
         'updated_at' => '\DateTime',
-        'js_path' => 'string',
+        'thumbnail_url' => 'string',
         'thumbnail_svg' => 'string',
         'canvas_id' => 'string',
-        'repo_id' => 'string',
-        'database_id' => 'string',
-        'version' => 'float',
-        'last_commit_sha' => 'string',
         'has_unpublished_changes' => 'bool',
         'published_at' => '\DateTime',
         'organization_id' => 'string',
-        'project_folder' => 'string',
-        'workspace_type' => 'string',
         'managed_user_id' => 'string',
+        'managed_user_external_id' => 'string',
         'warnings' => 'string[]'
     ];
 
@@ -93,29 +86,22 @@ class CreateWidget201ResponseData implements ModelInterface, ArrayAccess, \JsonS
       */
     protected static $openAPIFormats = [
         'id' => 'uuid',
-        'creator_id' => 'uuid',
         'name' => null,
         'description' => null,
         'type' => null,
         'content' => null,
         'is_public' => null,
         'is_draft' => null,
-        'share_id' => null,
         'created_at' => 'date-time',
         'updated_at' => 'date-time',
-        'js_path' => null,
+        'thumbnail_url' => null,
         'thumbnail_svg' => null,
         'canvas_id' => 'uuid',
-        'repo_id' => null,
-        'database_id' => null,
-        'version' => 'float',
-        'last_commit_sha' => null,
         'has_unpublished_changes' => null,
         'published_at' => 'date-time',
         'organization_id' => 'uuid',
-        'project_folder' => null,
-        'workspace_type' => null,
         'managed_user_id' => 'uuid',
+        'managed_user_external_id' => null,
         'warnings' => null
     ];
 
@@ -126,29 +112,22 @@ class CreateWidget201ResponseData implements ModelInterface, ArrayAccess, \JsonS
       */
     protected static array $openAPINullables = [
         'id' => false,
-        'creator_id' => false,
         'name' => false,
         'description' => true,
         'type' => false,
         'content' => false,
         'is_public' => false,
         'is_draft' => false,
-        'share_id' => true,
         'created_at' => false,
         'updated_at' => false,
-        'js_path' => true,
+        'thumbnail_url' => true,
         'thumbnail_svg' => true,
         'canvas_id' => true,
-        'repo_id' => true,
-        'database_id' => true,
-        'version' => true,
-        'last_commit_sha' => true,
         'has_unpublished_changes' => false,
         'published_at' => true,
         'organization_id' => true,
-        'project_folder' => true,
-        'workspace_type' => true,
         'managed_user_id' => true,
+        'managed_user_external_id' => true,
         'warnings' => false
     ];
 
@@ -239,29 +218,22 @@ class CreateWidget201ResponseData implements ModelInterface, ArrayAccess, \JsonS
      */
     protected static $attributeMap = [
         'id' => 'id',
-        'creator_id' => 'creatorId',
         'name' => 'name',
         'description' => 'description',
         'type' => 'type',
         'content' => 'content',
         'is_public' => 'isPublic',
         'is_draft' => 'isDraft',
-        'share_id' => 'shareId',
         'created_at' => 'createdAt',
         'updated_at' => 'updatedAt',
-        'js_path' => 'jsPath',
+        'thumbnail_url' => 'thumbnailUrl',
         'thumbnail_svg' => 'thumbnailSvg',
         'canvas_id' => 'canvasId',
-        'repo_id' => 'repoId',
-        'database_id' => 'databaseId',
-        'version' => 'version',
-        'last_commit_sha' => 'lastCommitSha',
         'has_unpublished_changes' => 'hasUnpublishedChanges',
         'published_at' => 'publishedAt',
         'organization_id' => 'organizationId',
-        'project_folder' => 'projectFolder',
-        'workspace_type' => 'workspaceType',
         'managed_user_id' => 'managedUserId',
+        'managed_user_external_id' => 'managedUserExternalId',
         'warnings' => 'warnings'
     ];
 
@@ -272,29 +244,22 @@ class CreateWidget201ResponseData implements ModelInterface, ArrayAccess, \JsonS
      */
     protected static $setters = [
         'id' => 'setId',
-        'creator_id' => 'setCreatorId',
         'name' => 'setName',
         'description' => 'setDescription',
         'type' => 'setType',
         'content' => 'setContent',
         'is_public' => 'setIsPublic',
         'is_draft' => 'setIsDraft',
-        'share_id' => 'setShareId',
         'created_at' => 'setCreatedAt',
         'updated_at' => 'setUpdatedAt',
-        'js_path' => 'setJsPath',
+        'thumbnail_url' => 'setThumbnailUrl',
         'thumbnail_svg' => 'setThumbnailSvg',
         'canvas_id' => 'setCanvasId',
-        'repo_id' => 'setRepoId',
-        'database_id' => 'setDatabaseId',
-        'version' => 'setVersion',
-        'last_commit_sha' => 'setLastCommitSha',
         'has_unpublished_changes' => 'setHasUnpublishedChanges',
         'published_at' => 'setPublishedAt',
         'organization_id' => 'setOrganizationId',
-        'project_folder' => 'setProjectFolder',
-        'workspace_type' => 'setWorkspaceType',
         'managed_user_id' => 'setManagedUserId',
+        'managed_user_external_id' => 'setManagedUserExternalId',
         'warnings' => 'setWarnings'
     ];
 
@@ -305,29 +270,22 @@ class CreateWidget201ResponseData implements ModelInterface, ArrayAccess, \JsonS
      */
     protected static $getters = [
         'id' => 'getId',
-        'creator_id' => 'getCreatorId',
         'name' => 'getName',
         'description' => 'getDescription',
         'type' => 'getType',
         'content' => 'getContent',
         'is_public' => 'getIsPublic',
         'is_draft' => 'getIsDraft',
-        'share_id' => 'getShareId',
         'created_at' => 'getCreatedAt',
         'updated_at' => 'getUpdatedAt',
-        'js_path' => 'getJsPath',
+        'thumbnail_url' => 'getThumbnailUrl',
         'thumbnail_svg' => 'getThumbnailSvg',
         'canvas_id' => 'getCanvasId',
-        'repo_id' => 'getRepoId',
-        'database_id' => 'getDatabaseId',
-        'version' => 'getVersion',
-        'last_commit_sha' => 'getLastCommitSha',
         'has_unpublished_changes' => 'getHasUnpublishedChanges',
         'published_at' => 'getPublishedAt',
         'organization_id' => 'getOrganizationId',
-        'project_folder' => 'getProjectFolder',
-        'workspace_type' => 'getWorkspaceType',
         'managed_user_id' => 'getManagedUserId',
+        'managed_user_external_id' => 'getManagedUserExternalId',
         'warnings' => 'getWarnings'
     ];
 
@@ -372,21 +330,6 @@ class CreateWidget201ResponseData implements ModelInterface, ArrayAccess, \JsonS
         return self::$openAPIModelName;
     }
 
-    public const WORKSPACE_TYPE_PERSONAL = 'personal';
-    public const WORKSPACE_TYPE_ORGANIZATION = 'organization';
-
-    /**
-     * Gets allowable values of the enum
-     *
-     * @return string[]
-     */
-    public function getWorkspaceTypeAllowableValues()
-    {
-        return [
-            self::WORKSPACE_TYPE_PERSONAL,
-            self::WORKSPACE_TYPE_ORGANIZATION,
-        ];
-    }
 
     /**
      * Associative array for storing property values
@@ -404,29 +347,22 @@ class CreateWidget201ResponseData implements ModelInterface, ArrayAccess, \JsonS
     public function __construct(array $data = null)
     {
         $this->setIfExists('id', $data ?? [], null);
-        $this->setIfExists('creator_id', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('description', $data ?? [], null);
         $this->setIfExists('type', $data ?? [], null);
         $this->setIfExists('content', $data ?? [], null);
         $this->setIfExists('is_public', $data ?? [], null);
         $this->setIfExists('is_draft', $data ?? [], null);
-        $this->setIfExists('share_id', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
         $this->setIfExists('updated_at', $data ?? [], null);
-        $this->setIfExists('js_path', $data ?? [], null);
+        $this->setIfExists('thumbnail_url', $data ?? [], null);
         $this->setIfExists('thumbnail_svg', $data ?? [], null);
         $this->setIfExists('canvas_id', $data ?? [], null);
-        $this->setIfExists('repo_id', $data ?? [], null);
-        $this->setIfExists('database_id', $data ?? [], null);
-        $this->setIfExists('version', $data ?? [], null);
-        $this->setIfExists('last_commit_sha', $data ?? [], null);
         $this->setIfExists('has_unpublished_changes', $data ?? [], null);
         $this->setIfExists('published_at', $data ?? [], null);
         $this->setIfExists('organization_id', $data ?? [], null);
-        $this->setIfExists('project_folder', $data ?? [], null);
-        $this->setIfExists('workspace_type', $data ?? [], null);
         $this->setIfExists('managed_user_id', $data ?? [], null);
+        $this->setIfExists('managed_user_external_id', $data ?? [], null);
         $this->setIfExists('warnings', $data ?? [], null);
     }
 
@@ -459,15 +395,6 @@ class CreateWidget201ResponseData implements ModelInterface, ArrayAccess, \JsonS
 
         if (!is_null($this->container['thumbnail_svg']) && (mb_strlen($this->container['thumbnail_svg']) > 1200)) {
             $invalidProperties[] = "invalid value for 'thumbnail_svg', the character length must be smaller than or equal to 1200.";
-        }
-
-        $allowedValues = $this->getWorkspaceTypeAllowableValues();
-        if (!is_null($this->container['workspace_type']) && !in_array($this->container['workspace_type'], $allowedValues, true)) {
-            $invalidProperties[] = sprintf(
-                "invalid value '%s' for 'workspace_type', must be one of '%s'",
-                $this->container['workspace_type'],
-                implode("', '", $allowedValues)
-            );
         }
 
         return $invalidProperties;
@@ -508,33 +435,6 @@ class CreateWidget201ResponseData implements ModelInterface, ArrayAccess, \JsonS
             throw new \InvalidArgumentException('non-nullable id cannot be null');
         }
         $this->container['id'] = $id;
-
-        return $this;
-    }
-
-    /**
-     * Gets creator_id
-     *
-     * @return string|null
-     */
-    public function getCreatorId()
-    {
-        return $this->container['creator_id'];
-    }
-
-    /**
-     * Sets creator_id
-     *
-     * @param string|null $creator_id ID of the user who created the widget.
-     *
-     * @return self
-     */
-    public function setCreatorId($creator_id)
-    {
-        if (is_null($creator_id)) {
-            throw new \InvalidArgumentException('non-nullable creator_id cannot be null');
-        }
-        $this->container['creator_id'] = $creator_id;
 
         return $this;
     }
@@ -709,40 +609,6 @@ class CreateWidget201ResponseData implements ModelInterface, ArrayAccess, \JsonS
     }
 
     /**
-     * Gets share_id
-     *
-     * @return string|null
-     */
-    public function getShareId()
-    {
-        return $this->container['share_id'];
-    }
-
-    /**
-     * Sets share_id
-     *
-     * @param string|null $share_id Unique ID for sharing the widget publicly.
-     *
-     * @return self
-     */
-    public function setShareId($share_id)
-    {
-        if (is_null($share_id)) {
-            array_push($this->openAPINullablesSetToNull, 'share_id');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('share_id', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['share_id'] = $share_id;
-
-        return $this;
-    }
-
-    /**
      * Gets created_at
      *
      * @return \DateTime|null
@@ -797,35 +663,35 @@ class CreateWidget201ResponseData implements ModelInterface, ArrayAccess, \JsonS
     }
 
     /**
-     * Gets js_path
+     * Gets thumbnail_url
      *
      * @return string|null
      */
-    public function getJsPath()
+    public function getThumbnailUrl()
     {
-        return $this->container['js_path'];
+        return $this->container['thumbnail_url'];
     }
 
     /**
-     * Sets js_path
+     * Sets thumbnail_url
      *
-     * @param string|null $js_path Path to the JavaScript file for this widget.
+     * @param string|null $thumbnail_url The widget's thumbnail: a picture of the widget, at a public address you can use as the `src` of an image. Widgetic makes it itself, a little after the widget's last build, when the widget has none. It is null until then, and for a widget that was never built. The address changes when the picture is replaced, so read it again rather than keeping it. Every composition made from the widget shows this same thumbnail.
      *
      * @return self
      */
-    public function setJsPath($js_path)
+    public function setThumbnailUrl($thumbnail_url)
     {
-        if (is_null($js_path)) {
-            array_push($this->openAPINullablesSetToNull, 'js_path');
+        if (is_null($thumbnail_url)) {
+            array_push($this->openAPINullablesSetToNull, 'thumbnail_url');
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('js_path', $nullablesSetToNull);
+            $index = array_search('thumbnail_url', $nullablesSetToNull);
             if ($index !== FALSE) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['js_path'] = $js_path;
+        $this->container['thumbnail_url'] = $thumbnail_url;
 
         return $this;
     }
@@ -843,7 +709,7 @@ class CreateWidget201ResponseData implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets thumbnail_svg
      *
-     * @param string|null $thumbnail_svg A small line drawing of the widget, as an SVG on a 32 x 32 canvas (a few flat shapes only, drawn in currentColor, no script, style, text, link or image). Show it as a mask, 32 pixels wide, in the middle of the standard grey tile, in the darker grey. Null until one is drawn.
+     * @param string|null $thumbnail_svg A small line drawing of the widget, as an SVG on a 20 x 20 canvas (a few flat shapes only, one line of 1.33 drawn in currentColor, no script, style, text, link or image). Show it as a mask, 20 pixels wide, in the middle of the standard grey tile, in the darker grey. Widgetic draws it itself, a few minutes after the widget's last build, when the widget has none. It is null until then, for a widget that was never built and when the drawing could not be made, and a widget need not have one: when it is null, show `thumbnailUrl`. Every composition made from the widget shows this same drawing.
      *
      * @return self
      */
@@ -881,7 +747,7 @@ class CreateWidget201ResponseData implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets canvas_id
      *
-     * @param string|null $canvas_id ID of the canvas associated with this widget.
+     * @param string|null $canvas_id The canvas the widget is on. A canvas holds one widget.
      *
      * @return self
      */
@@ -898,142 +764,6 @@ class CreateWidget201ResponseData implements ModelInterface, ArrayAccess, \JsonS
             }
         }
         $this->container['canvas_id'] = $canvas_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets repo_id
-     *
-     * @return string|null
-     */
-    public function getRepoId()
-    {
-        return $this->container['repo_id'];
-    }
-
-    /**
-     * Sets repo_id
-     *
-     * @param string|null $repo_id Repository identifier for source code.
-     *
-     * @return self
-     */
-    public function setRepoId($repo_id)
-    {
-        if (is_null($repo_id)) {
-            array_push($this->openAPINullablesSetToNull, 'repo_id');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('repo_id', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['repo_id'] = $repo_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets database_id
-     *
-     * @return string|null
-     */
-    public function getDatabaseId()
-    {
-        return $this->container['database_id'];
-    }
-
-    /**
-     * Sets database_id
-     *
-     * @param string|null $database_id Legacy. The name of a Neon database that an earlier version made for this widget. A widget has no database now (what the visitors of a composition leave is kept in the tables of that composition), so widgets made now have none.
-     *
-     * @return self
-     */
-    public function setDatabaseId($database_id)
-    {
-        if (is_null($database_id)) {
-            array_push($this->openAPINullablesSetToNull, 'database_id');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('database_id', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['database_id'] = $database_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets version
-     *
-     * @return float|null
-     */
-    public function getVersion()
-    {
-        return $this->container['version'];
-    }
-
-    /**
-     * Sets version
-     *
-     * @param float|null $version Version number of the widget.
-     *
-     * @return self
-     */
-    public function setVersion($version)
-    {
-        if (is_null($version)) {
-            array_push($this->openAPINullablesSetToNull, 'version');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('version', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['version'] = $version;
-
-        return $this;
-    }
-
-    /**
-     * Gets last_commit_sha
-     *
-     * @return string|null
-     */
-    public function getLastCommitSha()
-    {
-        return $this->container['last_commit_sha'];
-    }
-
-    /**
-     * Sets last_commit_sha
-     *
-     * @param string|null $last_commit_sha Latest Git commit SHA of the widget's code repository.
-     *
-     * @return self
-     */
-    public function setLastCommitSha($last_commit_sha)
-    {
-        if (is_null($last_commit_sha)) {
-            array_push($this->openAPINullablesSetToNull, 'last_commit_sha');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('last_commit_sha', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['last_commit_sha'] = $last_commit_sha;
 
         return $this;
     }
@@ -1134,84 +864,6 @@ class CreateWidget201ResponseData implements ModelInterface, ArrayAccess, \JsonS
     }
 
     /**
-     * Gets project_folder
-     *
-     * @return string|null
-     */
-    public function getProjectFolder()
-    {
-        return $this->container['project_folder'];
-    }
-
-    /**
-     * Sets project_folder
-     *
-     * @param string|null $project_folder Project folder reference for organization widgets.
-     *
-     * @return self
-     */
-    public function setProjectFolder($project_folder)
-    {
-        if (is_null($project_folder)) {
-            array_push($this->openAPINullablesSetToNull, 'project_folder');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('project_folder', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['project_folder'] = $project_folder;
-
-        return $this;
-    }
-
-    /**
-     * Gets workspace_type
-     *
-     * @return string|null
-     */
-    public function getWorkspaceType()
-    {
-        return $this->container['workspace_type'];
-    }
-
-    /**
-     * Sets workspace_type
-     *
-     * @param string|null $workspace_type Workspace type when created.
-     *
-     * @return self
-     */
-    public function setWorkspaceType($workspace_type)
-    {
-        if (is_null($workspace_type)) {
-            array_push($this->openAPINullablesSetToNull, 'workspace_type');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('workspace_type', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $allowedValues = $this->getWorkspaceTypeAllowableValues();
-        if (!is_null($workspace_type) && !in_array($workspace_type, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'workspace_type', must be one of '%s'",
-                    $workspace_type,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
-        $this->container['workspace_type'] = $workspace_type;
-
-        return $this;
-    }
-
-    /**
      * Gets managed_user_id
      *
      * @return string|null
@@ -1241,6 +893,40 @@ class CreateWidget201ResponseData implements ModelInterface, ArrayAccess, \JsonS
             }
         }
         $this->container['managed_user_id'] = $managed_user_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets managed_user_external_id
+     *
+     * @return string|null
+     */
+    public function getManagedUserExternalId()
+    {
+        return $this->container['managed_user_external_id'];
+    }
+
+    /**
+     * Sets managed_user_external_id
+     *
+     * @param string|null $managed_user_external_id Your own id for that managed user (the `externalId` you registered it with). Only in the contents of a project of a partner's own workspace (`getProjectContents`); null for what is the account's own.
+     *
+     * @return self
+     */
+    public function setManagedUserExternalId($managed_user_external_id)
+    {
+        if (is_null($managed_user_external_id)) {
+            array_push($this->openAPINullablesSetToNull, 'managed_user_external_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('managed_user_external_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['managed_user_external_id'] = $managed_user_external_id;
 
         return $this;
     }

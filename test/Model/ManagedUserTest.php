@@ -141,4 +141,31 @@ class ManagedUserTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "project_id"
+     */
+    public function testPropertyProjectId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "last_activity_at"
+     */
+    public function testPropertyLastActivityAt()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "counts"
+     */
+    public function testPropertyCounts()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

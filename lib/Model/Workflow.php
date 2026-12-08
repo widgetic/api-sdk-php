@@ -60,7 +60,9 @@ class Workflow implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'id' => 'string',
         'name' => 'string',
+        'project_id' => 'string',
         'managed_user_id' => 'string',
+        'managed_user_external_id' => 'string',
         'status' => '\WidgeticApi\Model\WorkflowStatus',
         'revision' => 'int',
         'unpublished_changes' => 'bool',
@@ -87,7 +89,9 @@ class Workflow implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'id' => 'uuid',
         'name' => null,
+        'project_id' => 'uuid',
         'managed_user_id' => 'uuid',
+        'managed_user_external_id' => null,
         'status' => null,
         'revision' => null,
         'unpublished_changes' => null,
@@ -112,7 +116,9 @@ class Workflow implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static array $openAPINullables = [
         'id' => false,
         'name' => false,
+        'project_id' => true,
         'managed_user_id' => true,
+        'managed_user_external_id' => true,
         'status' => false,
         'revision' => false,
         'unpublished_changes' => false,
@@ -217,7 +223,9 @@ class Workflow implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'id' => 'id',
         'name' => 'name',
+        'project_id' => 'projectId',
         'managed_user_id' => 'managedUserId',
+        'managed_user_external_id' => 'managedUserExternalId',
         'status' => 'status',
         'revision' => 'revision',
         'unpublished_changes' => 'unpublishedChanges',
@@ -242,7 +250,9 @@ class Workflow implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'id' => 'setId',
         'name' => 'setName',
+        'project_id' => 'setProjectId',
         'managed_user_id' => 'setManagedUserId',
+        'managed_user_external_id' => 'setManagedUserExternalId',
         'status' => 'setStatus',
         'revision' => 'setRevision',
         'unpublished_changes' => 'setUnpublishedChanges',
@@ -267,7 +277,9 @@ class Workflow implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'id' => 'getId',
         'name' => 'getName',
+        'project_id' => 'getProjectId',
         'managed_user_id' => 'getManagedUserId',
+        'managed_user_external_id' => 'getManagedUserExternalId',
         'status' => 'getStatus',
         'revision' => 'getRevision',
         'unpublished_changes' => 'getUnpublishedChanges',
@@ -343,7 +355,9 @@ class Workflow implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
+        $this->setIfExists('project_id', $data ?? [], null);
         $this->setIfExists('managed_user_id', $data ?? [], null);
+        $this->setIfExists('managed_user_external_id', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
         $this->setIfExists('revision', $data ?? [], null);
         $this->setIfExists('unpublished_changes', $data ?? [], null);
@@ -397,6 +411,9 @@ class Workflow implements ModelInterface, ArrayAccess, \JsonSerializable
             $invalidProperties[] = "invalid value for 'name', the character length must be smaller than or equal to 120.";
         }
 
+        if ($this->container['project_id'] === null) {
+            $invalidProperties[] = "'project_id' can't be null";
+        }
         if ($this->container['status'] === null) {
             $invalidProperties[] = "'status' can't be null";
         }
@@ -502,6 +519,40 @@ class Workflow implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets project_id
+     *
+     * @return string
+     */
+    public function getProjectId()
+    {
+        return $this->container['project_id'];
+    }
+
+    /**
+     * Sets project_id
+     *
+     * @param string $project_id The project the workflow is in. Who may open, change or delete the workflow is that project's access, and every composition it chains is in the same project. It is set when the workflow is made and never changes.
+     *
+     * @return self
+     */
+    public function setProjectId($project_id)
+    {
+        if (is_null($project_id)) {
+            array_push($this->openAPINullablesSetToNull, 'project_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('project_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['project_id'] = $project_id;
+
+        return $this;
+    }
+
+    /**
      * Gets managed_user_id
      *
      * @return string|null
@@ -531,6 +582,40 @@ class Workflow implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['managed_user_id'] = $managed_user_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets managed_user_external_id
+     *
+     * @return string|null
+     */
+    public function getManagedUserExternalId()
+    {
+        return $this->container['managed_user_external_id'];
+    }
+
+    /**
+     * Sets managed_user_external_id
+     *
+     * @param string|null $managed_user_external_id Your own id for that customer (the `externalId` you registered it with), so a workflow can be matched to your own records without a second call. Only in the list of a partner's own workspace (`listWorkflows`); null for a workflow that is the workspace's own, and not part of the answer for one workflow.
+     *
+     * @return self
+     */
+    public function setManagedUserExternalId($managed_user_external_id)
+    {
+        if (is_null($managed_user_external_id)) {
+            array_push($this->openAPINullablesSetToNull, 'managed_user_external_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('managed_user_external_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['managed_user_external_id'] = $managed_user_external_id;
 
         return $this;
     }

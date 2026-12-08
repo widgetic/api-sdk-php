@@ -107,15 +107,6 @@ class CanvasTest extends TestCase
     }
 
     /**
-     * Test attribute "creator_id"
-     */
-    public function testPropertyCreatorId()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test attribute "primary_widget_id"
      */
     public function testPropertyPrimaryWidgetId()
@@ -146,15 +137,6 @@ class CanvasTest extends TestCase
      * Test attribute "updated_at"
      */
     public function testPropertyUpdatedAt()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "active_operation"
-     */
-    public function testPropertyActiveOperation()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

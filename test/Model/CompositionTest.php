@@ -89,15 +89,6 @@ class CompositionTest extends TestCase
     }
 
     /**
-     * Test attribute "creator_id"
-     */
-    public function testPropertyCreatorId()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test attribute "widget_id"
      */
     public function testPropertyWidgetId()
@@ -179,15 +170,6 @@ class CompositionTest extends TestCase
     }
 
     /**
-     * Test attribute "database_id"
-     */
-    public function testPropertyDatabaseId()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test attribute "project_id"
      */
     public function testPropertyProjectId()
@@ -206,27 +188,9 @@ class CompositionTest extends TestCase
     }
 
     /**
-     * Test attribute "direct"
+     * Test attribute "managed_user_external_id"
      */
-    public function testPropertyDirect()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "last_edited_by"
-     */
-    public function testPropertyLastEditedBy()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "last_edited_at"
-     */
-    public function testPropertyLastEditedAt()
+    public function testPropertyManagedUserExternalId()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

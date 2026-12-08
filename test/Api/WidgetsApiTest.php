@@ -118,4 +118,28 @@ class WidgetsApiTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test case for removeWidgetManagedUser
+     *
+     * Take a Widget's Managed User Label Off.
+     *
+     */
+    public function testRemoveWidgetManagedUser()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for setWidgetManagedUser
+     *
+     * Move a Widget to Another Managed User.
+     *
+     */
+    public function testSetWidgetManagedUser()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

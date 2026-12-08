@@ -64,7 +64,10 @@ class ManagedUser implements ModelInterface, ArrayAccess, \JsonSerializable
         'metadata' => 'object',
         'is_active' => 'bool',
         'created_at' => '\DateTime',
-        'updated_at' => '\DateTime'
+        'updated_at' => '\DateTime',
+        'project_id' => 'string',
+        'last_activity_at' => '\DateTime',
+        'counts' => '\WidgeticApi\Model\ManagedUserContentCounts'
     ];
 
     /**
@@ -81,7 +84,10 @@ class ManagedUser implements ModelInterface, ArrayAccess, \JsonSerializable
         'metadata' => null,
         'is_active' => null,
         'created_at' => 'date-time',
-        'updated_at' => 'date-time'
+        'updated_at' => 'date-time',
+        'project_id' => 'uuid',
+        'last_activity_at' => 'date-time',
+        'counts' => null
     ];
 
     /**
@@ -96,7 +102,10 @@ class ManagedUser implements ModelInterface, ArrayAccess, \JsonSerializable
         'metadata' => false,
         'is_active' => true,
         'created_at' => false,
-        'updated_at' => false
+        'updated_at' => false,
+        'project_id' => true,
+        'last_activity_at' => false,
+        'counts' => false
     ];
 
     /**
@@ -191,7 +200,10 @@ class ManagedUser implements ModelInterface, ArrayAccess, \JsonSerializable
         'metadata' => 'metadata',
         'is_active' => 'isActive',
         'created_at' => 'createdAt',
-        'updated_at' => 'updatedAt'
+        'updated_at' => 'updatedAt',
+        'project_id' => 'projectId',
+        'last_activity_at' => 'lastActivityAt',
+        'counts' => 'counts'
     ];
 
     /**
@@ -206,7 +218,10 @@ class ManagedUser implements ModelInterface, ArrayAccess, \JsonSerializable
         'metadata' => 'setMetadata',
         'is_active' => 'setIsActive',
         'created_at' => 'setCreatedAt',
-        'updated_at' => 'setUpdatedAt'
+        'updated_at' => 'setUpdatedAt',
+        'project_id' => 'setProjectId',
+        'last_activity_at' => 'setLastActivityAt',
+        'counts' => 'setCounts'
     ];
 
     /**
@@ -221,7 +236,10 @@ class ManagedUser implements ModelInterface, ArrayAccess, \JsonSerializable
         'metadata' => 'getMetadata',
         'is_active' => 'getIsActive',
         'created_at' => 'getCreatedAt',
-        'updated_at' => 'getUpdatedAt'
+        'updated_at' => 'getUpdatedAt',
+        'project_id' => 'getProjectId',
+        'last_activity_at' => 'getLastActivityAt',
+        'counts' => 'getCounts'
     ];
 
     /**
@@ -288,6 +306,9 @@ class ManagedUser implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('is_active', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
         $this->setIfExists('updated_at', $data ?? [], null);
+        $this->setIfExists('project_id', $data ?? [], null);
+        $this->setIfExists('last_activity_at', $data ?? [], null);
+        $this->setIfExists('counts', $data ?? [], null);
     }
 
     /**
@@ -539,6 +560,94 @@ class ManagedUser implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable updated_at cannot be null');
         }
         $this->container['updated_at'] = $updated_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets project_id
+     *
+     * @return string|null
+     */
+    public function getProjectId()
+    {
+        return $this->container['project_id'];
+    }
+
+    /**
+     * Sets project_id
+     *
+     * @param string|null $project_id The managed user's own project: the hidden project, in your partner workspace, where everything this user makes is filed (its widgets, compositions, files, A/B tests, translations and workflows). It is made with the user, is never listed among your projects, and is opened from the Managed users tab of the dashboard. `null` for a user that has none yet (its partner has no workspace for it); absent when it could not be read (read again).
+     *
+     * @return self
+     */
+    public function setProjectId($project_id)
+    {
+        if (is_null($project_id)) {
+            array_push($this->openAPINullablesSetToNull, 'project_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('project_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['project_id'] = $project_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets last_activity_at
+     *
+     * @return \DateTime|null
+     */
+    public function getLastActivityAt()
+    {
+        return $this->container['last_activity_at'];
+    }
+
+    /**
+     * Sets last_activity_at
+     *
+     * @param \DateTime|null $last_activity_at The last time something was filed under this managed user (a widget, an embed, a file, a workflow, a canvas). It is stamped at most once in a few minutes, so it is \"about when\", never to the second. A managed user that existed before this field was added starts at the time the field was added.
+     *
+     * @return self
+     */
+    public function setLastActivityAt($last_activity_at)
+    {
+        if (is_null($last_activity_at)) {
+            throw new \InvalidArgumentException('non-nullable last_activity_at cannot be null');
+        }
+        $this->container['last_activity_at'] = $last_activity_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets counts
+     *
+     * @return \WidgeticApi\Model\ManagedUserContentCounts|null
+     */
+    public function getCounts()
+    {
+        return $this->container['counts'];
+    }
+
+    /**
+     * Sets counts
+     *
+     * @param \WidgeticApi\Model\ManagedUserContentCounts|null $counts counts
+     *
+     * @return self
+     */
+    public function setCounts($counts)
+    {
+        if (is_null($counts)) {
+            throw new \InvalidArgumentException('non-nullable counts cannot be null');
+        }
+        $this->container['counts'] = $counts;
 
         return $this;
     }

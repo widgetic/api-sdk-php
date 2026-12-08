@@ -336,7 +336,7 @@ class CheckCompositionAccessResponseData implements ModelInterface, ArrayAccess,
     /**
      * Sets reason
      *
-     * @param string|null $reason Reason for access decision
+     * @param string|null $reason Reason for access decision. `outside_scope` means the person may open the composition but this credential (an API key or an MCP connection given \"Selected projects\") does not cover its project.
      *
      * @return self
      */

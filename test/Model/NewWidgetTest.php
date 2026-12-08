@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  * NewWidgetTest Class Doc Comment
  *
  * @category    Class
- * @description What a new widget starts from. Only the fields listed here are used. The widget is created without code: it is a record with a name, a type and some starting content, on a canvas (a new one, unless you name one of yours). It has no database: what the visitors of a composition leave is kept in the tables of that composition.
+ * @description What a new widget starts from. Only the fields listed here are used. The widget is created without code: it is a record with a name, a type and some starting content, on a canvas (a new one, unless you name an empty one of yours: a canvas holds one widget). It has no database: what the visitors of a composition leave is kept in the tables of that composition.
  * @package     WidgeticApi
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech
@@ -146,15 +146,6 @@ class NewWidgetTest extends TestCase
      * Test attribute "organization_id"
      */
     public function testPropertyOrganizationId()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "workspace_type"
-     */
-    public function testPropertyWorkspaceType()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

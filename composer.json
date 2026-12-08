@@ -1,6 +1,6 @@
 {
   "name": "widgetic/api-sdk-php",
-  "version": "1.11.151",
+  "version": "3.10.0",
   "description": "API documentation for the Widgetic API Gateway",
   "keywords": [
     "openapitools",

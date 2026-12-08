@@ -125,9 +125,27 @@ class ValidateToken200ResponseDataTest extends TestCase
     }
 
     /**
+     * Test attribute "renews_while_used"
+     */
+    public function testPropertyRenewsWhileUsed()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "workspace"
      */
     public function testPropertyWorkspace()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "projects"
+     */
+    public function testPropertyProjects()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

@@ -6,7 +6,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **string** |  |
 **name** | **string** |  |
+**project_id** | **string** | The project the workflow is in. Who may open, change or delete the workflow is that project&#39;s access, and every composition it chains is in the same project. It is set when the workflow is made and never changes. |
 **managed_user_id** | **string** | The customer of a partner (a managed user) this workflow was made for, or null when it is its workspace&#39;s own. A customer&#39;s editor session lists and opens only the workflows filed under that customer; the partner&#39;s own account sees every customer&#39;s and tells them apart by this. It is set when the workflow is made and never changes. | [optional]
+**managed_user_external_id** | **string** | Your own id for that customer (the &#x60;externalId&#x60; you registered it with), so a workflow can be matched to your own records without a second call. Only in the list of a partner&#39;s own workspace (&#x60;listWorkflows&#x60;); null for a workflow that is the workspace&#39;s own, and not part of the answer for one workflow. | [optional]
 **status** | [**\WidgeticApi\Model\WorkflowStatus**](WorkflowStatus.md) |  |
 **revision** | **int** | Rises by one with every save. A save, a publish, a discard and a restore each name the revision they started from. |
 **unpublished_changes** | **bool** | Whether the draft differs from the live version. |

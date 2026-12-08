@@ -245,6 +245,8 @@ class MyPartners implements ModelInterface, ArrayAccess, \JsonSerializable
     public const STANDING_ACTIVE = 'active';
     public const STANDING_SUSPENDED = 'suspended';
     public const STANDING_PAYMENT_ARREARS = 'payment_arrears';
+    public const STANDING_WINDING_DOWN = 'winding_down';
+    public const STANDING_CLOSED = 'closed';
 
     /**
      * Gets allowable values of the enum
@@ -259,6 +261,8 @@ class MyPartners implements ModelInterface, ArrayAccess, \JsonSerializable
             self::STANDING_ACTIVE,
             self::STANDING_SUSPENDED,
             self::STANDING_PAYMENT_ARREARS,
+            self::STANDING_WINDING_DOWN,
+            self::STANDING_CLOSED,
         ];
     }
 
@@ -355,7 +359,7 @@ class MyPartners implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets standing
      *
-     * @param string $standing The standing of the account as a whole, the word every gate reads: `not_a_partner` when the account administers no partner; otherwise `active` when any of its partners is in force, else `payment_arrears` when the partners that are active each have a contract invoice that is past its due date and unpaid, else `suspended` when any is paused, else `inactive`. `payment_arrears` is not set by anybody: it stops the same things a pause stops (billing, invoices, credits and the other routes a partner needs to pay stay open) and ends by itself the moment the invoice is paid.
+     * @param string $standing The standing of the account as a whole, the word every gate reads: `not_a_partner` when the account administers no partner; otherwise `active` when any of its partners is in force, else `payment_arrears` when the partners that are active each have a contract invoice that is past its due date and unpaid, else `suspended` when any is paused, else `inactive`. `payment_arrears` is not set by anybody: it stops the same things a pause stops (billing, invoices, credits and the other routes a partner needs to pay stay open) and ends by itself the moment the invoice is paid. `winding_down` and `closed` are not set by anybody either: they follow the end date of the partnership. While it winds down the account can read and export its data and nothing can be created or changed (403 `PARTNER_WINDING_DOWN`); once it is closed everything is refused (403 `PARTNER_CLOSED`) except the invoices and billing of the owner signed in on widgetic.com.
      *
      * @return self
      */

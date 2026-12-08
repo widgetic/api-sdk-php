@@ -98,15 +98,6 @@ class NewCompositionTest extends TestCase
     }
 
     /**
-     * Test attribute "creator_id"
-     */
-    public function testPropertyCreatorId()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test attribute "content"
      */
     public function testPropertyContent()

@@ -59,6 +59,7 @@ class CreateWorkspaceWorkflowRequest implements ModelInterface, ArrayAccess, \Js
     protected static $openAPITypes = [
         'name' => 'string',
         'composition_id' => 'string',
+        'project_id' => 'string',
         'timezone' => 'string'
     ];
 
@@ -72,6 +73,7 @@ class CreateWorkspaceWorkflowRequest implements ModelInterface, ArrayAccess, \Js
     protected static $openAPIFormats = [
         'name' => null,
         'composition_id' => 'uuid',
+        'project_id' => 'uuid',
         'timezone' => null
     ];
 
@@ -83,6 +85,7 @@ class CreateWorkspaceWorkflowRequest implements ModelInterface, ArrayAccess, \Js
     protected static array $openAPINullables = [
         'name' => false,
         'composition_id' => true,
+        'project_id' => true,
         'timezone' => true
     ];
 
@@ -174,6 +177,7 @@ class CreateWorkspaceWorkflowRequest implements ModelInterface, ArrayAccess, \Js
     protected static $attributeMap = [
         'name' => 'name',
         'composition_id' => 'compositionId',
+        'project_id' => 'projectId',
         'timezone' => 'timezone'
     ];
 
@@ -185,6 +189,7 @@ class CreateWorkspaceWorkflowRequest implements ModelInterface, ArrayAccess, \Js
     protected static $setters = [
         'name' => 'setName',
         'composition_id' => 'setCompositionId',
+        'project_id' => 'setProjectId',
         'timezone' => 'setTimezone'
     ];
 
@@ -196,6 +201,7 @@ class CreateWorkspaceWorkflowRequest implements ModelInterface, ArrayAccess, \Js
     protected static $getters = [
         'name' => 'getName',
         'composition_id' => 'getCompositionId',
+        'project_id' => 'getProjectId',
         'timezone' => 'getTimezone'
     ];
 
@@ -258,6 +264,7 @@ class CreateWorkspaceWorkflowRequest implements ModelInterface, ArrayAccess, \Js
     {
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('composition_id', $data ?? [], null);
+        $this->setIfExists('project_id', $data ?? [], null);
         $this->setIfExists('timezone', $data ?? [], null);
     }
 
@@ -361,7 +368,7 @@ class CreateWorkspaceWorkflowRequest implements ModelInterface, ArrayAccess, \Js
     /**
      * Sets composition_id
      *
-     * @param string|null $composition_id A composition of this workspace to start with.
+     * @param string|null $composition_id A composition of this workspace to start with. Its project is the workflow's project.
      *
      * @return self
      */
@@ -378,6 +385,40 @@ class CreateWorkspaceWorkflowRequest implements ModelInterface, ArrayAccess, \Js
             }
         }
         $this->container['composition_id'] = $composition_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets project_id
+     *
+     * @return string|null
+     */
+    public function getProjectId()
+    {
+        return $this->container['project_id'];
+    }
+
+    /**
+     * Sets project_id
+     *
+     * @param string|null $project_id The project the workflow is made in. Needed when no `compositionId` says which; when both are sent they must be the same project.
+     *
+     * @return self
+     */
+    public function setProjectId($project_id)
+    {
+        if (is_null($project_id)) {
+            array_push($this->openAPINullablesSetToNull, 'project_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('project_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['project_id'] = $project_id;
 
         return $this;
     }

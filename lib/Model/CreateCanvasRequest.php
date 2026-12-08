@@ -398,7 +398,7 @@ class CreateCanvasRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets primary_widget_id
      *
-     * @param string|null $primary_widget_id Optional primary widget id (usually set after widget create)
+     * @param string|null $primary_widget_id Optional. The widget the canvas is for. A canvas holds one widget, and making a widget on the canvas sets this by itself.
      *
      * @return self
      */
@@ -432,7 +432,7 @@ class CreateCanvasRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets managed_user_id
      *
-     * @param string|null $managed_user_id Make the canvas for this managed user (Widgetic's id for the user). Send this or `managedUserExternalId`, not both. The tag is set here and does not change afterwards.
+     * @param string|null $managed_user_id Make the canvas for this managed user (Widgetic's id for the user). Partners only, with an active partner API key. Send this or `managedUserExternalId`, not both. The tag is set here and does not change afterwards.
      *
      * @return self
      */
@@ -466,7 +466,7 @@ class CreateCanvasRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets managed_user_external_id
      *
-     * @param string|null $managed_user_external_id Make the canvas for the managed user you registered with this `externalId` (your own identifier for the user). Send this or `managedUserId`, not both.
+     * @param string|null $managed_user_external_id Make the canvas for the managed user you registered with this `externalId` (your own identifier for the user). Partners only. Send this or `managedUserId`, not both.
      *
      * @return self
      */

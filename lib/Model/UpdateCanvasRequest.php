@@ -370,7 +370,7 @@ class UpdateCanvasRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets primary_widget_id
      *
-     * @param string|null $primary_widget_id Primary widget for list/deep-link; omit to leave unchanged
+     * @param string|null $primary_widget_id The widget the canvas is for. A canvas holds one widget. Omit to leave unchanged.
      *
      * @return self
      */

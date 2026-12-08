@@ -35,7 +35,7 @@ use \WidgeticApi\ObjectSerializer;
  * Upload Class Doc Comment
  *
  * @category Class
- * @description A file stored for the account that uploaded it.
+ * @description A file in a project&#39;s Files. A file a visitor sent through a widget stays with that widget and is in no project.
  * @package  WidgeticApi
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -70,7 +70,9 @@ class Upload implements ModelInterface, ArrayAccess, \JsonSerializable
         'source' => 'string',
         'widget_id' => 'string',
         'conversation_id' => 'string',
+        'project_id' => 'string',
         'managed_user_id' => 'string',
+        'managed_user_external_id' => 'string',
         'purpose' => 'string',
         'library_folder_path' => 'string'
     ];
@@ -95,7 +97,9 @@ class Upload implements ModelInterface, ArrayAccess, \JsonSerializable
         'source' => null,
         'widget_id' => 'uuid',
         'conversation_id' => 'uuid',
+        'project_id' => 'uuid',
         'managed_user_id' => 'uuid',
+        'managed_user_external_id' => null,
         'purpose' => null,
         'library_folder_path' => null
     ];
@@ -118,7 +122,9 @@ class Upload implements ModelInterface, ArrayAccess, \JsonSerializable
         'source' => false,
         'widget_id' => true,
         'conversation_id' => true,
+        'project_id' => true,
         'managed_user_id' => true,
+        'managed_user_external_id' => true,
         'purpose' => true,
         'library_folder_path' => true
     ];
@@ -221,7 +227,9 @@ class Upload implements ModelInterface, ArrayAccess, \JsonSerializable
         'source' => 'source',
         'widget_id' => 'widget_id',
         'conversation_id' => 'conversation_id',
+        'project_id' => 'project_id',
         'managed_user_id' => 'managed_user_id',
+        'managed_user_external_id' => 'managed_user_external_id',
         'purpose' => 'purpose',
         'library_folder_path' => 'library_folder_path'
     ];
@@ -244,7 +252,9 @@ class Upload implements ModelInterface, ArrayAccess, \JsonSerializable
         'source' => 'setSource',
         'widget_id' => 'setWidgetId',
         'conversation_id' => 'setConversationId',
+        'project_id' => 'setProjectId',
         'managed_user_id' => 'setManagedUserId',
+        'managed_user_external_id' => 'setManagedUserExternalId',
         'purpose' => 'setPurpose',
         'library_folder_path' => 'setLibraryFolderPath'
     ];
@@ -267,7 +277,9 @@ class Upload implements ModelInterface, ArrayAccess, \JsonSerializable
         'source' => 'getSource',
         'widget_id' => 'getWidgetId',
         'conversation_id' => 'getConversationId',
+        'project_id' => 'getProjectId',
         'managed_user_id' => 'getManagedUserId',
+        'managed_user_external_id' => 'getManagedUserExternalId',
         'purpose' => 'getPurpose',
         'library_folder_path' => 'getLibraryFolderPath'
     ];
@@ -398,7 +410,9 @@ class Upload implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('source', $data ?? [], null);
         $this->setIfExists('widget_id', $data ?? [], null);
         $this->setIfExists('conversation_id', $data ?? [], null);
+        $this->setIfExists('project_id', $data ?? [], null);
         $this->setIfExists('managed_user_id', $data ?? [], null);
+        $this->setIfExists('managed_user_external_id', $data ?? [], null);
         $this->setIfExists('purpose', $data ?? [], null);
         $this->setIfExists('library_folder_path', $data ?? [], null);
     }
@@ -869,6 +883,40 @@ class Upload implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets project_id
+     *
+     * @return string|null
+     */
+    public function getProjectId()
+    {
+        return $this->container['project_id'];
+    }
+
+    /**
+     * Sets project_id
+     *
+     * @param string|null $project_id The project whose Files the file is in. Everyone who can open the project can read the file, and everyone who can change what is in the project can delete it, whoever uploaded it. Null for a file a visitor sent through a widget (`widget-visitor-upload`) and for the brand kit's fonts and logos, which belong to the workspace.
+     *
+     * @return self
+     */
+    public function setProjectId($project_id)
+    {
+        if (is_null($project_id)) {
+            array_push($this->openAPINullablesSetToNull, 'project_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('project_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['project_id'] = $project_id;
+
+        return $this;
+    }
+
+    /**
      * Gets managed_user_id
      *
      * @return string|null
@@ -898,6 +946,40 @@ class Upload implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['managed_user_id'] = $managed_user_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets managed_user_external_id
+     *
+     * @return string|null
+     */
+    public function getManagedUserExternalId()
+    {
+        return $this->container['managed_user_external_id'];
+    }
+
+    /**
+     * Sets managed_user_external_id
+     *
+     * @param string|null $managed_user_external_id Your own id for that managed user (the `externalId` you registered it with). Only in the list of a partner's own workspace (`listUploads`); null for the account's own files.
+     *
+     * @return self
+     */
+    public function setManagedUserExternalId($managed_user_external_id)
+    {
+        if (is_null($managed_user_external_id)) {
+            array_push($this->openAPINullablesSetToNull, 'managed_user_external_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('managed_user_external_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['managed_user_external_id'] = $managed_user_external_id;
 
         return $this;
     }

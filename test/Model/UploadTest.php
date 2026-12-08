@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  * UploadTest Class Doc Comment
  *
  * @category    Class
- * @description A file stored for the account that uploaded it.
+ * @description A file in a project&#39;s Files. A file a visitor sent through a widget stays with that widget and is in no project.
  * @package     WidgeticApi
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech
@@ -188,9 +188,27 @@ class UploadTest extends TestCase
     }
 
     /**
+     * Test attribute "project_id"
+     */
+    public function testPropertyProjectId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "managed_user_id"
      */
     public function testPropertyManagedUserId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "managed_user_external_id"
+     */
+    public function testPropertyManagedUserExternalId()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

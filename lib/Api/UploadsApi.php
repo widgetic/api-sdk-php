@@ -83,6 +83,12 @@ class UploadsApi
         'listUploads' => [
             'application/json',
         ],
+        'removeUploadManagedUser' => [
+            'application/json',
+        ],
+        'setUploadManagedUser' => [
+            'application/json',
+        ],
         'uploadFile' => [
             'multipart/form-data',
         ],
@@ -144,7 +150,7 @@ class UploadsApi
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\DeleteUpload200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     * @return \WidgeticApi\Model\DeleteUpload200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
     public function deleteUpload($id, string $contentType = self::contentTypes['deleteUpload'][0])
     {
@@ -162,7 +168,7 @@ class UploadsApi
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\DeleteUpload200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \WidgeticApi\Model\DeleteUpload200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteUploadWithHttpInfo($id, string $contentType = self::contentTypes['deleteUpload'][0])
     {
@@ -220,6 +226,33 @@ class UploadsApi
                         $response->getHeaders()
                     ];
                 case 401:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
                     if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -327,6 +360,14 @@ class UploadsApi
                     $e->setResponseObject($data);
                     break;
                 case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\WidgeticApi\Model\ErrorResponse',
@@ -526,7 +567,7 @@ class UploadsApi
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\UploadResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     * @return \WidgeticApi\Model\UploadResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
     public function getUpload($id, string $contentType = self::contentTypes['getUpload'][0])
     {
@@ -544,7 +585,7 @@ class UploadsApi
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\UploadResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \WidgeticApi\Model\UploadResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function getUploadWithHttpInfo($id, string $contentType = self::contentTypes['getUpload'][0])
     {
@@ -602,6 +643,33 @@ class UploadsApi
                         $response->getHeaders()
                     ];
                 case 401:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
                     if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -709,6 +777,14 @@ class UploadsApi
                     $e->setResponseObject($data);
                     break;
                 case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\WidgeticApi\Model\ErrorResponse',
@@ -1228,40 +1304,42 @@ class UploadsApi
     /**
      * Operation listUploads
      *
-     * List the account&#39;s uploads
+     * List the files of your projects
      *
      * @param  int $limit Maximum number of files to return (optional, default to 50)
-     * @param  string $managed_user_id List only the files uploaded for this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
-     * @param  string $managed_user_external_id List only the files uploaded for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Send this or &#x60;managedUserId&#x60;, not both. (optional)
+     * @param  string $project_id List only the files of this project. Without it the list covers every project the caller can open in the workspace. (optional)
+     * @param  string $managed_user_id List only the files uploaded for this managed user (Widgetic&#39;s id for the user), which are in the customer&#39;s own project; the list covers that project when this is sent. Partners only, with an active partner API key. Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
+     * @param  string $managed_user_external_id List only the files uploaded for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user), which are in the customer&#39;s own project; the list covers that project when this is sent. Partners only. Send this or &#x60;managedUserId&#x60;, not both. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listUploads'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \WidgeticApi\Model\ListUploads200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     * @return \WidgeticApi\Model\ListUploads200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function listUploads($limit = 50, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['listUploads'][0])
+    public function listUploads($limit = 50, $project_id = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['listUploads'][0])
     {
-        list($response) = $this->listUploadsWithHttpInfo($limit, $managed_user_id, $managed_user_external_id, $contentType);
+        list($response) = $this->listUploadsWithHttpInfo($limit, $project_id, $managed_user_id, $managed_user_external_id, $contentType);
         return $response;
     }
 
     /**
      * Operation listUploadsWithHttpInfo
      *
-     * List the account&#39;s uploads
+     * List the files of your projects
      *
      * @param  int $limit Maximum number of files to return (optional, default to 50)
-     * @param  string $managed_user_id List only the files uploaded for this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
-     * @param  string $managed_user_external_id List only the files uploaded for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Send this or &#x60;managedUserId&#x60;, not both. (optional)
+     * @param  string $project_id List only the files of this project. Without it the list covers every project the caller can open in the workspace. (optional)
+     * @param  string $managed_user_id List only the files uploaded for this managed user (Widgetic&#39;s id for the user), which are in the customer&#39;s own project; the list covers that project when this is sent. Partners only, with an active partner API key. Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
+     * @param  string $managed_user_external_id List only the files uploaded for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user), which are in the customer&#39;s own project; the list covers that project when this is sent. Partners only. Send this or &#x60;managedUserId&#x60;, not both. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listUploads'] to see the possible values for this operation
      *
      * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \WidgeticApi\Model\ListUploads200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \WidgeticApi\Model\ListUploads200Response|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listUploadsWithHttpInfo($limit = 50, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['listUploads'][0])
+    public function listUploadsWithHttpInfo($limit = 50, $project_id = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['listUploads'][0])
     {
-        $request = $this->listUploadsRequest($limit, $managed_user_id, $managed_user_external_id, $contentType);
+        $request = $this->listUploadsRequest($limit, $project_id, $managed_user_id, $managed_user_external_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1342,6 +1420,33 @@ class UploadsApi
                         $response->getHeaders()
                     ];
                 case 401:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
                     if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -1464,6 +1569,14 @@ class UploadsApi
                     );
                     $e->setResponseObject($data);
                     break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -1480,19 +1593,20 @@ class UploadsApi
     /**
      * Operation listUploadsAsync
      *
-     * List the account&#39;s uploads
+     * List the files of your projects
      *
      * @param  int $limit Maximum number of files to return (optional, default to 50)
-     * @param  string $managed_user_id List only the files uploaded for this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
-     * @param  string $managed_user_external_id List only the files uploaded for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Send this or &#x60;managedUserId&#x60;, not both. (optional)
+     * @param  string $project_id List only the files of this project. Without it the list covers every project the caller can open in the workspace. (optional)
+     * @param  string $managed_user_id List only the files uploaded for this managed user (Widgetic&#39;s id for the user), which are in the customer&#39;s own project; the list covers that project when this is sent. Partners only, with an active partner API key. Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
+     * @param  string $managed_user_external_id List only the files uploaded for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user), which are in the customer&#39;s own project; the list covers that project when this is sent. Partners only. Send this or &#x60;managedUserId&#x60;, not both. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listUploads'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listUploadsAsync($limit = 50, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['listUploads'][0])
+    public function listUploadsAsync($limit = 50, $project_id = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['listUploads'][0])
     {
-        return $this->listUploadsAsyncWithHttpInfo($limit, $managed_user_id, $managed_user_external_id, $contentType)
+        return $this->listUploadsAsyncWithHttpInfo($limit, $project_id, $managed_user_id, $managed_user_external_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1503,20 +1617,21 @@ class UploadsApi
     /**
      * Operation listUploadsAsyncWithHttpInfo
      *
-     * List the account&#39;s uploads
+     * List the files of your projects
      *
      * @param  int $limit Maximum number of files to return (optional, default to 50)
-     * @param  string $managed_user_id List only the files uploaded for this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
-     * @param  string $managed_user_external_id List only the files uploaded for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Send this or &#x60;managedUserId&#x60;, not both. (optional)
+     * @param  string $project_id List only the files of this project. Without it the list covers every project the caller can open in the workspace. (optional)
+     * @param  string $managed_user_id List only the files uploaded for this managed user (Widgetic&#39;s id for the user), which are in the customer&#39;s own project; the list covers that project when this is sent. Partners only, with an active partner API key. Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
+     * @param  string $managed_user_external_id List only the files uploaded for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user), which are in the customer&#39;s own project; the list covers that project when this is sent. Partners only. Send this or &#x60;managedUserId&#x60;, not both. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listUploads'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listUploadsAsyncWithHttpInfo($limit = 50, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['listUploads'][0])
+    public function listUploadsAsyncWithHttpInfo($limit = 50, $project_id = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['listUploads'][0])
     {
         $returnType = '\WidgeticApi\Model\ListUploads200Response';
-        $request = $this->listUploadsRequest($limit, $managed_user_id, $managed_user_external_id, $contentType);
+        $request = $this->listUploadsRequest($limit, $project_id, $managed_user_id, $managed_user_external_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1558,14 +1673,15 @@ class UploadsApi
      * Create request for operation 'listUploads'
      *
      * @param  int $limit Maximum number of files to return (optional, default to 50)
-     * @param  string $managed_user_id List only the files uploaded for this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
-     * @param  string $managed_user_external_id List only the files uploaded for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Send this or &#x60;managedUserId&#x60;, not both. (optional)
+     * @param  string $project_id List only the files of this project. Without it the list covers every project the caller can open in the workspace. (optional)
+     * @param  string $managed_user_id List only the files uploaded for this managed user (Widgetic&#39;s id for the user), which are in the customer&#39;s own project; the list covers that project when this is sent. Partners only, with an active partner API key. Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
+     * @param  string $managed_user_external_id List only the files uploaded for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user), which are in the customer&#39;s own project; the list covers that project when this is sent. Partners only. Send this or &#x60;managedUserId&#x60;, not both. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listUploads'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listUploadsRequest($limit = 50, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['listUploads'][0])
+    public function listUploadsRequest($limit = 50, $project_id = null, $managed_user_id = null, $managed_user_external_id = null, string $contentType = self::contentTypes['listUploads'][0])
     {
 
         if ($limit !== null && $limit > 100) {
@@ -1575,6 +1691,7 @@ class UploadsApi
             throw new \InvalidArgumentException('invalid value for "$limit" when calling UploadsApi.listUploads, must be bigger than or equal to 1.');
         }
         
+
 
         if ($managed_user_external_id !== null && strlen($managed_user_external_id) > 255) {
             throw new \InvalidArgumentException('invalid length for "$managed_user_external_id" when calling UploadsApi.listUploads, must be smaller than or equal to 255.');
@@ -1593,6 +1710,15 @@ class UploadsApi
             $limit,
             'limit', // param base name
             'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $project_id,
+            'projectId', // param base name
+            'string', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -1677,6 +1803,929 @@ class UploadsApi
     }
 
     /**
+     * Operation removeUploadManagedUser
+     *
+     * Take an upload&#39;s managed user label off
+     *
+     * @param  string $id The upload (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removeUploadManagedUser'] to see the possible values for this operation
+     *
+     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \WidgeticApi\Model\ManagedUserLabelResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     */
+    public function removeUploadManagedUser($id, string $contentType = self::contentTypes['removeUploadManagedUser'][0])
+    {
+        list($response) = $this->removeUploadManagedUserWithHttpInfo($id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation removeUploadManagedUserWithHttpInfo
+     *
+     * Take an upload&#39;s managed user label off
+     *
+     * @param  string $id The upload (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removeUploadManagedUser'] to see the possible values for this operation
+     *
+     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \WidgeticApi\Model\ManagedUserLabelResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function removeUploadManagedUserWithHttpInfo($id, string $contentType = self::contentTypes['removeUploadManagedUser'][0])
+    {
+        $request = $this->removeUploadManagedUserRequest($id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    if ('\WidgeticApi\Model\ManagedUserLabelResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ManagedUserLabelResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ManagedUserLabelResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            $returnType = '\WidgeticApi\Model\ManagedUserLabelResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ManagedUserLabelResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation removeUploadManagedUserAsync
+     *
+     * Take an upload&#39;s managed user label off
+     *
+     * @param  string $id The upload (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removeUploadManagedUser'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function removeUploadManagedUserAsync($id, string $contentType = self::contentTypes['removeUploadManagedUser'][0])
+    {
+        return $this->removeUploadManagedUserAsyncWithHttpInfo($id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation removeUploadManagedUserAsyncWithHttpInfo
+     *
+     * Take an upload&#39;s managed user label off
+     *
+     * @param  string $id The upload (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removeUploadManagedUser'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function removeUploadManagedUserAsyncWithHttpInfo($id, string $contentType = self::contentTypes['removeUploadManagedUser'][0])
+    {
+        $returnType = '\WidgeticApi\Model\ManagedUserLabelResponse';
+        $request = $this->removeUploadManagedUserRequest($id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'removeUploadManagedUser'
+     *
+     * @param  string $id The upload (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['removeUploadManagedUser'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function removeUploadManagedUserRequest($id, string $contentType = self::contentTypes['removeUploadManagedUser'][0])
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling removeUploadManagedUser'
+            );
+        }
+
+
+        $resourcePath = '/uploads/{id}/managed-user';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'DELETE',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation setUploadManagedUser
+     *
+     * Move an upload to another managed user
+     *
+     * @param  string $id The upload to move (required)
+     * @param  \WidgeticApi\Model\ManagedUserReference $managed_user_reference managed_user_reference (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setUploadManagedUser'] to see the possible values for this operation
+     *
+     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \WidgeticApi\Model\ManagedUserLabelResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
+     */
+    public function setUploadManagedUser($id, $managed_user_reference, string $contentType = self::contentTypes['setUploadManagedUser'][0])
+    {
+        list($response) = $this->setUploadManagedUserWithHttpInfo($id, $managed_user_reference, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation setUploadManagedUserWithHttpInfo
+     *
+     * Move an upload to another managed user
+     *
+     * @param  string $id The upload to move (required)
+     * @param  \WidgeticApi\Model\ManagedUserReference $managed_user_reference (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setUploadManagedUser'] to see the possible values for this operation
+     *
+     * @throws \WidgeticApi\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \WidgeticApi\Model\ManagedUserLabelResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function setUploadManagedUserWithHttpInfo($id, $managed_user_reference, string $contentType = self::contentTypes['setUploadManagedUser'][0])
+    {
+        $request = $this->setUploadManagedUserRequest($id, $managed_user_reference, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    if ('\WidgeticApi\Model\ManagedUserLabelResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ManagedUserLabelResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ManagedUserLabelResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 409:
+                    if ('\WidgeticApi\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WidgeticApi\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WidgeticApi\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            $returnType = '\WidgeticApi\Model\ManagedUserLabelResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ManagedUserLabelResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WidgeticApi\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation setUploadManagedUserAsync
+     *
+     * Move an upload to another managed user
+     *
+     * @param  string $id The upload to move (required)
+     * @param  \WidgeticApi\Model\ManagedUserReference $managed_user_reference (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setUploadManagedUser'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function setUploadManagedUserAsync($id, $managed_user_reference, string $contentType = self::contentTypes['setUploadManagedUser'][0])
+    {
+        return $this->setUploadManagedUserAsyncWithHttpInfo($id, $managed_user_reference, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation setUploadManagedUserAsyncWithHttpInfo
+     *
+     * Move an upload to another managed user
+     *
+     * @param  string $id The upload to move (required)
+     * @param  \WidgeticApi\Model\ManagedUserReference $managed_user_reference (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setUploadManagedUser'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function setUploadManagedUserAsyncWithHttpInfo($id, $managed_user_reference, string $contentType = self::contentTypes['setUploadManagedUser'][0])
+    {
+        $returnType = '\WidgeticApi\Model\ManagedUserLabelResponse';
+        $request = $this->setUploadManagedUserRequest($id, $managed_user_reference, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'setUploadManagedUser'
+     *
+     * @param  string $id The upload to move (required)
+     * @param  \WidgeticApi\Model\ManagedUserReference $managed_user_reference (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setUploadManagedUser'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function setUploadManagedUserRequest($id, $managed_user_reference, string $contentType = self::contentTypes['setUploadManagedUser'][0])
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling setUploadManagedUser'
+            );
+        }
+
+        // verify the required parameter 'managed_user_reference' is set
+        if ($managed_user_reference === null || (is_array($managed_user_reference) && count($managed_user_reference) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $managed_user_reference when calling setUploadManagedUser'
+            );
+        }
+
+
+        $resourcePath = '/uploads/{id}/managed-user';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($managed_user_reference)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($managed_user_reference));
+            } else {
+                $httpBody = $managed_user_reference;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'PUT',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation uploadFile
      *
      * Upload a file
@@ -1684,8 +2733,11 @@ class UploadsApi
      * @param  \SplFileObject $file The file to store (required)
      * @param  string $context_type What the file is for. Send &#x60;content-property&#x60; for media that becomes widget content (images, video and PDF); the other values are used by Widgetic&#39;s own editor. (optional, default to 'content-property')
      * @param  string $source Which part of the product, or which client, the file comes from (optional, default to 'file-browser-upload')
-     * @param  string $managed_user_id Upload the file for one of your managed users, by Widgetic&#39;s id for the user. Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
-     * @param  string $managed_user_external_id The same, by your own identifier for the user, the &#x60;externalId&#x60; you gave when you created the managed user. Send this or &#x60;managedUserId&#x60;, not both. (optional)
+     * @param  string $project_id The project to file the file in. Not needed when &#x60;widgetId&#x60; or &#x60;conversationId&#x60; names the item the file is for, or when your key or connection covers one project only. (optional)
+     * @param  string $widget_id The widget the file is for. The file is filed in the widget&#39;s project. (optional)
+     * @param  string $conversation_id The conversation the file is for. The file is filed in the project of the conversation&#39;s widget. (optional)
+     * @param  string $managed_user_id Upload the file for one of your managed users, by Widgetic&#39;s id for the user. Partners only, with an active partner API key. Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
+     * @param  string $managed_user_external_id The same, by your own identifier for the user, the &#x60;externalId&#x60; you gave when you created the managed user. Partners only. Send this or &#x60;managedUserId&#x60;, not both. (optional)
      * @param  string $purpose Where in your product you use the file. It is kept with the file, so that a customer&#39;s storage can be counted by purpose (&#x60;getManagedUserStorageUsage&#x60;). Optional; any other value is refused with 400 and &#x60;UPLOAD_INVALID_PURPOSE&#x60;. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadFile'] to see the possible values for this operation
      *
@@ -1693,9 +2745,9 @@ class UploadsApi
      * @throws \InvalidArgumentException
      * @return \WidgeticApi\Model\UploadResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse
      */
-    public function uploadFile($file, $context_type = 'content-property', $source = 'file-browser-upload', $managed_user_id = null, $managed_user_external_id = null, $purpose = null, string $contentType = self::contentTypes['uploadFile'][0])
+    public function uploadFile($file, $context_type = 'content-property', $source = 'file-browser-upload', $project_id = null, $widget_id = null, $conversation_id = null, $managed_user_id = null, $managed_user_external_id = null, $purpose = null, string $contentType = self::contentTypes['uploadFile'][0])
     {
-        list($response) = $this->uploadFileWithHttpInfo($file, $context_type, $source, $managed_user_id, $managed_user_external_id, $purpose, $contentType);
+        list($response) = $this->uploadFileWithHttpInfo($file, $context_type, $source, $project_id, $widget_id, $conversation_id, $managed_user_id, $managed_user_external_id, $purpose, $contentType);
         return $response;
     }
 
@@ -1707,8 +2759,11 @@ class UploadsApi
      * @param  \SplFileObject $file The file to store (required)
      * @param  string $context_type What the file is for. Send &#x60;content-property&#x60; for media that becomes widget content (images, video and PDF); the other values are used by Widgetic&#39;s own editor. (optional, default to 'content-property')
      * @param  string $source Which part of the product, or which client, the file comes from (optional, default to 'file-browser-upload')
-     * @param  string $managed_user_id Upload the file for one of your managed users, by Widgetic&#39;s id for the user. Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
-     * @param  string $managed_user_external_id The same, by your own identifier for the user, the &#x60;externalId&#x60; you gave when you created the managed user. Send this or &#x60;managedUserId&#x60;, not both. (optional)
+     * @param  string $project_id The project to file the file in. Not needed when &#x60;widgetId&#x60; or &#x60;conversationId&#x60; names the item the file is for, or when your key or connection covers one project only. (optional)
+     * @param  string $widget_id The widget the file is for. The file is filed in the widget&#39;s project. (optional)
+     * @param  string $conversation_id The conversation the file is for. The file is filed in the project of the conversation&#39;s widget. (optional)
+     * @param  string $managed_user_id Upload the file for one of your managed users, by Widgetic&#39;s id for the user. Partners only, with an active partner API key. Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
+     * @param  string $managed_user_external_id The same, by your own identifier for the user, the &#x60;externalId&#x60; you gave when you created the managed user. Partners only. Send this or &#x60;managedUserId&#x60;, not both. (optional)
      * @param  string $purpose Where in your product you use the file. It is kept with the file, so that a customer&#39;s storage can be counted by purpose (&#x60;getManagedUserStorageUsage&#x60;). Optional; any other value is refused with 400 and &#x60;UPLOAD_INVALID_PURPOSE&#x60;. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadFile'] to see the possible values for this operation
      *
@@ -1716,9 +2771,9 @@ class UploadsApi
      * @throws \InvalidArgumentException
      * @return array of \WidgeticApi\Model\UploadResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse|\WidgeticApi\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function uploadFileWithHttpInfo($file, $context_type = 'content-property', $source = 'file-browser-upload', $managed_user_id = null, $managed_user_external_id = null, $purpose = null, string $contentType = self::contentTypes['uploadFile'][0])
+    public function uploadFileWithHttpInfo($file, $context_type = 'content-property', $source = 'file-browser-upload', $project_id = null, $widget_id = null, $conversation_id = null, $managed_user_id = null, $managed_user_external_id = null, $purpose = null, string $contentType = self::contentTypes['uploadFile'][0])
     {
-        $request = $this->uploadFileRequest($file, $context_type, $source, $managed_user_id, $managed_user_external_id, $purpose, $contentType);
+        $request = $this->uploadFileRequest($file, $context_type, $source, $project_id, $widget_id, $conversation_id, $managed_user_id, $managed_user_external_id, $purpose, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2152,17 +3207,20 @@ class UploadsApi
      * @param  \SplFileObject $file The file to store (required)
      * @param  string $context_type What the file is for. Send &#x60;content-property&#x60; for media that becomes widget content (images, video and PDF); the other values are used by Widgetic&#39;s own editor. (optional, default to 'content-property')
      * @param  string $source Which part of the product, or which client, the file comes from (optional, default to 'file-browser-upload')
-     * @param  string $managed_user_id Upload the file for one of your managed users, by Widgetic&#39;s id for the user. Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
-     * @param  string $managed_user_external_id The same, by your own identifier for the user, the &#x60;externalId&#x60; you gave when you created the managed user. Send this or &#x60;managedUserId&#x60;, not both. (optional)
+     * @param  string $project_id The project to file the file in. Not needed when &#x60;widgetId&#x60; or &#x60;conversationId&#x60; names the item the file is for, or when your key or connection covers one project only. (optional)
+     * @param  string $widget_id The widget the file is for. The file is filed in the widget&#39;s project. (optional)
+     * @param  string $conversation_id The conversation the file is for. The file is filed in the project of the conversation&#39;s widget. (optional)
+     * @param  string $managed_user_id Upload the file for one of your managed users, by Widgetic&#39;s id for the user. Partners only, with an active partner API key. Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
+     * @param  string $managed_user_external_id The same, by your own identifier for the user, the &#x60;externalId&#x60; you gave when you created the managed user. Partners only. Send this or &#x60;managedUserId&#x60;, not both. (optional)
      * @param  string $purpose Where in your product you use the file. It is kept with the file, so that a customer&#39;s storage can be counted by purpose (&#x60;getManagedUserStorageUsage&#x60;). Optional; any other value is refused with 400 and &#x60;UPLOAD_INVALID_PURPOSE&#x60;. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadFile'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function uploadFileAsync($file, $context_type = 'content-property', $source = 'file-browser-upload', $managed_user_id = null, $managed_user_external_id = null, $purpose = null, string $contentType = self::contentTypes['uploadFile'][0])
+    public function uploadFileAsync($file, $context_type = 'content-property', $source = 'file-browser-upload', $project_id = null, $widget_id = null, $conversation_id = null, $managed_user_id = null, $managed_user_external_id = null, $purpose = null, string $contentType = self::contentTypes['uploadFile'][0])
     {
-        return $this->uploadFileAsyncWithHttpInfo($file, $context_type, $source, $managed_user_id, $managed_user_external_id, $purpose, $contentType)
+        return $this->uploadFileAsyncWithHttpInfo($file, $context_type, $source, $project_id, $widget_id, $conversation_id, $managed_user_id, $managed_user_external_id, $purpose, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2178,18 +3236,21 @@ class UploadsApi
      * @param  \SplFileObject $file The file to store (required)
      * @param  string $context_type What the file is for. Send &#x60;content-property&#x60; for media that becomes widget content (images, video and PDF); the other values are used by Widgetic&#39;s own editor. (optional, default to 'content-property')
      * @param  string $source Which part of the product, or which client, the file comes from (optional, default to 'file-browser-upload')
-     * @param  string $managed_user_id Upload the file for one of your managed users, by Widgetic&#39;s id for the user. Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
-     * @param  string $managed_user_external_id The same, by your own identifier for the user, the &#x60;externalId&#x60; you gave when you created the managed user. Send this or &#x60;managedUserId&#x60;, not both. (optional)
+     * @param  string $project_id The project to file the file in. Not needed when &#x60;widgetId&#x60; or &#x60;conversationId&#x60; names the item the file is for, or when your key or connection covers one project only. (optional)
+     * @param  string $widget_id The widget the file is for. The file is filed in the widget&#39;s project. (optional)
+     * @param  string $conversation_id The conversation the file is for. The file is filed in the project of the conversation&#39;s widget. (optional)
+     * @param  string $managed_user_id Upload the file for one of your managed users, by Widgetic&#39;s id for the user. Partners only, with an active partner API key. Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
+     * @param  string $managed_user_external_id The same, by your own identifier for the user, the &#x60;externalId&#x60; you gave when you created the managed user. Partners only. Send this or &#x60;managedUserId&#x60;, not both. (optional)
      * @param  string $purpose Where in your product you use the file. It is kept with the file, so that a customer&#39;s storage can be counted by purpose (&#x60;getManagedUserStorageUsage&#x60;). Optional; any other value is refused with 400 and &#x60;UPLOAD_INVALID_PURPOSE&#x60;. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadFile'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function uploadFileAsyncWithHttpInfo($file, $context_type = 'content-property', $source = 'file-browser-upload', $managed_user_id = null, $managed_user_external_id = null, $purpose = null, string $contentType = self::contentTypes['uploadFile'][0])
+    public function uploadFileAsyncWithHttpInfo($file, $context_type = 'content-property', $source = 'file-browser-upload', $project_id = null, $widget_id = null, $conversation_id = null, $managed_user_id = null, $managed_user_external_id = null, $purpose = null, string $contentType = self::contentTypes['uploadFile'][0])
     {
         $returnType = '\WidgeticApi\Model\UploadResponse';
-        $request = $this->uploadFileRequest($file, $context_type, $source, $managed_user_id, $managed_user_external_id, $purpose, $contentType);
+        $request = $this->uploadFileRequest($file, $context_type, $source, $project_id, $widget_id, $conversation_id, $managed_user_id, $managed_user_external_id, $purpose, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2233,15 +3294,18 @@ class UploadsApi
      * @param  \SplFileObject $file The file to store (required)
      * @param  string $context_type What the file is for. Send &#x60;content-property&#x60; for media that becomes widget content (images, video and PDF); the other values are used by Widgetic&#39;s own editor. (optional, default to 'content-property')
      * @param  string $source Which part of the product, or which client, the file comes from (optional, default to 'file-browser-upload')
-     * @param  string $managed_user_id Upload the file for one of your managed users, by Widgetic&#39;s id for the user. Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
-     * @param  string $managed_user_external_id The same, by your own identifier for the user, the &#x60;externalId&#x60; you gave when you created the managed user. Send this or &#x60;managedUserId&#x60;, not both. (optional)
+     * @param  string $project_id The project to file the file in. Not needed when &#x60;widgetId&#x60; or &#x60;conversationId&#x60; names the item the file is for, or when your key or connection covers one project only. (optional)
+     * @param  string $widget_id The widget the file is for. The file is filed in the widget&#39;s project. (optional)
+     * @param  string $conversation_id The conversation the file is for. The file is filed in the project of the conversation&#39;s widget. (optional)
+     * @param  string $managed_user_id Upload the file for one of your managed users, by Widgetic&#39;s id for the user. Partners only, with an active partner API key. Send this or &#x60;managedUserExternalId&#x60;, not both. (optional)
+     * @param  string $managed_user_external_id The same, by your own identifier for the user, the &#x60;externalId&#x60; you gave when you created the managed user. Partners only. Send this or &#x60;managedUserId&#x60;, not both. (optional)
      * @param  string $purpose Where in your product you use the file. It is kept with the file, so that a customer&#39;s storage can be counted by purpose (&#x60;getManagedUserStorageUsage&#x60;). Optional; any other value is refused with 400 and &#x60;UPLOAD_INVALID_PURPOSE&#x60;. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadFile'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function uploadFileRequest($file, $context_type = 'content-property', $source = 'file-browser-upload', $managed_user_id = null, $managed_user_external_id = null, $purpose = null, string $contentType = self::contentTypes['uploadFile'][0])
+    public function uploadFileRequest($file, $context_type = 'content-property', $source = 'file-browser-upload', $project_id = null, $widget_id = null, $conversation_id = null, $managed_user_id = null, $managed_user_external_id = null, $purpose = null, string $contentType = self::contentTypes['uploadFile'][0])
     {
 
         // verify the required parameter 'file' is set
@@ -2250,6 +3314,9 @@ class UploadsApi
                 'Missing the required parameter $file when calling uploadFile'
             );
         }
+
+
+
 
 
 
@@ -2289,6 +3356,18 @@ class UploadsApi
         // form params
         if ($source !== null) {
             $formParams['source'] = ObjectSerializer::toFormValue($source);
+        }
+        // form params
+        if ($project_id !== null) {
+            $formParams['projectId'] = ObjectSerializer::toFormValue($project_id);
+        }
+        // form params
+        if ($widget_id !== null) {
+            $formParams['widgetId'] = ObjectSerializer::toFormValue($widget_id);
+        }
+        // form params
+        if ($conversation_id !== null) {
+            $formParams['conversationId'] = ObjectSerializer::toFormValue($conversation_id);
         }
         // form params
         if ($managed_user_id !== null) {

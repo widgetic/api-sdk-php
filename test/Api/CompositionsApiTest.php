@@ -468,12 +468,36 @@ class CompositionsApiTest extends TestCase
     }
 
     /**
+     * Test case for removeCompositionManagedUser
+     *
+     * Take a Composition's Managed User Label Off.
+     *
+     */
+    public function testRemoveCompositionManagedUser()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for setCompositionDataSource
      *
      * Bind a public JSON data source for embed refresh.
      *
      */
     public function testSetCompositionDataSource()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for setCompositionManagedUser
+     *
+     * Move a Composition to Another Managed User.
+     *
+     */
+    public function testSetCompositionManagedUser()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

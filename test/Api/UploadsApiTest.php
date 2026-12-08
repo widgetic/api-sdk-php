@@ -110,10 +110,34 @@ class UploadsApiTest extends TestCase
     /**
      * Test case for listUploads
      *
-     * List the account's uploads.
+     * List the files of your projects.
      *
      */
     public function testListUploads()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for removeUploadManagedUser
+     *
+     * Take an upload's managed user label off.
+     *
+     */
+    public function testRemoveUploadManagedUser()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for setUploadManagedUser
+     *
+     * Move an upload to another managed user.
+     *
+     */
+    public function testSetUploadManagedUser()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
