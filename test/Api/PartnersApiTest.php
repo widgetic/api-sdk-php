@@ -72,6 +72,18 @@ class PartnersApiTest extends TestCase
     }
 
     /**
+     * Test case for addPartnerDemoContent
+     *
+     * Add a file to the demo content of a partner.
+     *
+     */
+    public function testAddPartnerDemoContent()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for confirmPartnerAdapterConnection
      *
      * Confirm a partner's adapter address with the code that was emailed to it.
@@ -288,6 +300,18 @@ class PartnersApiTest extends TestCase
     }
 
     /**
+     * Test case for listPartnerDemoContent
+     *
+     * List the demo content a partner sets for its customers' widgets.
+     *
+     */
+    public function testListPartnerDemoContent()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for listPartnerNotificationDeliveries
      *
      * How your notifications reached you.
@@ -354,6 +378,18 @@ class PartnersApiTest extends TestCase
      *
      */
     public function testRemovePartnerDataDatabase()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for removePartnerDemoContent
+     *
+     * Remove an item from the demo content of a partner.
+     *
+     */
+    public function testRemovePartnerDemoContent()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -510,6 +546,18 @@ class PartnersApiTest extends TestCase
      *
      */
     public function testSetPartnerWorkflowPreset()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for updatePartnerDemoContent
+     *
+     * Change an item of the demo content of a partner.
+     *
+     */
+    public function testUpdatePartnerDemoContent()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

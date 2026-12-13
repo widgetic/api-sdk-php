@@ -183,6 +183,7 @@ Class | Method | HTTP request | Description
 *OrganizationsApi* | [**listOrganizationTranslations**](docs/Api/OrganizationsApi.md#listorganizationtranslations) | **GET** /organizations/{orgId}/translations | List Organization Translations
 *OrganizationsApi* | [**updateOrganizationApiKey**](docs/Api/OrganizationsApi.md#updateorganizationapikey) | **PUT** /organizations/{orgId}/api-keys/{keyId} | Update Organization API Key
 *OrganizationsApi* | [**updateOrganizationDomain**](docs/Api/OrganizationsApi.md#updateorganizationdomain) | **PUT** /organizations/{orgId}/domains/{domainId} | Update Organization Allowed Domain
+*PartnersApi* | [**addPartnerDemoContent**](docs/Api/PartnersApi.md#addpartnerdemocontent) | **POST** /partners/{partnerId}/demo-content | Add a file to the demo content of a partner
 *PartnersApi* | [**confirmPartnerAdapterConnection**](docs/Api/PartnersApi.md#confirmpartneradapterconnection) | **POST** /partners/{partnerId}/adapter-connections/{adapterId}/{credentialKey}/confirm | Confirm a partner&#39;s adapter address with the code that was emailed to it
 *PartnersApi* | [**createPartnerExtraCreditsInvoice**](docs/Api/PartnersApi.md#createpartnerextracreditsinvoice) | **POST** /partners/{partnerId}/credits/extra-invoice | Buy extra credits for a partner
 *PartnersApi* | [**getMyPartners**](docs/Api/PartnersApi.md#getmypartners) | **GET** /partners/mine | Find the partner you administer
@@ -201,12 +202,14 @@ Class | Method | HTTP request | Description
 *PartnersApi* | [**getPartnerNotificationSettings**](docs/Api/PartnersApi.md#getpartnernotificationsettings) | **GET** /partners/{partnerId}/notifications/settings | Where your notifications go
 *PartnersApi* | [**getPartnerStorageDestination**](docs/Api/PartnersApi.md#getpartnerstoragedestination) | **GET** /partners/{partnerId}/storage | Get where a partner&#39;s uploaded files are stored
 *PartnersApi* | [**getPartnerStorageUsage**](docs/Api/PartnersApi.md#getpartnerstorageusage) | **GET** /partners/{partnerId}/storage/usage | What a partner&#39;s customers store
+*PartnersApi* | [**listPartnerDemoContent**](docs/Api/PartnersApi.md#listpartnerdemocontent) | **GET** /partners/{partnerId}/demo-content | List the demo content a partner sets for its customers&#39; widgets
 *PartnersApi* | [**listPartnerNotificationDeliveries**](docs/Api/PartnersApi.md#listpartnernotificationdeliveries) | **GET** /partners/{partnerId}/notifications/deliveries | How your notifications reached you
 *PartnersApi* | [**listPartnerNotifications**](docs/Api/PartnersApi.md#listpartnernotifications) | **GET** /partners/{partnerId}/notifications | What your partner account was told
 *PartnersApi* | [**listPartnerPresets**](docs/Api/PartnersApi.md#listpartnerpresets) | **GET** /partners/{partnerId}/presets | List the widgets a partner offers as presets
 *PartnersApi* | [**listPartnerWorkflowPresets**](docs/Api/PartnersApi.md#listpartnerworkflowpresets) | **GET** /partners/{partnerId}/workflow-presets | List the workflows a partner offers as places to start
 *PartnersApi* | [**removePartnerAdapterConnection**](docs/Api/PartnersApi.md#removepartneradapterconnection) | **DELETE** /partners/{partnerId}/adapter-connections/{adapterId}/{credentialKey} | Remove an adapter key from a partner
 *PartnersApi* | [**removePartnerDataDatabase**](docs/Api/PartnersApi.md#removepartnerdatadatabase) | **DELETE** /partners/{partnerId}/data-database | Stop keeping the data of a partner&#39;s compositions in its own database
+*PartnersApi* | [**removePartnerDemoContent**](docs/Api/PartnersApi.md#removepartnerdemocontent) | **DELETE** /partners/{partnerId}/demo-content/{itemId} | Remove an item from the demo content of a partner
 *PartnersApi* | [**removePartnerPreset**](docs/Api/PartnersApi.md#removepartnerpreset) | **DELETE** /partners/{partnerId}/presets/{key} | Take a widget off the partner&#39;s presets
 *PartnersApi* | [**removePartnerStorageDestination**](docs/Api/PartnersApi.md#removepartnerstoragedestination) | **DELETE** /partners/{partnerId}/storage | Stop storing a partner&#39;s uploaded files in its own bucket
 *PartnersApi* | [**removePartnerWorkflowPreset**](docs/Api/PartnersApi.md#removepartnerworkflowpreset) | **DELETE** /partners/{partnerId}/workflow-presets/{key} | Stop offering a workflow as a place to start
@@ -220,6 +223,7 @@ Class | Method | HTTP request | Description
 *PartnersApi* | [**setPartnerPreset**](docs/Api/PartnersApi.md#setpartnerpreset) | **PUT** /partners/{partnerId}/presets/{key} | Make a widget a preset, or replace a preset
 *PartnersApi* | [**setPartnerStorageDestination**](docs/Api/PartnersApi.md#setpartnerstoragedestination) | **PUT** /partners/{partnerId}/storage | Set where a partner&#39;s uploaded files are stored
 *PartnersApi* | [**setPartnerWorkflowPreset**](docs/Api/PartnersApi.md#setpartnerworkflowpreset) | **PUT** /partners/{partnerId}/workflow-presets/{key} | Offer a workflow as a place to start, or replace what a key offers
+*PartnersApi* | [**updatePartnerDemoContent**](docs/Api/PartnersApi.md#updatepartnerdemocontent) | **PATCH** /partners/{partnerId}/demo-content/{itemId} | Change an item of the demo content of a partner
 *PartnersApi* | [**updatePartnerEntryContextSigning**](docs/Api/PartnersApi.md#updatepartnerentrycontextsigning) | **PUT** /partners/{partnerId}/entry-context-signing | Require a signed context, or stop requiring it
 *PartnersApi* | [**updatePartnerNotificationSettings**](docs/Api/PartnersApi.md#updatepartnernotificationsettings) | **PUT** /partners/{partnerId}/notifications/settings | Choose where your notifications go
 *PartnersApi* | [**verifyPartnerDataDatabase**](docs/Api/PartnersApi.md#verifypartnerdatadatabase) | **POST** /partners/{partnerId}/data-database/verify | Check that a partner&#39;s own database still works
@@ -315,6 +319,7 @@ Class | Method | HTTP request | Description
 - [AddLanguagesToTranslationRequest](docs/Model/AddLanguagesToTranslationRequest.md)
 - [AddOrganizationDomainResponse](docs/Model/AddOrganizationDomainResponse.md)
 - [AddOrganizationDomainResponseData](docs/Model/AddOrganizationDomainResponseData.md)
+- [AddPartnerDemoContentRequest](docs/Model/AddPartnerDemoContentRequest.md)
 - [AiAnswersKnowledge](docs/Model/AiAnswersKnowledge.md)
 - [AiAnswersKnowledgeDocument](docs/Model/AiAnswersKnowledgeDocument.md)
 - [AiAnswersKnowledgeDocumentResponse](docs/Model/AiAnswersKnowledgeDocumentResponse.md)
@@ -482,6 +487,7 @@ Class | Method | HTTP request | Description
 - [GetWorkspaceABTestStatistics200Response](docs/Model/GetWorkspaceABTestStatistics200Response.md)
 - [GetWorkspaceWorkflowStats200Response](docs/Model/GetWorkspaceWorkflowStats200Response.md)
 - [GetWorkspaceWorkflowVersion200Response](docs/Model/GetWorkspaceWorkflowVersion200Response.md)
+- [ListPartnerDemoContent200Response](docs/Model/ListPartnerDemoContent200Response.md)
 - [ListPartnerPresets200Response](docs/Model/ListPartnerPresets200Response.md)
 - [ListPartnerWorkflowPresets200Response](docs/Model/ListPartnerWorkflowPresets200Response.md)
 - [ListUploads200Response](docs/Model/ListUploads200Response.md)
@@ -543,6 +549,13 @@ Class | Method | HTTP request | Description
 - [PartnerDataDatabaseRemoval](docs/Model/PartnerDataDatabaseRemoval.md)
 - [PartnerDataDatabaseRemovalResponse](docs/Model/PartnerDataDatabaseRemovalResponse.md)
 - [PartnerDataDatabaseResponse](docs/Model/PartnerDataDatabaseResponse.md)
+- [PartnerDemoContent](docs/Model/PartnerDemoContent.md)
+- [PartnerDemoContentRemoval](docs/Model/PartnerDemoContentRemoval.md)
+- [PartnerDemoFile](docs/Model/PartnerDemoFile.md)
+- [PartnerDemoItem](docs/Model/PartnerDemoItem.md)
+- [PartnerDemoItemResponse](docs/Model/PartnerDemoItemResponse.md)
+- [PartnerDemoKind](docs/Model/PartnerDemoKind.md)
+- [PartnerDemoPoster](docs/Model/PartnerDemoPoster.md)
 - [PartnerEntryContextSecret](docs/Model/PartnerEntryContextSecret.md)
 - [PartnerEntryContextSecretResponse](docs/Model/PartnerEntryContextSecretResponse.md)
 - [PartnerEntryContextSigning](docs/Model/PartnerEntryContextSigning.md)
@@ -618,6 +631,7 @@ Class | Method | HTTP request | Description
 - [RemoveAiAnswersKnowledgeDocument200Response](docs/Model/RemoveAiAnswersKnowledgeDocument200Response.md)
 - [RemoveLanguageFromTranslationAnswer](docs/Model/RemoveLanguageFromTranslationAnswer.md)
 - [RemoveLanguageFromTranslationAnswerResponse](docs/Model/RemoveLanguageFromTranslationAnswerResponse.md)
+- [RemovePartnerDemoContent200Response](docs/Model/RemovePartnerDemoContent200Response.md)
 - [RemovePartnerWorkflowPreset200Response](docs/Model/RemovePartnerWorkflowPreset200Response.md)
 - [ReportPublicWorkflowEvents200Response](docs/Model/ReportPublicWorkflowEvents200Response.md)
 - [RequestExtraCredits](docs/Model/RequestExtraCredits.md)
@@ -664,6 +678,7 @@ Class | Method | HTTP request | Description
 - [UpdateManagedUser](docs/Model/UpdateManagedUser.md)
 - [UpdateOrganizationApiKeyRequest](docs/Model/UpdateOrganizationApiKeyRequest.md)
 - [UpdateOrganizationDomainResponse](docs/Model/UpdateOrganizationDomainResponse.md)
+- [UpdatePartnerDemoContentRequest](docs/Model/UpdatePartnerDemoContentRequest.md)
 - [UpdatePartnerEntryContextSigningRequest](docs/Model/UpdatePartnerEntryContextSigningRequest.md)
 - [UpdatePartnerNotificationSettingsRequest](docs/Model/UpdatePartnerNotificationSettingsRequest.md)
 - [UpdateTranslationStatusAnswer](docs/Model/UpdateTranslationStatusAnswer.md)
@@ -772,6 +787,6 @@ vendor/bin/phpunit
 This PHP package is automatically generated by the [OpenAPI Generator](https://openapi-generator.tech) project:
 
 - API version: `1.0.0`
-    - Package version: `3.10.0`
+    - Package version: `3.13.3`
     - Generator version: `7.9.0`
 - Build package: `org.openapitools.codegen.languages.PhpClientCodegen`

@@ -52,6 +52,7 @@ docs/Model/AddLanguagesToTranslationAnswerResponse.md
 docs/Model/AddLanguagesToTranslationRequest.md
 docs/Model/AddOrganizationDomainResponse.md
 docs/Model/AddOrganizationDomainResponseData.md
+docs/Model/AddPartnerDemoContentRequest.md
 docs/Model/AiAnswersKnowledge.md
 docs/Model/AiAnswersKnowledgeDocument.md
 docs/Model/AiAnswersKnowledgeDocumentResponse.md
@@ -219,6 +220,7 @@ docs/Model/GetWorkspaceABTestDiagnosis200Response.md
 docs/Model/GetWorkspaceABTestStatistics200Response.md
 docs/Model/GetWorkspaceWorkflowStats200Response.md
 docs/Model/GetWorkspaceWorkflowVersion200Response.md
+docs/Model/ListPartnerDemoContent200Response.md
 docs/Model/ListPartnerPresets200Response.md
 docs/Model/ListPartnerWorkflowPresets200Response.md
 docs/Model/ListUploads200Response.md
@@ -280,6 +282,13 @@ docs/Model/PartnerDataDatabase.md
 docs/Model/PartnerDataDatabaseRemoval.md
 docs/Model/PartnerDataDatabaseRemovalResponse.md
 docs/Model/PartnerDataDatabaseResponse.md
+docs/Model/PartnerDemoContent.md
+docs/Model/PartnerDemoContentRemoval.md
+docs/Model/PartnerDemoFile.md
+docs/Model/PartnerDemoItem.md
+docs/Model/PartnerDemoItemResponse.md
+docs/Model/PartnerDemoKind.md
+docs/Model/PartnerDemoPoster.md
 docs/Model/PartnerEntryContextSecret.md
 docs/Model/PartnerEntryContextSecretResponse.md
 docs/Model/PartnerEntryContextSigning.md
@@ -355,6 +364,7 @@ docs/Model/PutBrandKitRequest.md
 docs/Model/RemoveAiAnswersKnowledgeDocument200Response.md
 docs/Model/RemoveLanguageFromTranslationAnswer.md
 docs/Model/RemoveLanguageFromTranslationAnswerResponse.md
+docs/Model/RemovePartnerDemoContent200Response.md
 docs/Model/RemovePartnerWorkflowPreset200Response.md
 docs/Model/ReportPublicWorkflowEvents200Response.md
 docs/Model/RequestExtraCredits.md
@@ -401,6 +411,7 @@ docs/Model/UpdateDomainRequest.md
 docs/Model/UpdateManagedUser.md
 docs/Model/UpdateOrganizationApiKeyRequest.md
 docs/Model/UpdateOrganizationDomainResponse.md
+docs/Model/UpdatePartnerDemoContentRequest.md
 docs/Model/UpdatePartnerEntryContextSigningRequest.md
 docs/Model/UpdatePartnerNotificationSettingsRequest.md
 docs/Model/UpdateTranslationStatusAnswer.md
@@ -513,6 +524,7 @@ lib/Model/AddLanguagesToTranslationAnswerResponse.php
 lib/Model/AddLanguagesToTranslationRequest.php
 lib/Model/AddOrganizationDomainResponse.php
 lib/Model/AddOrganizationDomainResponseData.php
+lib/Model/AddPartnerDemoContentRequest.php
 lib/Model/AiAnswersKnowledge.php
 lib/Model/AiAnswersKnowledgeDocument.php
 lib/Model/AiAnswersKnowledgeDocumentResponse.php
@@ -680,6 +692,7 @@ lib/Model/GetWorkspaceABTestDiagnosis200Response.php
 lib/Model/GetWorkspaceABTestStatistics200Response.php
 lib/Model/GetWorkspaceWorkflowStats200Response.php
 lib/Model/GetWorkspaceWorkflowVersion200Response.php
+lib/Model/ListPartnerDemoContent200Response.php
 lib/Model/ListPartnerPresets200Response.php
 lib/Model/ListPartnerWorkflowPresets200Response.php
 lib/Model/ListUploads200Response.php
@@ -742,6 +755,13 @@ lib/Model/PartnerDataDatabase.php
 lib/Model/PartnerDataDatabaseRemoval.php
 lib/Model/PartnerDataDatabaseRemovalResponse.php
 lib/Model/PartnerDataDatabaseResponse.php
+lib/Model/PartnerDemoContent.php
+lib/Model/PartnerDemoContentRemoval.php
+lib/Model/PartnerDemoFile.php
+lib/Model/PartnerDemoItem.php
+lib/Model/PartnerDemoItemResponse.php
+lib/Model/PartnerDemoKind.php
+lib/Model/PartnerDemoPoster.php
 lib/Model/PartnerEntryContextSecret.php
 lib/Model/PartnerEntryContextSecretResponse.php
 lib/Model/PartnerEntryContextSigning.php
@@ -817,6 +837,7 @@ lib/Model/PutBrandKitRequest.php
 lib/Model/RemoveAiAnswersKnowledgeDocument200Response.php
 lib/Model/RemoveLanguageFromTranslationAnswer.php
 lib/Model/RemoveLanguageFromTranslationAnswerResponse.php
+lib/Model/RemovePartnerDemoContent200Response.php
 lib/Model/RemovePartnerWorkflowPreset200Response.php
 lib/Model/ReportPublicWorkflowEvents200Response.php
 lib/Model/RequestExtraCredits.php
@@ -863,6 +884,7 @@ lib/Model/UpdateDomainRequest.php
 lib/Model/UpdateManagedUser.php
 lib/Model/UpdateOrganizationApiKeyRequest.php
 lib/Model/UpdateOrganizationDomainResponse.php
+lib/Model/UpdatePartnerDemoContentRequest.php
 lib/Model/UpdatePartnerEntryContextSigningRequest.php
 lib/Model/UpdatePartnerNotificationSettingsRequest.php
 lib/Model/UpdateTranslationStatusAnswer.php
@@ -973,6 +995,7 @@ test/Model/AddLanguagesToTranslationAnswerTest.php
 test/Model/AddLanguagesToTranslationRequestTest.php
 test/Model/AddOrganizationDomainResponseDataTest.php
 test/Model/AddOrganizationDomainResponseTest.php
+test/Model/AddPartnerDemoContentRequestTest.php
 test/Model/AiAnswersKnowledgeDocumentResponseTest.php
 test/Model/AiAnswersKnowledgeDocumentTest.php
 test/Model/AiAnswersKnowledgeRemovalTest.php
@@ -1140,6 +1163,7 @@ test/Model/GetWorkspaceABTestDiagnosis200ResponseTest.php
 test/Model/GetWorkspaceABTestStatistics200ResponseTest.php
 test/Model/GetWorkspaceWorkflowStats200ResponseTest.php
 test/Model/GetWorkspaceWorkflowVersion200ResponseTest.php
+test/Model/ListPartnerDemoContent200ResponseTest.php
 test/Model/ListPartnerPresets200ResponseTest.php
 test/Model/ListPartnerWorkflowPresets200ResponseTest.php
 test/Model/ListUploads200ResponseTest.php
@@ -1201,6 +1225,13 @@ test/Model/PartnerDataDatabaseRemovalResponseTest.php
 test/Model/PartnerDataDatabaseRemovalTest.php
 test/Model/PartnerDataDatabaseResponseTest.php
 test/Model/PartnerDataDatabaseTest.php
+test/Model/PartnerDemoContentRemovalTest.php
+test/Model/PartnerDemoContentTest.php
+test/Model/PartnerDemoFileTest.php
+test/Model/PartnerDemoItemResponseTest.php
+test/Model/PartnerDemoItemTest.php
+test/Model/PartnerDemoKindTest.php
+test/Model/PartnerDemoPosterTest.php
 test/Model/PartnerEntryContextSecretResponseTest.php
 test/Model/PartnerEntryContextSecretTest.php
 test/Model/PartnerEntryContextSigningResponseTest.php
@@ -1276,6 +1307,7 @@ test/Model/PutBrandKitRequestTest.php
 test/Model/RemoveAiAnswersKnowledgeDocument200ResponseTest.php
 test/Model/RemoveLanguageFromTranslationAnswerResponseTest.php
 test/Model/RemoveLanguageFromTranslationAnswerTest.php
+test/Model/RemovePartnerDemoContent200ResponseTest.php
 test/Model/RemovePartnerWorkflowPreset200ResponseTest.php
 test/Model/ReportPublicWorkflowEvents200ResponseTest.php
 test/Model/RequestExtraCreditsTest.php
@@ -1322,6 +1354,7 @@ test/Model/UpdateDomainRequestTest.php
 test/Model/UpdateManagedUserTest.php
 test/Model/UpdateOrganizationApiKeyRequestTest.php
 test/Model/UpdateOrganizationDomainResponseTest.php
+test/Model/UpdatePartnerDemoContentRequestTest.php
 test/Model/UpdatePartnerEntryContextSigningRequestTest.php
 test/Model/UpdatePartnerNotificationSettingsRequestTest.php
 test/Model/UpdateTranslationStatusAnswerResponseTest.php
